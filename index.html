@@ -663,20 +663,17 @@ body.mode-show .nav{background:#000}
 @media(min-width:420px){.tsel button{padding:0 11px}}
 .vsw button:focus-visible,.tsel button:focus-visible,.mt-go:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 
-.metro{position:relative;display:flex;flex-direction:column;background:#fff;min-height:calc(100vh - var(--hh) - 50px - var(--mbh));min-height:calc(100svh - var(--hh) - 50px - var(--mbh))}
-@media(min-width:960px){.metro{min-height:calc(100vh - var(--hh) - 40px - var(--mbh))}}
+.metro{position:relative;display:flex;flex-direction:column;background:#fff}
 .mt-box{position:relative;flex:1;display:flex;align-items:center}
-.mt-scroll{width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:6px 0}
+.mt-scroll{width:100%;overflow:hidden;padding:16px 0 8px}
 .mt-scroll svg{display:block;margin:0 auto}
-.mt-box::after{content:'';position:absolute;top:0;right:0;bottom:0;width:34px;pointer-events:none;background:linear-gradient(to left,#fff,rgba(255,255,255,0));opacity:0;transition:opacity .2s}
-.mt-box.more::after{opacity:1}
 .mst{cursor:pointer}
 .mst .hit{fill:transparent}
-.mst text{font-size:13.5px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+#mtSvg text{font-family:'Noto Sans KR',system-ui,sans-serif;font-weight:700;fill:var(--ink);letter-spacing:.02em;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+#mtTags text{stroke:none}
 .mst.off{opacity:.18}
 .mst.on .dot{fill:var(--pink)}
 .mst:focus{outline:none}.mst:focus-visible .dot{stroke:var(--pink)!important;stroke-width:6px}
-.mt-s{font-size:12px;font-weight:700;fill:var(--ink2)}
 .mt-foot{max-width:1280px;width:100%;margin:0 auto;padding:4px 16px 14px}
 .mt-hint{margin:0;font-size:13px;font-weight:700;color:var(--ink2)}
 .mt-lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:12px;font-weight:700;color:var(--ink3)}
@@ -1950,61 +1947,83 @@ function renderFloorPanel(v){
 /* =====================================================================
    7-1. 노선도: 같은 높이의 줄이 같은 층 복도, 역이 부스, 계단과 통로가 갈아타는 곳
    ===================================================================== */
-var MT={sel:0,K:1,ftT:0};
+var MT={sel:0,K:1,ftT:0,L:null};
 var MT_C={yj:'#3D5BD9',yh:'#E0568A',wa:'#D98A12'};
-var MT_LINES=[
-  [MT_C.yj,'M530 56 H430'],
-  [MT_C.yj,'M210 150 H650'],[MT_C.yj,'M210 262 H650'],
-  [MT_C.yj,'M210 374 H680'],[MT_C.yh,'M680 374 H930'],
-  [MT_C.yj,'M210 486 H680'],[MT_C.yh,'M680 486 H930'],
-  [MT_C.yh,'M720 262 H930'],
-  [MT_C.wa,'M210 262 H182 L140 304 V318'],[MT_C.wa,'M210 374 H182 L140 332 V318']
-];
-/* 역 자리. 같은 줄 안에서는 복도를 걸을 때 만나는 순서예요 */
-var MT_ST={1:[440,56,'l'],3:[260,150],2:[335,150],4:[410,150],5:[620,150],6:[260,262],7:[335,262],8:[410,262],
-  9:[235,374],12:[285,374],10:[335,374],13:[385,374],11:[435,374],14:[605,374],16:[290,486],15:[410,486],
-  21:[775,374],22:[830,374],20:[885,374],19:[775,262],18:[830,262],17:[885,262],23:[820,486],24:[140,318,'l']};
-var MT_TAG=[['옥상',56],['4층',150],['3층',262],['2층',374],['1층',486]];
+/* 노선도 두 벌: 넓은 화면용과 휴대폰용. 둘 다 옆으로 밀지 않고 한 화면에 들어와요.
+   역 자리는 같은 줄 안에서 복도를 걸을 때 만나는 순서예요. */
+var MT_WIDE={
+  W:985,H:540,fs:13,hit:20,ly:16,tag:[14,46],
+  Y:{R:56,4:150,3:262,2:374,1:486},
+  lines:[[MT_C.yj,'M530 56 H430'],[MT_C.yj,'M210 150 H650'],[MT_C.yj,'M210 262 H650'],
+    [MT_C.yj,'M210 374 H680'],[MT_C.yh,'M680 374 H930'],[MT_C.yj,'M210 486 H680'],[MT_C.yh,'M680 486 H930'],
+    [MT_C.yh,'M720 262 H930'],[MT_C.wa,'M210 262 H182 L140 304 V318'],[MT_C.wa,'M210 374 H182 L140 332 V318']],
+  stairs:[[530,['R',4,3,2,1]],[720,[3,2,1]]],
+  pass:[680,[2,1],30],
+  st:{1:[440,56,'l'],3:[260,150],2:[335,150],4:[410,150],5:[620,150],6:[260,262],7:[335,262],8:[410,262],
+    9:[235,374],12:[285,374],10:[335,374],13:[385,374],11:[435,374],14:[605,374],16:[290,486],15:[410,486],
+    21:[775,374],22:[830,374],20:[885,374],19:[775,262],18:[830,262],17:[885,262],23:[820,486],24:[140,318,'l']},
+  deco:'<text x="118" y="292" text-anchor="end">다리</text>'+
+    '<text x="546" y="320">가운데 계단</text><text x="736" y="320">융합인재관 계단</text>'+
+    '<rect x="518" y="508" width="24" height="18" rx="4" fill="#fff" stroke="#141A3A" stroke-width="2"/><path d="M526 526v-9h8v9" fill="none" stroke="#141A3A" stroke-width="2"/><text x="550" y="522">로비 입구</text>'+
+    '<rect x="632" y="252" width="20" height="20" rx="5" fill="#fff" stroke="#141A3A" stroke-width="2.5"/><text x="642" y="296" text-anchor="middle">체육관 (공연)</text>'
+};
+var MT_NARROW={
+  W:548,H:432,fs:12,hit:15,ly:15,tag:[2,34],
+  Y:{R:34,4:124,3:214,2:304,1:394},
+  lines:[[MT_C.yj,'M318 34 H270'],[MT_C.yj,'M100 124 H380'],[MT_C.yj,'M100 214 H380'],
+    [MT_C.yj,'M100 304 H384'],[MT_C.yh,'M384 304 H540'],[MT_C.yj,'M100 394 H384'],[MT_C.yh,'M384 394 H540'],
+    [MT_C.yh,'M410 214 H540'],[MT_C.wa,'M100 214 H88 L54 248 V259'],[MT_C.wa,'M100 304 H88 L54 270 V259']],
+  stairs:[[318,['R',4,3,2,1]],[410,[3,2,1]]],
+  pass:[384,[2,1],26],
+  st:{1:[278,34,'l'],3:[141,124],2:[204,124],4:[267,124],5:[358,124],6:[141,214],7:[204,214],8:[267,214],
+    9:[120,304],12:[162,304],10:[204,304],13:[246,304],11:[288,304],14:[354,304],16:[166,394],15:[267,394],
+    21:[442,304],22:[484,304],20:[526,304],19:[442,214],18:[484,214],17:[526,214],23:[484,394],24:[54,259,'r']},
+  deco:'<text x="332" y="38">가운데 계단</text>'+
+    '<rect x="306" y="410" width="24" height="18" rx="4" fill="#fff" stroke="#141A3A" stroke-width="2"/><path d="M314 428v-9h8v9" fill="none" stroke="#141A3A" stroke-width="2"/><text x="300" y="424" text-anchor="end">로비 입구</text>'+
+    '<rect x="345" y="205" width="18" height="18" rx="5" fill="#fff" stroke="#141A3A" stroke-width="2.5"/><text x="354" y="196" text-anchor="middle">체육관</text>'
+};
+/* 노선도에서만 쓰는 짧은 이름. 카드에는 원래 이름이 그대로 나와요 */
+function mtName(bo){
+  if(bo.f==='R') return '천문대';
+  if(bo.room==='우암공통강의실') return '우공강4';
+  return bo.room.replace(/^(\d)학년\s*공강실$/,'$1공강').replace('지구과학','지').replace('물리','물').replace('생물','생').replace('외국어','외').replace('실험실','실').replace('강의실','강');
+}
+var MT_TAG=[['옥상','R'],['4층',4],['3층',3],['2층',2],['1층',1]];
 function mtDraw(){
-  var g='';
-  MT_LINES.forEach(function(l){g+='<path d="'+l[1]+'" fill="none" stroke="'+l[0]+'" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>'});
-  [374,486].forEach(function(y){g+='<rect x="676" y="'+(y-12)+'" width="8" height="24" rx="2" fill="#fff" stroke="#141A3A" stroke-width="2"/><text class="mt-s" x="680" y="'+(y+30)+'" text-anchor="middle">통로</text>'});
-  g+='<text class="mt-s" x="118" y="292" text-anchor="end" style="fill:#9A6510">다리</text>';
+  var L=MT.L||MT_WIDE,g='',Y=L.Y;
+  L.lines.forEach(function(l){g+='<path d="'+l[1]+'" fill="none" stroke="'+l[0]+'" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>'});
+  L.pass[1].forEach(function(f){var x=L.pass[0],y=Y[f];g+='<rect x="'+(x-4)+'" y="'+(y-12)+'" width="8" height="24" rx="2" fill="#fff" stroke="#141A3A" stroke-width="2"/><text x="'+x+'" y="'+(y+L.pass[2])+'" text-anchor="middle">통로</text>'});
   /* 계단 기둥: 가운데 계단은 옥상 천문대까지 이어져요 */
-  g+='<rect x="521" y="47" width="18" height="448" rx="9" fill="#fff" stroke="#141A3A" stroke-width="3"/>';
-  g+='<rect x="711" y="253" width="18" height="242" rx="9" fill="#fff" stroke="#141A3A" stroke-width="3"/>';
-  [56,150,262,374,486].forEach(function(y){g+='<circle cx="530" cy="'+y+'" r="10" fill="#fff" stroke="#141A3A" stroke-width="3"/>'});
-  [262,374,486].forEach(function(y){g+='<circle cx="720" cy="'+y+'" r="10" fill="#fff" stroke="#141A3A" stroke-width="3"/>'});
-  g+='<text class="mt-s" x="546" y="320">가운데 계단</text><text class="mt-s" x="736" y="320">융합인재관 계단</text>';
-  g+='<rect x="518" y="508" width="24" height="18" rx="4" fill="#fff" stroke="#141A3A" stroke-width="2"/><path d="M526 526v-9h8v9" fill="none" stroke="#141A3A" stroke-width="2"/><text class="mt-s" x="550" y="522" style="fill:#141A3A">로비 입구</text>';
-  g+='<rect x="632" y="252" width="20" height="20" rx="5" fill="#fff" stroke="#141A3A" stroke-width="2.5"/><text class="mt-s" x="642" y="296" text-anchor="middle" style="fill:#141A3A">체육관 (공연)</text>';
-  Object.keys(MT_ST).forEach(function(k){
-    var id=+k,p=MT_ST[k],x=p[0],y=p[1],bo=BOOTH[id],c=MT_C[bo.b]||MT_C.yj,nm=esc(roomName(bo)),lab;
-    if(p[2]==='l') lab='<text x="'+(x-14)+'" y="'+(y+5)+'" text-anchor="end">'+nm+'</text>';
-    else lab='<text x="'+(x+8)+'" y="'+(y-14)+'" transform="rotate(-35 '+(x+8)+' '+(y-14)+')">'+nm+'</text>';
-    g+='<g class="mst'+(runs(bo)?'':' off')+(MT.sel===id?' on':'')+'" data-id="'+id+'" tabindex="0" role="button" aria-label="'+esc(floorLabel(bo)+', '+bo.name)+'">'+
-      '<circle class="hit" cx="'+x+'" cy="'+y+'" r="20"/><circle class="dot" cx="'+x+'" cy="'+y+'" r="7.5" fill="#fff" stroke="'+c+'" stroke-width="4"/>'+lab+'</g>';
+  L.stairs.forEach(function(sx){
+    var x=sx[0],ys=sx[1].map(function(f){return Y[f]}),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys);
+    g+='<rect x="'+(x-9)+'" y="'+(y0-9)+'" width="18" height="'+(y1-y0+18)+'" rx="9" fill="#fff" stroke="#141A3A" stroke-width="3"/>';
+    ys.forEach(function(y){g+='<circle cx="'+x+'" cy="'+y+'" r="10" fill="#fff" stroke="#141A3A" stroke-width="3"/>'});
   });
-  /* 층 표시는 맨 위에 그리고, 옆으로 밀어도 왼쪽에 붙어 있어요 */
+  g+=L.deco;
+  Object.keys(L.st).forEach(function(k){
+    var id=+k,p=L.st[k],x=p[0],y=p[1],bo=BOOTH[id],c=MT_C[bo.b]||MT_C.yj,name=esc(mtName(bo)),lab;
+    if(p[2]==='l') lab='<text x="'+(x-14)+'" y="'+(y+5)+'" text-anchor="end">'+name+'</text>';
+    else if(p[2]==='r') lab='<text x="'+(x+12)+'" y="'+(y+5)+'">'+name+'</text>';
+    else lab='<text x="'+x+'" y="'+(y-L.ly)+'" text-anchor="middle">'+name+'</text>';
+    g+='<g class="mst'+(runs(bo)?'':' off')+(MT.sel===id?' on':'')+'" data-id="'+id+'" tabindex="0" role="button" aria-label="'+esc(floorLabel(bo)+', '+bo.name)+'">'+
+      '<circle class="hit" cx="'+x+'" cy="'+y+'" r="'+L.hit+'"/><circle class="dot" cx="'+x+'" cy="'+y+'" r="7.5" fill="#fff" stroke="'+c+'" stroke-width="4"/>'+lab+'</g>';
+  });
   g+='<g id="mtTags">';
-  MT_TAG.forEach(function(t){g+='<rect x="14" y="'+(t[1]-13)+'" width="46" height="26" rx="13" fill="#F1F3F9" stroke="#fff" stroke-width="3"/><text x="37" y="'+(t[1]+5)+'" text-anchor="middle" font-family="Outfit,Noto Sans KR,sans-serif" font-weight="800" font-size="13" fill="#4F5779">'+t[0]+'</text>'});
+  MT_TAG.forEach(function(t){var y=Y[t[1]],T=L.tag;g+='<rect x="'+T[0]+'" y="'+(y-13)+'" width="'+T[1]+'" height="26" rx="13" fill="#F1F3F9" stroke="#fff" stroke-width="3"/><text x="'+(T[0]+T[1]/2)+'" y="'+(y+5)+'" text-anchor="middle">'+t[0]+'</text>'});
   g+='</g>';
-  $('#mtSvg').innerHTML=g;
+  var svg=$('#mtSvg');svg.setAttribute('viewBox','0 0 '+L.W+' '+L.H);svg.style.fontSize=L.fs+'px';svg.innerHTML=g;
   $('#mtHint').textContent=state.t?state.t+'타임에 여는 부스 '+BOOTHS.filter(runs).length+'곳만 진하게 보여요. 역을 누르면 설명이 떠요.':'같은 높이의 줄이 같은 층 복도예요. 역을 누르면 부스 설명이 떠요.';
-  mtStick();
 }
-function mtStick(){
-  var sc=$('#mtScroll'),f=$('#mtTags');
-  if(f) f.setAttribute('transform','translate('+(sc.scrollLeft/MT.K).toFixed(1)+',0)');
-  $('#mtBox').classList.toggle('more',sc.scrollWidth-sc.clientWidth-sc.scrollLeft>4);
-}
+/* 화면 너비에 맞춰 한 벌을 골라 꽉 채워요. 옆으로 미는 일은 없어요 */
 function mtSize(){
-  var sc=$('#mtScroll'),w=sc.clientWidth;if(!w) return;
-  var avail=window.innerHeight-$('.hdr').offsetHeight-(isDesk()?40:50)-52-100;
-  var k=clamp((w-8)/985,.9,1.15);
-  k=Math.max(.9,Math.min(k,avail/540));
-  MT.K=k;var s=$('#mtSvg');s.setAttribute('width',Math.round(985*k));s.setAttribute('height',Math.round(540*k));
-  mtStick();
+  var sc=$('#mtScroll'),w=sc.clientWidth-8;if(w<=0) return;
+  var L=w>=MT_WIDE.W*.9?MT_WIDE:MT_NARROW,k=w/L.W;
+  if(L===MT_WIDE){
+    var avail=window.innerHeight-$('.hdr').offsetHeight-(isDesk()?40:50)-52-100;
+    k=Math.min(k,1.15,Math.max(avail/L.H,.9));
+  }else k=Math.min(k,1.3);
+  if(MT.L!==L){MT.L=L;mtDraw()}
+  MT.K=k;var s=$('#mtSvg');s.setAttribute('width',Math.round(L.W*k));s.setAttribute('height',Math.round(L.H*k));
 }
 function pcHTML(bo){
   var B=BLD[bo.b];
@@ -2072,7 +2091,6 @@ $$('[data-tt]').forEach(function(b){b.addEventListener('click',function(){
 })});
 $('#mtSvg').addEventListener('click',function(e){var s=e.target.closest('.mst');if(s) mtOpen(+s.dataset.id); else mtClose()});
 $('#mtSvg').addEventListener('keydown',function(e){var s=e.target.closest('.mst');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();mtOpen(+s.dataset.id)}});
-$('#mtScroll').addEventListener('scroll',mtStick,{passive:true});
 $('#mtSheet').addEventListener('click',function(e){
   if(e.target.closest('[data-mx]')){mtClose();return}
   var g=e.target.closest('[data-mgo]');if(g){var id=+g.dataset.mgo;mtClose();openBooth(id,{from:'metro'})}
