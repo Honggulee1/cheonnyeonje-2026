@@ -825,7 +825,7 @@ var BOOTHS=[
   {id:21, photo:'img/booth-21.svg', t:[1,2,3], desc:'매트 위에 무릎을 꿇고 마주 앉아 상대의 균형을 무너뜨리는 대결이에요. 이기면 금화 초콜릿을 받아요.',name:'동물의 왕국', club:'글로브', b:'yh', f:2, room:'외국어강의실3'},
   {id:22, photo:'img/booth-22.svg', t:[1,2,3], desc:'영화제작부 네오아트가 교실을 영화관으로 바꿔 영화를 상영해요.',name:'영화관.', club:'네오아트', b:'yh', f:2, room:'외국어강의실1'},
   {id:23, photo:'img/booth-23.svg', t:[1], desc:'카지노처럼 꾸민 교실에서 포커 칩으로 베팅하며 확률과 심리 싸움을 해요. 가장 많이 딴 사람은 상품을 받아요.',name:'고잉고잉', club:'고잉고잉', b:'yh', f:1, room:'2학년 공강실'},
-  {id:24, photo:'img/booth-24.svg', t:[1,2], desc:'친구들과 미리 신청하고 오는 노래방이에요(한 타임 1시간·12명 이내, 신청 링크는 곧 추가돼요). 투표로 뽑힌 노래는 의행관 기상곡이 돼요.',name:'답답해서 기상곡 내가 직접 부른다', club:'방송반', b:'wa', f:1, room:'공강실4'}
+  {id:24, photo:'img/booth-24.svg', t:[1,2], desc:'친구들과 미리 신청하고 오는 노래방이에요(한 타임 1시간·12명 이내, 신청 링크는 곧 추가돼요). 투표로 뽑힌 노래는 의행관 기상곡이 돼요.',name:'답답해서 기상곡 내가 직접 부른다', club:'방송반', b:'wa', f:1, room:'우암공통강의실'}
 ];
 var BOOTH={};BOOTHS.forEach(function(b){BOOTH[b.id]=b});
 /* 운영 타임: t:[1,2] → '1·2타임', 시간은 하루 일정(SLOTS)의 같은 타임에서 가져와요 */
@@ -893,7 +893,7 @@ var FLOORS={
 /* 우암관은 도면이 없어서 로드뷰용 임시 복도 */
 var WA_STREET=[];
 for(var wi=0;wi<6;wi++){
-  WA_STREET.push({r:[wi/6+.004,(wi+1)/6-.004,.06,.44],n:wi===2?'공강실4':'',b:wi===2?24:0,k:''});
+  WA_STREET.push({r:[wi/6+.004,(wi+1)/6-.004,.06,.44],n:wi===2?'우암공통강의실':'',b:wi===2?24:0,k:''});
   WA_STREET.push({r:[wi/6+.004,(wi+1)/6-.004,.56,.94],n:'',b:0,k:''});
 }
 function roomOf(bo){
@@ -905,12 +905,12 @@ function roomOf(bo){
 }
 function floorLabel(bo){
   if(bo.f==='R') return '예지관 옥상 천문대';
-  if(bo.b==='wa') return '우암관 1층 공강실4';
+  if(bo.b==='wa') return '우암관 1층 우암공통강의실';
   return BLD[bo.b].name+' '+bo.f+'층 '+bo.room;
 }
 function shortLoc(bo){
   if(bo.f==='R') return '예지관 옥상 천문대';
-  if(bo.b==='wa') return '우암관 1F 공강실4';
+  if(bo.b==='wa') return '우암관 1F 우암공통강의실';
   return BLD[bo.b].name+' '+bo.f+'F '+bo.room;
 }
 
@@ -1130,7 +1130,7 @@ function showFcard(id){
   var h='<div class="fc-h"><i style="background:'+B.c+'"></i><b>'+B.name+'</b><span>'+(id==='wa'?'1층 부스 1곳':'층을 골라보세요')+'</span><button class="fc-x" data-close="1" aria-label="닫기">✕</button></div>';
   if(id==='wa'){
     var bo=BOOTH[24];
-    h+='<button class="fc-row" data-open="24" style="--c:'+B.c+'"><span class="fc-n">1F</span><span class="fc-c">공강실4 로드뷰</span><span class="fc-names">'+esc(bo.name)+'</span></button>';
+    h+='<button class="fc-row" data-open="24" style="--c:'+B.c+'"><span class="fc-n">1F</span><span class="fc-c">우암공통강의실 로드뷰</span><span class="fc-names">'+esc(bo.name)+'</span></button>';
   }else{
     h+=FGROUPS[id].map(function(g){
       var bs=BOOTHS.filter(function(b){return b.b===id&&String(b.f)===g[0]});
@@ -1544,7 +1544,7 @@ function locText(v){
   if(v.f==='R') return '예지관 옥상 · 천문대';
   if(v.b==='br') return '연결 다리 · 예지관 '+v.f+'층 ↔ 우암관 1층';
   var t=(v.b!=='wa'&&linked(v.f))?v.f+'층 복도':BLD[v.b].name+' '+v.f+'층 복도';
-  if(v.focus){var bo=BOOTH[v.focus];t+=' · '+(bo.b==='wa'?'공강실4':bo.room)+' 앞'}
+  if(v.focus){var bo=BOOTH[v.focus];t+=' · '+bo.room+' 앞'}
   return t;
 }
 var miniRaf=0;
@@ -2037,7 +2037,6 @@ var rvIO=('IntersectionObserver' in window&&!REDUCED)?new IntersectionObserver(f
   });
 },{threshold:.12,rootMargin:'0px 0px -6% 0px'}):null;
 function rv(root,sel,step,mod,kind){
-  return; /* 디자인 지침: 모든 카드가 하나씩 떠오르는 효과는 빼요 */
   if(!rvIO) return;
   $$(sel,root).forEach(function(el,i){
     if(el.dataset.rvd) return;el.dataset.rvd='1';
