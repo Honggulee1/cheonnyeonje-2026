@@ -648,6 +648,52 @@ body.mode-show .nav{background:#000}
 .sched .tli.now .tl-time,.sched .tli.now .tl-t{color:var(--pink)}
 .sched .tl-s{color:rgba(255,255,255,.6)}
 @media(min-width:900px){.sched .tl{max-width:760px}}
+/* ---------- 노선도와 지도 전환 ---------- */
+:root{--mbh:52px}
+.mapwrap{height:calc(100vh - var(--hh) - 50px - var(--mbh));height:calc(100svh - var(--hh) - 50px - var(--mbh))}
+@media(min-width:960px){.mapwrap{height:calc(100vh - var(--hh) - 40px - var(--mbh))}}
+.mbar{height:var(--mbh);background:#fff;border-bottom:1px solid var(--line)}
+.mbar-in{max-width:1280px;height:100%;margin:0 auto;padding:0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.vsw{display:flex;flex:none;padding:3px;border-radius:12px;background:var(--soft)}
+.vsw button{border:0;background:none;height:36px;padding:0 12px;border-radius:9px;font-size:14px;font-weight:800;color:var(--ink2);cursor:pointer}
+.vsw button[aria-selected="true"]{background:var(--ink);color:#fff}
+.tsel{display:flex;flex:none;gap:1px}
+.tsel button{border:0;background:none;height:34px;padding:0 7px;border-radius:17px;font-size:13px;font-weight:700;color:var(--ink3);cursor:pointer;white-space:nowrap}
+.tsel button[aria-pressed="true"]{background:#FFE3EF;color:#C2306E}
+@media(min-width:420px){.tsel button{padding:0 11px}}
+.vsw button:focus-visible,.tsel button:focus-visible,.mt-go:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+
+.metro{position:relative;display:flex;flex-direction:column;background:#fff;min-height:calc(100vh - var(--hh) - 50px - var(--mbh));min-height:calc(100svh - var(--hh) - 50px - var(--mbh))}
+@media(min-width:960px){.metro{min-height:calc(100vh - var(--hh) - 40px - var(--mbh))}}
+.mt-box{position:relative;flex:1;display:flex;align-items:center}
+.mt-scroll{width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:6px 0}
+.mt-scroll svg{display:block;margin:0 auto}
+.mt-box::after{content:'';position:absolute;top:0;right:0;bottom:0;width:34px;pointer-events:none;background:linear-gradient(to left,#fff,rgba(255,255,255,0));opacity:0;transition:opacity .2s}
+.mt-box.more::after{opacity:1}
+.mst{cursor:pointer}
+.mst .hit{fill:transparent}
+.mst text{font-size:13.5px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.mst.off{opacity:.18}
+.mst.on .dot{fill:var(--pink)}
+.mst:focus{outline:none}.mst:focus-visible .dot{stroke:var(--pink)!important;stroke-width:6px}
+.mt-s{font-size:12px;font-weight:700;fill:var(--ink2)}
+.mt-foot{max-width:1280px;width:100%;margin:0 auto;padding:4px 16px 14px}
+.mt-hint{margin:0;font-size:13px;font-weight:700;color:var(--ink2)}
+.mt-lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:12px;font-weight:700;color:var(--ink3)}
+.mt-lg span{display:flex;align-items:center;gap:6px}
+.mt-lg i{display:inline-block;width:20px;height:6px;border-radius:3px}
+.mt-sheet{position:fixed;left:10px;right:10px;bottom:12px;margin:0 auto;max-width:440px;z-index:60;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 18px 50px rgba(20,26,58,.35);animation:mtIn .32s cubic-bezier(.16,1,.3,1)}
+@media(min-width:960px){.mt-sheet{left:auto;right:24px;bottom:24px;width:400px}.mt-sheet.at-left{right:auto;left:24px}}
+@keyframes mtIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.mt-sheet .pc{border-radius:0}
+.mt-act{padding:10px}
+.mt-go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-size:15px;font-weight:800;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.mt-sheet{animation:none}}
+/* 고른 타임에 열지 않는 부스는 지도에서 빼요 */
+.pin.toff{display:none}
+.rm.b.toff{background:#E3E7F3;border:1.1px solid #A2ABCE}
+.rm.b.toff::after{display:none}
+.rm.b.toff .rm-l{align-self:center;margin:0;color:#59628A;font-weight:700}
 </style>
 </head>
 <body class="mode-booth">
@@ -669,7 +715,27 @@ body.mode-show .nav{background:#000}
 <!-- =============== 부스 지도 보기 =============== -->
 <main id="vBooth">
   <section class="mapsec" id="mapsec" aria-label="부스 지도">
-    <div class="mapwrap" id="mapwrap">
+    <div class="mbar"><div class="mbar-in">
+      <div class="vsw" role="tablist" aria-label="보는 방법">
+        <button role="tab" data-view="metro" aria-selected="true">노선도</button><button role="tab" data-view="map" aria-selected="false">지도</button>
+      </div>
+      <div class="tsel" role="group" aria-label="운영 타임으로 보기">
+        <button data-tt="0" aria-pressed="true">전체</button><button data-tt="1" aria-pressed="false">1타임</button><button data-tt="2" aria-pressed="false">2타임</button><button data-tt="3" aria-pressed="false">3타임</button>
+      </div>
+    </div></div>
+    <div class="metro" id="metro">
+      <div class="mt-box" id="mtBox"><div class="mt-scroll" id="mtScroll"><svg id="mtSvg" viewBox="0 0 985 540" role="group" aria-label="부스 노선도"></svg></div></div>
+      <div class="mt-foot">
+        <p class="mt-hint" id="mtHint" role="status"></p>
+        <div class="mt-lg" aria-hidden="true">
+          <span><i style="background:var(--yj)"></i>예지관</span><span><i style="background:var(--yh)"></i>융합인재관</span><span><i style="background:var(--wa)"></i>우암관으로 가는 다리</span>
+          <span><svg width="16" height="16" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6" fill="#fff" stroke="#141A3A" stroke-width="2.5"/></svg>계단, 갈아타는 곳</span>
+          <span><svg width="16" height="16" viewBox="0 0 18 18"><rect x="3" y="3" width="12" height="12" rx="3" fill="#fff" stroke="#141A3A" stroke-width="2"/></svg>공연장과 로비</span>
+        </div>
+      </div>
+      <div class="mt-sheet" id="mtSheet" role="dialog" aria-label="부스 설명" hidden></div>
+    </div>
+    <div class="mapwrap" id="mapwrap" hidden>
       <div class="mapcol">
         <div class="stage" id="stage">
           <div class="world" id="world" data-floor="all"></div>
@@ -933,7 +999,8 @@ $('#street').style.setProperty('--flags',svgUrl(FLAG_SVG));
 var BOUNDS={x0:0,x1:985,y0:60,y1:590};
 var W=0,H=0,fitZ=.4,LODN=1.45,MAXZ=3.3;
 var cam={x:(BOUNDS.x0+BOUNDS.x1)/2,y:(BOUNDS.y0+BOUNDS.y1)/2,z:.4};
-var state={floor:'all',sv:false,mode:'booth'};
+var state={floor:'all',sv:false,mode:'booth',view:'metro',t:0,back:null};
+function runs(bo){return !state.t||!!(bo.t&&bo.t.indexOf(state.t)>=0)}
 var mapReady=false,introDone=false,hinted=false,saved=null;
 
 /* 지도 바닥: OpenStreetMap 기여자 데이터(ODbL)를 이 지도 좌표로 옮긴 것 */
@@ -996,11 +1063,11 @@ function badgeHTML(B,nx,ny,count){
 function roomHTML(B,r){
   var x0=r.r[0],x1=r.r[1],y0=r.r[2],y1=r.r[3],cls='rm'+(r.b?' b':'')+(r.k?' '+r.k:'');
   var sm=(x1-x0)*B.w<30||(y1-y0)*B.d<20?' sm':'';
-  var h='<div class="'+cls+'" style="left:'+(x0*100)+'%;top:'+(y0*100)+'%;width:'+((x1-x0)*100)+'%;height:'+((y1-y0)*100)+'%;--rw:'+((x1-x0)*B.w).toFixed(1)+'"><span class="rm-l'+sm+'">'+esc(r.n)+'</span></div>';
+  var h='<div class="'+cls+'"'+(r.b?' data-rb="'+r.b+'"':'')+' style="left:'+(x0*100)+'%;top:'+(y0*100)+'%;width:'+((x1-x0)*100)+'%;height:'+((y1-y0)*100)+'%;--rw:'+((x1-x0)*B.w).toFixed(1)+'"><span class="rm-l'+sm+'">'+esc(r.n)+'</span></div>';
   if(r.b) h+=pinHTML(r.b,(x0+x1)/2,(y0+y1)/2);
   return h;
 }
-function countOf(bid){return BOOTHS.filter(function(b){return b.b===bid}).length}
+function countOf(bid){return BOOTHS.filter(function(b){return b.b===bid&&runs(b)}).length}
 function bldHTML(B,isWing){
   var h0=B.fl*FH+3,id=isWing?'b-wa2':'b-'+B.id,bid=isWing?'wa':B.id,base=isWing?BLD.wa:B;
   var top='<div class="face f-top" style="--c:'+base.c+';--t:'+base.t+'">';
@@ -1127,14 +1194,14 @@ function focusBuilding(id){
 var FGROUPS={yj:[['R','옥상'],['4','4F'],['3','3F'],['2','2F'],['1','1F']],yh:[['3','3F'],['2','2F'],['1','1F']]};
 function showFcard(id){
   var B=BLD[id];
-  var h='<div class="fc-h"><i style="background:'+B.c+'"></i><b>'+B.name+'</b><span>'+(id==='wa'?'1층 부스 1곳':'층을 골라보세요')+'</span><button class="fc-x" data-close="1" aria-label="닫기">✕</button></div>';
+  var h='<div class="fc-h"><i style="background:'+B.c+'"></i><b>'+B.name+'</b><span>'+(id==='wa'?(runs(BOOTH[24])?'1층 부스 1곳':'이 타임에는 부스가 없어요'):'층을 골라보세요')+'</span><button class="fc-x" data-close="1" aria-label="닫기">✕</button></div>';
   if(id==='wa'){
     var bo=BOOTH[24];
     h+='<button class="fc-row" data-open="24" style="--c:'+B.c+'"><span class="fc-n">1F</span><span class="fc-c">우암공통강의실 로드뷰</span><span class="fc-names">'+esc(bo.name)+'</span></button>';
   }else{
     h+=FGROUPS[id].map(function(g){
-      var bs=BOOTHS.filter(function(b){return b.b===id&&String(b.f)===g[0]});
-      return '<button class="fc-f" data-ff="'+g[0]+'" style="--c:'+B.c+'"><span class="fc-n">'+g[1]+'</span><span class="fc-c">부스 '+bs.length+'</span><span class="fc-names">'+bs.map(function(b){return esc(b.name)}).join(', ')+'</span></button>';
+      var bs=BOOTHS.filter(function(b){return b.b===id&&String(b.f)===g[0]&&runs(b)});
+      return '<button class="fc-f" data-ff="'+g[0]+'" style="--c:'+B.c+'"><span class="fc-n">'+g[1]+'</span><span class="fc-c">부스 '+bs.length+'</span><span class="fc-names">'+(bs.length?bs.map(function(b){return esc(b.name)}).join(', '):'이 타임에는 없어요')+'</span></button>';
     }).join('');
   }
   fcard.innerHTML=h;fcard.hidden=false;fcard.dataset.bld=id;
@@ -1472,7 +1539,7 @@ function roofSVG(bo){
     '<g stroke="#5D669E" stroke-width="2"><path d="M0 200 L1600 200"/><path d="M0 210 L1600 210"/></g><g stroke="#5D669E" stroke-width="2">'+(function(){var t='';for(var q=20;q<1600;q+=40) t+='<path d="M'+q+' 196 V226"/>';return t})()+'</g>'+
     '<g><rect x="72" y="168" width="70" height="54" fill="#C5CBE5"/><path d="M68 170 A39 39 0 0 1 146 170 Z" fill="url(#rdome)" stroke="#7E88B8"/><path d="M101 133 H113 V170 H101Z" fill="#4A5288"/></g>'+
     '<g><rect x="232" y="146" width="104" height="74" fill="#C5CBE5"/><path d="M226 150 A58 58 0 0 1 342 150 Z" fill="url(#rdome)" stroke="#7E88B8"/><path d="M276 94 H292 V150 H276Z" fill="#4A5288"/><rect x="264" y="182" width="40" height="38" fill="#5D669E"/></g>'+
-    '<g transform="translate(200 78)"><rect x="-84" y="0" width="168" height="32" rx="8" fill="#fff" stroke="'+BLD.yj.c+'" stroke-width="2"/><circle cx="-66" cy="16" r="11" fill="'+BLD.yj.c+'"/><text x="-66" y="20" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="10.5" fill="#fff">01</text><text x="10" y="21" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-weight="900" font-size="12.5" fill="#141A3A">'+esc(bo.name)+'</text><path d="M84 32 V54" stroke="'+BLD.yj.c+'" stroke-width="2"/><circle cx="84" cy="56" r="3" fill="'+BLD.yj.c+'"/></g>'+
+    '<g transform="translate(200 78)"><rect x="-84" y="0" width="168" height="32" rx="8" fill="#fff" stroke="'+BLD.yj.c+'" stroke-width="2"/><circle cx="-66" cy="16" r="11" fill="'+BLD.yj.c+'"/><path d="M-66 9.6l1.9 3.9 4.3.6-3.1 3 .7 4.2-3.8-2-3.8 2 .7-4.2-3.1-3 4.3-.6z" fill="#fff"/><text x="10" y="21" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-weight="900" font-size="12.5" fill="#141A3A">'+esc(bo.name)+'</text><path d="M84 32 V54" stroke="'+BLD.yj.c+'" stroke-width="2"/><circle cx="84" cy="56" r="3" fill="'+BLD.yj.c+'"/></g>'+
     '<rect x="176" y="232" width="48" height="62" fill="#fff"/>'+(bo.photo?'<image href="'+esc(bo.photo)+'" x="179" y="235" width="42" height="56" preserveAspectRatio="xMidYMid slice"/>':'<rect x="179" y="235" width="42" height="56" fill="#F1F3FB"/>')+
     '<g transform="translate(1000 0)"><rect x="-70" y="120" width="140" height="106" fill="#B4BBDA"/><rect x="-80" y="110" width="160" height="14" fill="#9AA2C9"/><rect x="-26" y="150" width="52" height="76" fill="#4A5288"/><circle cx="16" cy="190" r="3" fill="#E9ECF8"/><rect x="-20" y="132" width="40" height="12" rx="2" fill="#7CF0B5"/><text x="0" y="141.5" text-anchor="middle" font-family="Noto Sans KR,sans-serif" font-weight="900" font-size="8" fill="#0B3B2A">비상구 · 계단</text></g>'+
     '<g transform="translate(1400 196)"><rect x="-90" y="-24" width="180" height="24" fill="#5D669E"/><g fill="#7E88B8">'+(function(){var t='';for(var q=-84;q<84;q+=12) t+='<rect x="'+q+'" y="-22" width="9" height="20"/>';return t})()+'</g></g>'+
@@ -1671,6 +1738,7 @@ function lockScroll(on){document.documentElement.style.overflow=on?'hidden':''}
 function openBooth(id,opt){
   opt=opt||{};
   var bo=BOOTH[id];if(!bo) return;
+  if(state.view!=='map'&&!state.sv){state.back='metro';showMapNow()}
   hideFcard();miniTitle();
   if(state.sv){focusBooth(id);return}
   var fl=bo.f==='R'?'all':String(bo.f);
@@ -1687,6 +1755,7 @@ function openBooth(id,opt){
 function enterStreet(id){
   if(state.sv){focusBooth(id);return}
   state.sv=true;renderBubbles();
+  $('#svBack').lastChild.nodeValue=state.back==='metro'?'노선도':'위성 지도';
   mapwrap.classList.add('street-on');street.hidden=false;lockScroll(true);
   measureStreet();
   sv.view=viewForBooth(BOOTH[id]);sv.sheet=0;sv.yaw=sv.view.f==='R'?0:sv.yawFocus;sv.roofX=0;
@@ -1709,6 +1778,10 @@ function exitStreet(silent){
     street.hidden=true;mapwrap.classList.remove('street-on');
     if(measure()){clampCam();apply()}
     renderList();
+    if(state.back==='metro'){
+      state.back=null;setFloor('all',{noFly:true});var hm=home();cam.x=hm.x;cam.y=hm.y;cam.z=hm.z;apply();
+      setView('metro');if(v&&v.focus) mtFlash(v.focus);return;
+    }
     if(silent||!v){renderBubbles();return}
     var fl=v.f==='R'?'all':String(v.f),p=viewPlanePt(v);
     setFloor(fl,{noFly:true});
@@ -1739,7 +1812,7 @@ function thumb(bo){
   return '<span class="ph0"><svg width="18" height="18" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="7" width="24" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="15.5" r="4.6" fill="none" stroke="currentColor" stroke-width="2"/></svg>사진 준비 중</span>';
 }
 function bubbleIds(f){
-  var ids=BOOTHS.filter(function(b){return String(b.f)===f}).map(function(b){return b.id});
+  var ids=BOOTHS.filter(function(b){return String(b.f)===f&&runs(b)}).map(function(b){return b.id});
   return ids;
 }
 function renderBubbles(){
@@ -1807,7 +1880,7 @@ function photoBox(bo){
 }
 function renderList(){
   if(state.sv) return;
-  panel.innerHTML='<div class="pl"><div class="pl-h"><h3>부스 24곳</h3><label class="srch"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m11 11 3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input id="plq" type="search" placeholder="부스나 동아리 이름으로 찾기" aria-label="부스 검색"></label></div><div class="pl-b" id="plb"></div></div>';
+  panel.innerHTML='<div class="pl"><div class="pl-h"><h3>'+(state.t?state.t+'타임 부스 '+BOOTHS.filter(runs).length+'곳':'부스 24곳')+'</h3><label class="srch"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m11 11 3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input id="plq" type="search" placeholder="부스나 동아리 이름으로 찾기" aria-label="부스 검색"></label></div><div class="pl-b" id="plb"></div></div>';
   var q=$('#plq');q.addEventListener('input',function(){fillList(q.value)});
   fillList('');
 }
@@ -1819,13 +1892,13 @@ function fillList(q){
   q=(q||'').trim().toLowerCase();
   var h='';
   PGROUPS.forEach(function(g){
-    var items=g[1].map(function(i){return BOOTH[i]}).filter(function(b){return !q||(b.name+' '+b.club+' '+b.room).toLowerCase().indexOf(q)>=0});
+    var items=g[1].map(function(i){return BOOTH[i]}).filter(function(b){return runs(b)&&(!q||(b.name+' '+b.club+' '+b.room).toLowerCase().indexOf(q)>=0)});
     if(!items.length) return;
     var gc=items.every(function(b){return b.b===items[0].b})?BLD[items[0].b].c:'var(--vio)';
     h+='<div class="pl-g"><i style="background:'+gc+'"></i>'+g[0]+'</div>';
     items.forEach(function(b){h+=rowHTML(b,'data-open')});
   });
-  $('#plb').innerHTML=h||'<div class="pl-empty">찾는 부스가 없어요</div>';
+  var plb=$('#plb');if(plb) plb.innerHTML=h||'<div class="pl-empty">찾는 부스가 없어요</div>';
 }
 panel.addEventListener('click',function(e){
   var t=e.target.closest('button');if(!t) return;
@@ -1873,6 +1946,139 @@ function renderFloorPanel(v){
     '<button class="pd-back">위성 지도로 돌아가기</button></div>';
   panel.scrollTop=0;
 }
+
+/* =====================================================================
+   7-1. 노선도: 같은 높이의 줄이 같은 층 복도, 역이 부스, 계단과 통로가 갈아타는 곳
+   ===================================================================== */
+var MT={sel:0,K:1,ftT:0};
+var MT_C={yj:'#3D5BD9',yh:'#E0568A',wa:'#D98A12'};
+var MT_LINES=[
+  [MT_C.yj,'M530 56 H430'],
+  [MT_C.yj,'M210 150 H650'],[MT_C.yj,'M210 262 H650'],
+  [MT_C.yj,'M210 374 H680'],[MT_C.yh,'M680 374 H930'],
+  [MT_C.yj,'M210 486 H680'],[MT_C.yh,'M680 486 H930'],
+  [MT_C.yh,'M720 262 H930'],
+  [MT_C.wa,'M210 262 H182 L140 304 V318'],[MT_C.wa,'M210 374 H182 L140 332 V318']
+];
+/* 역 자리. 같은 줄 안에서는 복도를 걸을 때 만나는 순서예요 */
+var MT_ST={1:[440,56,'l'],3:[260,150],2:[335,150],4:[410,150],5:[620,150],6:[260,262],7:[335,262],8:[410,262],
+  9:[235,374],12:[285,374],10:[335,374],13:[385,374],11:[435,374],14:[605,374],16:[290,486],15:[410,486],
+  21:[775,374],22:[830,374],20:[885,374],19:[775,262],18:[830,262],17:[885,262],23:[820,486],24:[140,318,'l']};
+var MT_TAG=[['옥상',56],['4층',150],['3층',262],['2층',374],['1층',486]];
+function mtDraw(){
+  var g='';
+  MT_LINES.forEach(function(l){g+='<path d="'+l[1]+'" fill="none" stroke="'+l[0]+'" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>'});
+  [374,486].forEach(function(y){g+='<rect x="676" y="'+(y-12)+'" width="8" height="24" rx="2" fill="#fff" stroke="#141A3A" stroke-width="2"/><text class="mt-s" x="680" y="'+(y+30)+'" text-anchor="middle">통로</text>'});
+  g+='<text class="mt-s" x="118" y="292" text-anchor="end" style="fill:#9A6510">다리</text>';
+  /* 계단 기둥: 가운데 계단은 옥상 천문대까지 이어져요 */
+  g+='<rect x="521" y="47" width="18" height="448" rx="9" fill="#fff" stroke="#141A3A" stroke-width="3"/>';
+  g+='<rect x="711" y="253" width="18" height="242" rx="9" fill="#fff" stroke="#141A3A" stroke-width="3"/>';
+  [56,150,262,374,486].forEach(function(y){g+='<circle cx="530" cy="'+y+'" r="10" fill="#fff" stroke="#141A3A" stroke-width="3"/>'});
+  [262,374,486].forEach(function(y){g+='<circle cx="720" cy="'+y+'" r="10" fill="#fff" stroke="#141A3A" stroke-width="3"/>'});
+  g+='<text class="mt-s" x="546" y="320">가운데 계단</text><text class="mt-s" x="736" y="320">융합인재관 계단</text>';
+  g+='<rect x="518" y="508" width="24" height="18" rx="4" fill="#fff" stroke="#141A3A" stroke-width="2"/><path d="M526 526v-9h8v9" fill="none" stroke="#141A3A" stroke-width="2"/><text class="mt-s" x="550" y="522" style="fill:#141A3A">로비 입구</text>';
+  g+='<rect x="632" y="252" width="20" height="20" rx="5" fill="#fff" stroke="#141A3A" stroke-width="2.5"/><text class="mt-s" x="642" y="296" text-anchor="middle" style="fill:#141A3A">체육관 (공연)</text>';
+  Object.keys(MT_ST).forEach(function(k){
+    var id=+k,p=MT_ST[k],x=p[0],y=p[1],bo=BOOTH[id],c=MT_C[bo.b]||MT_C.yj,nm=esc(roomName(bo)),lab;
+    if(p[2]==='l') lab='<text x="'+(x-14)+'" y="'+(y+5)+'" text-anchor="end">'+nm+'</text>';
+    else lab='<text x="'+(x+8)+'" y="'+(y-14)+'" transform="rotate(-35 '+(x+8)+' '+(y-14)+')">'+nm+'</text>';
+    g+='<g class="mst'+(runs(bo)?'':' off')+(MT.sel===id?' on':'')+'" data-id="'+id+'" tabindex="0" role="button" aria-label="'+esc(floorLabel(bo)+', '+bo.name)+'">'+
+      '<circle class="hit" cx="'+x+'" cy="'+y+'" r="20"/><circle class="dot" cx="'+x+'" cy="'+y+'" r="7.5" fill="#fff" stroke="'+c+'" stroke-width="4"/>'+lab+'</g>';
+  });
+  /* 층 표시는 맨 위에 그리고, 옆으로 밀어도 왼쪽에 붙어 있어요 */
+  g+='<g id="mtTags">';
+  MT_TAG.forEach(function(t){g+='<rect x="14" y="'+(t[1]-13)+'" width="46" height="26" rx="13" fill="#F1F3F9" stroke="#fff" stroke-width="3"/><text x="37" y="'+(t[1]+5)+'" text-anchor="middle" font-family="Outfit,Noto Sans KR,sans-serif" font-weight="800" font-size="13" fill="#4F5779">'+t[0]+'</text>'});
+  g+='</g>';
+  $('#mtSvg').innerHTML=g;
+  $('#mtHint').textContent=state.t?state.t+'타임에 여는 부스 '+BOOTHS.filter(runs).length+'곳만 진하게 보여요. 역을 누르면 설명이 떠요.':'같은 높이의 줄이 같은 층 복도예요. 역을 누르면 부스 설명이 떠요.';
+  mtStick();
+}
+function mtStick(){
+  var sc=$('#mtScroll'),f=$('#mtTags');
+  if(f) f.setAttribute('transform','translate('+(sc.scrollLeft/MT.K).toFixed(1)+',0)');
+  $('#mtBox').classList.toggle('more',sc.scrollWidth-sc.clientWidth-sc.scrollLeft>4);
+}
+function mtSize(){
+  var sc=$('#mtScroll'),w=sc.clientWidth;if(!w) return;
+  var avail=window.innerHeight-$('.hdr').offsetHeight-(isDesk()?40:50)-52-100;
+  var k=clamp((w-8)/985,.9,1.15);
+  k=Math.max(.9,Math.min(k,avail/540));
+  MT.K=k;var s=$('#mtSvg');s.setAttribute('width',Math.round(985*k));s.setAttribute('height',Math.round(540*k));
+  mtStick();
+}
+function pcHTML(bo){
+  var B=BLD[bo.b];
+  return '<figure class="pc" style="--c:'+B.c+'">'+photoBox(bo)+
+    '<div class="pc-top"><span class="pc-chip"><i style="background:'+B.c+'"></i>'+esc(floorLabel(bo))+'</span><span class="pc-chip">'+esc(timeLong(bo)||'운영 타임 곧 공개')+'</span></div>'+
+    '<figcaption class="pc-bot"><span class="pc-club">'+esc(bo.club)+'</span><h3 class="pc-name">'+esc(bo.name)+'</h3>'+
+    '<p class="pc-desc'+(bo.desc?'':' tbd')+'">'+esc(bo.desc||'부스 소개가 곧 올라와요.')+'</p></figcaption></figure>';
+}
+/* 고른 역이 화면과 카드에 가리지 않게 옮겨요 */
+function mtReveal(smooth){
+  var d=$('.mst.on .dot',$('#mtSvg'));if(!d) return;
+  var sc=$('#mtScroll'),r=d.getBoundingClientRect(),mr=sc.getBoundingClientRect(),bh=smooth&&!REDUCED?'smooth':'auto';
+  if(r.left<mr.left+70||r.right>mr.right-20) sc.scrollBy({left:r.left-(mr.left+mr.width/2),behavior:bh});
+  var sh=$('#mtSheet'),room=window.innerHeight-(sh.hidden?0:sh.offsetHeight)-40,top=$('.hdr').offsetHeight+20;
+  if(r.bottom>room) window.scrollBy({top:r.bottom-room,behavior:bh});
+  else if(r.top<top) window.scrollBy({top:r.top-top,behavior:bh});
+}
+function mtOpen(id){
+  var bo=BOOTH[id];if(!bo) return;
+  MT.sel=id;mtDraw();
+  var sh=$('#mtSheet');
+  sh.innerHTML='<button class="sv-x" data-mx="1" aria-label="설명 닫기"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>'+pcHTML(bo)+
+    '<div class="mt-act"><button class="mt-go" data-mgo="'+id+'"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10.5S5 5 10 5s8 5.5 8 5.5-3 5.5-8 5.5-8-5.5-8-5.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="10" cy="10.5" r="2.6" fill="currentColor"/></svg>로드뷰로 가 보기</button></div>';
+  var d=$('.mst.on .dot',$('#mtSvg'));
+  sh.classList.toggle('at-left',!!d&&d.getBoundingClientRect().left>window.innerWidth*.5);
+  sh.hidden=false;
+  requestAnimationFrame(function(){mtReveal(true)});
+}
+function mtClose(){
+  var sh=$('#mtSheet');if(sh.hidden&&!MT.sel) return;
+  MT.sel=0;sh.hidden=true;sh.innerHTML='';mtDraw();
+}
+/* 로드뷰에서 노선도로 돌아오면 보던 부스 역을 잠깐 분홍색으로 보여줘요 */
+function mtFlash(id){
+  MT.sel=id;mtDraw();
+  requestAnimationFrame(function(){mtReveal(false)});
+  clearTimeout(MT.ftT);MT.ftT=setTimeout(function(){if($('#mtSheet').hidden){MT.sel=0;mtDraw()}},2600);
+}
+function setView(v,sync){
+  state.view=v;
+  $$('[data-view]').forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.view===v))});
+  $('#metro').hidden=v!=='metro';mapwrap.hidden=v!=='map';
+  if(v==='map'){mtClose();if(!sync) initMap()}
+  else{hideFcard();requestAnimationFrame(mtSize)}
+}
+function showMapNow(){
+  setView('map',true);
+  if(!mapReady&&measure()){mapReady=true;var hm=home();cam.x=hm.x;cam.y=hm.y;cam.z=hm.z;apply();renderList();applyTimeMap()}
+}
+function applyTimeMap(){
+  $$('.pin[data-booth]',world).forEach(function(p){p.classList.toggle('toff',!runs(BOOTH[+p.dataset.booth]))});
+  $$('[data-rb]',world).forEach(function(r){r.classList.toggle('toff',!runs(BOOTH[+r.dataset.rb]))});
+  $$('.badge',world).forEach(function(b){var e=$('.badge-in b',b);if(e) e.textContent=countOf(b.dataset.bld)+'곳'});
+  if(!fcard.hidden&&fcard.dataset.bld) showFcard(fcard.dataset.bld);
+  renderBubbles();
+  if(!state.sv&&mapReady) renderList();
+}
+$$('[data-view]').forEach(function(b){b.addEventListener('click',function(){if(state.view!==b.dataset.view) setView(b.dataset.view)})});
+$$('[data-tt]').forEach(function(b){b.addEventListener('click',function(){
+  if(state.t===+b.dataset.tt) return;
+  state.t=+b.dataset.tt;
+  $$('[data-tt]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+  mtDraw();applyTimeMap();
+  if(state.view==='map'&&mapReady) toast(state.t?state.t+'타임에 여는 부스만 보여요':'모든 부스를 보여요');
+})});
+$('#mtSvg').addEventListener('click',function(e){var s=e.target.closest('.mst');if(s) mtOpen(+s.dataset.id); else mtClose()});
+$('#mtSvg').addEventListener('keydown',function(e){var s=e.target.closest('.mst');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();mtOpen(+s.dataset.id)}});
+$('#mtScroll').addEventListener('scroll',mtStick,{passive:true});
+$('#mtSheet').addEventListener('click',function(e){
+  if(e.target.closest('[data-mx]')){mtClose();return}
+  var g=e.target.closest('[data-mgo]');if(g){var id=+g.dataset.mgo;mtClose();openBooth(id,{from:'metro'})}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!state.sv&&!$('#mtSheet').hidden) mtClose()});
+window.addEventListener('resize',function(){if(state.mode==='booth'&&state.view==='metro') mtSize()});
 
 /* =====================================================================
    8. 아래 섹션들
@@ -1932,6 +2138,7 @@ $$('.seg button').forEach(function(b){b.addEventListener('click',function(){part
 function setMode(m,first){
   state.mode=m;
   if(m==='show'&&state.sv) exitStreet(true);
+  if(m==='show') mtClose();
   document.body.classList.toggle('mode-show',m==='show');
   document.body.classList.toggle('mode-booth',m==='booth');
   $('#vBooth').hidden=m!=='booth';$('#vShow').hidden=m!=='show';
@@ -1942,12 +2149,13 @@ function setMode(m,first){
 }
 function initMap(){
   requestAnimationFrame(function(){
+    if(state.view!=='map'){mtSize();return}
     if(!measure()) return;
     if(!mapReady){
       mapReady=true;
       var hm=home();cam.x=hm.x;cam.y=hm.y;cam.z=fitZ*.72;apply();
       setTimeout(function(){fly(home(),1100)},120);
-      renderList();
+      renderList();applyTimeMap();
     }else{clampCam();apply()}
   });
 }
@@ -2059,6 +2267,7 @@ function motionInit(){
 /* ---- 시작 ---- */
 buildWorld();
 buildSections();
+mtDraw();
 $('#schedB').innerHTML=schedHTML();$('#schedS').innerHTML=schedHTML();
 $('#footB').innerHTML=footHTML('show');$('#footS').innerHTML=footHTML('booth');
 renderSetlist();
