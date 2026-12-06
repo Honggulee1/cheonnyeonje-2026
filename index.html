@@ -543,13 +543,16 @@ body.mode-show .nav{background:#000}
 .pin.hl .pin-dot,.pin.hl .pin-room{animation:hl .9s ease-in-out 4}
 .bub-r{display:block;padding:0 3px;font-size:10.5px;font-weight:800;color:var(--c);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bub-t{margin-top:-2px}
-.sv-mini{display:flex;flex-direction:column;gap:6px;padding:8px;line-height:normal;max-width:calc(100% - 140px);max-height:calc(100% - 130px)}
+.sv-mini{display:flex;flex-direction:column;padding:6px;line-height:normal;max-width:min(240px,calc(100% - 140px))}
 .mini-h{display:flex;align-items:center;gap:5px;width:100%;padding:0 2px;border:0;background:none;font-size:12px;font-weight:700;color:var(--ink2);cursor:pointer;text-align:left}
 .mini-h b{color:var(--ink);font-weight:900}
 .mini-h i{margin-left:auto;font-style:normal;font-size:10px;color:var(--ink3)}
 .mini-map{line-height:0}
 .mini-map svg{max-width:100%;height:auto;cursor:pointer}
 .mini-map .mb{cursor:pointer}
+.nav-halo{transform-box:fill-box;transform-origin:center;animation:navp 1.8s ease-out infinite}
+@keyframes navp{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){.nav-halo{animation:none}}
 .mini-l{display:flex;flex-direction:column;gap:1px;min-height:0;overflow:auto;overscroll-behavior:contain}
 .mini-l button{display:flex;align-items:center;gap:7px;width:100%;min-height:26px;padding:3px 6px 3px 3px;border:0;border-radius:var(--ax-r-inner);background:none;font-size:12px;font-weight:700;color:var(--ink);text-align:left;cursor:pointer}
 .mini-l button:hover{background:var(--ax-hover)}
@@ -559,7 +562,7 @@ body.mode-show .nav{background:#000}
 .mini-l span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lnk{display:flex;align-items:center;gap:8px;width:max-content;max-width:220px;padding:9px 14px 9px 9px;border-radius:var(--ax-r-full);background:#141A3A;color:#fff;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(10,12,40,.35)}
 .lnk-a{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#7CF0B5;color:#0B3B2A;font-size:16px;font-weight:900}
-@media(max-width:600px){.sv-mini{max-width:228px}.mini-l{max-height:134px}.lnk{font-size:12.5px;padding:7px 12px 7px 7px}.lnk-a{width:24px;height:24px;font-size:14px}}
+@media(max-width:600px){.sv-mini{max-width:184px;padding:5px;right:10px;top:10px}.mini-l{max-height:134px}.lnk{font-size:12.5px;padding:7px 12px 7px 7px}.lnk-a{width:24px;height:24px;font-size:14px}}
 .pl-tm{font-style:normal;font-weight:600;color:var(--ink2)}
 
 /* ---------- 부스 설명 카드: 그림 위에 글 ---------- */
@@ -1497,16 +1500,14 @@ function miniSVG(v){
   return s+(v.f==='R'?'':miniCone(+X(wp.x),+Y(wp.y),f,rr))+'</svg>';
 }
 function miniCone(cx,cy,f,rr){
-  function dv(an){return [f[0]*Math.cos(an)+rr[0]*Math.sin(an),f[1]*Math.cos(an)+rr[1]*Math.sin(an)]}
-  var yaw=sv.yaw*Math.PI/180,v1=dv(yaw-.55),v2=dv(yaw+.55),L=24;
-  return '<path d="M'+cx.toFixed(1)+' '+cy.toFixed(1)+' L'+(cx+v1[0]*L).toFixed(1)+' '+(cy+v1[1]*L).toFixed(1)+' L'+(cx+v2[0]*L).toFixed(1)+' '+(cy+v2[1]*L).toFixed(1)+'Z" fill="rgba(124,92,255,.38)"/><circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="3.6" fill="#7C5CFF" stroke="#fff" stroke-width="1.5"/>';
+  /* 내비게이션 화살표: 지금 위치에서 보고 있는 방향을 가리켜요 */
+  var yaw=sv.yaw*Math.PI/180,d=[f[0]*Math.cos(yaw)+rr[0]*Math.sin(yaw),f[1]*Math.cos(yaw)+rr[1]*Math.sin(yaw)],n=[-d[1],d[0]];
+  function P(a,b){return (cx+d[0]*a+n[0]*b).toFixed(1)+' '+(cy+d[1]*a+n[1]*b).toFixed(1)}
+  return '<circle class="nav-halo" cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="16" fill="rgba(124,92,255,.22)"/>'+
+    '<path d="M'+P(15,0)+' L'+P(-8,11)+' L'+P(-3,0)+' L'+P(-8,-11)+'Z" fill="#7C5CFF" stroke="#fff" stroke-width="2" stroke-linejoin="round" style="filter:drop-shadow(0 1px 2px rgba(20,26,58,.45))"/>';
 }
 function miniPanel(v){
-  if(v.b==='br') return '<button class="mini-h" data-mt="1" aria-expanded="'+(!sv.miniFold)+'"><b>연결 다리</b> 예지관 ↔ 우암관<i aria-hidden="true">'+(sv.miniFold?'▾':'▴')+'</i></button><div class="mini-map">'+miniSVG(v)+'</div>';
-  var list=boothsOn(v),fl=v.f==='R'?'옥상':(v.b==='wa'?'우암관 1층':((linked(v.f)?'':BLD[v.b].name+' ')+v.f+'층'));
-  return '<button class="mini-h" data-mt="1" aria-expanded="'+(!sv.miniFold)+'"><b>'+esc(fl)+'</b> 부스 '+list.length+'곳<i aria-hidden="true">'+(sv.miniFold?'▾':'▴')+'</i></button>'+
-    '<div class="mini-map">'+miniSVG(v)+'</div>'+
-    '<div class="mini-l"'+(sv.miniFold?' hidden':'')+'>'+list.map(function(bo){return '<button data-mb="'+bo.id+'" class="'+(bo.id===v.focus?'on':'')+'" style="--c:'+BLD[bo.b].c+'"><i></i><span>'+esc(bo.name)+'</span></button>'}).join('')+'</div>';
+  return '<div class="mini-map">'+miniSVG(v)+'</div>';
 }
 function locText(v){
   if(v.f==='R') return '예지관 옥상 · 천문대';
