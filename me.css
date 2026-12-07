@@ -1,0 +1,48 @@
+/* 내 4타임 (me.js) */
+
+/* 위쪽 탭 줄의 버튼 */
+.me-btn{flex:none;align-self:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:84px;height:36px;margin:0 6px 0 4px;padding:0 14px;border:1.5px solid #D9CEFF;border-radius:12px;background:#fff;color:var(--ink);font:800 13.5px/1.1 var(--ff);cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(124,92,255,.12)}
+.me-btn:hover{border-color:#7C5CFF}
+.me-btn:focus-visible{outline:3px solid rgba(124,92,255,.45);outline-offset:2px}
+.me-btn small{font-size:10px;font-weight:700;color:var(--ink3)}
+.me-btn b{font-size:13.5px;font-weight:900;background:linear-gradient(100deg,#7C5CFF,#FF6FAE);-webkit-background-clip:text;background-clip:text;color:transparent}
+.me-btn.has{gap:1px}
+
+/* 창: 휴대폰은 아래에서 올라오는 시트, 컴퓨터는 가운데 카드 */
+.me-dlg{box-sizing:border-box;width:100%;max-width:440px;margin:auto auto 0;padding:26px 22px calc(22px + env(safe-area-inset-bottom));border:0;border-radius:24px 24px 0 0;background:#fff;color:var(--ink);font-family:var(--ff);box-shadow:0 -10px 40px rgba(20,26,58,.18);animation:meUp .28s cubic-bezier(.2,.8,.2,1)}
+.me-dlg::backdrop{background:rgba(20,26,58,.45)}
+@media(min-width:600px){.me-dlg{margin:auto;border-radius:24px;padding:30px 28px 26px}}
+@keyframes meUp{from{transform:translateY(28px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.me-dlg{animation:none}}
+
+#meTitle:focus{outline:none;box-shadow:none}
+.me-x{position:absolute;top:14px;right:14px;width:38px;height:38px;border:0;border-radius:50%;background:var(--soft);color:var(--ink2);font-size:15px;cursor:pointer}
+.me-demo{display:inline-block;margin:0 0 12px;padding:4px 10px;border-radius:9px;background:#FFF3D9;color:#8A5306;font-size:12px;font-weight:800}
+
+.me-h{margin:0;padding-right:44px;font-size:22px;font-weight:900;line-height:1.3;letter-spacing:-.02em}
+.me-p{margin:8px 0 0;font-size:14px;line-height:1.6;color:var(--ink2)}
+
+.me-form{margin-top:20px}
+.me-lb{display:block;margin-bottom:6px;font-size:13px;font-weight:800;color:var(--ink2)}
+.me-row{display:flex;gap:8px}
+.me-row input{flex:1;min-width:0;height:54px;padding:0 16px;border:1.5px solid #DCD6EE;border-radius:14px;background:#fff;color:var(--ink);font:800 22px var(--ff);letter-spacing:.06em}
+.me-row input::placeholder{color:#C3BFD6;font-weight:700;letter-spacing:0}
+.me-row input:focus{outline:none;border-color:#7C5CFF;box-shadow:0 0 0 4px rgba(124,92,255,.16)}
+.me-row input[aria-invalid="true"]{border-color:#E0568A}
+.me-go{flex:none;width:88px;height:54px;border:0;border-radius:14px;background:linear-gradient(100deg,#7C5CFF,#FF6FAE);color:#fff;font:800 16px var(--ff);cursor:pointer;box-shadow:0 6px 16px rgba(124,92,255,.28)}
+.me-go:active{transform:translateY(1px)}
+.me-err{min-height:1.5em;margin:8px 0 0;font-size:13px;line-height:1.5;color:#C2306E;font-weight:700}
+.me-err:empty{min-height:0;margin:0}
+
+.me-when{margin:0;padding-right:44px;font-size:13.5px;font-weight:700;color:var(--ink3)}
+.me-when b{color:var(--ink2)}
+.me-act{margin:6px 0 0;padding-right:44px;font-size:40px;font-weight:900;line-height:1.15;letter-spacing:-.03em;background:linear-gradient(100deg,#7C5CFF,#FF6FAE);-webkit-background-clip:text;background-clip:text;color:transparent}
+.me-dl{margin:20px 0 0;display:grid;gap:10px}
+.me-dl div{display:grid;grid-template-columns:92px 1fr;align-items:baseline;gap:10px;padding:14px 16px;border-radius:14px;background:#F7F5FF}
+.me-dl dt{font-size:13px;font-weight:700;color:var(--ink3)}
+.me-dl dd{margin:0;font-size:18px;font-weight:800;color:var(--ink)}
+.me-dl dd.tbd{font-size:14px;font-weight:700;color:var(--ink3)}
+
+.me-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3);font-weight:700}
+.me-edit{height:36px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink2);font:800 13px var(--ff);cursor:pointer}
+.me-edit:hover{border-color:#7C5CFF;color:var(--ink)}
