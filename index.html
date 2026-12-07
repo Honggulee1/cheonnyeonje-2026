@@ -644,6 +644,7 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .sched .o2{background:radial-gradient(circle,rgba(255,126,182,.10),rgba(255,126,182,0) 66%)}
 .sched .sp{color:var(--ink2)}
 .sched .c-booth{--cc:#7C5CFF;--cd:#5B3FE0;--cs:#EFEBFF}
+.sched .c-event{--cc:#BD65D6;--cd:#8E35AE;--cs:#F1DCFA}
 .sched .c-meal{--cc:#F0A93B;--cd:#A9670C;--cs:#FFF3D9}
 .sched .c-show{--cc:#FF4F98;--cd:#D02A72;--cs:#FFE5F0}
 .sched .tl{gap:0;margin-top:28px}
@@ -953,7 +954,7 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
       </div>
       <div class="notice" id="setNotice" hidden><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 5.5v4.2M9 12.3v.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>라인업이 확정되면 이 자리에 바로 올라와요.</div>
       <ol class="slist" id="slist"></ol>
-      <p class="set-foot">※ 1부·2부의 세부 진행 시간은 추후 안내될 예정입니다.</p>
+      <p class="set-foot">※ 1부·2부 공연의 자세한 시간은 정해지면 알려 드려요.</p>
     </div>
   </section>
 
@@ -985,13 +986,13 @@ var SLOTS=[
   {s:T(9,0),  e:T(10,30),time:'09:00 – 10:30', t:'1타임', c:'booth', sub:'오전 부스 운영', live:'지금 1타임 부스 운영 중'},
   {s:T(10,30),e:T(12,0), time:'10:30 – 12:00', t:'2타임', c:'booth', sub:'오전 부스 운영', live:'지금 2타임 부스 운영 중'},
   {s:T(12,0), e:T(13,0), time:'12:00 – 13:00', t:'점심시간', c:'meal', sub:'', live:'점심시간, 13:00에 3타임'},
-  {s:T(13,0), e:T(14,15),time:'13:00 – 14:15', t:'3타임', c:'booth', sub:'런닝맨 및 부스 운영', live:'지금 3타임, 런닝맨과 부스'},
-  {s:T(14,15),e:T(15,30),time:'14:15 – 15:30', t:'4타임', c:'booth', sub:'학생 주도 행사. 지원 상황에 따라 열릴지 정해져요', live:'지금 4타임, 학생 주도 행사'},
+  {s:T(13,0), e:T(14,15),time:'13:00 – 14:15', t:'3타임', c:'booth', sub:'오후 부스 운영', live:'지금 3타임 부스 운영 중'},
+  {s:T(14,15),e:T(15,30),time:'14:15 – 15:30', t:'4타임', c:'event', sub:'대학전쟁, 런닝맨, 신서유기, 영화관, 남궁준 부스 중 배정된 활동', live:'지금 4타임 행사 중'},
   {s:T(16,0), e:T(17,30),time:'16:00 – 17:30', t:'1부 공연', c:'show', sub:'예지관 체육관', live:'지금 체육관에서 1부 공연 중'},
   {s:T(17,30),e:T(19,0), time:'17:30 – 19:00', t:'저녁시간', c:'meal', sub:'', live:'저녁시간, 19:00에 2부 공연'},
   {s:T(19,0), e:T(21,0), time:'19:00 – 21:00', t:'2부 공연', c:'show', sub:'예지관 체육관', live:'지금 체육관에서 2부 공연 중'}
 ];
-var SCAT={booth:'부스',meal:'쉬는 시간',show:'공연'};
+var SCAT={booth:'부스',event:'행사',meal:'쉬는 시간',show:'공연'};
 /* 미리 보기: 주소 끝에 ?now=0930 처럼 붙이면 12월 29일 그 시각으로 보여요 */
 var NOWOFF=(function(){var m=/[?&]now=(\d{2}):?(\d{2})/.exec(location.search);return m?T(+m[1],+m[2])-Date.now():0})();
 function nowMs(){return Date.now()+NOWOFF}
@@ -2354,7 +2355,7 @@ function schedHTML(){
           /* PC에서는 두 줄(왼쪽 위→아래, 오른쪽 위→아래)로 이어지는 타임라인: 각 줄의 첫·끝 칸 표시 */
           var tm=s.time.split(' – '),cs=(i===0||i===half)?' cs':'',ce=(i===half-1||i===SLOTS.length-1)?' ce':'';
           return '<li class="tli c-'+(s.c||'booth')+cs+ce+'" data-i="'+i+'"><span class="tl-time" aria-label="'+s.time+'"><b>'+tm[0]+'</b><i>'+(tm[1]||'')+'</i></span><span class="tl-t">'+s.t+'<span class="cat">'+(SCAT[s.c]||'부스')+'</span></span><span class="tl-s">'+(s.sub||'&nbsp;')+'</span></li>'}).join('')+'</ol>'+
-    '<p class="tl-note">※ 1부·2부의 세부 진행 시간은 추후 안내될 예정입니다.</p></div>';
+    '<p class="tl-note">※ 1부·2부 공연의 자세한 시간은 정해지면 알려 드려요.</p></div>';
 }
 function footHTML(to){
   return '<div class="foot-img" role="img" aria-label="눈 내린 저녁의 학교"><canvas class="snow" aria-hidden="true"></canvas></div><div class="foot-in"><div class="foot-b">청춘</div><p>우리의 오늘이, 또 하나의 청춘이 되는 날</p><small>2026년 12월 29일 화요일<br>서울과학고등학교 제38회 천년제</small>'+
