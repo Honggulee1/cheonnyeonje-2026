@@ -836,6 +836,7 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .seg button[aria-pressed="true"] small{color:#7C5CFF;opacity:1}
 .foot-img::after{background:linear-gradient(to bottom,#F8F5FF 0,rgba(248,245,255,0) 30%,rgba(7,11,34,0) 55%,rgba(7,11,34,.15))}
 </style>
+<link rel="stylesheet" href="live.css">
 </head>
 <body class="mode-booth">
 
@@ -969,6 +970,11 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 
 <div class="gtoast" id="gtoast" hidden></div>
 
+<!-- 공연 순서(setlist.js)와 공연 진행 표시(live*.js) -->
+<script src="setlist.js"></script>
+<script src="live-config.js"></script>
+<script defer src="live-core.js"></script>
+<script defer src="live.js"></script>
 <script>
 (function(){
 'use strict';
@@ -1058,8 +1064,8 @@ function timeLong(bo){
   return timeShort(bo)+(runs.length?'  '+runs.map(function(r){return r[0]+'–'+r[1]}).join(', '):'');
 }
 
-/* 공연 순서 — 정해지면 {who:'학번 이름', genre:'밴드', title:'아티스트 - 곡명'} 형태로 채워 넣으면 돼요 */
-var SETLIST={1:[],2:[]};
+/* 공연 순서는 setlist.js 에 넣어요 (무대 담당 페이지 admin.html 과 같이 써요) */
+var SETLIST=window.SETLIST||{1:[],2:[]};
 
 /* =====================================================================
    3. 건물·층 도면 (예지관은 1층 로비 안내판 기준, 왼쪽이 서쪽·우암관 방향)
