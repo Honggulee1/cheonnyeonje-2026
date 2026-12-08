@@ -1,0 +1,41 @@
+/* 공연 진행 표시 (live.js) */
+
+/* 목록 위 띠 */
+.lv-strip{display:flex;align-items:center;gap:8px;width:100%;margin:10px 0 0;padding:6px 12px 6px 6px;min-height:36px;border:1px solid #E6DDFE;border-radius:12px;background:linear-gradient(120deg,#EEE8FF,#FFE8F2);color:var(--ink);font:inherit;text-align:left;cursor:pointer;box-sizing:border-box}
+.lv-strip.mine-now{border-color:#FF4F98;box-shadow:0 0 0 3px rgba(255,79,152,.18)}
+.lv-pill{flex:none;display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:8px;background:var(--ink);color:#fff;font-size:12px;font-weight:900}
+.lv-pill i{width:7px;height:7px;border-radius:50%;background:#FF6FAE;animation:lvPing 1.6s infinite}
+.lv-pill.soon{background:#7C5CFF}
+.lv-pill.end{background:#9A95B5}
+.lv-cur{flex:1;min-width:0;font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv-side{flex:none;max-width:48%;font-size:12px;font-weight:800;color:#6E46E8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes lvPing{0%{box-shadow:0 0 0 0 rgba(255,111,174,.7)}80%,100%{box-shadow:0 0 0 7px rgba(255,111,174,0)}}
+
+/* 카드 */
+.scard.lv-tap{cursor:pointer}
+.scard.lv-tap:focus-visible{outline:3px solid rgba(124,92,255,.5);outline-offset:2px}
+.scard.lv-now{background:linear-gradient(120deg,#EEE8FF,#FFE8F2);border-color:#FF9AC5;box-shadow:0 4px 16px rgba(255,79,152,.18)}
+.scard.lv-next{border-color:#C9BBFF}
+.scard.lv-done{opacity:.45}
+.scard.lv-mine{border-color:#7C5CFF;border-width:2px}
+.lv-tag{display:inline-block;margin-right:6px;padding:1px 6px;border-radius:7px;font-size:10.5px;font-weight:900;line-height:16px;vertical-align:1px}
+.lv-tag.now{background:#FF4F98;color:#fff}
+.lv-tag.next{background:#EFEBFF;color:#5B3FE0}
+.lv-tag.mine{background:var(--ink);color:#fff}
+
+/* 팀 창 */
+.lv-dlg{box-sizing:border-box;width:100%;max-width:420px;margin:auto auto 0;padding:26px 22px calc(22px + env(safe-area-inset-bottom));border:0;border-radius:24px 24px 0 0;background:#fff;color:var(--ink);font-family:var(--ff);box-shadow:0 -10px 40px rgba(20,26,58,.18);animation:lvUp .28s cubic-bezier(.2,.8,.2,1)}
+.lv-dlg::backdrop{background:rgba(20,26,58,.45)}
+@media(min-width:600px){.lv-dlg{margin:auto;border-radius:24px;padding:30px 28px 26px}}
+@keyframes lvUp{from{transform:translateY(28px);opacity:0}to{transform:none;opacity:1}}
+.lv-x{position:absolute;top:14px;right:14px;width:38px;height:38px;border:0;border-radius:50%;background:var(--soft);color:var(--ink2);font-size:15px;cursor:pointer}
+.lv-dno{margin:0;font-size:13px;font-weight:700;color:var(--ink3)}
+.lv-dt{margin:4px 0 0;padding-right:44px;font-size:24px;font-weight:900;line-height:1.3;letter-spacing:-.02em}
+.lv-dt:focus{outline:none;box-shadow:none}
+.lv-dw{margin:4px 0 0;font-size:14.5px;color:var(--ink2);font-weight:700}
+.lv-dst{display:inline-block;margin:12px 0 0;padding:4px 10px;border-radius:9px;background:#F2EEFF;color:#4B3BB8;font-size:13px;font-weight:800}
+.lv-mybtn{display:block;width:100%;height:52px;margin-top:20px;border:0;border-radius:14px;background:linear-gradient(100deg,#7C5CFF,#FF6FAE);color:#fff;font:800 16px var(--ff);cursor:pointer;box-shadow:0 6px 16px rgba(124,92,255,.28)}
+.lv-mybtn.on{background:#fff;color:var(--ink2);border:1.5px solid var(--line);box-shadow:none}
+.lv-dhint{margin:10px 0 0;font-size:12.5px;line-height:1.55;color:var(--ink3)}
+
+@media(prefers-reduced-motion:reduce){.lv-pill i{animation:none}.lv-dlg{animation:none}}
