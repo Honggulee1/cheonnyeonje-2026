@@ -4,7 +4,7 @@
    apiKey 가 비어 있으면 공연 진행 표시는 꺼져 있고, 사이트는 지금처럼 동작해요. */
 window.LIVE_CONFIG = {
   firebase: {
-    apiKey: '',   /* 아직 못 받았어요. 콘솔의 apiKey 전체를 넣으면 켜져요 */
+    apiKey: 'AIzaSyADZK-jdkxlR0Y1Oe3OwEIXS4MJLDB67pk',
     authDomain: 'cheonnyeonje-2026.firebaseapp.com',
     projectId: 'cheonnyeonje-2026',
     storageBucket: 'cheonnyeonje-2026.firebasestorage.app',
