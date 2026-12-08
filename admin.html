@@ -173,8 +173,8 @@ LIVE.onUser(function(user){
   acct.hidden=!user||LIVE.demo;
   document.getElementById('acctName').textContent=user&&user.email||'';
   if(!user){
-    msg('무대 담당 로그인','무대 담당으로 등록된 학교 구글 계정만 공연 진행을 바꿀 수 있어요.',
-      '<button class="big" id="in" type="button">학교 구글 계정으로 로그인</button>'+
+    msg('무대 담당 로그인','무대 담당으로 등록된 구글 계정(지메일)만 공연 진행을 바꿀 수 있어요.',
+      '<button class="big" id="in" type="button">구글 계정으로 로그인</button>'+
       (inApp?'<p class="warn">카카오톡 같은 앱 안의 브라우저에서는 구글 로그인이 안 돼요. 오른쪽 위 메뉴에서 사파리나 크롬으로 열어 주세요.</p>':''));
     document.getElementById('in').addEventListener('click',function(){
       LIVE.signIn().catch(function(e){

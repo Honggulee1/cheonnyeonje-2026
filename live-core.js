@@ -78,7 +78,7 @@ function fbBackend(){
     signIn:function(){
       function go(o){
         var p=new o.a.GoogleAuthProvider();
-        p.setCustomParameters({hd:CFG.adminDomain||'',prompt:'select_account'});
+        p.setCustomParameters({prompt:'select_account'});
         return o.a.signInWithPopup(o.auth,p);
       }
       return authNow?go(authNow):auth().then(go);
