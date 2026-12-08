@@ -47,7 +47,7 @@ python make_scenes.py 출력폴더
 ## 공연 진행 켜기
 
 무대 담당이 `admin.html`에서 "이 팀 끝났어요"를 누르면, 사이트의 공연 순서에 지금 팀과 다음 팀이 바로 떠요. 공연하는 사람은 목록에서 내 팀을 눌러 두면 내 차례까지 남은 팀 수가 떠요.
-`live-config.js`의 `firebase`가 비어 있으면 꺼져 있고, 사이트는 원래대로 동작해요.
+`live-config.js`의 `apiKey`가 비어 있으면 꺼져 있고, 사이트는 원래대로 동작해요.
 
 1. Firebase 콘솔에서 프로젝트를 만들고, Firestore(위치 서울, 프로덕션 모드)와 Authentication의 Google 로그인을 켜요. Authentication 설정의 승인된 도메인에 `honggulee1.github.io`를 넣어요.
 2. 프로젝트 설정 → 내 앱(웹)의 `firebaseConfig` 값을 `live-config.js`의 `firebase`에 넣어요. 공개돼도 되는 값이에요.

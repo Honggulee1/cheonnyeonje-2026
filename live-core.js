@@ -87,5 +87,5 @@ function fbBackend(){
   };
 }
 
-window.LIVE=DEMO?demoBackend():(CFG.firebase?fbBackend():null);
+window.LIVE=DEMO?demoBackend():(CFG.firebase&&CFG.firebase.apiKey?fbBackend():null);
 })();
