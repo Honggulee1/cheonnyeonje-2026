@@ -167,28 +167,36 @@ function startWatch(){
 
 /* ---------- 로그인 ---------- */
 var inApp=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent);
+var SCHOOL=(window.LIVE_CONFIG||{}).school||'sshs.hs.kr';
+function isSchool(email){return !!email&&email.toLowerCase().slice(-SCHOOL.length-1)==='@'+SCHOOL}
 document.getElementById('out').addEventListener('click',function(){LIVE.signOut()});
 LIVE.onUser(function(user){
   var acct=document.getElementById('acct');
   acct.hidden=!user||LIVE.demo;
   document.getElementById('acctName').textContent=user&&user.email||'';
   if(!user){
-    msg('무대 담당 로그인','무대 담당으로 등록된 구글 계정(지메일)만 공연 진행을 바꿀 수 있어요.',
-      '<button class="big" id="in" type="button">구글 계정으로 로그인</button>'+
-      (inApp?'<p class="warn">카카오톡 같은 앱 안의 브라우저에서는 구글 로그인이 안 돼요. 오른쪽 위 메뉴에서 사파리나 크롬으로 열어 주세요.</p>':''));
+    msg('무대 담당 로그인','무대 담당으로 등록된 학교 계정만 공연 진행을 바꿀 수 있어요.',
+      '<button class="big" id="in" type="button">학교 계정으로 로그인<small>마이크로소프트 365 ('+esc(SCHOOL)+')</small></button>'+
+      (inApp?'<p class="warn">카카오톡 같은 앱 안의 브라우저에서는 로그인이 잘 안 돼요. 오른쪽 위 메뉴에서 사파리나 크롬으로 열어 주세요.</p>':''));
     document.getElementById('in').addEventListener('click',function(){
       LIVE.signIn().catch(function(e){
         var c=(e&&e.code)||'';
         if(/popup-closed|cancelled-popup/.test(c)) return;
-        toast(/popup-blocked/.test(c)?'로그인 창이 막혔어요. 팝업을 허용하고 다시 눌러 주세요':'로그인하지 못했어요. 다시 눌러 주세요',true);
+        toast(/popup-blocked/.test(c)?'로그인 창이 막혔어요. 팝업을 허용하고 다시 눌러 주세요':
+              /operation-not-allowed|invalid-oauth|configuration-not-found/.test(c)?'학교 계정 로그인이 아직 켜지지 않았어요. 홍보부에 알려 주세요':
+              '로그인하지 못했어요. 다시 눌러 주세요',true);
       });
     });
+    return;
+  }
+  if(!LIVE.demo&&!isSchool(user.email)){
+    msg('학교 계정으로 로그인해 주세요',(user.email?esc(user.email)+' 은(는) ':'이 계정은 ')+'학교 계정('+esc(SCHOOL)+')이 아니에요. 오른쪽 위 로그아웃을 누르고 학교 계정으로 다시 로그인해 주세요.');
     return;
   }
   msg('확인 중이에요');
   LIVE.isAdmin(user).then(function(ok){
     if(!ok){
-      msg('무대 담당으로 등록되지 않은 계정이에요',esc(user.email)+' 계정은 아직 등록되지 않았어요. 등록을 부탁하거나 다른 계정으로 로그인해 주세요.');
+      msg('무대 담당으로 등록되지 않은 계정이에요',esc(user.email)+' 계정은 아직 등록되지 않았어요. 홍보부에 이 주소 그대로 등록을 부탁해 주세요.');
       return;
     }
     render();startWatch();

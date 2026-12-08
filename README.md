@@ -49,11 +49,14 @@ python make_scenes.py 출력폴더
 무대 담당이 `admin.html`에서 "이 팀 끝났어요"를 누르면, 사이트의 공연 순서에 지금 팀과 다음 팀이 바로 떠요. 공연하는 사람은 목록에서 내 팀을 눌러 두면 내 차례까지 남은 팀 수가 떠요.
 `live-config.js`의 `apiKey`가 비어 있으면 꺼져 있고, 사이트는 원래대로 동작해요.
 
-1. Firebase 콘솔에서 프로젝트를 만들고, Firestore(위치 서울, 프로덕션 모드)와 Authentication의 Google 로그인을 켜요. Authentication 설정의 승인된 도메인에 `honggulee1.github.io`를 넣어요.
-2. 프로젝트 설정 → 내 앱(웹)의 `firebaseConfig` 값을 `live-config.js`의 `firebase`에 넣어요. 공개돼도 되는 값이에요.
-3. Firestore → 규칙에 `firestore.rules` 내용을 그대로 붙여 넣고 게시해요.
-4. 무대 담당 등록: Firestore → 데이터에서 `admins` 컬렉션을 만들고, 무대 담당의 구글 계정 주소(지메일)를 문서 ID로 해서 문서를 하나씩 만들어요. 필드는 아무거나 하나 넣으면 돼요. 이메일은 콘솔에만 넣고 저장소에는 넣지 않아요. 학교 계정(sshs.hs.kr)은 마이크로소프트 365라 쓸 수 없어요. 등록했는데도 안 된다고 나오면, 무대 담당 페이지에 뜬 주소를 그대로 문서 ID로 넣어요.
-5. 무대 담당은 https://honggulee1.github.io/cheonnyeonje-2026/admin.html 에서 구글 계정으로 로그인해요. 카카오톡 안 브라우저에서는 구글 로그인이 안 되니 사파리나 크롬으로 열어요.
+1. Firebase 콘솔에서 프로젝트를 만들고 Firestore(위치 서울, 프로덕션 모드)를 켜요. 프로젝트 설정 → 내 앱(웹)의 `firebaseConfig` 값을 `live-config.js`의 `firebase`에 넣어요. 공개돼도 되는 값이에요.
+2. 학교 마이크로소프트(Microsoft Entra)에 앱을 등록해요.
+   - 지원되는 계정 유형은 꼭 "이 조직 디렉터리의 계정만(단일 테넌트)"으로 해요. 다른 조직 계정이 학교 이메일을 흉내 내는 걸 막아요.
+   - 리디렉션 URI(웹): `https://cheonnyeonje-2026.firebaseapp.com/__/auth/handler`
+3. Firebase 콘솔 → Authentication → 로그인 방법 → Microsoft를 켜고, 2번 앱의 애플리케이션(클라이언트) ID와 클라이언트 비밀 값을 넣어요. 비밀 값은 저장소나 채팅에 올리지 않아요. 설정 탭의 승인된 도메인에 `honggulee1.github.io`를 넣어요.
+4. Firestore → 규칙에 `firestore.rules` 내용을 그대로 붙여 넣고 게시해요.
+5. 무대 담당 등록: Firestore → 데이터에서 `admins` 컬렉션을 만들고, 무대 담당의 학교 이메일(`학번@sshs.hs.kr`)을 문서 ID로 해서 문서를 하나씩 만들어요. 필드는 아무거나 하나 넣으면 돼요. 이메일은 콘솔에만 넣고 저장소에는 넣지 않아요. 등록했는데도 안 된다고 나오면, 무대 담당 페이지에 뜬 주소를 그대로 문서 ID로 넣어요.
+6. 무대 담당은 https://honggulee1.github.io/cheonnyeonje-2026/admin.html 에서 학교 계정으로 로그인해요. 카카오톡 안 브라우저에서는 로그인이 잘 안 되니 사파리나 크롬으로 열어요.
 
 미리 보기: 같은 브라우저에서 `admin.html?live=demo`와 `?live=demo#show`를 탭 두 개로 열면 서버 없이 주고받는 걸 볼 수 있어요. 명단이 비어 있으면 가짜 팀으로 채워져요.
 

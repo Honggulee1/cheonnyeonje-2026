@@ -10,6 +10,8 @@ window.LIVE_CONFIG = {
     storageBucket: 'cheonnyeonje-2026.firebasestorage.app',
     messagingSenderId: '256701113094',
     appId: '1:256701113094:web:1bd358b1dd9e23e2c3f487'
-  }
+  },
+  /* 무대 담당은 학교 마이크로소프트 365 계정으로 로그인해요.
+     이 도메인의 학교 계정만 로그인 창에 받아요. 학교 테넌트 ID(숫자와 글자로 된 긴 값)로 바꿔도 돼요. */
+  school: 'sshs.hs.kr'
 };
-/* 무대 담당은 개인 구글 계정(지메일)으로 로그인해요. 학교 계정(sshs.hs.kr)은 마이크로소프트 365라 구글 로그인에 못 써요. */

@@ -69,16 +69,19 @@ function fbBackend(){
       return load().then(function(x){return x.fs.setDoc(ref(x),{part:s.part,idx:s.idx,updatedAt:x.fs.serverTimestamp()})});
     },
     onUser:function(cb){auth().then(function(o){o.a.onAuthStateChanged(o.auth,cb)},function(){cb(null)})},
-    /* 무대 담당 = Firestore 의 admins/<이메일> 문서가 있는 계정 (콘솔에서 만들어요) */
+    /* 무대 담당 = Firestore 의 admins/<학교 이메일> 문서가 있는 계정 (콘솔에서 만들어요) */
     isAdmin:function(user){
       if(!user||!user.email) return Promise.resolve(false);
       return load().then(function(x){return x.fs.getDoc(x.fs.doc(x.db,'admins',user.email.toLowerCase()))}).then(function(d){return d.exists()},function(){return false});
     },
-    /* 누른 순간에 팝업을 열어야 휴대폰 사파리가 막지 않아요. onUser 로 미리 불러 둬요. */
+    /* 학교 마이크로소프트 365 계정으로 로그인해요.
+       앱 ID와 비밀 값은 코드가 아니라 Firebase 콘솔(Authentication → Microsoft)에 들어가요.
+       누른 순간에 팝업을 열어야 휴대폰 사파리가 막지 않아요. onUser 로 미리 불러 둬요. */
     signIn:function(){
       function go(o){
-        var p=new o.a.GoogleAuthProvider();
-        p.setCustomParameters({prompt:'select_account'});
+        var p=new o.a.OAuthProvider('microsoft.com');
+        p.addScope('email');p.addScope('profile');
+        p.setCustomParameters({tenant:CFG.school||'organizations',prompt:'select_account'});
         return o.a.signInWithPopup(o.auth,p);
       }
       return authNow?go(authNow):auth().then(go);
