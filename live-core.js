@@ -37,12 +37,13 @@ function demoBackend(){
   };
 }
 
-/* ---------- Firebase (Firestore + Google 로그인) ---------- */
+/* ---------- Firebase (Firestore + 학교 마이크로소프트 로그인) ---------- */
 function fbBackend(){
   var base=null,authP=null,authNow=null;  /* authNow: 다 불러온 로그인 도구 (사파리 팝업 차단을 피하려고 바로 써요) */
   function load(){
     if(!base) base=Promise.all([import(BASE+'firebase-app.js'),import(BASE+'firebase-firestore.js')]).then(function(m){
-      var app=m[0].initializeApp(CFG.firebase);
+      /* 내 4타임(me.js)이 먼저 켰으면 그 앱을 같이 써요 (같은 로그인, 같은 연결) */
+      var app=m[0].getApps().length?m[0].getApp():m[0].initializeApp(CFG.firebase);
       return {app:app,fs:m[1],db:m[1].getFirestore(app)};
     });
     return base;
