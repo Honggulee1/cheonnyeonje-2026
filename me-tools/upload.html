@@ -79,8 +79,8 @@ pre{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:#F5F3FB;font
       <h3>CSV 파일 고르기</h3>
       <p>학교 계정 번호(5자리) 또는 학교 이메일이 있는 열과, 활동이 있는 열만 있으면 돼요. 이름 같은 다른 열은 읽지 않아요.</p>
 <pre>계정,이름,활동
-25091,○○○,런닝맨
-26014@sshs.hs.kr,○○○,영화관</pre>
+24001,○○○,런닝맨
+26001@sshs.hs.kr,○○○,영화관</pre>
       <label class="pick" id="pick"><input type="file" id="file" accept=".csv,.tsv,.txt,text/csv"><span id="pickTxt">눌러서 CSV 고르기 (끌어 놓아도 돼요)</span></label>
       <div id="check" hidden>
         <ul class="counts" id="counts"></ul>
@@ -223,7 +223,7 @@ function check(rows){
   if(!act.n) return {fatal:'활동 열을 찾지 못했어요. 활동 칸에 대학전쟁, 런닝맨, 신서유기, 영화관, 남궁준 부스 중 하나가 들어 있어야 해요.'};
   if(!id.n||id.i===act.i){
     var four=best(function(c){return /^[1-3][1-9]\d{2}$/.test(String(c).trim())});
-    return {fatal:four.n?'학년·반·번호(2209 같은 4자리)만 있어요. 로그인에 쓰는 학교 계정 번호(25091 같은 5자리)나 학교 이메일이 있어야 해요.':'학교 계정 번호(25091 같은 5자리)나 학교 이메일이 있는 열을 찾지 못했어요.'};
+    return {fatal:four.n?'학년·반·번호(2105 같은 4자리)만 있어요. 로그인에 쓰는 학교 계정 번호(24001 같은 5자리)나 학교 이메일이 있어야 해요.':'학교 계정 번호(24001 같은 5자리)나 학교 이메일이 있는 열을 찾지 못했어요.'};
   }
   var out={},seen={},probs=[];
   rows.forEach(function(r,k){
