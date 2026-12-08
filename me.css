@@ -22,17 +22,30 @@
 .me-h{margin:0;padding-right:44px;font-size:22px;font-weight:900;line-height:1.3;letter-spacing:-.02em}
 .me-p{margin:8px 0 0;font-size:14px;line-height:1.6;color:var(--ink2)}
 
-.me-form{margin-top:20px}
-.me-lb{display:block;margin-bottom:6px;font-size:13px;font-weight:800;color:var(--ink2)}
-.me-row{display:flex;gap:8px}
-.me-row input{flex:1;min-width:0;height:54px;padding:0 16px;border:1.5px solid #DCD6EE;border-radius:14px;background:#fff;color:var(--ink);font:800 22px var(--ff);letter-spacing:.06em}
-.me-row input::placeholder{color:#C3BFD6;font-weight:700;letter-spacing:0}
-.me-row input:focus{outline:none;border-color:#7C5CFF;box-shadow:0 0 0 4px rgba(124,92,255,.16)}
-.me-row input[aria-invalid="true"]{border-color:#E0568A}
-.me-go{flex:none;width:88px;height:54px;border:0;border-radius:14px;background:linear-gradient(100deg,#7C5CFF,#FF6FAE);color:#fff;font:800 16px var(--ff);cursor:pointer;box-shadow:0 6px 16px rgba(124,92,255,.28)}
-.me-go:active{transform:translateY(1px)}
-.me-err{min-height:1.5em;margin:8px 0 0;font-size:13px;line-height:1.5;color:#C2306E;font-weight:700}
+/* 로그인 */
+.me-actions{display:grid;gap:10px;margin-top:22px}
+.me-login{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:56px;padding:0 18px;border:0;border-radius:16px;background:linear-gradient(100deg,#7C5CFF,#FF6FAE);color:#fff;font:800 16.5px var(--ff);text-decoration:none;cursor:pointer;box-shadow:0 8px 20px rgba(124,92,255,.30);transition:transform .15s,box-shadow .15s}
+.me-login:hover{box-shadow:0 10px 26px rgba(124,92,255,.38)}
+.me-login:active{transform:translateY(1px)}
+.me-login:focus-visible,.me-alt:focus-visible,.me-edit:focus-visible,.me-x:focus-visible{outline:3px solid rgba(124,92,255,.45);outline-offset:2px}
+.me-login[disabled]{cursor:progress;opacity:.75}
+.me-login[disabled] .me-ms{animation:meSpin 1s linear infinite}
+.me-ms{flex:none;width:20px;height:20px;padding:5px;border-radius:9px;background:#fff;box-sizing:content-box}
+.me-alt{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:50px;border:1.5px solid #DCD6EE;border-radius:14px;background:#fff;color:var(--ink);font:800 15px var(--ff);cursor:pointer}
+.me-alt:hover{border-color:#7C5CFF}
+.me-alt .me-ms{width:16px;height:16px;padding:0;border-radius:0}
+.me-alt[disabled]{cursor:progress;opacity:.7}
+.me-tip{margin:0;padding:12px 14px;border-radius:12px;background:#FFF3D9;color:#7A4A06;font-size:13.5px;font-weight:700;line-height:1.5}
+.me-err{min-height:1.5em;margin:10px 0 0;font-size:13.5px;line-height:1.5;color:#C2306E;font-weight:700}
 .me-err:empty{min-height:0;margin:0}
+.me-note{margin:12px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink3);font-weight:600;text-align:center}
+@keyframes meSpin{to{transform:rotate(360deg)}}
+
+/* 불러오는 중 */
+.me-wait{display:grid;gap:10px;margin-top:20px}
+.me-wait i{display:block;height:52px;border-radius:14px;background:linear-gradient(90deg,#F3F0FF 0%,#FBFAFF 50%,#F3F0FF 100%);background-size:200% 100%;animation:meShine 1.2s ease-in-out infinite}
+@keyframes meShine{from{background-position:100% 0}to{background-position:-100% 0}}
+@media(prefers-reduced-motion:reduce){.me-wait i,.me-login[disabled] .me-ms{animation:none}}
 
 .me-when{margin:0;padding-right:44px;font-size:13.5px;font-weight:700;color:var(--ink3)}
 .me-when b{color:var(--ink2)}
@@ -43,6 +56,7 @@
 .me-dl dd{margin:0;font-size:18px;font-weight:800;color:var(--ink)}
 .me-dl dd.tbd{font-size:14px;font-weight:700;color:var(--ink3)}
 
-.me-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3);font-weight:700}
+.me-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;margin-top:20px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3);font-weight:700}
 .me-edit{height:36px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink2);font:800 13px var(--ff);cursor:pointer}
 .me-edit:hover{border-color:#7C5CFF;color:var(--ink)}
+.me-who{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
