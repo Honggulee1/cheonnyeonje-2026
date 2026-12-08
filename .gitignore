@@ -2,3 +2,8 @@ backup-*/
 __pycache__/
 *.pyc
 sheet.html
+
+# 명단 파일이 실수로 올라가지 않게 (4타임 배정표 등)
+*.csv
+*.xlsx
+*.xls

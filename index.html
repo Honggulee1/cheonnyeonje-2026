@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&display=swap">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="me.css">
 <style>
 :root{--ff:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--ink:#141A3A;--ink2:#4F5779;--ink3:#838AAB;--line:#E5E8F2;--soft:#F3F5FB;--night:#070B22;--yj:#3D5BD9;--yh:#E0568A;--wa:#D98A12;--vio:#7C5CFF;--pink:#FF7EB6;--snow:#EDF1FB;--hh:102px}
 *{box-sizing:border-box}
@@ -43,8 +44,9 @@ a{color:inherit}
 .tab:hover{color:var(--ink)}
 .tab[aria-selected="true"]{color:var(--ink);font-weight:800}
 .tab[aria-selected="true"]::after{content:'';position:absolute;left:26%;right:26%;bottom:0;height:3px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#7C5CFF,#FF6FAE)}
+.nav-tabs{display:flex;flex:1;min-width:0}
 .nav-note{display:none}
-@media(min-width:960px){.tab{flex:0 0 auto;padding:0 30px}.tab[aria-selected="true"]::after{left:22px;right:22px}.nav-note{display:flex;align-items:center;margin-left:auto;padding-right:16px;font-size:12.5px;color:var(--ink3)}}
+@media(min-width:960px){.nav-tabs{flex:0 0 auto}.tab{flex:0 0 auto;padding:0 30px}.tab[aria-selected="true"]::after{left:22px;right:22px}.nav-note{display:flex;align-items:center;margin-left:auto;padding-right:16px;font-size:12.5px;color:var(--ink3)}}
 body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 @keyframes pingv{0%{box-shadow:0 0 0 0 rgba(124,92,255,.6)}70%{box-shadow:0 0 0 8px rgba(124,92,255,0)}100%{box-shadow:0 0 0 0 rgba(124,92,255,0)}}
 
@@ -843,9 +845,12 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
     <div class="live" role="status"><i></i><span id="liveT">12월 29일 (화)</span></div>
   </div>
   <nav class="nav" aria-label="보기 전환">
-    <div class="nav-in" role="tablist">
-      <button class="tab" role="tab" data-mode="booth" aria-selected="true">부스 지도</button>
-      <button class="tab" role="tab" data-mode="show" aria-selected="false">공연 순서</button>
+    <div class="nav-in">
+      <div class="nav-tabs" role="tablist">
+        <button class="tab" role="tab" data-mode="booth" aria-selected="true">부스 지도</button>
+        <button class="tab" role="tab" data-mode="show" aria-selected="false">공연 순서</button>
+      </div>
+      <button class="me-btn" id="meBtn" type="button" hidden>내 4타임</button>
       <span class="nav-note">12월 29일 15:40부터는 공연 순서가 먼저 열려요</span>
     </div>
   </nav>
@@ -2523,5 +2528,7 @@ window.addEventListener('hashchange',function(){var h=(location.hash||'').replac
 tick();setInterval(tick,20000);
 })();
 </script>
+<script src="me-data.js"></script>
+<script src="me.js"></script>
 </body>
 </html>
