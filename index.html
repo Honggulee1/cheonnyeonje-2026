@@ -127,6 +127,9 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .mtitle h2{margin:4px 0 0;font-size:17px;font-weight:900;letter-spacing:-.02em}
 .mtitle p{margin:6px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink2)}
 .mtitle.mini p{display:none}
+.m3d{display:flex;align-items:center;gap:7px;margin-top:10px;padding:9px 14px 9px 11px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:transform .2s,background .2s}
+.m3d:hover{background:#232B5C}.m3d:active{transform:scale(.97)}
+.m3d:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .fpick{right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px;padding:5px;border-radius:16px}
 .fp{width:46px;height:42px;border:0;border-radius:11px;background:none;font-family:var(--ff);font-weight:700;font-size:15px;color:var(--ink2);cursor:pointer}
 .fp.ko{font-family:var(--ff);font-size:12.5px}
@@ -989,6 +992,7 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
             
             <h2>청춘랜드 부스 지도</h2>
             <p>건물이나 강의실 이름을 누르면 부스와 로드뷰가 열려요.</p>
+            <button class="m3d" id="m3d" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5" opacity=".55"/></svg>예지관 층별로 펼쳐 보기</button>
           </div>
           <div class="ui glass fpick" id="fpick" role="group" aria-label="층 선택">
             <button class="fp ko" data-f="all" aria-pressed="true">전체</button>
@@ -1017,7 +1021,7 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
           <div class="ui glass sv-mini" id="svMini"></div>
           <div class="ui sv-loc" id="svLoc"></div>
           <div class="sv-compass" id="svCompass" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M13 2 L17 13 H9Z" fill="#FF7EB6"/><path d="M13 24 L9 13 H17Z" fill="#fff" opacity=".85"/></svg></div>
-          <div class="ui sv-hint" id="svHint">바닥 화살표를 눌러 걷고, 끌어서 둘러봐요</div>
+          <div class="ui sv-hint" id="svHint">바닥을 누르면 그 자리로 걸어가고, 끌어서 둘러봐요</div>
           <div class="ui sv-sheet" id="svSheet" role="dialog" aria-label="부스 설명" hidden></div>
           <div class="ui glass sv-floors" id="svFloors" role="group" aria-label="층 이동"></div>
           <div class="ui sv-stair" id="svStair" role="group" aria-label="계단으로 층 이동" hidden></div>
@@ -1085,11 +1089,11 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function p2(n){return String(n).padStart(2,'0')}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 var REDUCED=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
-/* 예지관 로드뷰 방식.
-   true  : 3D로 걷기(yj3d/walk.html)와 건물 모형(yj3d/model.html)을 써요.
-   false : 예전 CSS 로드뷰(시안 1)로 돌아가요. 예전 코드는 그대로 남아 있어요.
-   주소 끝에 ?rv=css 를 붙이면 코드를 안 바꾸고도 예전 로드뷰를 볼 수 있어요. */
-var RV3D_ON=true;
+/* 예지관 부스를 눌렀을 때 여는 로드뷰.
+   false : 지금 로드뷰(시안 1, 바닥을 누르면 그 자리로 걸어가요).
+   true  : 3D로 걷기(yj3d/walk.html, 시안 2). 주소 끝 ?rv=css 는 true일 때도 시안 1을 보여 줘요.
+   층별로 펼친 건물 모형(yj3d/model.html, 시안 3)은 이 값과 상관없이 지도의 버튼으로 열려요. */
+var RV3D_ON=false;
 var RV3D=RV3D_ON&&!/[?&]rv=css(&|$)/.test(location.search);
 function isDesk(){return window.matchMedia('(min-width:960px)').matches}
 
@@ -1530,7 +1534,6 @@ var FGROUPS={yj:[['R','옥상'],['4','4F'],['3','3F'],['2','2F'],['1','1F']],yh:
 function showFcard(id){
   var B=BLD[id];
   var h='<div class="fc-h"><i style="background:'+B.c+'"></i><b>'+B.name+'</b><span>'+(id==='wa'?(runs(BOOTH[24])?'1층 부스 1곳':'이 타임에는 부스가 없어요'):'층을 골라보세요')+'</span><button class="fc-x" data-close="1" aria-label="닫기">✕</button></div>';
-  if(id==='yj'&&RV3D) h+='<button class="fc-row" data-yj3d="1" style="--c:'+B.c+'"><span class="fc-n">3D</span><span class="fc-c">건물 모형으로 보기</span><span class="fc-names">층을 펼쳐서 부스 자리를 한눈에 봐요</span></button>';
   if(id==='wa'){
     var bo=BOOTH[24];
     h+='<button class="fc-row" data-open="24" style="--c:'+B.c+'"><span class="fc-n">1F</span><span class="fc-c">우암공통강의실 로드뷰</span><span class="fc-names">'+esc(bo.name)+'</span></button>';
@@ -2151,7 +2154,7 @@ function locText(v){
 }
 var miniRaf=0;
 function applyStreet(){
-  svWorld.style.transform='translateZ('+sv.P+'px) rotateY('+sv.yaw.toFixed(2)+'deg)';
+  svWorld.style.transform='translateZ('+sv.P+'px) rotateY('+sv.yaw.toFixed(2)+'deg)'+(sv.glide?' translateZ('+sv.glide.toFixed(1)+'px)':'');
   svWorld.style.setProperty('--yaw',sv.yaw.toFixed(2)+'deg');
   if(sv.view&&sv.view.f==='R'){var tr=svRoof.firstChild,rw=sv.roofW||0;if(tr&&rw) tr.style.transform='translateX('+(svRoof.clientWidth/2-rw-rw*200/1600-rw*sv.yaw/360).toFixed(1)+'px)'}
   if(svCompass) svCompass.firstChild.style.transform='rotate('+(-sv.yaw).toFixed(1)+'deg)';
@@ -2210,7 +2213,33 @@ function walk(s){
   var bg=bridgeAhead(v,s);if(bg){linkGo(bg);return}
   var seg=snapA(v.b,v.f,v.a).seg,na=clamp(v.a+v.dir*STEP*s,seg[0],seg[1]);
   if(Math.abs(na-v.a)<2){street.classList.remove('bump');void street.offsetWidth;street.classList.add('bump');return}
-  go({b:v.b,f:v.f,a:na,dir:v.dir,focus:null},s>0?'fwd':'back');
+  glideTo(na);
+}
+/* 시안 2처럼 걷기: 화면을 갈아 끼우지 않고 그 자리까지 미끄러지듯 걸어간 뒤 그 지점으로 다시 그려요 */
+function glideTo(na){
+  var v=sv.view;if(!v||sv.busy) return;
+  var s=(na-v.a)*v.dir;
+  if(Math.abs(s)<2){street.classList.remove('bump');void street.offsetWidth;street.classList.add('bump');return}
+  sv.busy=true;hideHint();
+  var D=REDUCED?0:clamp(Math.abs(s)/70*1000,350,1500),t0=performance.now();
+  (function step(t){
+    var k=D?Math.min(1,(t-t0)/D):1,e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    sv.glide=s*U*e;applyStreet();
+    if(k<1){requestAnimationFrame(step);return}
+    var nv={b:v.b,f:v.f,a:na,dir:v.dir,focus:null},ah=boothsAhead(nv).filter(function(x){return x.d>4&&x.d<62});nv.focus=ah.length?ah[0].id:null;
+    sv.glide=0;sv.view=nv;sv.sheet=0;renderStreet();renderSidePanel();sv.busy=false;
+  })(t0);
+}
+/* 바닥을 누른 곳까지 걸어가요. 화면 가운데가 눈높이, 바닥은 눈에서 CH/2 아래예요. */
+function floorTap(e){
+  var v=sv.view;if(!v||v.f==='R'||sv.busy) return false;
+  var r=svScene.getBoundingClientRect(),dy=e.clientY-(r.top+r.height/2),dx=e.clientX-(r.left+r.width/2);
+  if(dy<10) return false;
+  var D=(CH/2)*sv.P/dy,th=sv.yaw*Math.PI/180,f=(D*Math.cos(th)-dx*D/sv.P*Math.sin(th))/U;
+  if(f<2) return false;
+  var seg=snapA(v.b,v.f,v.a).seg,na=clamp(v.a+v.dir*Math.min(f,MAXD*.85),seg[0],seg[1]);
+  if(sv.sheet) closeSheet();
+  glideTo(na);return true;
 }
 function turn(){
   var v=sv.view;if(!v||sv.busy||turnRaf) return;
@@ -2233,6 +2262,7 @@ svFloors.addEventListener('click',function(e){var b=e.target.closest('[data-svf]
 $('#svFwd').addEventListener('click',function(){walk(1)});
 $('#svBk').addEventListener('click',function(){walk(-1)});
 $('#svTurn').addEventListener('click',turn);
+$('#m3d').addEventListener('click',function(){hideFcard();open3D('model.html',0)});
 svStair.addEventListener('click',function(e){var b=e.target.closest('[data-st]');if(b) linkGo(b.dataset.st)});
 svMini.addEventListener('click',function(e){
   var v=sv.view;if(!v) return;
@@ -2269,6 +2299,7 @@ function endSv(e){
   var lk=d.t.closest('[data-link]');
   if(lk){linkGo(lk.dataset.link);return}
   if(d.t.closest('[data-walk]')){walk(1);return}
+  if(floorTap(e)) return;
   if(sv.sheet) closeSheet();
 }
 street.addEventListener('pointerup',endSv);street.addEventListener('pointercancel',endSv);
@@ -2295,10 +2326,11 @@ function hide3D(){
   setTimeout(function(){w.remove()},REDUCED?0:320);
   if(state.back==='metro'){state.back=null;setFloor('all',{noFly:true});var hm=home();cam.x=hm.x;cam.y=hm.y;cam.z=hm.z;apply();setView('metro');if(id) mtFlash(id)}
   else if(id) highlightPin(id);
+  if(rv3.after){var b=rv3.after;rv3.after=0;setTimeout(function(){openBooth(b,{from:'map'})},60)}
 }
 function close3D(){if(history.state&&history.state.yj3d) history.back(); else hide3D()}
 window.addEventListener('popstate',function(){if(rv3.el) hide3D()});
-window.addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.yj3d==='close') close3D()});
+window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.data) return;if(e.data.yj3d==='booth'&&BOOTH[+e.data.id]){rv3.after=+e.data.id;close3D()}else if(e.data.yj3d==='close') close3D()});
 function openBooth(id,opt){
   opt=opt||{};
   var bo=BOOTH[id];if(!bo) return;
@@ -2659,6 +2691,7 @@ function setTT(t){
   mtDraw();applyTimeMap();
   return true;
 }
+window.SITE_TT={get:function(){return state.t||0},set:function(t){ttUser=true;setTT(t)}}; /* yj3d/model.html 이 타임을 맞춰요 */
 $$('[data-tt]').forEach(function(b){b.addEventListener('click',function(){
   ttUser=true;
   if(!setTT(+b.dataset.tt)) return;
