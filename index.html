@@ -599,10 +599,6 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .brg .f-top{background:#DCE3F0;box-shadow:inset 0 0 0 1.5px #5E95BE}
 .brg-leg{position:absolute;width:3px;height:16px;margin-left:-1.5px;background:#8E98BE;transform-origin:0 0;transform:rotateX(-90deg)}
 [data-floor="1"] .brg .face,[data-floor="4"] .brg .face,[data-floor="1"] .brg-leg,[data-floor="4"] .brg-leg{opacity:.3}
-.wall.glass{background:linear-gradient(to bottom,#C7CCD3 0 5%,transparent 5% 63%,#9098A2 63% 64.5%,#DAD6CD 64.5% 94.5%,#2E3036 94.5%),repeating-linear-gradient(90deg,#A9B1BC 0 7px,transparent 7px 160px),radial-gradient(ellipse 62px 44px at 60px 172px,#6F9A6C 0 96%,transparent 100%) 0 0/260px 100% repeat-x,radial-gradient(ellipse 80px 52px at 180px 178px,#5C8A5B 0 96%,transparent 100%) 0 0/260px 100% repeat-x,linear-gradient(#9DC3E6,#E3EEF7 62%)}
-.wall.glass::before,.wall.glass::after{background:#AEB5BF}
-.flr.br{background:#CDD1D6;background-image:linear-gradient(90deg,rgba(0,0,0,.05),rgba(255,255,255,.42) 50%,rgba(0,0,0,.05)),repeating-linear-gradient(0deg,rgba(118,124,134,.55) 0 1.5px,transparent 1.5px 100px),repeating-linear-gradient(90deg,rgba(118,124,134,.55) 0 1.5px,transparent 1.5px 100px);background-size:auto;background-position:0 0,0 0,50px 0;background-repeat:no-repeat,repeat,repeat}
-.ceil.br{background:#EEF0F3;background-image:linear-gradient(90deg,transparent 46.5%,#D9DCE2 46.5% 47%,#FFFFF4 47% 53%,#D9DCE2 53% 53.5%,transparent 53.5%),repeating-linear-gradient(0deg,rgba(170,176,186,.55) 0 1px,transparent 1px 60px);background-size:auto;background-repeat:no-repeat,repeat}
 .tact{background:#F2C318;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 3px,transparent 3px 15px)}
 .mat{background:#3E7550;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 4px,transparent 4px 10px);box-shadow:inset 0 0 0 4px #2F5A3D}
 .endw.brick{background-color:#A4523D;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='28'%3E%3Crect width='60' height='28' fill='%23D6C8B8'/%3E%3Crect x='1' y='1' width='28' height='12' fill='%23A4523D'/%3E%3Crect x='31' y='1' width='28' height='12' fill='%23B0604A'/%3E%3Crect x='-14' y='15' width='28' height='12' fill='%239A4B38'/%3E%3Crect x='16' y='15' width='28' height='12' fill='%23AA5843'/%3E%3Crect x='46' y='15' width='28' height='12' fill='%239A4B38'/%3E%3C/svg%3E");background-size:60px 28px}
@@ -611,7 +607,6 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .bre::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(50% - 3px),var(--fr) calc(50% - 3px) calc(50% + 3px),transparent calc(50% + 3px)),linear-gradient(transparent calc(50% - 2px),var(--bar) calc(50% - 2px) calc(50% + 3px),transparent calc(50% + 3px)) 50% 0/72% 100% no-repeat}
 .bre::after{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.36) 0 18%,transparent 18% 26%,rgba(255,255,255,.16) 26% 31%,transparent 31%)}
 .bre.wa{--fr:#B3B9C1;--bar:#E6E9ED;--gl:linear-gradient(#C3DCF0 0 44%,#7DA478 44% 56%,#CBC6BB 56%)}
-.bre.yj{--gl:linear-gradient(#EFEBE1 0 64%,#D8D3C8 64%)}
 .brd{--fr:#6A5442;position:absolute;left:60px;right:60px;top:38px;bottom:15px;box-sizing:border-box;border:8px solid var(--fr);border-bottom:0;overflow:hidden;background:#DCEBF6}
 .brd.wa{--fr:#B3B9C1}
 .brd-in{position:absolute;inset:0;background:linear-gradient(#A2533F,#A2533F) 50% 47%/24% 20% no-repeat,linear-gradient(90deg,#9CC4E3 0 38%,transparent 38% 62%,#9CC4E3 62%),#E4F0F8}
@@ -824,6 +819,88 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .dc.scl .sp{left:150px;top:80px;width:44px;height:66px;background:linear-gradient(#fff,#fff) 6px 6px/32px 3px no-repeat,linear-gradient(#E8C547,#E8C547) 6px 12px/20px 3px no-repeat,linear-gradient(#5A6E9A,#2D3B62) 6px 20px/32px 30px no-repeat,repeating-linear-gradient(#fff 0 2px,transparent 2px 4px) 6px 54px/32px 8px no-repeat,#1E2A4A;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .dc.scl .sp.b{left:204px;top:92px;width:40px;height:54px;background:linear-gradient(#C8352E,#C8352E) 5px 5px/30px 6px no-repeat,repeating-linear-gradient(#9AA0A8 0 2px,transparent 2px 5px) 5px 16px/30px 32px no-repeat,#FBFBF8}
 
+/* ---------- 예지관 4층 · 3층 체육관 로비 · 바깥 다리: 12월 9일에 찍은 사진 기준 ---------- */
+/* 4층 벽은 아래쪽 절반이 조금 더 짙은 두 톤 칠이에요 */
+.y4 .wall{background:linear-gradient(to bottom,transparent 0 21px,#1E1F23 21px 26px,transparent 26px 57%,rgba(150,140,112,.5) 57% calc(57% + 1px),#E6E1D1 calc(57% + 1px) 94.4%,#202125 94.4%),#F1EDE2}
+.y4 .wall::before,.y4 .wall::after{background:linear-gradient(to bottom,#E3DED0 57%,#D6D0BF 57% 94.4%,#202125 94.4%)}
+/* 칸막이 방(세미나실): 연한 올리브색 판넬, 위쪽 작은 창과 큰 창 */
+.y3 .wall.ptn{background:repeating-linear-gradient(90deg,#C9C9B1 0 6px,transparent 6px 150px),linear-gradient(to bottom,#D9D9C2 0 22px,transparent 22px 48px,#D9D9C2 48px 56px,transparent 56px 150px,#D9D9C2 150px 158px,transparent 158px 94.4%,#1F2023 94.4%),linear-gradient(160deg,rgba(255,255,255,.2) 0 26%,transparent 26%) 0 56px/150px 94px repeat-x,linear-gradient(to bottom,transparent 0 22px,#5D6A66 22px 48px,transparent 48px 56px,#414C4E 56px 150px,transparent 150px),#E4E4CD}
+.y3 .wall.ptn::before,.y3 .wall.ptn::after{background:linear-gradient(to bottom,#CFCFB7 94.4%,#1F2023 94.4%)}
+.d3.wt{top:40px;width:96px;height:230px;border:5px solid #DEDED0;border-bottom:0;background:linear-gradient(90deg,#EFEEE8,#FBFAF6 50%,#ECEBE4);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.d3.wt .lf{position:absolute;inset:0}
+.d3.wt .lf::before{content:'';position:absolute;left:10px;top:5px;width:46px;height:7px;border-radius:2px;background:linear-gradient(#C9CDD1,#8F959B)}
+.d3.wt .lf::after{content:'';position:absolute;left:9px;top:50%;width:22px;height:5px;border-radius:3px;background:linear-gradient(#E0E3E6,#9DA2A8)}
+/* 비상구 등 */
+.exs{position:absolute;display:block;width:48px;height:20px;box-sizing:border-box;border:2px solid #E9EEEA;border-radius:2px;background:linear-gradient(#fff,#fff) 31px 3px/9px 12px no-repeat,linear-gradient(#17A050,#17A050) 33px 5px/5px 10px no-repeat,radial-gradient(circle,#fff 0 2.2px,transparent 2.6px) 13px 2px/8px 8px no-repeat,linear-gradient(115deg,transparent 40%,#fff 40% 62%,transparent 62%) 9px 7px/14px 10px no-repeat,#17A050;box-shadow:0 0 12px rgba(60,220,120,.55)}
+/* 초록 게시판, 액자, 안전 샤워기, 분전함, 안내물 꽂이 */
+.dc.gbd{top:70px;width:230px;height:128px;border:6px solid #7B4A26;box-shadow:0 1px 3px rgba(0,0,0,.25);background:linear-gradient(#F6F4EC,#F6F4EC) 18px 16px/40px 54px no-repeat,linear-gradient(#F3E27A,#F3E27A) 70px 22px/34px 40px no-repeat,linear-gradient(#FDFDFB,#FDFDFB) 150px 30px/46px 60px no-repeat,radial-gradient(circle,#E9C93A 0 2.5px,transparent 3px) 112px 70px/12px 12px no-repeat,linear-gradient(160deg,#21804A,#18693B)}
+.dc.prtA{top:62px;width:72px;height:112px;border:4px solid #1C1C1F;box-shadow:0 1px 4px rgba(0,0,0,.28);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='104'%3E %3Cpath d='M6 14 C20 4 30 30 44 18 S58 40 30 46 S8 70 26 78 S54 92 58 70' fill='none' stroke='%23161618' stroke-width='1.6'/%3E %3Cpath d='M10 40 C24 52 40 28 52 52 S20 90 40 98' fill='none' stroke='%23161618' stroke-width='1.1'/%3E %3Cpath d='M14 88 C26 70 36 84 50 62' fill='none' stroke='%233A3A3E' stroke-width='2.4'/%3E %3Cpath d='M30 8 C34 30 18 40 22 60' fill='none' stroke='%23555559' stroke-width='.9'/%3E %3C/svg%3E") 0 0/100% 100% no-repeat,#F7F6F1}
+.dc.prtB{top:74px;width:92px;height:116px;border:5px solid #C3C6CA;box-shadow:inset 0 0 0 2px #fff,0 1px 4px rgba(0,0,0,.28);background:radial-gradient(ellipse 30% 12% at 30% 28%,#fff 0 60%,transparent 100%),radial-gradient(ellipse 26% 10% at 72% 44%,#F4F7FA 0 60%,transparent 100%),linear-gradient(#7FA9CF,#B8D1E4 66%,#6D8DA6 66% 71%,#4E6B82 71%)}
+.dc.prtC{top:64px;width:150px;height:106px;border:8px solid #B48A3A;box-shadow:inset 0 0 0 2px #E2C27A,0 1px 4px rgba(0,0,0,.3);background:radial-gradient(ellipse 13% 30% at 50% 50%,#EFD3B8 0 70%,transparent 100%),radial-gradient(ellipse 11% 26% at 23% 47%,#D9A27E 0 70%,transparent 100%),radial-gradient(ellipse 11% 24% at 78% 49%,#C9956F 0 70%,transparent 100%),radial-gradient(ellipse 22% 10% at 50% 86%,#E8D2A8 0 70%,transparent 100%),linear-gradient(#93B5B7,#BFD1C5 58%,#6F9690 58%)}
+.dc.prtD{top:80px;width:74px;height:94px;border:5px solid #CBA672;box-shadow:0 1px 4px rgba(0,0,0,.25);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='84'%3E %3Crect x='8' y='10' width='48' height='60' fill='none' stroke='%23A7A39A' stroke-width='.8'/%3E %3Cpath d='M14 58 C20 40 30 46 34 30 S48 18 50 24' fill='none' stroke='%2355534E' stroke-width='1.4'/%3E %3Cpath d='M50 26 C44 44 34 38 30 54 S16 66 14 60' fill='none' stroke='%2355534E' stroke-width='1.4'/%3E %3Cpath d='M20 52 l6 -3 M40 30 l-6 3' stroke='%237A776F' stroke-width='1'/%3E %3C/svg%3E") 0 0/100% 100% no-repeat,#F1EFE8}
+.dc.prtB::after,.dc.prtC::after,.dc.prtD::after{content:'';position:absolute;right:-30px;bottom:-6px;width:20px;height:14px;background:#fff;box-shadow:0 0 0 1px #D2D4D8}
+.dc.shw{top:0;width:70px;height:150px;background:linear-gradient(90deg,#A9AEB4,#EEF0F2 50%,#A9AEB4) 30px 0/9px 26px no-repeat,linear-gradient(#9AA0A6,#9AA0A6) 34px 44px/2px 64px no-repeat}
+.dc.shw::before{content:'';position:absolute;left:12px;top:22px;width:46px;height:24px;border-radius:0 0 50% 50%/0 0 90% 90%;background:radial-gradient(circle,#6B7076 0 1px,transparent 1.5px) 0 0/7px 7px,linear-gradient(#EEF0F2,#A9AFB5);box-shadow:0 0 0 1px #8F959B}
+.dc.shw::after{content:'';position:absolute;left:21px;top:104px;width:28px;height:26px;background:linear-gradient(#B4BAC0,#B4BAC0) 0 100%/100% 3px no-repeat,linear-gradient(60deg,transparent calc(50% - 1.5px),#B4BAC0 calc(50% - 1.5px) calc(50% + 1.5px),transparent calc(50% + 1.5px)) 0 0/50% 100% no-repeat,linear-gradient(-60deg,transparent calc(50% - 1.5px),#B4BAC0 calc(50% - 1.5px) calc(50% + 1.5px),transparent calc(50% + 1.5px)) 100% 0/50% 100% no-repeat}
+.dc.elp{top:52px;width:150px;height:100px;background:linear-gradient(90deg,#9EA4AA,#CDD1D5 50%,#9EA4AA) 0 22px/44px 72px no-repeat,linear-gradient(90deg,#A6ACB2,#D4D8DB 50%,#A6ACB2) 52px 26px/42px 62px no-repeat,linear-gradient(90deg,#9EA4AA,#CDD1D5 50%,#9EA4AA) 102px 22px/46px 74px no-repeat,linear-gradient(#DAD8D0,#DAD8D0) 18px 0/5px 22px no-repeat,linear-gradient(#DAD8D0,#DAD8D0) 70px 0/5px 26px no-repeat,linear-gradient(#DAD8D0,#DAD8D0) 122px 0/5px 22px no-repeat}
+.dc.rack{top:128px;width:62px;height:138px;border:3px solid #2A2B2E;border-bottom-width:7px;background:linear-gradient(90deg,#E15B4A 0 30%,#F2C94C 30% 52%,#3E7CC7 52% 76%,#7BBF6A 76%) 3px 6px/50px 24px no-repeat,linear-gradient(90deg,#6C5AA8 0 34%,#E9E5DA 34% 60%,#D9584A 60%) 3px 40px/50px 24px no-repeat,linear-gradient(90deg,#3D8C7C 0 40%,#F0A33B 40% 70%,#2E3F73 70%) 3px 74px/50px 24px no-repeat,linear-gradient(90deg,#E6E1D4 0 50%,#4A7FC0 50%) 3px 108px/50px 20px no-repeat,repeating-linear-gradient(to bottom,transparent 0 31px,#2A2B2E 31px 34px),#F3F1EA}
+/* 벽 구간 마감 */
+.znc{position:absolute;top:0;height:270px;display:block;overflow:hidden}
+.zn{position:absolute;top:0;height:270px;display:block}
+.zn.wdz{background:linear-gradient(to bottom,#7B4526 0 5px,transparent 5px 50px,#7B4526 50px 57px,transparent 57px 94.4%,#22150F 94.4%),repeating-linear-gradient(90deg,#8C512E 0 3px,transparent 3px 66px),linear-gradient(to bottom,#D9E3E8 0 57px,transparent 57px),repeating-linear-gradient(90deg,#B5693A 0 132px,#BC7142 132px 264px)}
+.zn.stu{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='270' preserveAspectRatio='none'%3E %3Cpath d='M0 0 L560 0 L560 30 L0 30Z' fill='%23E7E6E0'/%3E %3Cpath d='M0 30 L560 30 L560 34 L0 34Z' fill='%23CFCDC6'/%3E %3Cpath d='M612 173 L40 26 L0 26 L0 173Z' fill='%23F2F1EC'/%3E %3Cpath d='M612 173 L40 26' stroke='%23D9D7D0' stroke-width='5'/%3E %3Cpath d='M622 156 L40 8' stroke='%23B4BAC0' stroke-width='4' fill='none'/%3E %3Cpath d='M622 156 L40 8' stroke='%23EEF1F3' stroke-width='1.2' fill='none'/%3E %3Cline x1='110' y1='25.8' x2='110' y2='46.0' stroke='%23B4BAC0' stroke-width='3'/%3E%3Cline x1='238' y1='58.4' x2='238' y2='78.9' stroke='%23B4BAC0' stroke-width='3'/%3E%3Cline x1='366' y1='90.9' x2='366' y2='111.8' stroke='%23B4BAC0' stroke-width='3'/%3E%3Cline x1='494' y1='123.5' x2='494' y2='144.7' stroke='%23B4BAC0' stroke-width='3'/%3E %3Crect x='596' y='0' width='58' height='270' fill='%23F3F2EE'/%3E %3Crect x='596' y='0' width='10' height='270' fill='%23DDDCD6'/%3E %3Crect x='644' y='0' width='10' height='270' fill='%23E6E5DF'/%3E %3Cpath d='M560 0 L700 0 L700 42 L600 42Z' fill='%23ECEBE5'/%3E %3C/svg%3E") 0 0/100% 100% no-repeat}
+
+/* ---------- 벽이 뚫린 곳 안쪽: 계단실과 신발장 방 ---------- */
+.opw{background:linear-gradient(to top,#202125 0 8px,transparent 8px),#EAE6DA}
+.opw.wd{background:linear-gradient(to bottom,#7B4526 0 5px,transparent 5px 50px,#7B4526 50px 57px,transparent 57px 94.4%,#22150F 94.4%),repeating-linear-gradient(90deg,#8C512E 0 3px,transparent 3px 66px),linear-gradient(to bottom,#D9E3E8 0 57px,transparent 57px),repeating-linear-gradient(90deg,#B5693A 0 132px,#BC7142 132px 264px)}
+.opw.wd.jb{background:linear-gradient(90deg,#F2F1EC 0 22px,#D9D8D2 22px 24px,transparent 24px),linear-gradient(to bottom,#7B4526 0 5px,transparent 5px 50px,#7B4526 50px 57px,transparent 57px 94.4%,#22150F 94.4%),linear-gradient(to bottom,#D9E3E8 0 57px,transparent 57px),repeating-linear-gradient(90deg,#B5693A 0 120px,#BC7142 120px 240px)}
+.opw.wd.jb.l{background:linear-gradient(270deg,#F2F1EC 0 22px,#D9D8D2 22px 24px,transparent 24px),linear-gradient(to bottom,#7B4526 0 5px,transparent 5px 50px,#7B4526 50px 57px,transparent 57px 94.4%,#22150F 94.4%),linear-gradient(to bottom,#D9E3E8 0 57px,transparent 57px),repeating-linear-gradient(90deg,#B5693A 0 120px,#BC7142 120px 240px)}
+.ceil.hi{filter:brightness(.93)}
+.rwin{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='116' height='116'%3E %3Ccircle cx='58' cy='58' r='55' fill='%23EEF2F4'/%3E%3Ccircle cx='58' cy='58' r='51' fill='%23C9D8E2'/%3E %3Cpath d='M10 70 Q58 52 106 70 L106 90 Q58 118 10 90Z' fill='%23A9B7A0' opacity='.7'/%3E %3Cline x1='58' y1='58' x2='108.0' y2='58.0' stroke='%2323272B' stroke-width='3.2'/%3E%3Cline x1='58' y1='58' x2='93.4' y2='93.4' stroke='%2323272B' stroke-width='3.2'/%3E%3Cline x1='58' y1='58' x2='58.0' y2='108.0' stroke='%2323272B' stroke-width='3.2'/%3E%3Cline x1='58' y1='58' x2='22.6' y2='93.4' stroke='%2323272B' stroke-width='3.2'/%3E%3Cline x1='58' y1='58' x2='8.0' y2='58.0' stroke='%2323272B' stroke-width='3.2'/%3E%3Cline x1='58' y1='58' x2='22.6' y2='22.6' stroke='%2323272B' stroke-width='3.2'/%3E%3Cline x1='58' y1='58' x2='58.0' y2='8.0' stroke='%2323272B' stroke-width='3.2'/%3E%3Cline x1='58' y1='58' x2='93.4' y2='22.6' stroke='%2323272B' stroke-width='3.2'/%3E%3Ccircle cx='58' cy='58' r='15' fill='none' stroke='%2323272B' stroke-width='3.2'/%3E %3Ccircle cx='58' cy='58' r='51' fill='none' stroke='%2323272B' stroke-width='6'/%3E%3C/svg%3E") 50% 50%/contain no-repeat}
+/* 계단: 챌판은 조금 짙게, 디딤판은 앞 코에 검은 미끄럼 막이와 양 끝 노란 띠 */
+.stR{background:linear-gradient(#BDB9B0,#CFCBC2)}
+.stT{background:linear-gradient(to bottom,#E3B52C 0 7px,transparent 7px calc(100% - 7px),#E3B52C calc(100% - 7px)),radial-gradient(circle,rgba(70,66,60,.35) 0 1px,transparent 1.5px) 0 0/7px 7px,#D9D6CE}
+.stT.nl{background:linear-gradient(90deg,#3B3F45 0 4px,#8F7461 4px 6px,transparent 6px),linear-gradient(to bottom,#E3B52C 0 7px,transparent 7px calc(100% - 7px),#E3B52C calc(100% - 7px)),radial-gradient(circle,rgba(70,66,60,.35) 0 1px,transparent 1.5px) 0 0/7px 7px,#D9D6CE}
+.stT.nr{background:linear-gradient(270deg,#3B3F45 0 4px,#8F7461 4px 6px,transparent 6px),linear-gradient(to bottom,#E3B52C 0 7px,transparent 7px calc(100% - 7px),#E3B52C calc(100% - 7px)),radial-gradient(circle,rgba(70,66,60,.35) 0 1px,transparent 1.5px) 0 0/7px 7px,#D9D6CE}
+.stS{background:linear-gradient(#E6E2D6,#D8D4C8)}
+.sof{background:linear-gradient(90deg,#D2CEC3,#E2DED3 40%,#D6D2C7)}
+/* 스테인리스 난간: 세로 살과 갈색 손잡이 */
+.rl{background:linear-gradient(to bottom,transparent 0 40%,rgba(190,196,202,.9) 40% calc(40% + 2px),transparent calc(40% + 2px)),repeating-linear-gradient(90deg,#B9BFC5 0 2.4px,transparent 2.4px 13px)}
+.rl .hr{position:absolute;inset:0;background:linear-gradient(#8A5536,#6E3F25)}
+/* 신발장 방: 신발장(앞면 그림 + 나무 옆면), 고무 매트, 공 수레 */
+.shr{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='158' preserveAspectRatio='none'%3E %3Crect width='200' height='158' fill='%23C08A52'/%3E%3Crect x='6' y='6.0' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='6' y='27.5' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='6' y='49.0' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='6' y='70.5' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='6' y='92.0' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='6' y='113.5' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='6' y='135.0' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='54' y='6.0' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='54' y='27.5' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='54' y='49.0' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='54' y='70.5' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='54' y='92.0' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='54' y='113.5' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='54' y='135.0' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='102' y='6.0' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='102' y='27.5' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='102' y='49.0' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='102' y='70.5' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='102' y='92.0' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='102' y='113.5' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='102' y='135.0' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='150' y='6.0' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='150' y='27.5' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='150' y='49.0' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='150' y='70.5' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='150' y='92.0' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='150' y='113.5' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='150' y='135.0' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Cellipse cx='17' cy='19.0' rx='9.5' ry='4.6' fill='%23E9E6DE' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='39' cy='19.0' rx='9.5' ry='4.6' fill='%23F4F4F2' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='17' cy='40.5' rx='9.5' ry='4.6' fill='%23E3C55A' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='39' cy='40.5' rx='9.5' ry='4.6' fill='%23FFFFFF' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='17' cy='62.0' rx='9.5' ry='4.6' fill='%23E3C55A' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='39' cy='62.0' rx='9.5' ry='4.6' fill='%233B3F48' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='17' cy='83.5' rx='9.5' ry='4.6' fill='%233B3F48' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='39' cy='83.5' rx='9.5' ry='4.6' fill='%23E3C55A' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='17' cy='105.0' rx='9.5' ry='4.6' fill='%23FFFFFF' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='39' cy='105.0' rx='9.5' ry='4.6' fill='%234E7FD0' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='17' cy='126.5' rx='9.5' ry='4.6' fill='%23FFFFFF' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='17' cy='148.0' rx='9.5' ry='4.6' fill='%238C9096' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='39' cy='148.0' rx='9.5' ry='4.6' fill='%234E7FD0' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='65' cy='19.0' rx='9.5' ry='4.6' fill='%23E9E6DE' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='87' cy='19.0' rx='9.5' ry='4.6' fill='%23E9E6DE' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='65' cy='40.5' rx='9.5' ry='4.6' fill='%23FFFFFF' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='87' cy='40.5' rx='9.5' ry='4.6' fill='%232F6B45' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='65' cy='62.0' rx='9.5' ry='4.6' fill='%23FFFFFF' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='87' cy='62.0' rx='9.5' ry='4.6' fill='%234E7FD0' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='65' cy='83.5' rx='9.5' ry='4.6' fill='%23E3C55A' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='87' cy='83.5' rx='9.5' ry='4.6' fill='%23FFFFFF' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='65' cy='105.0' rx='9.5' ry='4.6' fill='%234E7FD0' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='87' cy='105.0' rx='9.5' ry='4.6' fill='%23E3C55A' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='65' cy='126.5' rx='9.5' ry='4.6' fill='%23F2F2EF' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='87' cy='126.5' rx='9.5' ry='4.6' fill='%232E3138' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='65' cy='148.0' rx='9.5' ry='4.6' fill='%234E7FD0' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='87' cy='148.0' rx='9.5' ry='4.6' fill='%234E7FD0' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='113' cy='19.0' rx='9.5' ry='4.6' fill='%23D9584A' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='135' cy='19.0' rx='9.5' ry='4.6' fill='%23F2F2EF' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='113' cy='40.5' rx='9.5' ry='4.6' fill='%23D9584A' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='135' cy='40.5' rx='9.5' ry='4.6' fill='%233B3F48' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='113' cy='62.0' rx='9.5' ry='4.6' fill='%238C9096' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='135' cy='62.0' rx='9.5' ry='4.6' fill='%23F2F2EF' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='113' cy='83.5' rx='9.5' ry='4.6' fill='%232E3138' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='135' cy='83.5' rx='9.5' ry='4.6' fill='%232F6B45' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='113' cy='105.0' rx='9.5' ry='4.6' fill='%23E3C55A' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='135' cy='105.0' rx='9.5' ry='4.6' fill='%23F2F2EF' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='113' cy='126.5' rx='9.5' ry='4.6' fill='%23F2F2EF' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='135' cy='126.5' rx='9.5' ry='4.6' fill='%23FFFFFF' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='113' cy='148.0' rx='9.5' ry='4.6' fill='%233B3F48' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='135' cy='148.0' rx='9.5' ry='4.6' fill='%23D9584A' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='161' cy='19.0' rx='9.5' ry='4.6' fill='%232F6B45' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='183' cy='19.0' rx='9.5' ry='4.6' fill='%23D9584A' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='161' cy='40.5' rx='9.5' ry='4.6' fill='%232F6B45' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='183' cy='40.5' rx='9.5' ry='4.6' fill='%23D9584A' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='161' cy='62.0' rx='9.5' ry='4.6' fill='%232F6B45' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='183' cy='62.0' rx='9.5' ry='4.6' fill='%232E3138' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='161' cy='83.5' rx='9.5' ry='4.6' fill='%23FFFFFF' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='183' cy='83.5' rx='9.5' ry='4.6' fill='%23F4F4F2' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='161' cy='105.0' rx='9.5' ry='4.6' fill='%23D9584A' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='183' cy='105.0' rx='9.5' ry='4.6' fill='%234E7FD0' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='161' cy='126.5' rx='9.5' ry='4.6' fill='%232E3138' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='183' cy='126.5' rx='9.5' ry='4.6' fill='%232E3138' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='161' cy='148.0' rx='9.5' ry='4.6' fill='%23D9584A' stroke='%238F8A82' stroke-width='.6'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat,#C08A52}
+.wdS{background:linear-gradient(90deg,#A8723F,#BE8650)}
+.smat{background:repeating-linear-gradient(45deg,#3B3D42 0 3px,#2C2E32 3px 6px)}
+.bcart{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='78'%3E %3Ccircle cx='20' cy='52' r='13' fill='%23C8682F'/%3E%3Ccircle cx='42' cy='54' r='13' fill='%23B95C27'/%3E%3Ccircle cx='31' cy='34' r='13' fill='%23CF7236'/%3E %3Cpath d='M8 52 h24 M30 54 h24 M19 34 h24' stroke='%233A2214' stroke-width='1'/%3E %3Crect x='4' y='10' width='56' height='60' rx='10' fill='none' stroke='%23F4F4F2' stroke-width='3'/%3E %3Cpath d='M4 24 H60 M4 40 H60 M4 56 H60' stroke='%23F4F4F2' stroke-width='2'/%3E %3Cpath d='M18 10 V70 M32 10 V70 M46 10 V70' stroke='%23F4F4F2' stroke-width='1.6'/%3E %3Ccircle cx='12' cy='74' r='3' fill='%23555'/%3E%3Ccircle cx='52' cy='74' r='3' fill='%23555'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+/* 트인 공간 안 물건: 흰 둥근 기둥, 바깥 창 벽, 타이어 운동기구, 안내물 꽂이, 탁자, 화분 */
+.d3.gd.gd2{width:112px}
+.opw.win{background:linear-gradient(to top,#202125 0 8px,transparent 8px),repeating-linear-gradient(90deg,#26292D 0 7px,transparent 7px 120px) 0 70px/100% 104px no-repeat,linear-gradient(to bottom,transparent 0 70px,#26292D 70px 77px,transparent 77px 167px,#26292D 167px 174px,transparent 174px),linear-gradient(to bottom,transparent 0 77px,#C9D6E0 77px 167px,transparent 167px),linear-gradient(to bottom,transparent 0 190px,#E6E6E1 190px 226px,transparent 226px),#EEEBE2}
+.ocol{background:linear-gradient(90deg,#C6C6C1,#F4F4F1 30%,#fff 46%,#E9E9E5 70%,#BEBEB9)}
+.ocol.s{background:linear-gradient(90deg,#D9D9D4,#EFEFEB)}
+.tirb{background:radial-gradient(circle,transparent 0 9px,#1C1D20 9.5px 19px,transparent 19.5px) 0 0/46px 40px no-repeat,radial-gradient(circle,transparent 0 9px,#1C1D20 9.5px 19px,transparent 19.5px) 0 34px/46px 40px no-repeat,linear-gradient(#9FA5AB,#9FA5AB) 21px 0/4px 100% no-repeat,linear-gradient(#3FA08C,#2F8C79) 0 calc(100% - 4px)/100% 7px no-repeat}
+.rackb{box-sizing:border-box;border:3px solid #2A2B2E;border-bottom-width:7px;background:linear-gradient(90deg,#E15B4A 0 30%,#F2C94C 30% 52%,#3E7CC7 52% 76%,#7BBF6A 76%) 3px 6px/50px 24px no-repeat,linear-gradient(90deg,#6C5AA8 0 34%,#E9E5DA 34% 60%,#D9584A 60%) 3px 40px/50px 24px no-repeat,linear-gradient(90deg,#3D8C7C 0 40%,#F0A33B 40% 70%,#2E3F73 70%) 3px 74px/50px 24px no-repeat,linear-gradient(90deg,#E6E1D4 0 50%,#4A7FC0 50%) 3px 108px/50px 20px no-repeat,repeating-linear-gradient(to bottom,transparent 0 31px,#2A2B2E 31px 34px),#F3F1EA}
+.tbt{background:linear-gradient(90deg,#B88446 0 4px,transparent 4px calc(100% - 4px),#B88446 calc(100% - 4px)),linear-gradient(#ECEAE4,#DAD8D1)}
+.tba{background:linear-gradient(#C08B4E,#A87640)}
+.tbl{background:linear-gradient(90deg,#9B6B38 0 6px,transparent 6px calc(100% - 6px),#9B6B38 calc(100% - 6px))}
+.plantb{background:radial-gradient(ellipse 18px 32px at 50% 30%,#3E6F45 0 90%,transparent 100%),radial-gradient(ellipse 14px 26px at 28% 46%,#4C8152 0 90%,transparent 100%),radial-gradient(ellipse 14px 24px at 74% 48%,#356140 0 90%,transparent 100%),linear-gradient(#8E8A80,#6E6A62) 50% 100%/28px 36px no-repeat}
+/* 3층 동쪽 끝: 큰 창, 라디에이터, 타이어 운동기구, 화분 */
+.gymwin{position:absolute;left:22px;right:22px;top:64px;height:118px;box-sizing:border-box;border:7px solid #26292D;background:linear-gradient(90deg,transparent calc(33.3% - 3px),#26292D calc(33.3% - 3px) calc(33.3% + 3px),transparent calc(33.3% + 3px) calc(66.6% - 3px),#26292D calc(66.6% - 3px) calc(66.6% + 3px),transparent calc(66.6% + 3px)),linear-gradient(to bottom,transparent 0 20%,#26292D 20% calc(20% + 5px),transparent calc(20% + 5px)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='60'%3E %3Crect x='4' y='20' width='22' height='40' fill='%239FA7AE'/%3E%3Crect x='30' y='8' width='18' height='52' fill='%23B3BAC0'/%3E%3Crect x='54' y='30' width='40' height='30' fill='%23A3AAB0'/%3E %3Crect x='100' y='14' width='26' height='46' fill='%23AEB5BB'/%3E%3Crect x='132' y='34' width='30' height='26' fill='%2398A0A7'/%3E%3Crect x='168' y='22' width='26' height='38' fill='%23B7BEC4'/%3E %3Crect x='0' y='50' width='200' height='10' fill='%237F8A86'/%3E %3C/svg%3E") 0 100%/auto 46% repeat-x,linear-gradient(#C9D6E0,#E7EDF1)}
+.gymwin::after{content:'';position:absolute;left:24px;right:24px;top:calc(100% + 18px);height:38px;background:repeating-linear-gradient(90deg,#ECECE7 0 8px,#CFCFC9 8px 10px);box-shadow:0 0 0 1px #C4C4BE}
+.tire{position:absolute;left:46px;top:118px;width:46px;height:152px;background:radial-gradient(circle,transparent 0 9px,#1C1D20 9.5px 19px,transparent 19.5px) 0 0/46px 40px no-repeat,radial-gradient(circle,transparent 0 9px,#1C1D20 9.5px 19px,transparent 19.5px) 0 34px/46px 40px no-repeat,linear-gradient(#9FA5AB,#9FA5AB) 21px 0/4px 100% no-repeat,linear-gradient(#3FA08C,#2F8C79) 0 calc(100% - 4px)/100% 7px no-repeat}
+.tire.b{left:96px;top:126px}
+.plant{position:absolute;right:26px;top:146px;width:44px;height:124px;background:radial-gradient(ellipse 18px 32px at 50% 30%,#3E6F45 0 90%,transparent 100%),radial-gradient(ellipse 14px 26px at 28% 46%,#4C8152 0 90%,transparent 100%),radial-gradient(ellipse 14px 24px at 74% 48%,#356140 0 90%,transparent 100%),linear-gradient(#8E8A80,#6E6A62) 50% 100%/28px 36px no-repeat}
+/* 3·4층 서쪽 끝 유리문 너머 바깥: 흰 난간 벽, 초록 바닥 다리 (4층은 바깥 계단 위 계단참) */
+.y3 .brd-in{background:linear-gradient(to bottom,transparent 0 54%,#B9BFC5 54% 55.5%,transparent 55.5%),linear-gradient(to bottom,transparent 0 58%,#F2F1EC 58% 74%,#C9C1BD 74%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='80'%3E %3Crect x='14' y='8' width='46' height='60' fill='%23C3C7CB'/%3E%3Crect x='18' y='12' width='38' height='3' fill='%23A9AEB3'/%3E%3Crect x='18' y='24' width='38' height='3' fill='%23A9AEB3'/%3E%3Crect x='18' y='36' width='38' height='3' fill='%23A9AEB3'/%3E %3Crect x='250' y='2' width='34' height='66' fill='%23BFC3C6'/%3E%3Crect x='254' y='8' width='26' height='3' fill='%23A5AAAF'/%3E%3Crect x='254' y='20' width='26' height='3' fill='%23A5AAAF'/%3E %3Crect x='70' y='40' width='62' height='34' fill='%239A5B47'/%3E%3Cpath d='M66 42 L101 26 L136 42Z' fill='%235E5752'/%3E%3Crect x='82' y='50' width='12' height='10' fill='%23E8E4DA'/%3E %3Crect x='150' y='46' width='54' height='28' fill='%23D8D3C8'/%3E%3Cpath d='M146 48 L177 34 L208 48Z' fill='%236B6E70'/%3E %3Crect x='300' y='42' width='70' height='32' fill='%23A8664E'/%3E%3Cpath d='M296 44 L335 28 L374 44Z' fill='%234F4A46'/%3E %3Crect x='390' y='48' width='50' height='26' fill='%23E2DDD2'/%3E%3Cpath d='M386 50 L415 38 L444 50Z' fill='%237A6A5E'/%3E %3Cellipse cx='40' cy='70' rx='34' ry='18' fill='%234D6A47'/%3E%3Cellipse cx='216' cy='66' rx='26' ry='20' fill='%233F5E3D'/%3E%3Cellipse cx='232' cy='72' rx='30' ry='14' fill='%237A3F3A'/%3E %3Cellipse cx='378' cy='70' rx='28' ry='16' fill='%2356744F'/%3E%3Cellipse cx='462' cy='68' rx='30' ry='18' fill='%23435F40'/%3E %3C/svg%3E") 0 52%/200px 34px repeat-x,linear-gradient(#D6DDE3,#E9EDF0)}
+.y3 .brd-in::before{background:#25794B;clip-path:polygon(30% 100%,70% 100%,56% 74%,44% 74%)}
+.y3 .brd-in::after{display:none}
+.y3 .brd.up .brd-in::before{background:#B9B2AE;clip-path:polygon(0 100%,100% 100%,100% 86%,0 86%)}
+/* 바깥 다리: 지붕 없이 흐린 하늘, 흰 난간 벽과 스테인리스 손잡이, 가운데 초록 바닥, 양옆 타일 */
+.wall.open{background:linear-gradient(to bottom,transparent 0 156px,#B4BAC0 156px 159px,#EEF1F3 159px 160px,transparent 160px),repeating-linear-gradient(90deg,#B4BAC0 0 3px,transparent 3px 180px) 0 160px/100% 13px no-repeat,linear-gradient(to bottom,transparent 0 173px,#D9D7D0 173px 176px,#F3F2ED 176px 259px,#CBC4BF 259px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='80'%3E %3Crect x='14' y='8' width='46' height='60' fill='%23C3C7CB'/%3E%3Crect x='18' y='12' width='38' height='3' fill='%23A9AEB3'/%3E%3Crect x='18' y='24' width='38' height='3' fill='%23A9AEB3'/%3E%3Crect x='18' y='36' width='38' height='3' fill='%23A9AEB3'/%3E %3Crect x='250' y='2' width='34' height='66' fill='%23BFC3C6'/%3E%3Crect x='254' y='8' width='26' height='3' fill='%23A5AAAF'/%3E%3Crect x='254' y='20' width='26' height='3' fill='%23A5AAAF'/%3E %3Crect x='70' y='40' width='62' height='34' fill='%239A5B47'/%3E%3Cpath d='M66 42 L101 26 L136 42Z' fill='%235E5752'/%3E%3Crect x='82' y='50' width='12' height='10' fill='%23E8E4DA'/%3E %3Crect x='150' y='46' width='54' height='28' fill='%23D8D3C8'/%3E%3Cpath d='M146 48 L177 34 L208 48Z' fill='%236B6E70'/%3E %3Crect x='300' y='42' width='70' height='32' fill='%23A8664E'/%3E%3Cpath d='M296 44 L335 28 L374 44Z' fill='%234F4A46'/%3E %3Crect x='390' y='48' width='50' height='26' fill='%23E2DDD2'/%3E%3Cpath d='M386 50 L415 38 L444 50Z' fill='%237A6A5E'/%3E %3Cellipse cx='40' cy='70' rx='34' ry='18' fill='%234D6A47'/%3E%3Cellipse cx='216' cy='66' rx='26' ry='20' fill='%233F5E3D'/%3E%3Cellipse cx='232' cy='72' rx='30' ry='14' fill='%237A3F3A'/%3E %3Cellipse cx='378' cy='70' rx='28' ry='16' fill='%2356744F'/%3E%3Cellipse cx='462' cy='68' rx='30' ry='18' fill='%23435F40'/%3E %3C/svg%3E") 0 94px/480px 80px repeat-x,linear-gradient(#D2D9DF,#E8ECEF 62%)}
+.wall.open::before,.wall.open::after{display:none}
+.flr.br{background-color:#C6BFBB;background-image:linear-gradient(90deg,transparent 29%,#22764A 29% 71%,transparent 71%),linear-gradient(90deg,rgba(0,0,0,.06),rgba(255,255,255,.22) 50%,rgba(0,0,0,.06)),repeating-linear-gradient(0deg,rgba(110,104,100,.55) 0 1.2px,transparent 1.2px 30px),repeating-linear-gradient(90deg,rgba(110,104,100,.55) 0 1.2px,transparent 1.2px 30px),repeating-conic-gradient(#CDBFBC 0 25%,#B8B5B3 0 50%);background-size:auto,auto,auto,auto,60px 60px;background-position:0 0;background-repeat:no-repeat,no-repeat,repeat,repeat,repeat}
+.ceil.br{background:radial-gradient(ellipse 60% 30% at 30% 30%,rgba(255,255,255,.65),transparent 70%),radial-gradient(ellipse 50% 24% at 70% 70%,rgba(255,255,255,.5),transparent 70%),linear-gradient(#D7DDE2,#E6EAED)}
+.bre.yj{--fr:#B7BDC4;--bar:#DCE0E4;--gl:linear-gradient(#EFEBE1 0 64%,#D8D3C8 64%)}
+
 /* ---------- 전체 색감: 하루 일정처럼 흰 바탕에서 연보라로 번지고, 강조는 보라→분홍 ---------- */
 #listsec{background:linear-gradient(180deg,#fff 0%,#F8F5FF 100%)}
 #listsec .ph{background:#EFEBFA}
@@ -834,7 +911,13 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .s-genre{background:#FFE5F0;color:#D02A72}
 .scard .sk{background:linear-gradient(90deg,#EFEBFA,#F9F7FF,#EFEBFA);background-size:200% 100%}
 .seg button[aria-pressed="true"] small{color:#7C5CFF;opacity:1}
-.foot-img::after{background:linear-gradient(to bottom,#F8F5FF 0,rgba(248,245,255,0) 30%,rgba(7,11,34,0) 55%,rgba(7,11,34,.15))}
+/* 맨 아래: 다른 곳처럼 연보라 바탕. 사진 위아래를 바탕색으로 녹여요 */
+.foot{background:#F3EFFD;color:var(--ink)}
+.foot-img::after{background:linear-gradient(to bottom,#F8F5FF 0,rgba(248,245,255,0) 30%,rgba(243,239,253,0) 64%,#F3EFFD 100%)}
+.foot-in p{color:var(--ink2)}
+.foot-in small{color:var(--ink3)}
+.foot-btn{border:1px solid #DED6F6;background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(76,52,170,.06)}
+.foot-btn:hover{border-color:#C7B9F4}
 </style>
 <link rel="stylesheet" href="live.css">
 </head>
@@ -1091,10 +1174,10 @@ var FLOORS={
   yj:{
     4:[R(.021,.111,TR,'과제연구실'),R(.111,.192,TR,'생물실험실2',3),R(.192,.294,TR,'생물실험실3'),R(.294,.356,TR,'생물연구실2'),R(.356,.441,TR,'생물강의실2',2),R(.441,.522,TR,'화장실',0,'wc'),
        R(.029,.197,BR,'생물실험실1'),R(.197,.294,BR,'준비실'),R(.294,.363,BR,'생물연구실1'),R(.363,.441,BR,'생물강의실1',4),R(.441,.522,BR,'SEM'),
-       Q(.577,.659,.53,.87,'세미나실',5),Q(.699,.780,.10,.43,'표본실'),Q(.699,.780,.51,.84,'동아리실'),Q(.793,.967,.07,.84,'체육관')],
+       Q(.537,.607,.53,.87,'세미나실',5),Q(.615,.967,.07,.84,'체육관',0,'end')],
     3:[R(.034,.123,TR,'물리첨단기자재실'),R(.123,.203,TR,'물리실험실2'),R(.203,.303,TR,'물리실험실3',6),R(.303,.374,TR,'물리연구실2'),R(.374,.444,TR,'물리강의실2',7),R(.444,.524,TR,'화장실',0,'wc'),
        R(.034,.206,BR,'물리실험실1'),R(.206,.303,BR,'준비실'),R(.303,.374,BR,'물리연구실1'),R(.374,.444,BR,'물리강의실1',8),R(.444,.524,BR,'생활안전부'),
-       Q(.709,.788,.13,.42,'화장실',0,'wc'),Q(.802,.974,.07,.75,'체육관')],
+       Q(.630,.664,.13,.42,'화장실',0,'wc'),Q(.666,.974,.07,.75,'체육관',0,'end')],
     2:[R(.032,.207,TR,'지구과학실험실1',9),R(.207,.273,TR,'준비실'),R(.273,.367,TR,'지구과학실험실2',10),R(.367,.470,TR,'3학년 공강실',11),R(.470,.526,TR,'화장실',0,'wc'),
        R(.038,.207,BR,'지구과학강의실1',12),R(.207,.273,BR,'지구과학연구실'),R(.273,.348,BR,'동아리실'),R(.348,.410,BR,'지구과학강의실2',13),R(.410,.451,BR,'3학년부'),R(.451,.489,BR,'3학년 상담실'),R(.489,.526,BR,'1학년부'),
        Q(.573,.654,.55,.85,'1학년 공강실',14),Q(.714,.789,.10,.40,'화장실',0,'wc'),Q(.714,.789,.48,.78,'스트레스프리존'),Q(.808,.987,.10,.78,'자습실')],
@@ -1116,9 +1199,11 @@ var FLOORS={
    d = 문 모양(gl 유리 양문, sl 나무 미닫이, hg 나무 여닫이, wd 짙은 나무 여닫이, gd 흰 철제 양문), p = 방 안에서 문 자리(서쪽 0 → 동쪽 1),
    p2 = 뒷문 자리(dk2 면 뒷문 창이 어두움), sn = 실명판 글씨, wl = 그 방 앞 벽 마감(wdp 나무 판넬, wcz 화장실 입구) */
 var Y3R={'물리첨단기자재실':{d:'gl',p:.5},'물리실험실2':{d:'gl',p:.3},'물리실험실3':{d:'gl',p:.72},'물리연구실2':{d:'sl',p:.55},'물리강의실2':{d:'sl',p:.78,p2:.2,dk2:1},
-  '물리실험실1':{d:'gl',p:.67},'준비실':{d:'sl',p:.3,sn:'물리준비실'},'물리연구실1':{d:'sl',p:.45},'물리강의실1':{d:'hg',p:.84,p2:.12},'생활안전부':{d:'wd',p:.8,wl:'wdp'},'체육관':{d:'gd'}};
-var Y3W={gl:150,sl:176,hg:100,wc:120,wd:96,gd:150};
-function y3Info(r){if(r.k==='wc') return r.r[0]<.5?{d:'wc',sn:'여자화장실',wl:'wcz'}:{d:'wc'};return Y3R[r.n]||{}}
+  '물리실험실1':{d:'gl',p:.67},'준비실':{d:'sl',p:.3,sn:'물리준비실'},'물리연구실1':{d:'sl',p:.45},'물리강의실1':{d:'hg',p:.84,p2:.12},'생활안전부':{d:'wd',p:.8,wl:'wdp'},'체육관':{d:'gd',p:.3,p2:.66}};
+/* wt 흰 칸막이 방 문, none 문 없음(4층 체육관 쪽 벽) */
+var Y3W={gl:150,sl:176,hg:100,wc:120,wd:96,gd:150,wt:96,none:0};
+/* 동쪽 체육관 앞 화장실은 여자(소화전 옆)·남자 두 칸이에요. sn2 = 둘째 문 실명판 */
+function y3Info(r){if(r.k==='wc') return r.r[0]<.5?{d:'wc',sn:'여자화장실',wl:'wcz'}:{d:'wc',p:.26,p2:.74,sn:'여자화장실',sn2:'남자화장실',wl:'wcz'};return Y3R[r.n]||{}}
 /* 벽에 붙은 것들: [벽(N 북쪽, S 남쪽), 서쪽 끝에서의 비율 자리, 종류] */
 /* 강의실 두 곳은 앞뒷문 사이에 유리 화이트보드(남쪽)와 쓰레기통·정수기(북쪽)가 있고,
    강의실이 끝나는 곳에 방화문 틀이 천장 보까지 가로질러요. 열린 흰 철문 두 짝이 소화기로 받쳐져 있어요.
@@ -1126,11 +1211,45 @@ function y3Info(r){if(r.k==='wc') return r.r[0]<.5?{d:'wc',sn:'여자화장실',
 var Y3DECO=[['N',.170,'hyd'],['N',.1775,'ext'],['N',.214,'pst'],['N',.2255,'pst'],['N',.237,'pst'],['N',.249,'wb'],['N',.305,'art'],['N',.368,'evac'],['N',.4068,'bins'],['N',.4145,'pur'],
   ['N',.4412,'swb'],['N',.4447,'fdf'],['N',.4500,'fdl n'],['N',.4500,'ext'],
   ['S',.172,'pst w'],['S',.262,'peg'],['S',.2735,'cal'],['S',.285,'peg'],['S',.353,'pst'],['S',.364,'pst'],['S',.4075,'gwb'],
-  ['S',.4412,'swb'],['S',.4447,'fdf'],['S',.4500,'fdl s'],['S',.4515,'ext'],['S',.4605,'lp'],['S',.5265,'col'],['S',.5502,'scl',[304,'성찰교실']]];
-var Y3DW={hyd:62,ext:16,pst:80,'pst w':96,wb:46,art:88,evac:50,bins:96,pur:36,peg:124,cal:58,gwb:331,swb:44,fdf:10,'fdl n':88,'fdl s':88,lp:60,col:44,scl:380};
+  ['S',.4412,'swb'],['S',.4447,'fdf'],['S',.4500,'fdl s'],['S',.4515,'ext'],['S',.4605,'lp'],['S',.5265,'col'],['S',.5502,'scl',[304,'성찰교실']],
+  /* 동쪽 로비 (12월 9일 사진·동영상): 계단실 서쪽 분전함, 계단실 동쪽 쓰레기통·정수기·소화전, 그 옆 화장실, 끝 벽이 체육관 문 */
+  ['N',.5280,'elp'],['N',.6115,'bins'],['N',.6200,'pur'],['N',.6268,'hyd'],['N',.6290,'ext']];
+var Y3DW={hyd:62,ext:16,pst:80,'pst w':96,wb:46,art:88,evac:50,bins:96,pur:36,peg:124,cal:58,gwb:331,swb:44,fdf:10,'fdl n':88,'fdl s':88,lp:60,col:44,scl:380,
+  prtA:72,prtB:92,prtC:150,prtD:74,gbd:230,shw:70,elp:150,rack:62};
 var Y3DCIN={hyd:'<b>소화전</b>',scl:'<i class="cw"></i><i class="sp"></i><i class="sp b"></i><i class="sd"></i>'};
 var Y3BEAM=.4447;
-function isY3(b,f){return b==='yj'&&String(f)==='3'}
+/* 벽 한 구간을 통째로 덮는 마감: [벽, 시작 비율, 끝 비율, 종류]
+   sth 계단실(둥근 창이 있는 동쪽 계단), wdz 나무 판넬과 위쪽 유리 띠, shoe 신발장 방 입구.
+   계단실은 3·4층이 같은 자리(방화문 틀 바로 뒤)이고, 3층에서는 계단 맞은편이 신발장과 운동기구가 있는 트인 공간이에요(사진 50·51, 동영상) */
+var Y3ZN=[['N',.537,.607,'sth'],['S',.573,.664,'shoe']];
+/* 벽이 뚫린 곳: D 안쪽 깊이(px), LT 입구 위 보 높이(px) */
+var OPN={sth:{D:440,LT:30},shoe:{D:300,LT:44}};
+var Y3END='<i class="gymwin"></i><i class="tire"></i><i class="tire b"></i><i class="plant"></i>';
+
+/* 예지관 4층 로드뷰: 12월 9일에 찍은 사진 기준.
+   서쪽은 알루미늄 유리문 실험실, 가운데는 나무 문 연구실·강의실, 화장실 뒤 방화문 틀을 지나면 계단실과 칸막이 방이 있어요.
+   서쪽 끝 유리문으로 나가면 바깥 계단으로 3층 다리 앞에 내려가요. */
+var Y4R={'과제연구실':{d:'gl',p:.42},'생물실험실2':{d:'gl',p:.3},'생물실험실3':{d:'gl',p:.6},'생물연구실2':{d:'hg',p:.5},'생물강의실2':{d:'sl',p:.8,p2:.18},
+  '생물실험실1':{d:'gl',p:.2,p2:.8},'준비실':{d:'hg',p:.25,sn:'생물준비실'},'생물연구실1':{d:'hg',p:.45},'생물강의실1':{d:'sl',p:.82,p2:.14},'SEM':{d:'hg',p:.35},
+  '세미나실':{d:'wt',p:.35,wl:'ptn'},'체육관':{d:'none'}};
+function y4Info(r){if(r.k==='wc') return {d:'wc',p:.3,p2:.76,sn:'여자화장실',sn2:'남자화장실',wl:'wcz'};return Y4R[r.n]||{}}
+var Y4DECO=[['N',.0860,'pst'],['N',.0970,'pst'],['N',.1580,'prtA'],['N',.1780,'pst'],['N',.2080,'pst'],['N',.2190,'pst'],['N',.2320,'shw'],['N',.2770,'gbd'],
+  ['N',.3050,'prtB'],['N',.3430,'pst'],['N',.3900,'prtC'],['N',.4035,'bins'],['N',.4105,'pur'],['N',.5245,'fdf'],['N',.5298,'fdl n'],
+  ['S',.0220,'hyd'],['S',.0820,'pst'],['S',.0930,'pst'],['S',.1040,'pst'],['S',.1180,'prtB'],['S',.1320,'pst'],['S',.1785,'hyd'],['S',.1855,'ext'],
+  ['S',.2450,'gbd'],['S',.2750,'pst'],['S',.3070,'pst'],['S',.3450,'gbd'],['S',.3920,'prtD'],['S',.4050,'pst'],['S',.4900,'evac'],
+  ['S',.5245,'fdf'],['S',.5298,'fdl s'],['S',.6100,'ext']];
+var Y4ZN=[['N',.537,.607,'sth']];
+var Y4END='<i class="exs" style="left:126px;top:4px"></i><i class="d3 gd" style="left:75px"><i class="lf"></i><i class="lf r"></i></i><i class="dc ext" style="left:252px"></i>';
+/* 사진으로 맞춘 층: R 방별 문, info 화장실까지 포함한 문 정보, DECO 벽에 붙은 것, ZN 벽 구간 마감, BEAM 방화문 틀 자리, endE 동쪽 끝 벽 */
+/* 끝 벽이 방일 때(endR): 3층은 체육관 양문 두 짝, 4층은 흰 양문 */
+var GYMPL='<i class="plate" style="left:150px;top:30px">체육관</i>';
+var PFL={yj3:{R:Y3R,info:y3Info,DECO:Y3DECO,ZN:Y3ZN,BEAM:[Y3BEAM],endE:Y3END,endR:{'체육관':'<i class="d3 gd gd2" style="left:22px"><i class="lf"></i><i class="lf r"></i></i><i class="d3 gd gd2" style="left:166px"><i class="lf"></i><i class="lf r"></i></i>'+GYMPL}},
+  yj4:{R:Y4R,info:y4Info,DECO:Y4DECO,ZN:Y4ZN,BEAM:[.5245],endE:Y4END,endR:{'체육관':Y4END+GYMPL},y4:1}};
+function pfOf(b,f){return PFL[b+String(f)]||null}
+function isY3(b,f){return !!pfOf(b,f)}
+/* 바깥 다리 (12월 9일 사진): 예지관 3층 서쪽 유리문 → 초록 바닥 다리. 문 앞 오른쪽(남쪽)에 4층 서쪽 문으로 올라가는 바깥 계단이 있어요 */
+var BRZN=[['S',.04,.36,'stu']];
+var BRSTAIR=14;
 /* 우암관은 도면이 없어서 로드뷰용 임시 복도 */
 var WA_STREET=[];
 for(var wi=0;wi<6;wi++){
@@ -1521,6 +1640,7 @@ function bridgeAhead(v,s){
   if(!v||v.f==='R') return '';
   var md=v.dir*s;
   if(v.b==='yj'&&brF(v.f)&&md<0&&v.a<=yjStart(v.f)+2) return 'br';
+  if(v.b==='yj'&&String(v.f)==='4'&&md<0&&v.a<=yjStart('4')+2) return 'br4';
   if(v.b==='br'){if(md>0&&v.a>=CG.br.L-EDGE-2) return 'wa';if(md<0&&v.a<=EDGE+2) return 'yjw'}
   if(v.b==='wa'&&md<0&&v.a<=waStart()+2) return 'br';
   return '';
@@ -1539,6 +1659,8 @@ function linkGo(to){
     if(v.b==='wa') go({b:'br',f:sv.brF||'2',a:CG.br.L-EDGE,dir:-1,focus:null},'fwd');
     else{sv.brF=String(v.f);go({b:'br',f:String(v.f),a:EDGE,dir:1,focus:null},'fwd')}
   }
+  else if(to==='br4'){sv.brF='3';go({b:'br',f:'3',a:EDGE,dir:1,focus:null},'fwd')}
+  else if(to==='yj4') go({b:'yj',f:'4',a:yjStart('4'),dir:1,focus:null},'fwd');
   else if(to==='wa') go({b:'wa',f:'1',a:waStart(),dir:1,focus:null},'fwd');
   else if(to==='yjw') go({b:'yj',f:String(v.f),a:yjStart(v.f),dir:1,focus:null},'fwd');
   else go({b:'yj',f:v.f,a:yjEnd(v.f),dir:-1,focus:null},'fwd');
@@ -1555,7 +1677,8 @@ function fogA(d){return clamp((d-sv.dist*U*1.35)/1900,0,.72)}
 var fogA_DEF=fogA;
 function roomsAt(b,f){return b==='wa'?WA_STREET:((FLOORS[b]&&FLOORS[b][f])||[])}
 function walkRooms(b,f){return roomsAt(b,f).filter(function(r){return r.k!=='hall'&&r.k!=='dorm'})}
-function sideOf(g,r){var x0=r.r[0],x1=r.r[1],y0=r.r[2],y1=r.r[3];if(g.axis==='x') return (y0+y1)/2<.5?'N':'S';if(x0<.1&&x1>.9) return 'A';return (x0+x1)/2<.5?'W':'E'}
+/* k 'end' = 복도를 막는 끝 방(그 앞에서 복도가 끝나고 문이 끝 벽에 있어요) */
+function sideOf(g,r){var x0=r.r[0],x1=r.r[1],y0=r.r[2],y1=r.r[3];if(r.k==='end') return 'A';if(g.axis==='x') return (y0+y1)/2<.5?'N':'S';if(x0<.1&&x1>.9) return 'A';return (x0+x1)/2<.5?'W':'E'}
 function spanOf(g,r){return g.axis==='x'?[r.r[0]*g.L,r.r[1]*g.L]:[r.r[2]*g.L,r.r[3]*g.L]}
 function sidesFor(g,dir){return g.axis==='x'?(dir<0?['N','S']:['S','N']):(dir<0?['E','W']:['W','E'])}
 function walkSegs(b,f){
@@ -1573,18 +1696,18 @@ function snapA(b,f,a){
 function viewForBooth(bo){
   if(bo.f==='R') return {b:'yj',f:'R',a:83,dir:-1,focus:1};
   var b=bo.b,f=String(bo.f),g=CG[b],tgt=walkRooms(b,f).filter(function(r){return r.b===bo.id})[0];
-  var ts=sideOf(g,tgt),dir=g.axis==='x'?(ts==='N'?-1:1):(ts==='E'?-1:1),sp=spanOf(g,tgt),y=isY3(b,f)&&Y3R[tgt.n],mid=y?sp[0]+(sp[1]-sp[0])*y.p:(sp[0]+sp[1])/2;
+  var ts=sideOf(g,tgt),dir=g.axis==='x'?(ts==='N'?-1:1):(ts==='E'?-1:1),sp=spanOf(g,tgt),PF=pfOf(b,f),y=PF&&PF.info(tgt),mid=y&&y.p!=null?sp[0]+(sp[1]-sp[0])*y.p:(sp[0]+sp[1])/2;
   return {b:b,f:f,a:snapA(b,f,mid-dir*sv.dist).a,dir:dir,focus:bo.id};
 }
 function corridorAt(v){
-  var g=CG[v.b],rooms=walkRooms(v.b,v.f),dir=v.dir,sd=sidesFor(g,dir),y3=isY3(v.b,v.f);
+  var g=CG[v.b],rooms=walkRooms(v.b,v.f),dir=v.dir,sd=sidesFor(g,dir),PF=pfOf(v.b,v.f);
   function toS(sp){var s0=dir*sp[0],s1=dir*sp[1];return [Math.min(s0,s1),Math.max(s0,s1)]}
   var Sc=dir*v.a,Se=dir>0?g.L:0,endRoom=null,fog=false;
   rooms.forEach(function(r){if(sideOf(g,r)!=='A') return;var s=toS(spanOf(g,r));if(s[0]>Sc+1&&s[0]<Se){Se=s[0];endRoom=r}});
   if(Se-Sc>MAXD){Se=Sc+MAXD;fog=true;endRoom=null}
   function list(side){
     var lo=Sc+NEAR,out=[],cur=lo;
-    rooms.filter(function(r){return sideOf(g,r)===side}).map(function(r){var s=toS(spanOf(g,r)),y=y3&&Y3R[r.n];return {r:r,s0:s[0],s1:s[1],p:y?y.p:null,dir:dir}})
+    rooms.filter(function(r){return sideOf(g,r)===side}).map(function(r){var s=toS(spanOf(g,r)),y=PF&&PF.info(r);return {r:r,s0:s[0],s1:s[1],p:y&&y.p!=null?y.p:null,dir:dir}})
       .filter(function(o){return o.s1>lo+.3&&o.s0<Se-.3}).sort(function(p,q){return p.s0-q.s0})
       .forEach(function(o){var c0=Math.max(o.s0,cur),c1=Math.min(o.s1,Se);if(c1-c0<.4) return;if(c0>cur+.4) out.push({wall:1,c0:cur,c1:c0});o.c0=c0;o.c1=c1;out.push(o);cur=c1});
     if(Se>cur+.4) out.push({wall:1,c0:cur,c1:Se});
@@ -1616,19 +1739,19 @@ function deptC(n){if(/정보|지구/.test(n)) return '#6B2A35';if(/화학|물리
 /* 화질: 긴 벽·바닥·천장을 작은 조각으로 나눠 그려요.
    브라우저는 원근으로 커 보이는 큰 면을 낮은 해상도로 그리기 때문에, 조각마다 따로 그려야 눈앞 가까운 곳까지 선명해요. */
 var CK=176;
-function chunkHTML(cls,w,h,tf,inner,ax){
-  var L=ax==='x'?w:h;
-  if(L<=CK*1.3) return '<div class="p '+cls+'" style="width:'+w+'px;height:'+h+'px;transform:'+tf+'">'+inner+'</div>';
+function chunkHTML(cls,w,h,tf,inner,ax,st){
+  var L=ax==='x'?w:h;st=st?';'+st:'';
+  if(L<=CK*1.3) return '<div class="p '+cls+'" style="width:'+w+'px;height:'+h+'px;transform:'+tf+st+'">'+inner+'</div>';
   var out='',n=Math.ceil(L/CK);
   for(var i=0;i<n;i++){
     var o=i*CK,sz=Math.min(CK+1,L-o);
     out+='<div class="p pk" style="width:'+(ax==='x'?sz:w)+'px;height:'+(ax==='x'?h:sz)+'px;transform:'+tf+' translate('+(ax==='x'?o:0)+'px,'+(ax==='x'?0:o)+'px)">'+
-      '<div class="'+cls+'" style="position:absolute;left:'+(ax==='x'?-o:0)+'px;top:'+(ax==='x'?0:-o)+'px;width:'+w+'px;height:'+h+'px">'+inner+'</div></div>';
+      '<div class="'+cls+'" style="position:absolute;left:'+(ax==='x'?-o:0)+'px;top:'+(ax==='x'?0:-o)+'px;width:'+w+'px;height:'+h+'px'+st+'">'+inner+'</div></div>';
   }
   return out;
 }
 function corridorHTML(v,isBack){
-  var C=corridorAt(v),Sc=C.Sc,h='',signs=[],isBr=v.b==='br',y3=isY3(v.b,v.f),sdz=sidesFor(C.g,C.dir);
+  var C=corridorAt(v),Sc=C.Sc,h='',signs=[],isBr=v.b==='br',PF=pfOf(v.b,v.f),y3=!!PF,sdz=sidesFor(C.g,C.dir);
   var FOG=isBr?'214,226,238':FOG_DEF,fogA=isBr?function(d){return fogA_DEF(d)*.5}:fogA_DEF;
   function z(s){return -(s-Sc)*U}
   function dpx(s){return (s-Sc)*U}
@@ -1642,9 +1765,9 @@ function corridorHTML(v,isBack){
     if(!o.wall&&!cut){
       var r=o.r,isT=!!r.b&&r.b===v.focus,ds=doorS(o),du=isR?(o.c1-ds)*U:(ds-o.c0)*U;
       var bb=r.b?BOOTH[r.b]:null,bc=bb?BLD[bb.b].c:'';
-      var Y=y3?y3Info(r):null,dt=y3?(Y.d||'hg'):'',hw=y3?Y3W[dt]/2:46;
+      var Y=y3?PF.info(r):null,dt=y3?(Y.d||'hg'):'',hw=y3?Y3W[dt]/2:46;
       if(!y3&&r.k!=='wc'&&len>130) inner+='<i class="wband" style="left:14px;width:'+(len-28)+'px"></i>';
-      if(len>=100&&du>hw+2&&du<len-hw-2){
+      if(len>=100&&du>hw+2&&du<len-hw-2&&dt!=='none'){
         if(y3) inner+='<i class="d3 '+dt+(Y.dk?' dk':'')+(bb?' b3':'')+'" style="left:'+(du-hw)+'px'+(bb?';--c:'+bc:'')+'"><i class="lf"></i>'+(dt==='gl'||dt==='gd'?'<i class="lf r"></i>':'')+'</i>';
         else inner+='<i class="door'+(bb?' b':'')+(r.k==='wc'?' wc':'')+'" style="left:'+(du-46)+'px'+(bb?';--c:'+bc:'')+'"><b class="dg"></b>'+'</i>';
         if(r.n) signs.push({s:ds,isR:isR,n:(Y&&Y.sn)||(r.k==='wc'?'화장실':r.n),wc:r.k==='wc'&&!(Y&&Y.sn),b:bb});
@@ -1660,15 +1783,27 @@ function corridorHTML(v,isBack){
     }
     var wl='';
     if(y3&&!o.wall){
-      var Y2=y3Info(o.r);if(Y2.wl) wl=' '+Y2.wl;
+      var Y2=PF.info(o.r);if(Y2.wl) wl=' '+Y2.wl;
       if(Y2.p2!=null){
         var d2=doorRaw({p:Y2.p2,dir:o.dir,s0:o.s0,s1:o.s1}),dt2=Y2.d,hw2=Y3W[dt2]/2,du2=isR?(o.c1-d2)*U:(d2-o.c0)*U;
         if(du2>hw2+2&&du2<len-hw2-2) inner+='<i class="d3 '+dt2+(Y2.dk2?' dk':'')+'" style="left:'+(du2-hw2)+'px"><i class="lf"></i>'+(dt2==='gl'||dt2==='gd'?'<i class="lf r"></i>':'')+'</i>';
+        if(du2>hw2+2&&du2<len-hw2-2&&Y2.sn2) signs.push({s:d2,isR:isR,n:Y2.sn2,wc:false,b:null});
       }
     }
-    if(y3){
+    var ZNS=y3?PF.ZN:(isBr?BRZN:null),holes=[];
+    if(y3||ZNS){
       var side=isR?sdz[0]:sdz[1],GL=C.g.L,under='';
-      Y3DECO.forEach(function(d){
+      /* 구간 마감: 그림은 학교 안 자리에 고정하고, 지금 보이는 벽 조각 밖은 잘라요.
+         뚫린 곳(OPN)은 벽에 구멍만 내요. 안쪽 공간은 opHTML 이 따로 세워요 */
+      (ZNS||[]).forEach(function(q){
+        if(q[0]!==side) return;
+        var qa=C.dir*q[1]*GL,qb=C.dir*q[2]*GL,f0=Math.min(qa,qb),f1=Math.max(qa,qb),c0=Math.max(f0,o.c0),c1=Math.min(f1,o.c1);
+        if(c1-c0<.2) return;
+        var fx=isR?(o.c1-f1)*U:(f0-o.c0)*U,cx=isR?(o.c1-c1)*U:(c0-o.c0)*U;
+        if(OPN[q[3]]){holes.push([cx,cx+(c1-c0)*U,OPN[q[3]].LT]);return}
+        under+='<i class="znc" style="left:'+cx.toFixed(1)+'px;width:'+((c1-c0)*U).toFixed(1)+'px"><i class="zn '+q[3]+'" style="left:'+(fx-cx).toFixed(1)+'px;width:'+((f1-f0)*U).toFixed(1)+'px"></i></i>';
+      });
+      (y3?PF.DECO:[]).forEach(function(d){
         if(d[0]!==side) return;
         var s=C.dir*d[1]*GL;if(s<o.c0||s>=o.c1) return;
         var w=Y3DW[d[2]],x=(isR?(o.c1-s)*U:(s-o.c0)*U)-w/2;
@@ -1679,24 +1814,130 @@ function corridorHTML(v,isBack){
       });
       inner=under+inner;
     }
-    return chunkHTML('wall'+(isBr?' glass':'')+wl,len,CH,tf,inner+'<i class="fogl" style="background:'+fg+'"></i>','x');
+    var hst='';
+    if(holes.length){
+      /* 구멍 난 벽: 바깥 테두리를 따라가다 구멍마다 아래에서 위로 파고드는 한 붓 그리기 다각형 */
+      holes.sort(function(p,q){return q[0]-p[0]});
+      var pp=['0 0',len.toFixed(1)+'px 0',len.toFixed(1)+'px '+CH+'px'];
+      holes.forEach(function(hl){var a=Math.max(0,hl[0]).toFixed(1),b=Math.min(len,hl[1]).toFixed(1);pp.push(b+'px '+CH+'px',b+'px '+hl[2]+'px',a+'px '+hl[2]+'px',a+'px '+CH+'px')});
+      pp.push('0 '+CH+'px');
+      hst='clip-path:polygon('+pp.join(',')+')';
+    }
+    return chunkHTML('wall'+(isBr?' open':'')+wl,len,CH,tf,inner+'<i class="fogl" style="background:'+fg+'"></i>','x',hst);
   }
   C.right.forEach(function(o){h+=wallHTML(o,true)});
   C.left.forEach(function(o){h+=wallHTML(o,false)});
-  if(y3){
-    var bS=C.dir*Y3BEAM*C.g.L;
+  if(y3) PF.ZN.forEach(function(q){if(OPN[q[3]]) h+=opHTML(q)});
+  /* 벽이 뚫린 곳 안쪽 공간. u = 복도 벽에서 안쪽으로 들어간 깊이(px), s = 복도 방향 자리, y = 높이(아래가 +, 바닥 CH/2).
+     면은 모두 카메라에서 보이는 쪽으로만 세워요(뒷면은 안 그려요) */
+  function opHTML(q){
+    var isR=q[0]===sdz[0];if(!isR&&q[0]!==sdz[1]) return '';
+    var GL=C.g.L,qa=C.dir*q[1]*GL,qb=C.dir*q[2]*GL,f0=Math.min(qa,qb),f1=Math.max(qa,qb);
+    if(f1<Sc+1||f0>C.Se-.5) return '';
+    /* 앞쪽 그림과 뒤쪽 그림(.svb)이 카메라 자리에서 빈틈없이 만나도록 눕거나 나란한 면은 Sc 까지 그려요 */
+    var o=OPN[q[3]],D=o.D,F=CH/2,lo=Sc+NEAR,loS=Sc+.4,out='';
+    function fa(s){return fogA(dpx(Math.max(s,lo)))}
+    function fogG(dn,sA,sB){return '<i class="fogl" style="background:linear-gradient('+dn+',rgba('+FOG+','+fa(sA).toFixed(3)+'),rgba('+FOG+','+fa(sB).toFixed(3)+'))"></i>'}
+    function fogF(s){return '<i class="fogl" style="background:rgba('+FOG+','+fa(s).toFixed(3)+')"></i>'}
+    function poly(pts,W){return 'clip-path:polygon('+pts.map(function(p){return (isR?p[0]:W-p[0]).toFixed(1)+'px '+p[1].toFixed(1)+'px'}).join(',')+')'}
+    /* 복도와 나란한 면(안쪽 벽, 챌판): 복도 쪽을 봐요 */
+    function pX(cls,u,sa,sb,ya,yb,inn){
+      sa=Math.max(sa,lo);sb=Math.min(sb,C.Se);if(sb-sa<.1) return '';
+      var w=(sb-sa)*U,tf=isR?'translate3d('+(CW/2+u)+'px,'+ya+'px,'+z(sb)+'px) rotateY(-90deg)':'translate3d('+(-CW/2-u)+'px,'+ya+'px,'+z(sa)+'px) rotateY(90deg)';
+      return chunkHTML(cls,w,yb-ya,tf,(inn||'')+fogG('90deg',isR?sb:sa,isR?sa:sb),'x');
+    }
+    /* 복도와 직각인 면(안쪽 옆벽, 계단 옆면): 카메라 쪽을 봐요 */
+    function pS(cls,s,ua,ub,ya,yb,st,inn){
+      if(s<loS||s>C.Se) return '';
+      var x=isR?CW/2+ua:-CW/2-ub;
+      return '<div class="p '+cls+'" style="width:'+(ub-ua)+'px;height:'+(yb-ya)+'px;transform:translate3d('+x+'px,'+ya+'px,'+z(s)+'px)'+(st?';'+st:'')+'">'+(inn||'')+fogF(s)+'</div>';
+    }
+    /* 누운 면: up 이면 위를 봐요(바닥, 디딤판), 아니면 아래를 봐요(천장) */
+    function pY(cls,y,ua,ub,sa,sb,up){
+      sa=Math.max(sa,lo);sb=Math.min(sb,C.Se);if(sb-sa<.1) return '';
+      var x=isR?CW/2+ua:-CW/2-ub,L=(sb-sa)*U;
+      var tf=up?'translate3d('+x+'px,'+y+'px,'+z(sb)+'px) rotateX(90deg)':'translate3d('+x+'px,'+y+'px,'+z(sa)+'px) rotateX(-90deg)';
+      return chunkHTML(cls,ub-ua,L,tf,up?fogG('to bottom',sb,sa):fogG('to bottom',sa,sb),'y');
+    }
+    /* 난간: 계단 코 선 (u1,y1)→(u2,y2) 위로 92px. 비쳐 보이니까 안개 대신 흐리게 */
+    function rail(s,u1,y1,u2,y2){
+      if(s<loS||s>C.Se) return '';
+      var ua=Math.min(u1,u2),ub=Math.max(u1,u2),yt=Math.min(y1,y2)-92,yb=Math.max(y1,y2),W=ub-ua;
+      var P=function(u,y){return [u-ua,y-yt]};
+      var band=poly([P(u1,y1-92),P(u2,y2-92),P(u2,y2),P(u1,y1)],W),hr=poly([P(u1,y1-92),P(u2,y2-92),P(u2,y2-85),P(u1,y1-85)],W);
+      var x=isR?CW/2+ua:-CW/2-ub;
+      return '<div class="p rl" style="width:'+W+'px;height:'+(yb-yt)+'px;opacity:'+(1-fa(s)*.9).toFixed(3)+';transform:translate3d('+x+'px,'+yt+'px,'+z(s)+'px);'+band+'"><i class="hr" style="'+hr+'"></i></div>';
+    }
+    out+=pY('y3bm u',-F+o.LT,0,18,f0,f1,false);
+    if(q[3]==='sth'){
+      /* 계단실 (사진 41·42·46·50): 가운데 올라가는 계단 → 둥근 창 앞 계단참, 양옆은 아래층으로 내려가는 계단.
+         계단 하나 높이 15px, 너비 26px, 열 칸 = 반 층 */
+      var mid=(f0+f1)/2,cA=mid-5.5,cB=mid+5.5,pA=cA-8.5,qB=cB+8.5,FR=60,N=10,T=26,H=15,RU=FR+N*T,Lh=F-N*H,Bt=F+N*H,CT=-F-150,UP=F-300;
+      out+=pY('flr',F,0,FR,f0,f1,true)+pY('flr',F,FR,D,f0,pA,true)+pY('flr',F,FR,D,qB,f1,true);
+      out+=pY('ceil',-F,0,FR,f0,f1,false)+pY('ceil hi',CT,FR,D,f0,f1,false);
+      out+=pX('opw',D,f0,f1,CT,F)+pX('opw',D,pA,cA,F,Bt)+pX('opw',D,cB,qB,F,Bt);
+      out+=pX('rwin',D-1,mid-2.9,mid+2.9,Lh-178,Lh-62);
+      out+=pS('opw',f1,0,D,CT,F);
+      for(var i=0;i<N;i++){
+        var yT=F-(i+1)*H,uA=FR+i*T;
+        out+=pX('stR',uA,cA,cB,yT,yT+H);
+        if(yT>2) out+=pY('stT'+(isR?' nl':' nr'),yT,uA,uA+T,cA,cB,true);
+      }
+      var pts=[[0,Bt-Lh],[0,F-Lh]];
+      for(i=0;i<N;i++){pts.push([i*T,F-Lh-(i+1)*H]);pts.push([(i+1)*T,F-Lh-(i+1)*H])}
+      pts.push([D-FR,0],[D-FR,Bt-Lh]);
+      out+=pS('stS',cA,FR,D,Lh,Bt,poly(pts,D-FR));
+      [[pA,cA],[cB,qB]].forEach(function(pp){
+        for(var j=0;j<N;j++) out+=pY('stT'+(isR?' nr':' nl'),F+(j+1)*H,FR+j*T,FR+(j+1)*T,pp[0],pp[1],true);
+        out+=pY('flr',Bt,RU,D,pp[0],pp[1],true);
+        /* 위층으로 이어지는 옆 계단 밑면: 계단참(뒤)에서 복도 쪽 위로 비스듬히 */
+        var sa=Math.max(pp[0],lo),sb=Math.min(pp[1],C.Se);
+        if(sb-sa>.1){
+          var tf=isR?'translate3d('+(CW/2+FR)+'px,'+(UP+20)+'px,'+z(sa)+'px) rotateZ(30deg) rotateX(-90deg)':'translate3d('+(-CW/2-RU)+'px,'+(Lh+20)+'px,'+z(sa)+'px) rotateZ(-30deg) rotateX(-90deg)';
+          out+='<div class="p sof" style="width:300px;height:'+((sb-sa)*U).toFixed(1)+'px;transform:'+tf+'">'+fogG('to bottom',sa,sb)+'</div>';
+        }
+      });
+      out+=pS('opw',qB,FR,D,F,Bt);
+      out+=rail(cA,FR,F,RU,Lh)+rail(cA,RU,Lh,D,Lh)+rail(cB,FR,F,RU,Lh)+rail(cB,RU,Lh,D,Lh);
+      out+=rail(cA,RU,Lh,FR,UP)+rail(cB,RU,Lh,FR,UP);
+      out+=rail(pA,FR,F,D,F)+rail(qB,FR,F,D,F);
+    } else if(q[3]==='shoe'){
+      /* 신발장·운동 공간 (사진 51·54·55·58·59, 3층 동영상): 입구 가운데 흰 둥근 기둥.
+         서쪽 절반은 나무 벽과 신발장·공 수레, 동쪽 절반은 바깥 창 앞 안내물 꽂이·타이어 운동기구·탁자·화분 */
+      var A0=q[1]*GL,A1=q[2]*GL;
+      function rng(a,b){var p=C.dir*(A0+(A1-A0)*a),r=C.dir*(A0+(A1-A0)*b);return [Math.min(p,r),Math.max(p,r)]}
+      var wS=rng(0,.5),eS=rng(.5,1),rU=D-44;
+      out+=pY('flr',F,0,D,f0,f1,true)+pY('ceil',-F,0,D,f0,f1,false);
+      out+=pX('opw wd',D,wS[0],wS[1],-F,F)+pX('opw win',D,eS[0],eS[1],-F,F);
+      out+=pS('opw wd jb'+(isR?'':' l'),f1,0,D,-F,F);
+      var rk=rng(.1,.34),bc=rng(.36,.435);
+      out+=pX('shr',rU,rk[0],rk[1],F-160,F-2)+pS('wdS',rk[0],rU,D,F-160,F-2);
+      out+=pY('smat',F-1,rU-74,rU-4,rk[0]+.4,rk[1]-.4,true);
+      out+=pX('bcart',rU-30,bc[0],bc[1],F-78,F);
+      var cl=rng(.5,.545);
+      out+=pX('ocol',4,cl[0],cl[1],-F,F)+pS('ocol s',cl[0],4,42,-F,F);
+      var rb=rng(.575,.645),t1=rng(.665,.72),t2=rng(.735,.79),tb=rng(.81,.92),pl=rng(.945,.995);
+      out+=pX('rackb',D-12,rb[0],rb[1],F-138,F);
+      out+=pX('tirb',D-86,t1[0],t1[1],F-152,F)+pX('tirb',D-100,t2[0],t2[1],F-152,F);
+      out+=pY('tbt',F-74,D-136,D-44,tb[0],tb[1],true)+pX('tba',D-136,tb[0],tb[1],F-74,F-62)+pX('tbl',D-132,tb[0],tb[1],F-62,F);
+      out+=pX('plantb',D-34,pl[0],pl[1],F-126,F);
+    }
+    return out;
+  }
+  if(y3) PF.BEAM.forEach(function(bm){
+    var bS=C.dir*bm*C.g.L;
     if(bS>Sc+.5&&bS<C.Se){
       var bF='<i class="fogl" style="background:rgba('+FOG+','+fogA(dpx(bS)).toFixed(3)+')"></i>';
       h+='<div class="p y3bm" style="width:'+CW+'px;height:20px;transform:translate3d('+(-CW/2)+'px,'+(-CH/2)+'px,'+(z(bS)+7)+'px)">'+bF+'</div>';
       h+='<div class="p y3bm u" style="width:'+CW+'px;height:14px;transform:translate3d('+(-CW/2)+'px,'+(-CH/2+20)+'px,'+(z(bS)+7)+'px) rotateX(-90deg)">'+bF+'</div>';
     }
-  }
+  });
   var s0=Sc+NEAR,L=Math.max(0,(C.Se-s0)*U),fN=fogA(dpx(s0)).toFixed(3),fF=fogA(dpx(C.Se)).toFixed(3);
   h+=chunkHTML('flr'+(isBr?' br':''),CW,L,'translate3d('+(-CW/2)+'px,'+(CH/2)+'px,'+z(C.Se)+'px) rotateX(90deg)','<i class="fogl" style="background:linear-gradient(to bottom,rgba('+FOG+','+fF+'),rgba('+FOG+','+fN+'))"></i>','y');
   h+=chunkHTML('ceil'+(isBr?' br':''),CW,L,'translate3d('+(-CW/2)+'px,'+(-CH/2)+'px,'+z(s0)+'px) rotateX(-90deg)','<i class="fogl" style="background:linear-gradient(to bottom,rgba('+FOG+','+fN+'),rgba('+FOG+','+fF+'))"></i>','y');
   if(isBr){
     var BL=CG.br.L;
-    [[3.4,5,'tact'],[BL-5.6,BL-4,'tact'],[BL-3.4,BL-.6,'mat']].forEach(function(q){
+    [[BL-3.4,BL-.6,'mat']].forEach(function(q){
       var sA=C.dir*q[0],sB=C.dir*q[1],q0=Math.max(Math.min(sA,sB),Sc+.6),q1=Math.min(Math.max(sA,sB),C.Se);
       if(q1-q0<.3) return;
       var wq=q[2]==='mat'?150:190;
@@ -1709,10 +1950,12 @@ function corridorHTML(v,isBack){
     h+='<div class="p fsign'+(g.wc?' wc':'')+(g.isR?' r':' l')+'" style="--c:'+(g.wc?'#4B505C':deptC(g.n))+';width:'+W+'px;transform:translate3d('+x+'px,'+(-CH/2+56)+'px,'+z(ss)+'px)"><b>'+esc(g.n)+'</b><i class="fogl" style="background:rgba('+FOG+','+fogA(dpx(ss)).toFixed(3)+')"></i></div>';
   });
   var ein='',endCls='';
-  if(C.endRoom){ein='<i class="door" style="left:'+(CW/2-46)+'px"><b class="dg"></b></i>'+(C.endRoom.n?'<i class="plate" style="left:'+(CW/2)+'px">'+esc(C.endRoom.n)+'</i>':'')}
+  if(C.endRoom&&y3&&PF.endR&&PF.endR[C.endRoom.n]) ein=PF.endR[C.endRoom.n];
+  else if(C.endRoom){ein='<i class="door" style="left:'+(CW/2-46)+'px"><b class="dg"></b></i>'+(C.endRoom.n?'<i class="plate" style="left:'+(CW/2)+'px">'+esc(C.endRoom.n)+'</i>':'')}
   else if(!C.fog&&v.b==='yj'&&String(v.f)==='2'&&C.dir>0&&C.Se>=C.g.L-.01) ein='<i class="sjd"><i class="sjd-in"></i><i class="sjd-l"></i><i class="sjd-r"></i></i><i class="plate" style="left:'+(CW/2)+'px;top:22px">자습실</i>';
-  else if(!C.fog&&C.Se<=.01&&((v.b==='yj'&&brF(v.f))||v.b==='wa')) ein='<i class="brd'+(v.b==='wa'?' wa':'')+'"><i class="brd-in"></i></i>';
-  else if(!C.fog&&isBr){var toWa=C.dir>0;ein='<i class="plate" style="left:'+(CW/2)+'px;top:24px">'+(toWa?'우암관':'예지관')+'</i><i class="bre '+(toWa?'wa':'yj')+'"></i>';endCls=' brick'}
+  else if(!C.fog&&y3&&PF.endE&&C.dir>0&&C.Se>=C.g.L-.01) ein=PF.endE;
+  else if(!C.fog&&C.Se<=.01&&((v.b==='yj'&&(brF(v.f)||String(v.f)==='4'))||v.b==='wa')) ein=(y3?'<i class="exs" style="left:126px;top:10px"></i>':'')+'<i class="brd'+(v.b==='wa'?' wa':'')+(String(v.f)==='4'?' up':'')+'"><i class="brd-in"></i></i>';
+  else if(!C.fog&&isBr){var toWa=C.dir>0;ein=(toWa?'<i class="plate" style="left:'+(CW/2)+'px;top:24px">우암관</i>':'<i class="exs" style="left:126px;top:28px"></i>')+'<i class="bre '+(toWa?'wa':'yj')+'"></i>';endCls=' brick'}
   else if(!C.fog) ein='<i class="ewin"></i>';
   h+='<div class="p wall endw'+endCls+'" style="width:'+CW+'px;height:'+CH+'px;transform:translate3d('+(-CW/2)+'px,'+(-CH/2)+'px,'+z(C.Se)+'px)">'+ein+'<i class="fogl" style="background:rgba('+FOG+','+(C.fog?.86:fogA(dpx(C.Se))).toFixed(3)+')"></i></div>';
   [[C.right,true],[C.left,false]].forEach(function(pr){
@@ -1733,6 +1976,15 @@ function corridorHTML(v,isBack){
   var atEnd=C.dir>0?C.Se>=C.g.L-.01:C.Se<=.01;
   if(atEnd&&v.b==='yj'&&linked(v.f)&&C.dir>0) endSign('yh','융합인재관으로 이어져요');
   if(atEnd&&C.dir<0&&((v.b==='yj'&&brF(v.f))||v.b==='wa')) endSign('br',v.b==='wa'?'예지관 가는 다리':'우암관 가는 다리');
+  if(atEnd&&C.dir<0&&v.b==='yj'&&String(v.f)==='4') endSign('br4','바깥 계단으로 우암관 가는 다리');
+  /* 다리: 예지관 문 앞 남쪽 바깥 계단은 4층 서쪽 문으로 올라가요 */
+  if(isBr){
+    var stS=C.dir*BRSTAIR,stR=C.dir>0;
+    if(stS>Sc-3&&stS<=C.Se&&stS-Sc<60){
+      var stA=Math.max(stS,Sc+10),stk=clamp(dpx(stA)/sv.P,.45,1);
+      h+='<div class="p lnk'+(stR?' r':' l')+'" data-link="yj4" style="transform:translate3d('+(stR?CW/2-14:-CW/2+14)+'px,-30px,'+(z(stA)+10)+'px) rotateY(calc(var(--yaw,0deg) * -1'+(isBack?' - 180deg':'')+'))'+(stR?' translateX(-'+(100*stk).toFixed(1)+'%)':'')+' scale('+stk.toFixed(3)+')"><span class="lnk-a">↗</span><span class="lnk-t">예지관 4층 바깥 계단</span></div>';
+    }
+  }
   if(atEnd&&isBr) endSign(C.dir>0?'wa':'yjw',C.dir>0?'우암관 1층으로':'예지관 '+v.f+'층으로');
   if(linked(v.f)&&v.b==='yh'){
     var lkS=v.dir*junctionA(v.f),lkNear=Math.abs(lkS-Sc)<3;
@@ -1856,7 +2108,7 @@ function renderStreet(){
   var v=sv.view;
   measureStreet();
   if(v.f==='R'){svScene.hidden=true;svRoof.hidden=false;var rs=roofSVG(BOOTH[1]);svRoof.innerHTML='<div class="roof-track">'+rs+rs+rs+'</div>';sv.roofW=(svRoof.clientHeight||300)*1600/300}
-  else{svRoof.hidden=true;svScene.hidden=false;svScene.classList.toggle('y3',isY3(v.b,v.f));svWorld.innerHTML=streetHTML(v)}
+  else{svRoof.hidden=true;svScene.hidden=false;var PF=pfOf(v.b,v.f);svScene.classList.toggle('y3',!!PF);svScene.classList.toggle('y4',!!(PF&&PF.y4));svWorld.innerHTML=streetHTML(v)}
   svLoc.innerHTML='<small>ROAD VIEW</small>'+esc(locText(v));
   svMini.innerHTML=miniPanel(v);
   var fl=SVF[v.b]||[];
@@ -2156,7 +2408,7 @@ function renderDetail(bo){
 function renderFloorPanel(v){
   if(v&&v.b==='br'){
     panel.innerHTML='<div class="pd"><div class="pd-top"><span class="pd-no" style="background:#4F8DB5">다리</span><span class="pd-loc">'+esc(locText(v))+'</span></div>'+
-      '<h3 class="pd-name">예지관 ↔ 우암관 연결 다리</h3><p class="pd-desc">예지관 2층과 3층 서쪽 끝에서 다리를 건너면 우암관 1층으로 가요. 우암관 1층에는 이 부스가 있어요.</p>'+
+      '<h3 class="pd-name">예지관 ↔ 우암관 연결 다리</h3><p class="pd-desc">예지관 3층 서쪽 끝 유리문으로 나가면 초록 바닥 다리를 건너 우암관 1층으로 가요. 문 앞 바깥 계단으로 올라가면 예지관 4층이에요. 우암관 1층에는 이 부스가 있어요.</p>'+
       '<div class="pd-fl">'+rowHTML(BOOTH[24],'data-go')+'</div>'+
       '<button class="pd-back">위성 지도로 돌아가기</button></div>';
     panel.scrollTop=0;return;
