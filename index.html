@@ -156,6 +156,11 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 @keyframes tin{from{opacity:0;transform:translate(-50%,-8px)}}
 @media(max-width:420px){.legend{gap:8px;padding:8px 10px;font-size:11px}}
 
+/* ---------- 예지관 3D 창 (yj3d/) ---------- */
+#yj3d{position:fixed;inset:0;z-index:1000;background:#EEF1F8;opacity:0;transition:opacity .32s ease}
+#yj3d.on{opacity:1}
+#yj3d iframe{display:block;width:100%;height:100%;border:0}
+@media (prefers-reduced-motion:reduce){#yj3d{transition:none}}
 /* ---------- 로드뷰 ---------- */
 .street{position:absolute;inset:0;z-index:10;overflow:hidden;background:#262B55;opacity:0;transform:scale(1.12);transition:opacity .4s ease,transform .6s cubic-bezier(.2,.7,.2,1);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .street.on{opacity:1;transform:none}
@@ -1080,6 +1085,12 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function p2(n){return String(n).padStart(2,'0')}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 var REDUCED=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+/* 예지관 로드뷰 방식.
+   true  : 3D로 걷기(yj3d/walk.html)와 건물 모형(yj3d/model.html)을 써요.
+   false : 예전 CSS 로드뷰(시안 1)로 돌아가요. 예전 코드는 그대로 남아 있어요.
+   주소 끝에 ?rv=css 를 붙이면 코드를 안 바꾸고도 예전 로드뷰를 볼 수 있어요. */
+var RV3D_ON=true;
+var RV3D=RV3D_ON&&!/[?&]rv=css(&|$)/.test(location.search);
 function isDesk(){return window.matchMedia('(min-width:960px)').matches}
 
 /* =====================================================================
@@ -1146,6 +1157,7 @@ var BOOTHS=[
   {id:24, photo:'img/booth-24.svg', t:[1,2], desc:'친구들과 미리 신청하고 오는 노래방이에요(한 타임 1시간·12명 이내, 신청 링크는 곧 추가돼요). 투표로 뽑힌 노래는 의행관 기상곡이 돼요.',name:'답답해서 기상곡 내가 직접 부른다', club:'방송반', b:'wa', f:1, room:'우암공통강의실'}
 ];
 var BOOTH={};BOOTHS.forEach(function(b){BOOTH[b.id]=b});
+window.SITE_BOOTHS=BOOTHS; /* yj3d/ 페이지가 최신 부스 이름과 설명을 읽어 가요 */
 /* 운영 타임: t:[1,2] → '1·2타임', 시간은 하루 일정(SLOTS)의 같은 타임에서 가져와요 */
 function slotOf(n){for(var i=0;i<SLOTS.length;i++) if(SLOTS[i].t===n+'타임') return SLOTS[i];return null}
 function timeShort(bo){return bo.t&&bo.t.length?bo.t.join('·')+'타임':''}
@@ -1518,6 +1530,7 @@ var FGROUPS={yj:[['R','옥상'],['4','4F'],['3','3F'],['2','2F'],['1','1F']],yh:
 function showFcard(id){
   var B=BLD[id];
   var h='<div class="fc-h"><i style="background:'+B.c+'"></i><b>'+B.name+'</b><span>'+(id==='wa'?(runs(BOOTH[24])?'1층 부스 1곳':'이 타임에는 부스가 없어요'):'층을 골라보세요')+'</span><button class="fc-x" data-close="1" aria-label="닫기">✕</button></div>';
+  if(id==='yj'&&RV3D) h+='<button class="fc-row" data-yj3d="1" style="--c:'+B.c+'"><span class="fc-n">3D</span><span class="fc-c">건물 모형으로 보기</span><span class="fc-names">층을 펼쳐서 부스 자리를 한눈에 봐요</span></button>';
   if(id==='wa'){
     var bo=BOOTH[24];
     h+='<button class="fc-row" data-open="24" style="--c:'+B.c+'"><span class="fc-n">1F</span><span class="fc-c">우암공통강의실 로드뷰</span><span class="fc-names">'+esc(bo.name)+'</span></button>';
@@ -1534,6 +1547,7 @@ fcard.addEventListener('click',function(e){
   var t=e.target.closest('button');if(!t) return;
   if(t.dataset.close){hideFcard();return}
   if(t.dataset.open){openBooth(+t.dataset.open,{from:'map'});return}
+  if(t.dataset.yj3d){hideFcard();open3D('model.html',0);return}
   var f=t.dataset.ff;
   if(f){
     hideFcard();
@@ -2171,6 +2185,7 @@ function renderStreet(){
 }
 function go(nv,kind){
   if(sv.busy) return;
+  if(RV3D&&nv.b==='yj'){exitStreet(true);open3D('walk.html?f='+(nv.f==='R'?5:nv.f),0);return}
   if(nv.focus==null&&nv.f!=='R'){var ah=boothsAhead(nv).filter(function(x){return x.d>4&&x.d<62});nv.focus=ah.length?ah[0].id:null}
   sv.busy=true;hideHint();
   street.classList.add('walk-'+kind);
@@ -2262,6 +2277,28 @@ function showHint(){if(sv.hinted){hideHint();return}sv.hinted=1;svHint.classList
 function hideHint(){svHint.classList.add('off')}
 
 function lockScroll(on){document.documentElement.style.overflow=on?'hidden':''}
+/* 예지관 3D 창: yj3d/ 페이지를 화면 가득 띄우고, 닫으면 보던 부스를 지도나 노선도에서 다시 짚어 줘요.
+   휴대폰 뒤로 가기로도 닫혀요. */
+var rv3={el:null,id:0};
+function open3D(page,id){
+  if(rv3.el) return;
+  rv3.id=id||0;
+  var w=document.createElement('div');w.id='yj3d';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','예지관 3D');
+  var f=document.createElement('iframe');f.src='yj3d/'+page;f.title='예지관 3D';f.setAttribute('allow','fullscreen');
+  w.appendChild(f);document.body.appendChild(w);rv3.el=w;lockScroll(true);
+  try{history.pushState({yj3d:1},'')}catch(e){}
+  requestAnimationFrame(function(){requestAnimationFrame(function(){w.classList.add('on');f.focus()})});
+}
+function hide3D(){
+  var w=rv3.el,id=rv3.id;if(!w) return;
+  rv3.el=null;w.classList.remove('on');lockScroll(false);
+  setTimeout(function(){w.remove()},REDUCED?0:320);
+  if(state.back==='metro'){state.back=null;setFloor('all',{noFly:true});var hm=home();cam.x=hm.x;cam.y=hm.y;cam.z=hm.z;apply();setView('metro');if(id) mtFlash(id)}
+  else if(id) highlightPin(id);
+}
+function close3D(){if(history.state&&history.state.yj3d) history.back(); else hide3D()}
+window.addEventListener('popstate',function(){if(rv3.el) hide3D()});
+window.addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.yj3d==='close') close3D()});
 function openBooth(id,opt){
   opt=opt||{};
   var bo=BOOTH[id];if(!bo) return;
@@ -2280,6 +2317,7 @@ function openBooth(id,opt){
   }
 }
 function enterStreet(id){
+  if(RV3D&&BOOTH[id]&&BOOTH[id].b==='yj'){open3D('walk.html?b='+id,id);return}
   if(state.sv){focusBooth(id);return}
   state.sv=true;renderBubbles();
   $('#svBack').lastChild.nodeValue=state.back==='metro'?'노선도':'위성 지도';
