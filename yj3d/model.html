@@ -97,7 +97,7 @@ button{font:inherit;color:inherit}
   <a class="go" href="walk.html">이 앞에서 3D로 걷기</a>
 </div>
 <div id="veil"><div><i></i>모형을 만드는 중이에요</div></div>
-<script src="data.js"></script>
+<script src="data.js?v=2"></script>
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -233,6 +233,7 @@ function applyTT(){
  PINS.forEach(P=>P.off=!runs(P.bo));
  document.querySelectorAll('#times [data-t]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.t===TT)));
  const c=$('#card');if(c.classList.contains('on')&&!runs(D.booths.find(q=>q.id===+c.dataset.id)))hideCard()}
+try{const P=window.parent!==window&&parent.SITE_BOOTHS;if(P)D.booths.forEach(b=>{const x=P.find(q=>q.id===b.id);if(x)b.t=x.t})}catch(e){}
 TT=SITE?SITE.get():(+q.get('t')||0);applyTT();
 $('#times').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||+b.dataset.t===TT)return;TT=+b.dataset.t;applyTT();if(SITE)try{SITE.set(TT)}catch(_){}});
 st.gap=REDUCED?GAP:H;layout();
