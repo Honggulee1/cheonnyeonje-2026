@@ -209,6 +209,8 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .street.walk-back .sv-scene{opacity:0;transform:scale(.84)}
 .street.walk-turn .sv-scene{opacity:0;transform:translateX(-16%) scale(1.04)}
 .street.walk-booth .sv-scene,.street.walk-booth .sv-roof{opacity:0;transform:scale(1.1)}
+.street.walk-up .sv-scene{opacity:0;transform:translateY(24%) scale(1.2);transition:opacity .38s ease-in,transform .42s ease-in}
+.street.walk-dn .sv-scene{opacity:0;transform:translateY(-24%) scale(1.2);transition:opacity .38s ease-in,transform .42s ease-in}
 .street.walk-in .sv-scene,.street.walk-in .sv-roof{transition:none;opacity:0;transform:scale(.95)}
 .street.bump .sv-scene{animation:bump .35s ease}
 @keyframes bump{30%{transform:translateY(-6px)}60%{transform:translateY(3px)}}
@@ -562,6 +564,11 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .mini-l span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lnk{display:flex;align-items:center;gap:8px;width:max-content;max-width:220px;padding:9px 14px 9px 9px;border-radius:var(--ax-r-full);background:#141A3A;color:#fff;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(10,12,40,.35)}
 .lnk-a{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#7CF0B5;color:#0B3B2A;font-size:16px;font-weight:900}
+.sv-stair{right:12px;bottom:84px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.sv-stair[hidden]{display:none}
+.sv-st{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border:0;border-radius:var(--ax-r-full);background:#141A3A;color:#fff;font:inherit;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(10,12,40,.35)}
+.sv-st .lnk-a{background:#FFD66B;color:#4A3300}
+.sv-st:focus-visible{outline:3px solid #FFD66B;outline-offset:2px}
 @media(max-width:600px){.sv-mini{max-width:184px;padding:5px;right:10px;top:10px}.mini-l{max-height:134px}.lnk{font-size:12.5px;padding:7px 12px 7px 7px}.lnk-a{width:24px;height:24px;font-size:14px}}
 .pl-tm{font-style:normal;font-weight:600;color:var(--ink2)}
 
@@ -867,6 +874,8 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 /* 스테인리스 난간: 세로 살과 갈색 손잡이 */
 .rl{background:linear-gradient(to bottom,transparent 0 40%,rgba(190,196,202,.9) 40% calc(40% + 2px),transparent calc(40% + 2px)),repeating-linear-gradient(90deg,#B9BFC5 0 2.4px,transparent 2.4px 13px)}
 .rl .hr{position:absolute;inset:0;background:linear-gradient(#8A5536,#6E3F25)}
+.rl.gt{box-shadow:inset 3px 0 #AEB4BA,inset -3px 0 #AEB4BA}
+.rl.gt .hr{bottom:auto;height:7px}
 /* 신발장 방: 신발장(앞면 그림 + 나무 옆면), 고무 매트, 공 수레 */
 .shr{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='158' preserveAspectRatio='none'%3E %3Crect width='200' height='158' fill='%23C08A52'/%3E%3Crect x='6' y='6.0' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='6' y='27.5' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='6' y='49.0' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='6' y='70.5' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='6' y='92.0' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='6' y='113.5' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='6' y='135.0' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='54' y='6.0' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='54' y='27.5' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='54' y='49.0' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='54' y='70.5' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='54' y='92.0' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='54' y='113.5' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='54' y='135.0' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='102' y='6.0' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='102' y='27.5' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='102' y='49.0' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='102' y='70.5' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='102' y='92.0' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='102' y='113.5' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='102' y='135.0' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='150' y='6.0' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='150' y='27.5' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='150' y='49.0' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='150' y='70.5' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='150' y='92.0' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='150' y='113.5' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Crect x='150' y='135.0' width='44' height='18.5' fill='%23E9DDC3'/%3E%3Cellipse cx='17' cy='19.0' rx='9.5' ry='4.6' fill='%23E9E6DE' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='39' cy='19.0' rx='9.5' ry='4.6' fill='%23F4F4F2' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='17' cy='40.5' rx='9.5' ry='4.6' fill='%23E3C55A' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='39' cy='40.5' rx='9.5' ry='4.6' fill='%23FFFFFF' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='17' cy='62.0' rx='9.5' ry='4.6' fill='%23E3C55A' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='39' cy='62.0' rx='9.5' ry='4.6' fill='%233B3F48' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='17' cy='83.5' rx='9.5' ry='4.6' fill='%233B3F48' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='39' cy='83.5' rx='9.5' ry='4.6' fill='%23E3C55A' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='17' cy='105.0' rx='9.5' ry='4.6' fill='%23FFFFFF' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='39' cy='105.0' rx='9.5' ry='4.6' fill='%234E7FD0' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='17' cy='126.5' rx='9.5' ry='4.6' fill='%23FFFFFF' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='17' cy='148.0' rx='9.5' ry='4.6' fill='%238C9096' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='39' cy='148.0' rx='9.5' ry='4.6' fill='%234E7FD0' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='65' cy='19.0' rx='9.5' ry='4.6' fill='%23E9E6DE' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='87' cy='19.0' rx='9.5' ry='4.6' fill='%23E9E6DE' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='65' cy='40.5' rx='9.5' ry='4.6' fill='%23FFFFFF' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='87' cy='40.5' rx='9.5' ry='4.6' fill='%232F6B45' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='65' cy='62.0' rx='9.5' ry='4.6' fill='%23FFFFFF' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='87' cy='62.0' rx='9.5' ry='4.6' fill='%234E7FD0' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='65' cy='83.5' rx='9.5' ry='4.6' fill='%23E3C55A' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='87' cy='83.5' rx='9.5' ry='4.6' fill='%23FFFFFF' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='65' cy='105.0' rx='9.5' ry='4.6' fill='%234E7FD0' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='87' cy='105.0' rx='9.5' ry='4.6' fill='%23E3C55A' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='65' cy='126.5' rx='9.5' ry='4.6' fill='%23F2F2EF' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='87' cy='126.5' rx='9.5' ry='4.6' fill='%232E3138' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='65' cy='148.0' rx='9.5' ry='4.6' fill='%234E7FD0' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='87' cy='148.0' rx='9.5' ry='4.6' fill='%234E7FD0' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='113' cy='19.0' rx='9.5' ry='4.6' fill='%23D9584A' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='135' cy='19.0' rx='9.5' ry='4.6' fill='%23F2F2EF' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='113' cy='40.5' rx='9.5' ry='4.6' fill='%23D9584A' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='135' cy='40.5' rx='9.5' ry='4.6' fill='%233B3F48' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='113' cy='62.0' rx='9.5' ry='4.6' fill='%238C9096' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='135' cy='62.0' rx='9.5' ry='4.6' fill='%23F2F2EF' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='113' cy='83.5' rx='9.5' ry='4.6' fill='%232E3138' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='135' cy='83.5' rx='9.5' ry='4.6' fill='%232F6B45' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='113' cy='105.0' rx='9.5' ry='4.6' fill='%23E3C55A' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='135' cy='105.0' rx='9.5' ry='4.6' fill='%23F2F2EF' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='113' cy='126.5' rx='9.5' ry='4.6' fill='%23F2F2EF' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='135' cy='126.5' rx='9.5' ry='4.6' fill='%23FFFFFF' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='113' cy='148.0' rx='9.5' ry='4.6' fill='%233B3F48' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='135' cy='148.0' rx='9.5' ry='4.6' fill='%23D9584A' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='161' cy='19.0' rx='9.5' ry='4.6' fill='%232F6B45' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='183' cy='19.0' rx='9.5' ry='4.6' fill='%23D9584A' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='161' cy='40.5' rx='9.5' ry='4.6' fill='%232F6B45' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='183' cy='40.5' rx='9.5' ry='4.6' fill='%23D9584A' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='161' cy='62.0' rx='9.5' ry='4.6' fill='%232F6B45' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='183' cy='62.0' rx='9.5' ry='4.6' fill='%232E3138' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='161' cy='83.5' rx='9.5' ry='4.6' fill='%23FFFFFF' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='183' cy='83.5' rx='9.5' ry='4.6' fill='%23F4F4F2' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='161' cy='105.0' rx='9.5' ry='4.6' fill='%23D9584A' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='183' cy='105.0' rx='9.5' ry='4.6' fill='%234E7FD0' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='161' cy='126.5' rx='9.5' ry='4.6' fill='%232E3138' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='183' cy='126.5' rx='9.5' ry='4.6' fill='%232E3138' stroke='%238F8A82' stroke-width='.6'/%3E%3Cellipse cx='161' cy='148.0' rx='9.5' ry='4.6' fill='%23D9584A' stroke='%238F8A82' stroke-width='.6'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat,#C08A52}
 .wdS{background:linear-gradient(90deg,#A8723F,#BE8650)}
@@ -1003,6 +1012,7 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
           <div class="ui sv-hint" id="svHint">바닥 화살표를 눌러 걷고, 끌어서 둘러봐요</div>
           <div class="ui sv-sheet" id="svSheet" role="dialog" aria-label="부스 설명" hidden></div>
           <div class="ui glass sv-floors" id="svFloors" role="group" aria-label="층 이동"></div>
+          <div class="ui sv-stair" id="svStair" role="group" aria-label="계단으로 층 이동" hidden></div>
           <div class="ui sv-ctl">
             <button class="glass svc" id="svTurn" aria-label="뒤돌아보기"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 8A6 6 0 1 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 3.5V8h-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>돌아서기</span></button>
             <button class="glass svc go" id="svFwd" aria-label="앞으로 이동"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 14l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>앞으로</span></button>
@@ -1202,8 +1212,8 @@ var Y3R={'물리첨단기자재실':{d:'gl',p:.5},'물리실험실2':{d:'gl',p:.
   '물리실험실1':{d:'gl',p:.67},'준비실':{d:'sl',p:.3,sn:'물리준비실'},'물리연구실1':{d:'sl',p:.45},'물리강의실1':{d:'hg',p:.84,p2:.12},'생활안전부':{d:'wd',p:.8,wl:'wdp'},'체육관':{d:'gd',p:.3,p2:.66}};
 /* wt 흰 칸막이 방 문, none 문 없음(4층 체육관 쪽 벽) */
 var Y3W={gl:150,sl:176,hg:100,wc:120,wd:96,gd:150,wt:96,none:0};
-/* 동쪽 체육관 앞 화장실은 여자(소화전 옆)·남자 두 칸이에요. sn2 = 둘째 문 실명판 */
-function y3Info(r){if(r.k==='wc') return r.r[0]<.5?{d:'wc',sn:'여자화장실',wl:'wcz'}:{d:'wc',p:.26,p2:.74,sn:'여자화장실',sn2:'남자화장실',wl:'wcz'};return Y3R[r.n]||{}}
+/* 3층 여자화장실은 서쪽(생활안전부 맞은편), 체육관 앞 소화전 옆은 남자화장실 한 칸이에요(12월 9일 사진) */
+function y3Info(r){if(r.k==='wc') return r.r[0]<.5?{d:'wc',sn:'여자화장실',wl:'wcz'}:{d:'wc',p:.28,sn:'남자화장실',wl:'wcz'};return Y3R[r.n]||{}}
 /* 벽에 붙은 것들: [벽(N 북쪽, S 남쪽), 서쪽 끝에서의 비율 자리, 종류] */
 /* 강의실 두 곳은 앞뒷문 사이에 유리 화이트보드(남쪽)와 쓰레기통·정수기(북쪽)가 있고,
    강의실이 끝나는 곳에 방화문 틀이 천장 보까지 가로질러요. 열린 흰 철문 두 짝이 소화기로 받쳐져 있어요.
@@ -1250,6 +1260,8 @@ function isY3(b,f){return !!pfOf(b,f)}
 /* 바깥 다리 (12월 9일 사진): 예지관 3층 서쪽 유리문 → 초록 바닥 다리. 문 앞 오른쪽(남쪽)에 4층 서쪽 문으로 올라가는 바깥 계단이 있어요 */
 var BRZN=[['S',.04,.36,'stu']];
 var BRSTAIR=14;
+/* 예지관 동쪽 계단실(북쪽 벽, 1~4층 같은 자리). 앞에 서면 위층·아래층으로 가는 버튼이 떠요 */
+var YJSTAIR=[.537,.607],YJTOP=4;
 /* 우암관은 도면이 없어서 로드뷰용 임시 복도 */
 var WA_STREET=[];
 for(var wi=0;wi<6;wi++){
@@ -1622,7 +1634,7 @@ world.addEventListener('click',function(e){
    6. 로드뷰 — 복도를 STEP 간격의 '지점'으로 나눠서 화살표로 한 지점씩 걸어가요.
       실제 학교 사진이 생기면 이 지점마다 사진을 붙여서 바꿀 수 있어요.
    ===================================================================== */
-var svCompass=null,street=$('#street'),svScene=$('#svScene'),svWorld=$('#svWorld'),svRoof=$('#svRoof'),svMini=$('#svMini'),svLoc=$('#svLoc'),svHint=$('#svHint'),svFloors=$('#svFloors');
+var svCompass=null,street=$('#street'),svScene=$('#svScene'),svWorld=$('#svWorld'),svRoof=$('#svRoof'),svMini=$('#svMini'),svLoc=$('#svLoc'),svHint=$('#svHint'),svFloors=$('#svFloors'),svStair=$('#svStair');
 var mapwrap=$('#mapwrap'),panel=$('#panel');svCompass=$('#svCompass');
 var U=20,CW=300,CH=270,MAXD=120,STEP=22,NEAR=0,EDGE=8,YAWMAX=25,FOG='62,62,70',FOG_DEF=FOG;
 function normYaw(y){y=((y+180)%360+360)%360-180;return y}
@@ -1661,6 +1673,10 @@ function linkGo(to){
   }
   else if(to==='br4'){sv.brF='3';go({b:'br',f:'3',a:EDGE,dir:1,focus:null},'fwd')}
   else if(to==='yj4') go({b:'yj',f:'4',a:yjStart('4'),dir:1,focus:null},'fwd');
+  else if(to==='up'||to==='dn'){
+    var nf=String(+v.f+(to==='up'?1:-1));if(+nf<1||+nf>YJTOP) return;
+    go({b:'yj',f:nf,a:snapA('yj',nf,(YJSTAIR[0]+YJSTAIR[1])/2*CG.yj.L).a,dir:v.dir,focus:null},to);
+  }
   else if(to==='wa') go({b:'wa',f:'1',a:waStart(),dir:1,focus:null},'fwd');
   else if(to==='yjw') go({b:'yj',f:String(v.f),a:yjStart(v.f),dir:1,focus:null},'fwd');
   else go({b:'yj',f:v.f,a:yjEnd(v.f),dir:-1,focus:null},'fwd');
@@ -1868,15 +1884,26 @@ function corridorHTML(v,isBack){
       var x=isR?CW/2+ua:-CW/2-ub;
       return '<div class="p rl" style="width:'+W+'px;height:'+(yb-yt)+'px;opacity:'+(1-fa(s)*.9).toFixed(3)+';transform:translate3d('+x+'px,'+yt+'px,'+z(s)+'px);'+band+'"><i class="hr" style="'+hr+'"></i></div>';
     }
+    /* 복도와 나란한 난간(내려가는 계단 입구 문): 바닥 높이, 복도 쪽을 봐요 */
+    function railX(u,sa,sb){
+      sa=Math.max(sa,loS);sb=Math.min(sb,C.Se);if(sb-sa<.1) return '';
+      var w=(sb-sa)*U,tf=isR?'translate3d('+(CW/2+u)+'px,'+(F-92)+'px,'+z(sb)+'px) rotateY(-90deg)':'translate3d('+(-CW/2-u)+'px,'+(F-92)+'px,'+z(sa)+'px) rotateY(90deg)';
+      return '<div class="p rl gt" style="width:'+w.toFixed(1)+'px;height:92px;opacity:'+(1-fa((sa+sb)/2)*.9).toFixed(3)+';transform:'+tf+'"><i class="hr"></i></div>';
+    }
     out+=pY('y3bm u',-F+o.LT,0,18,f0,f1,false);
     if(q[3]==='sth'){
-      /* 계단실 (사진 41·42·46·50): 가운데 올라가는 계단 → 둥근 창 앞 계단참, 양옆은 아래층으로 내려가는 계단.
+      /* 계단실 (사진 41·42·46·50, 3층 동영상): 가운데 올라가는 계단 → 둥근 창 앞 계단참, 양옆 벽까지는 아래층으로 내려가는 계단.
+         난간은 가운데 계단 양옆과 그 첫 기둥에서 옆 벽까지 막는 낮은 문뿐이에요.
          계단 하나 높이 15px, 너비 26px, 열 칸 = 반 층 */
-      var mid=(f0+f1)/2,cA=mid-5.5,cB=mid+5.5,pA=cA-8.5,qB=cB+8.5,FR=60,N=10,T=26,H=15,RU=FR+N*T,Lh=F-N*H,Bt=F+N*H,CT=-F-150,UP=F-300;
-      out+=pY('flr',F,0,FR,f0,f1,true)+pY('flr',F,FR,D,f0,pA,true)+pY('flr',F,FR,D,qB,f1,true);
+      var mid=(f0+f1)/2,cA=mid-6.5,cB=mid+6.5,pA=f0,qB=f1,FR=80,N=10,T=26,H=15,RU=FR+N*T,Lh=F-N*H,Bt=F+N*H,CT=-F-150,UP=F-300;
+      out+=pY('flr',F,0,FR,f0,f1,true);
       out+=pY('ceil',-F,0,FR,f0,f1,false)+pY('ceil hi',CT,FR,D,f0,f1,false);
       out+=pX('opw',D,f0,f1,CT,F)+pX('opw',D,pA,cA,F,Bt)+pX('opw',D,cB,qB,F,Bt);
-      out+=pX('rwin',D-1,mid-2.9,mid+2.9,Lh-178,Lh-62);
+      /* 둥근 창: 카메라가 창 앞에 서도 그림이 줄지 않게, 잘린 만큼 배경 자리를 옮겨요 */
+      (function(SA,SB){var sa=Math.max(SA,lo),sb=Math.min(SB,C.Se);if(sb-sa<.1) return;
+        var w=(sb-sa)*U,off=isR?(SB-sb)*U:(sa-SA)*U,tf=isR?'translate3d('+(CW/2+D-1)+'px,'+(Lh-178)+'px,'+z(sb)+'px) rotateY(-90deg)':'translate3d('+(-CW/2-D+1)+'px,'+(Lh-178)+'px,'+z(sa)+'px) rotateY(90deg)';
+        out+='<div class="p rwin" style="width:'+w.toFixed(1)+'px;height:116px;background-size:'+((SB-SA)*U).toFixed(1)+'px 100%;background-position:'+(-off).toFixed(1)+'px 0;transform:'+tf+'">'+fogF(mid)+'</div>';
+      })(mid-2.9,mid+2.9);
       out+=pS('opw',f1,0,D,CT,F);
       for(var i=0;i<N;i++){
         var yT=F-(i+1)*H,uA=FR+i*T;
@@ -1900,7 +1927,8 @@ function corridorHTML(v,isBack){
       out+=pS('opw',qB,FR,D,F,Bt);
       out+=rail(cA,FR,F,RU,Lh)+rail(cA,RU,Lh,D,Lh)+rail(cB,FR,F,RU,Lh)+rail(cB,RU,Lh,D,Lh);
       out+=rail(cA,RU,Lh,FR,UP)+rail(cB,RU,Lh,FR,UP);
-      out+=rail(pA,FR,F,D,F)+rail(qB,FR,F,D,F);
+      /* 내려가는 계단 입구: 가운데 계단 첫 기둥에서 옆 벽까지 낮은 문(사진 9, 3층 동영상 13초) */
+      out+=railX(FR,pA,cA)+railX(FR,cB,qB);
     } else if(q[3]==='shoe'){
       /* 신발장·운동 공간 (사진 51·54·55·58·59, 3층 동영상): 입구 가운데 흰 둥근 기둥.
          서쪽 절반은 나무 벽과 신발장·공 수레, 동쪽 절반은 바깥 창 앞 안내물 꽂이·타이어 운동기구·탁자·화분 */
@@ -2115,6 +2143,11 @@ function renderStreet(){
   svFloors.hidden=!fl.length;svFloors.classList.toggle('fold',!sv.floorOpen);
   svFloors.innerHTML=fl.map(function(f){return '<button class="svf'+(f==='R'?' ko':'')+'" data-svf="'+f+'" aria-pressed="'+(String(v.f)===f)+'">'+(f==='R'?'옥상':f+'F')+'</button>'}).join('');
   $('#svFwd').disabled=!canMove(v,1);$('#svBk').disabled=!canMove(v,-1);$('#svTurn').disabled=false;
+  /* 계단실 앞이면 위층·아래층 버튼 */
+  var stOn=v.b==='yj'&&+v.f>=1&&+v.f<=YJTOP&&v.a>=YJSTAIR[0]*CG.yj.L-4&&v.a<=YJSTAIR[1]*CG.yj.L+4;
+  svStair.hidden=!stOn;
+  svStair.innerHTML=stOn?[['up',+v.f+1,'↑','층으로 올라가기'],['dn',+v.f-1,'↓','층으로 내려가기']].filter(function(q){return q[1]>=1&&q[1]<=YJTOP})
+    .map(function(q){return '<button class="sv-st" data-st="'+q[0]+'"><span class="lnk-a" aria-hidden="true">'+q[2]+'</span>'+q[1]+q[3]+'</button>'}).join(''):'';
   applyStreet();
 }
 function go(nv,kind){
@@ -2123,12 +2156,12 @@ function go(nv,kind){
   sv.busy=true;hideHint();
   street.classList.add('walk-'+kind);
   setTimeout(function(){
-    sv.view=nv;sv.sheet=nv.sheet||0;sv.yaw=kind==='booth'&&nv.focus&&nv.f!=='R'?sv.yawFocus:0;sv.roofX=0;
+    sv.view=nv;sv.sheet=nv.sheet||0;sv.yaw=kind==='up'||kind==='dn'?sv.yaw:(kind==='booth'&&nv.focus&&nv.f!=='R'?sv.yawFocus:0);sv.roofX=0;
     renderStreet();renderSidePanel();
     street.classList.remove('walk-'+kind);street.classList.add('walk-in');
     void street.offsetWidth;
     requestAnimationFrame(function(){street.classList.remove('walk-in');sv.busy=false});
-  },REDUCED?0:190);
+  },REDUCED?0:(kind==='up'||kind==='dn'?400:190));
 }
 var faceT=0,turnRaf=0;
 function faceFwd(){
@@ -2166,6 +2199,7 @@ svFloors.addEventListener('click',function(e){var b=e.target.closest('[data-svf]
 $('#svFwd').addEventListener('click',function(){walk(1)});
 $('#svBk').addEventListener('click',function(){walk(-1)});
 $('#svTurn').addEventListener('click',turn);
+svStair.addEventListener('click',function(e){var b=e.target.closest('[data-st]');if(b) linkGo(b.dataset.st)});
 svMini.addEventListener('click',function(e){
   var v=sv.view;if(!v) return;
   if(e.target.closest('[data-mt]')){sv.miniFold=!sv.miniFold;svMini.innerHTML=miniPanel(v);return}
