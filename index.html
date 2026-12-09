@@ -209,8 +209,8 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .street.walk-back .sv-scene{opacity:0;transform:scale(.84)}
 .street.walk-turn .sv-scene{opacity:0;transform:translateX(-16%) scale(1.04)}
 .street.walk-booth .sv-scene,.street.walk-booth .sv-roof{opacity:0;transform:scale(1.1)}
-.street.walk-up .sv-scene{opacity:0;transform:translateY(24%) scale(1.2);transition:opacity .38s ease-in,transform .42s ease-in}
-.street.walk-dn .sv-scene{opacity:0;transform:translateY(-24%) scale(1.2);transition:opacity .38s ease-in,transform .42s ease-in}
+.street.walk-up .sv-scene,.street.walk-up .sv-roof{opacity:0;transform:translateY(24%) scale(1.2);transition:opacity .38s ease-in,transform .42s ease-in}
+.street.walk-dn .sv-scene,.street.walk-dn .sv-roof{opacity:0;transform:translateY(-24%) scale(1.2);transition:opacity .38s ease-in,transform .42s ease-in}
 .street.walk-in .sv-scene,.street.walk-in .sv-roof{transition:none;opacity:0;transform:scale(.95)}
 .street.bump .sv-scene{animation:bump .35s ease}
 @keyframes bump{30%{transform:translateY(-6px)}60%{transform:translateY(3px)}}
@@ -1187,7 +1187,7 @@ var FLOORS={
   yj:{
     4:[R(.021,.111,TR,'과제연구실'),R(.111,.192,TR,'생물실험실2',3),R(.192,.294,TR,'생물실험실3'),R(.294,.356,TR,'생물연구실2'),R(.356,.441,TR,'생물강의실2',2),R(.441,.522,TR,'화장실',0,'wc'),
        R(.029,.197,BR,'생물실험실1'),R(.197,.294,BR,'준비실'),R(.294,.363,BR,'생물연구실1'),R(.363,.441,BR,'생물강의실1',4),R(.441,.522,BR,'SEM'),
-       Q(.537,.607,.53,.87,'세미나실',5),Q(.615,.967,.07,.84,'체육관',0,'end')],
+       Q(.537,.607,.53,.87,'세미나실',5),Q(.615,.967,.07,.84,'동아리실',0,'end')],
     3:[R(.034,.123,TR,'물리첨단기자재실'),R(.123,.203,TR,'물리실험실2'),R(.203,.303,TR,'물리실험실3',6),R(.303,.374,TR,'물리연구실2'),R(.374,.444,TR,'물리강의실2',7),R(.444,.524,TR,'여자화장실',0,'wc'),
        R(.034,.206,BR,'물리실험실1'),R(.206,.303,BR,'준비실'),R(.303,.374,BR,'물리연구실1'),R(.374,.444,BR,'물리강의실1',8),R(.444,.524,BR,'생활안전부'),
        Q(.624,.664,.13,.42,'남자화장실',0,'wc'),Q(.666,.974,.07,.75,'체육관',0,'end')],
@@ -1213,7 +1213,7 @@ var FLOORS={
    p2 = 뒷문 자리(dk2 면 뒷문 창이 어두움), sn = 실명판 글씨, wl = 그 방 앞 벽 마감(wdp 나무 판넬, wcz 화장실 입구) */
 var Y3R={'물리첨단기자재실':{d:'gl',p:.5},'물리실험실2':{d:'gl',p:.3},'물리실험실3':{d:'gl',p:.72},'물리연구실2':{d:'sl',p:.55},'물리강의실2':{d:'sl',p:.78,p2:.2,dk2:1},
   '물리실험실1':{d:'gl',p:.67},'준비실':{d:'sl',p:.3,sn:'물리준비실'},'물리연구실1':{d:'sl',p:.45},'물리강의실1':{d:'hg',p:.84,p2:.12},'생활안전부':{d:'wd',p:.8,wl:'wdp'},'체육관':{d:'gd',p:.3,p2:.66}};
-/* wt 흰 칸막이 방 문, none 문 없음(4층 체육관 쪽 벽) */
+/* wt 흰 칸막이 방 문, none 문 없음(4층 동아리실 쪽 벽: 문은 끝 벽에 하나) */
 var Y3W={gl:150,sl:176,hg:100,wc:120,wd:96,gd:150,wt:96,none:0};
 /* 3층 여자화장실은 서쪽(생활안전부 맞은편) 한 곳뿐이고, 체육관 앞은 남자화장실 한 칸이에요.
    남자화장실 문은 소화전 바로 옆, 체육관 문과 모서리 하나를 사이에 두고 붙어 있어요(12월 9일 사진) */
@@ -1245,7 +1245,7 @@ var Y3END='<i class="gymwin"></i><i class="tire"></i><i class="tire b"></i><i cl
    서쪽 끝 유리문으로 나가면 바깥 계단으로 3층 다리 앞에 내려가요. */
 var Y4R={'과제연구실':{d:'gl',p:.42},'생물실험실2':{d:'gl',p:.3},'생물실험실3':{d:'gl',p:.6},'생물연구실2':{d:'hg',p:.5},'생물강의실2':{d:'sl',p:.8,p2:.18},
   '생물실험실1':{d:'gl',p:.2,p2:.8},'준비실':{d:'hg',p:.25,sn:'생물준비실'},'생물연구실1':{d:'hg',p:.45},'생물강의실1':{d:'sl',p:.82,p2:.14},'SEM':{d:'hg',p:.35},
-  '세미나실':{d:'wt',p:.35,wl:'ptn'},'체육관':{d:'none'}};
+  '세미나실':{d:'wt',p:.35,wl:'ptn'},'동아리실':{d:'none'}};
 function y4Info(r){if(r.k==='wc') return {d:'wc',p:.3,p2:.76,sn:'여자화장실',sn2:'남자화장실',wl:'wcz'};return Y4R[r.n]||{}}
 var Y4DECO=[['N',.0860,'pst'],['N',.0970,'pst'],['N',.1580,'prtA'],['N',.1780,'pst'],['N',.2080,'pst'],['N',.2190,'pst'],['N',.2320,'shw'],['N',.2770,'gbd'],
   ['N',.3050,'prtB'],['N',.3430,'pst'],['N',.3900,'prtC'],['N',.4035,'bins'],['N',.4105,'pur'],['N',.5245,'fdf'],['N',.5298,'fdl n'],
@@ -1266,10 +1266,10 @@ var Y2DECO=[['S',.060,'ybd'],['S',.098,'ybd'],['S',.140,'art'],['S',.175,'pst'],
   ['N',.5280,'elp'],['N',.6125,'bins'],['N',.6205,'pur']];
 var Y2ZN=[['N',.537,.607,'sth']];
 /* 사진으로 맞춘 층: R 방별 문, info 화장실까지 포함한 문 정보, DECO 벽에 붙은 것, ZN 벽 구간 마감, BEAM 방화문 틀 자리, endE 동쪽 끝 벽 */
-/* 끝 벽이 방일 때(endR): 3층은 체육관 양문 두 짝, 4층은 흰 양문 */
-var GYMPL='<i class="plate" style="left:150px;top:30px">체육관</i>';
+/* 끝 벽이 방일 때(endR): 3층은 체육관 양문 두 짝, 4층은 같은 자리 동아리실 흰 문 하나 */
+var GYMPL='<i class="plate" style="left:150px;top:30px">체육관</i>',CLUBPL='<i class="plate" style="left:150px;top:30px">동아리실</i>';
 var PFL={yj3:{R:Y3R,info:y3Info,DECO:Y3DECO,ZN:Y3ZN,BEAM:[Y3BEAM],endE:Y3END,endR:{'체육관':'<i class="d3 gd gd2" style="left:22px"><i class="lf"></i><i class="lf r"></i></i><i class="d3 gd gd2" style="left:166px"><i class="lf"></i><i class="lf r"></i></i>'+GYMPL}},
-  yj4:{R:Y4R,info:y4Info,DECO:Y4DECO,ZN:Y4ZN,BEAM:[.5245],endE:Y4END,endR:{'체육관':Y4END+GYMPL},y4:1},
+  yj4:{R:Y4R,info:y4Info,DECO:Y4DECO,ZN:Y4ZN,BEAM:[.5245],endE:Y4END,endR:{'동아리실':Y4END+CLUBPL},y4:1},
   yj2:{R:Y2R,info:y2Info,DECO:Y2DECO,ZN:Y2ZN,BEAM:[]}};
 function pfOf(b,f){return PFL[b+String(f)]||null}
 function isY3(b,f){return !!pfOf(b,f)}
@@ -1278,6 +1278,7 @@ var BRZN=[['S',.04,.36,'stu']];
 var BRSTAIR=14;
 /* 예지관 동쪽 계단실(북쪽 벽, 1~4층 같은 자리). 앞에 서면 위층·아래층으로 가는 버튼이 떠요 */
 var YJSTAIR=[.537,.607],YJTOP=4;
+/* 4층 가운데 계단으로 더 올라가면 옥상 천문대(5 = 옥상) */
 /* 우암관은 도면이 없어서 로드뷰용 임시 복도 */
 var WA_STREET=[];
 for(var wi=0;wi<6;wi++){
@@ -1690,8 +1691,10 @@ function linkGo(to){
   else if(to==='br4'){sv.brF='3';go({b:'br',f:'3',a:EDGE,dir:1,focus:null},'fwd')}
   else if(to==='yj4') go({b:'yj',f:'4',a:yjStart('4'),dir:1,focus:null},'fwd');
   else if(to==='up'||to==='dn'){
-    var nf=String(+v.f+(to==='up'?1:-1));if(+nf<1||+nf>YJTOP) return;
-    go({b:'yj',f:nf,a:snapA('yj',nf,(YJSTAIR[0]+YJSTAIR[1])/2*CG.yj.L).a,dir:v.dir,focus:null},to);
+    var fN=v.f==='R'?YJTOP+1:+v.f,nN=fN+(to==='up'?1:-1);if(nN<1||nN>YJTOP+1) return;
+    if(nN>YJTOP){go({b:'yj',f:'R',a:83,dir:-1,focus:1},'up');return}
+    var nf=String(nN);
+    go({b:'yj',f:nf,a:snapA('yj',nf,(YJSTAIR[0]+YJSTAIR[1])/2*CG.yj.L).a,dir:v.f==='R'?-1:v.dir,focus:null},to);
   }
   else if(to==='wa') go({b:'wa',f:'1',a:waStart(),dir:1,focus:null},'fwd');
   else if(to==='yjw') go({b:'yj',f:String(v.f),a:yjStart(v.f),dir:1,focus:null},'fwd');
@@ -2160,10 +2163,10 @@ function renderStreet(){
   svFloors.innerHTML=fl.map(function(f){return '<button class="svf'+(f==='R'?' ko':'')+'" data-svf="'+f+'" aria-pressed="'+(String(v.f)===f)+'">'+(f==='R'?'옥상':f+'F')+'</button>'}).join('');
   $('#svFwd').disabled=!canMove(v,1);$('#svBk').disabled=!canMove(v,-1);$('#svTurn').disabled=false;
   /* 계단실 앞이면 위층·아래층 버튼 */
-  var stOn=v.b==='yj'&&+v.f>=1&&+v.f<=YJTOP&&v.a>=YJSTAIR[0]*CG.yj.L-4&&v.a<=YJSTAIR[1]*CG.yj.L+4;
+  var fN=v.f==='R'?YJTOP+1:+v.f,stOn=v.b==='yj'&&(v.f==='R'||(fN>=1&&fN<=YJTOP&&v.a>=YJSTAIR[0]*CG.yj.L-4&&v.a<=YJSTAIR[1]*CG.yj.L+4));
   svStair.hidden=!stOn;
-  svStair.innerHTML=stOn?[['up',+v.f+1,'↑','층으로 올라가기'],['dn',+v.f-1,'↓','층으로 내려가기']].filter(function(q){return q[1]>=1&&q[1]<=YJTOP})
-    .map(function(q){return '<button class="sv-st" data-st="'+q[0]+'"><span class="lnk-a" aria-hidden="true">'+q[2]+'</span>'+q[1]+q[3]+'</button>'}).join(''):'';
+  svStair.innerHTML=stOn?[['up',fN+1,'↑'],['dn',fN-1,'↓']].filter(function(q){return q[1]>=1&&q[1]<=YJTOP+1})
+    .map(function(q){return '<button class="sv-st" data-st="'+q[0]+'"><span class="lnk-a" aria-hidden="true">'+q[2]+'</span>'+(q[1]>YJTOP?'옥상 천문대로 올라가기':q[1]+(q[0]==='up'?'층으로 올라가기':'층으로 내려가기'))+'</button>'}).join(''):'';
   applyStreet();
 }
 function go(nv,kind){
