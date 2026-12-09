@@ -832,6 +832,9 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .y4 .wall::before,.y4 .wall::after{background:linear-gradient(to bottom,#E3DED0 57%,#D6D0BF 57% 94.4%,#202125 94.4%)}
 /* 칸막이 방(세미나실): 연한 올리브색 판넬, 위쪽 작은 창과 큰 창 */
 .y3 .wall.ptn{background:repeating-linear-gradient(90deg,#C9C9B1 0 6px,transparent 6px 150px),linear-gradient(to bottom,#D9D9C2 0 22px,transparent 22px 48px,#D9D9C2 48px 56px,transparent 56px 150px,#D9D9C2 150px 158px,transparent 158px 94.4%,#1F2023 94.4%),linear-gradient(160deg,rgba(255,255,255,.2) 0 26%,transparent 26%) 0 56px/150px 94px repeat-x,linear-gradient(to bottom,transparent 0 22px,#5D6A66 22px 48px,transparent 48px 56px,#414C4E 56px 150px,transparent 150px),#E4E4CD}
+.y3 .wall.glz{background:repeating-linear-gradient(90deg,#B4BABF 0 6px,transparent 6px 118px),linear-gradient(to bottom,#C6CBCF 0 10px,transparent 10px 98px,#C6CBCF 98px 104px,transparent 104px 152px,#C6CBCF 152px 158px,transparent 158px 94.4%,#1F2023 94.4%),linear-gradient(to bottom,transparent 0 126px,rgba(176,150,112,.55) 126px 132px,transparent 132px),linear-gradient(to bottom,#D7E2E6 0 98px,#EEF2F3 98px 152px,#CBD6DA 152px 94.4%)}
+.y3 .wall.glz::before,.y3 .wall.glz::after{background:linear-gradient(to bottom,#C6CBCF 94.4%,#1F2023 94.4%)}
+.dc.ybd{top:72px;width:150px;height:112px;border:6px solid #D9C7A4;box-shadow:0 1px 3px rgba(0,0,0,.2);background:linear-gradient(#22305A,#22305A) 14px 12px/44px 60px no-repeat,linear-gradient(#F7F7F2,#F7F7F2) 70px 16px/30px 40px no-repeat,linear-gradient(#E9EEF3,#E9EEF3) 108px 22px/24px 32px no-repeat,#EFE08A}
 .y3 .wall.ptn::before,.y3 .wall.ptn::after{background:linear-gradient(to bottom,#CFCFB7 94.4%,#1F2023 94.4%)}
 .d3.wt{top:40px;width:96px;height:230px;border:5px solid #DEDED0;border-bottom:0;background:linear-gradient(90deg,#EFEEE8,#FBFAF6 50%,#ECEBE4);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
 .d3.wt .lf{position:absolute;inset:0}
@@ -1185,9 +1188,9 @@ var FLOORS={
     4:[R(.021,.111,TR,'과제연구실'),R(.111,.192,TR,'생물실험실2',3),R(.192,.294,TR,'생물실험실3'),R(.294,.356,TR,'생물연구실2'),R(.356,.441,TR,'생물강의실2',2),R(.441,.522,TR,'화장실',0,'wc'),
        R(.029,.197,BR,'생물실험실1'),R(.197,.294,BR,'준비실'),R(.294,.363,BR,'생물연구실1'),R(.363,.441,BR,'생물강의실1',4),R(.441,.522,BR,'SEM'),
        Q(.537,.607,.53,.87,'세미나실',5),Q(.615,.967,.07,.84,'체육관',0,'end')],
-    3:[R(.034,.123,TR,'물리첨단기자재실'),R(.123,.203,TR,'물리실험실2'),R(.203,.303,TR,'물리실험실3',6),R(.303,.374,TR,'물리연구실2'),R(.374,.444,TR,'물리강의실2',7),R(.444,.524,TR,'화장실',0,'wc'),
+    3:[R(.034,.123,TR,'물리첨단기자재실'),R(.123,.203,TR,'물리실험실2'),R(.203,.303,TR,'물리실험실3',6),R(.303,.374,TR,'물리연구실2'),R(.374,.444,TR,'물리강의실2',7),R(.444,.524,TR,'여자화장실',0,'wc'),
        R(.034,.206,BR,'물리실험실1'),R(.206,.303,BR,'준비실'),R(.303,.374,BR,'물리연구실1'),R(.374,.444,BR,'물리강의실1',8),R(.444,.524,BR,'생활안전부'),
-       Q(.630,.664,.13,.42,'화장실',0,'wc'),Q(.666,.974,.07,.75,'체육관',0,'end')],
+       Q(.624,.664,.13,.42,'남자화장실',0,'wc'),Q(.666,.974,.07,.75,'체육관',0,'end')],
     2:[R(.032,.207,TR,'지구과학실험실1',9),R(.207,.273,TR,'준비실'),R(.273,.367,TR,'지구과학실험실2',10),R(.367,.470,TR,'3학년 공강실',11),R(.470,.526,TR,'화장실',0,'wc'),
        R(.038,.207,BR,'지구과학강의실1',12),R(.207,.273,BR,'지구과학연구실'),R(.273,.348,BR,'동아리실'),R(.348,.410,BR,'지구과학강의실2',13),R(.410,.451,BR,'3학년부'),R(.451,.489,BR,'3학년 상담실'),R(.489,.526,BR,'1학년부'),
        Q(.573,.654,.55,.85,'1학년 공강실',14),Q(.714,.789,.10,.40,'화장실',0,'wc'),Q(.714,.789,.48,.78,'스트레스프리존'),Q(.808,.987,.10,.78,'자습실')],
@@ -1212,8 +1215,9 @@ var Y3R={'물리첨단기자재실':{d:'gl',p:.5},'물리실험실2':{d:'gl',p:.
   '물리실험실1':{d:'gl',p:.67},'준비실':{d:'sl',p:.3,sn:'물리준비실'},'물리연구실1':{d:'sl',p:.45},'물리강의실1':{d:'hg',p:.84,p2:.12},'생활안전부':{d:'wd',p:.8,wl:'wdp'},'체육관':{d:'gd',p:.3,p2:.66}};
 /* wt 흰 칸막이 방 문, none 문 없음(4층 체육관 쪽 벽) */
 var Y3W={gl:150,sl:176,hg:100,wc:120,wd:96,gd:150,wt:96,none:0};
-/* 3층 여자화장실은 서쪽(생활안전부 맞은편), 체육관 앞 소화전 옆은 남자화장실 한 칸이에요(12월 9일 사진) */
-function y3Info(r){if(r.k==='wc') return r.r[0]<.5?{d:'wc',sn:'여자화장실',wl:'wcz'}:{d:'wc',p:.28,sn:'남자화장실',wl:'wcz'};return Y3R[r.n]||{}}
+/* 3층 여자화장실은 서쪽(생활안전부 맞은편) 한 곳뿐이고, 체육관 앞은 남자화장실 한 칸이에요.
+   남자화장실 문은 소화전 바로 옆, 체육관 문과 모서리 하나를 사이에 두고 붙어 있어요(12월 9일 사진) */
+function y3Info(r){if(r.k==='wc') return r.r[0]<.5?{d:'wc',sn:'여자화장실',wl:'wcz'}:{d:'wc',p:.66,sn:'남자화장실',wl:'wcz'};return Y3R[r.n]||{}}
 /* 벽에 붙은 것들: [벽(N 북쪽, S 남쪽), 서쪽 끝에서의 비율 자리, 종류] */
 /* 강의실 두 곳은 앞뒷문 사이에 유리 화이트보드(남쪽)와 쓰레기통·정수기(북쪽)가 있고,
    강의실이 끝나는 곳에 방화문 틀이 천장 보까지 가로질러요. 열린 흰 철문 두 짝이 소화기로 받쳐져 있어요.
@@ -1223,9 +1227,9 @@ var Y3DECO=[['N',.170,'hyd'],['N',.1775,'ext'],['N',.214,'pst'],['N',.2255,'pst'
   ['S',.172,'pst w'],['S',.262,'peg'],['S',.2735,'cal'],['S',.285,'peg'],['S',.353,'pst'],['S',.364,'pst'],['S',.4075,'gwb'],
   ['S',.4412,'swb'],['S',.4447,'fdf'],['S',.4500,'fdl s'],['S',.4515,'ext'],['S',.4605,'lp'],['S',.5265,'col'],['S',.5502,'scl',[304,'성찰교실']],
   /* 동쪽 로비 (12월 9일 사진·동영상): 계단실 서쪽 분전함, 계단실 동쪽 쓰레기통·정수기·소화전, 그 옆 화장실, 끝 벽이 체육관 문 */
-  ['N',.5280,'elp'],['N',.6115,'bins'],['N',.6200,'pur'],['N',.6268,'hyd'],['N',.6290,'ext']];
+  ['N',.5280,'elp'],['N',.6125,'bins'],['N',.6205,'pur'],['N',.6300,'hyd'],['N',.6345,'ext']];
 var Y3DW={hyd:62,ext:16,pst:80,'pst w':96,wb:46,art:88,evac:50,bins:96,pur:36,peg:124,cal:58,gwb:331,swb:44,fdf:10,'fdl n':88,'fdl s':88,lp:60,col:44,scl:380,
-  prtA:72,prtB:92,prtC:150,prtD:74,gbd:230,shw:70,elp:150,rack:62};
+  prtA:72,prtB:92,prtC:150,prtD:74,gbd:230,shw:70,elp:150,rack:62,ybd:150};
 var Y3DCIN={hyd:'<b>소화전</b>',scl:'<i class="cw"></i><i class="sp"></i><i class="sp b"></i><i class="sd"></i>'};
 var Y3BEAM=.4447;
 /* 벽 한 구간을 통째로 덮는 마감: [벽, 시작 비율, 끝 비율, 종류]
@@ -1250,11 +1254,23 @@ var Y4DECO=[['N',.0860,'pst'],['N',.0970,'pst'],['N',.1580,'prtA'],['N',.1780,'p
   ['S',.5245,'fdf'],['S',.5298,'fdl s'],['S',.6100,'ext']];
 var Y4ZN=[['N',.537,.607,'sth']];
 var Y4END='<i class="exs" style="left:126px;top:4px"></i><i class="d3 gd" style="left:75px"><i class="lf"></i><i class="lf r"></i></i><i class="dc ext" style="left:252px"></i>';
+/* 예지관 2층 로드뷰: 12월 9일 사진(3층에서 계단으로 내려와 서쪽 끝까지 걷고 동쪽 자습실까지).
+   계단실은 3·4층과 같은 자리·같은 모양이고, 맞은편은 유리 벽 1학년 공강실이에요.
+   복도 방은 밝은 나무 여닫이 문(작은 간유리 창), 실험실은 유리문이에요. 화장실은 사진에 없어서 남녀 표시 없이 둬요 */
+var Y2R={'지구과학실험실1':{d:'gl',p:.3},'준비실':{d:'hg',p:.45,sn:'지구과학준비실'},'지구과학실험실2':{d:'gl',p:.35},'3학년 공강실':{d:'sl',p:.75,p2:.2},
+  '지구과학강의실1':{d:'sl',p:.82,p2:.14},'지구과학연구실':{d:'hg',p:.5},'동아리실':{d:'hg',p:.5},'지구과학강의실2':{d:'sl',p:.8,p2:.16},
+  '3학년부':{d:'hg',p:.5},'3학년 상담실':{d:'hg',p:.5},'1학년부':{d:'hg',p:.55},'1학년 공강실':{d:'gl',p:.62,wl:'glz'},'스트레스프리존':{d:'gl',p:.35}};
+function y2Info(r){if(r.k==='wc') return {d:'wc',wl:'wcz'};return Y2R[r.n]||{}}
+var Y2DECO=[['S',.060,'ybd'],['S',.098,'ybd'],['S',.140,'art'],['S',.175,'pst'],['N',.215,'hyd'],['N',.232,'art'],['S',.245,'pst'],['S',.300,'pst'],['S',.318,'art'],
+  ['N',.300,'pst'],['N',.330,'art'],['S',.395,'pst'],['N',.400,'pst'],['N',.420,'art'],['S',.430,'art'],['N',.455,'bins'],['N',.4625,'pur'],
+  ['N',.5280,'elp'],['N',.6125,'bins'],['N',.6205,'pur']];
+var Y2ZN=[['N',.537,.607,'sth']];
 /* 사진으로 맞춘 층: R 방별 문, info 화장실까지 포함한 문 정보, DECO 벽에 붙은 것, ZN 벽 구간 마감, BEAM 방화문 틀 자리, endE 동쪽 끝 벽 */
 /* 끝 벽이 방일 때(endR): 3층은 체육관 양문 두 짝, 4층은 흰 양문 */
 var GYMPL='<i class="plate" style="left:150px;top:30px">체육관</i>';
 var PFL={yj3:{R:Y3R,info:y3Info,DECO:Y3DECO,ZN:Y3ZN,BEAM:[Y3BEAM],endE:Y3END,endR:{'체육관':'<i class="d3 gd gd2" style="left:22px"><i class="lf"></i><i class="lf r"></i></i><i class="d3 gd gd2" style="left:166px"><i class="lf"></i><i class="lf r"></i></i>'+GYMPL}},
-  yj4:{R:Y4R,info:y4Info,DECO:Y4DECO,ZN:Y4ZN,BEAM:[.5245],endE:Y4END,endR:{'체육관':Y4END+GYMPL},y4:1}};
+  yj4:{R:Y4R,info:y4Info,DECO:Y4DECO,ZN:Y4ZN,BEAM:[.5245],endE:Y4END,endR:{'체육관':Y4END+GYMPL},y4:1},
+  yj2:{R:Y2R,info:y2Info,DECO:Y2DECO,ZN:Y2ZN,BEAM:[]}};
 function pfOf(b,f){return PFL[b+String(f)]||null}
 function isY3(b,f){return !!pfOf(b,f)}
 /* 바깥 다리 (12월 9일 사진): 예지관 3층 서쪽 유리문 → 초록 바닥 다리. 문 앞 오른쪽(남쪽)에 4층 서쪽 문으로 올라가는 바깥 계단이 있어요 */
