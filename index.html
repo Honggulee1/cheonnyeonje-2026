@@ -127,9 +127,6 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .mtitle h2{margin:4px 0 0;font-size:17px;font-weight:900;letter-spacing:-.02em}
 .mtitle p{margin:6px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink2)}
 .mtitle.mini p{display:none}
-.m3d{display:flex;align-items:center;gap:7px;margin-top:10px;padding:9px 14px 9px 11px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:transform .2s,background .2s}
-.m3d:hover{background:#232B5C}.m3d:active{transform:scale(.97)}
-.m3d:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .fpick{right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px;padding:5px;border-radius:16px}
 .fp{width:46px;height:42px;border:0;border-radius:11px;background:none;font-family:var(--ff);font-weight:700;font-size:15px;color:var(--ink2);cursor:pointer}
 .fp.ko{font-family:var(--ff);font-size:12.5px}
@@ -210,7 +207,7 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .sv-mini{right:12px;top:12px;padding:7px;border-radius:12px;line-height:0}
 .sv-loc{left:12px;bottom:12px;max-width:calc(100% - 130px);padding:8px 12px;border-radius:12px;background:rgba(10,12,40,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:12.5px;font-weight:700;line-height:1.35}
 .sv-loc small{display:block;font-family:var(--ff);font-size:10px;letter-spacing:.14em;color:rgba(255,255,255,.6);font-weight:700}
-.sv-hint{left:50%;top:58%;transform:translate(-50%,-50%);padding:9px 16px;border-radius:20px;background:rgba(10,12,40,.62);color:#fff;font-size:13px;font-weight:700;white-space:nowrap;pointer-events:none;transition:opacity .5s}
+.sv-hint{left:50%;top:58%;transform:translate(-50%,-50%);width:max-content;max-width:min(86vw,440px);padding:9px 16px;border-radius:20px;background:rgba(10,12,40,.62);color:#fff;font-size:13px;font-weight:700;line-height:1.45;text-align:center;text-wrap:balance;pointer-events:none;transition:opacity .5s}
 .sv-hint.off{opacity:0}
 .sv-scene{background:linear-gradient(#ECEAE3 0,#ECEAE3 50%,#CFCBC1 50%,#CFCBC1 100%)}
 .street.walk-fwd .sv-scene,.street.walk-fwd .sv-roof{opacity:0;transform:scale(1.22)}
@@ -222,8 +219,6 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .street.walk-in .sv-scene,.street.walk-in .sv-roof{transition:none;opacity:0;transform:scale(.95)}
 .street.bump .sv-scene{animation:bump .35s ease}
 @keyframes bump{30%{transform:translateY(-6px)}60%{transform:translateY(3px)}}
-.farrow{width:92px;height:110px;cursor:pointer;filter:drop-shadow(0 0 8px rgba(30,40,110,.45));animation:fpulse 1.6s ease-in-out infinite}
-@keyframes fpulse{50%{opacity:.6}}
 .poi{cursor:pointer}
 .poi:not(.on){padding:6px 10px 6px 6px;border-width:2px;max-width:132px;opacity:.95}
 .poi:not(.on) .bn-no{width:28px;height:28px}
@@ -572,11 +567,8 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .mini-l span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lnk{display:flex;align-items:center;gap:8px;width:max-content;max-width:220px;padding:9px 14px 9px 9px;border-radius:var(--ax-r-full);background:#141A3A;color:#fff;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(10,12,40,.35)}
 .lnk-a{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#7CF0B5;color:#0B3B2A;font-size:16px;font-weight:900}
-.sv-stair{right:12px;bottom:84px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.sv-stair[hidden]{display:none}
-.sv-st{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border:0;border-radius:var(--ax-r-full);background:#141A3A;color:#fff;font:inherit;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(10,12,40,.35)}
-.sv-st .lnk-a{background:#FFD66B;color:#4A3300}
-.sv-st:focus-visible{outline:3px solid #FFD66B;outline-offset:2px}
+.stup,.stdn{cursor:pointer}
+.rl{pointer-events:none}
 @media(max-width:600px){.sv-mini{max-width:184px;padding:5px;right:10px;top:10px}.mini-l{max-height:134px}.lnk{font-size:12.5px;padding:7px 12px 7px 7px}.lnk-a{width:24px;height:24px;font-size:14px}}
 .pl-tm{font-style:normal;font-weight:600;color:var(--ink2)}
 
@@ -992,7 +984,6 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
             
             <h2>청춘랜드 부스 지도</h2>
             <p>건물이나 강의실 이름을 누르면 부스와 로드뷰가 열려요.</p>
-            <button class="m3d" id="m3d" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5" opacity=".55"/></svg>예지관 층별로 펼쳐 보기</button>
           </div>
           <div class="ui glass fpick" id="fpick" role="group" aria-label="층 선택">
             <button class="fp ko" data-f="all" aria-pressed="true">전체</button>
@@ -1024,11 +1015,8 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
           <div class="ui sv-hint" id="svHint">바닥을 누르면 그 자리로 걸어가고, 끌어서 둘러봐요</div>
           <div class="ui sv-sheet" id="svSheet" role="dialog" aria-label="부스 설명" hidden></div>
           <div class="ui glass sv-floors" id="svFloors" role="group" aria-label="층 이동"></div>
-          <div class="ui sv-stair" id="svStair" role="group" aria-label="계단으로 층 이동" hidden></div>
           <div class="ui sv-ctl">
             <button class="glass svc" id="svTurn" aria-label="뒤돌아보기"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 8A6 6 0 1 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 3.5V8h-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>돌아서기</span></button>
-            <button class="glass svc go" id="svFwd" aria-label="앞으로 이동"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 14l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>앞으로</span></button>
-            <button class="glass svc" id="svBk" aria-label="뒤로 이동"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>뒤로</span></button>
           </div>
         </div>
       </div>
@@ -1135,30 +1123,30 @@ function liveText(now){
    2. 부스 데이터 — 사진이 생기면 photo:'photos/07.jpg' 처럼, 소개는 desc, 운영 타임은 t:[1,2,3] 처럼 타임 번호로 넣으면 돼요 (시간은 하루 일정 SLOTS 에서 가져와요)
    ===================================================================== */
 var BOOTHS=[
-  {id:1, photo:'img/booth-01.svg', t:[1,2,3], desc:'생명체에 점령된 우주선에서 탈출하는 공포 방탈출이에요. 4~5명이 한 팀으로 20분 안에 옥상과 관측실을 돌며 단서를 풀어요.', name:'인터스텔라 방탈출', club:'블랙홀', b:'yj', f:'R', room:'천문대'},
-  {id:2, photo:'img/booth-02.svg', t:[1,2], desc:'레드팀·블루팀으로 나뉘어 수학 문제를 맞히고 5×5 지도의 땅을 차지해요. 상대 팀 땅을 빼앗을 수도 있어요.', name:'수학 땅따먹기', club:'스패닝트리', b:'yj', f:4, room:'생물강의실2'},
-  {id:3, photo:'img/booth-03.svg', name:'빠스(PASS) 혹은 Fail', club:'Biosphere', b:'yj', f:4, room:'생물실험실2'},
-  {id:4, photo:'img/booth-04.svg', t:[1,2], desc:'놀이공원 미니게임 부스예요. 다트로 풍선 터뜨리기와 롤러 볼러에 도전해 간식과 인형을 받아요.', name:'한 판만 하고 가요', club:'Quantas', b:'yj', f:4, room:'생물강의실1'},
-  {id:5, photo:'img/booth-05.svg', t:[1,2,3], desc:'수학 퍼즐을 풀어 방에서 탈출해요. 쉬움·중간·어려움 방이 있고 1~4명이 한 조예요(어려움 방은 2명 이상).', name:'우리가 설곽에서 탈출을 할 수 있을리가 없잖아, 무리무리! (※무리가 아니었다?!)', club:'아이스가이', b:'yj', f:4, room:'세미나실'},
-  {id:6, photo:'img/booth-06.svg', t:[1,2,3], desc:'점집처럼 꾸민 교실에서 연애·학업·진로 중 고른 주제로 5분 타로 상담을 받아요. ‘오늘의 한 장’도 뽑을 수 있어요.', name:'타로앤티', club:'유.여.', b:'yj', f:3, room:'물리실험실3'},
-  {id:7, photo:'img/booth-07.svg', t:[1,2], desc:'블랙잭·포커와 직접 만든 룰렛·슬롯머신·경마 게임으로 토큰을 모아 간식과 소품으로 바꿔요.', name:'천년 카지노', club:'COM&C', b:'yj', f:3, room:'물리강의실2'},
-  {id:8, photo:'img/booth-08.svg', t:[1,2,3], desc:'2명이 한 팀으로 AI 캐릭터와 음성 소개팅, 그림 맞히기, 로봇 축구를 하며 호감도를 쌓아요. 예약제예요.', name:'AI 연애 시뮬레이터 <설렘.exe>', club:'LTE-ANN', b:'yj', f:3, room:'물리강의실1'},
-  {id:9, photo:'img/booth-09.svg', t:[1,2], desc:'메이드 카페 콘셉트의 수학 카페예요. 간식과 음료를 즐기며 수학 퀴즈·퍼즐에 도전하고 상품을 받아요.', name:'MㅔOㅣ드 카페', club:'MO', b:'yj', f:2, room:'지구과학실험실1'},
-  {id:10, photo:'img/booth-10.svg', t:[1,2], desc:'얼음과 소금으로 아이스크림을 직접 만들며 어는점 내림을 체험해요. 녹인 왁스로 왁뿌볼도 만들어요.',name:'네틱스라빈스31', club:'NeTix', b:'yj', f:2, room:'지구과학실험실2'},
-  {id:11, photo:'img/booth-11.svg', t:[1,2,3], desc:'얼굴 특징을 살린 캐리커처를 그려 드려요. 기다리는 동안 미니게임으로 상품에도 도전할 수 있어요.',name:'캐리커쳐 그려드립니다', club:'그림자들', b:'yj', f:2, room:'3학년 공강실'},
-  {id:12, photo:'img/booth-12.svg', t:[1,2,3], desc:'실험 가운을 입고 화학 연구소에 잠입하는 방탈출이에요. 세 구역의 화학 문제를 풀어 실종된 연구원을 구해요.',name:'방탈출 + 카페', club:'Periodics', b:'yj', f:2, room:'지구과학강의실1'},
-  {id:13, photo:'img/booth-13.svg', t:[1,2,3], desc:'레트로 다방에서 차를 마시며 쉬어 가요. 다 마신 잔의 찻잎으로 점을 보고, 타로와 차 야바위도 해요.',name:'차임', club:'티팟', b:'yj', f:2, room:'지구과학강의실2'},
-  {id:14, photo:'img/booth-14.svg', t:[1,2], desc:'부원이 찍어 준 사진을 바로 인화하고 1년 뒤의 나에게 엽서를 써서 봉인해요. 내년 천년제에 돌려받아요.',name:'1년 뒤의 나에게 : 청춘 타임캡슐 사진관', club:'Shutterbug', b:'yj', f:2, room:'1학년 공강실'},
-  {id:15, photo:'img/booth-15.svg', t:[1,2,3], desc:'동아리가 만든 AI 로봇과 물병 세우기, 0.2초 만에 손을 읽는 가위바위보로 대결해요.',name:'인간 vs AI: 기계를 이겨라', club:'사고뭉치', b:'yj', f:1, room:'상상토의실'},
-  {id:16, photo:'img/booth-16.svg', t:[1], desc:'직접 만든 전기카트를 예지관 앞 도로에서 타 봐요. F1 출발 신호 반응속도와 10초 맞추기에도 도전해요.',name:'부릉부릉 자동차', club:'LTE-SM', b:'yj', f:1, room:'융합과학실험실'},
-  {id:17, photo:'img/booth-17.svg', t:[1,2,3], desc:'찹쌀떡 피에 그릭요거트와 과일을 얹어 한정선을 5개 만들어요. 30분에 10명씩 선착순이에요.',name:'나만의 한정선 공방', club:'베이킹부', b:'yh', f:3, room:'탕비실'},
-  {id:18, photo:'img/booth-18.svg', t:[1,2], desc:'머리 움직임에 따라 화면이 창문처럼 바뀌는 게임이에요. 손목 장치로 거미줄을 쏘며 맨해튼을 날아요.',name:'창문 너머 맨해튼 (Manhattan Swing)', club:'Dalgac', b:'yh', f:3, room:'외국어강의실4'},
-  {id:19, photo:'img/booth-19.svg', t:[1,2,3], desc:'아발론·늑대인간·러브레터·쿠 같은 추리 게임을 해요. 진행자가 먼저 시범을 보여 줘서 처음이어도 괜찮아요.',name:'한 장의 단서: 수학 추리 게임실', club:'수학문제연구부', b:'yh', f:3, room:'외국어강의실5'},
-  {id:20, photo:'img/booth-20.svg', t:[1,2,3], desc:'외국어·점자·국제음성기호로 쓰인 메뉴판을 해독해 재료를 고르고 샌드위치를 받아요. 와사비가 나올 수도 있어요.',name:'Lingua Sandwich: 읽을 수 없는 메뉴판', club:'언어학연구부(Lingua)', b:'yh', f:2, room:'외국어강의실2'},
-  {id:21, photo:'img/booth-21.svg', t:[1,2,3], desc:'매트 위에 무릎을 꿇고 마주 앉아 상대의 균형을 무너뜨리는 대결이에요. 이기면 금화 초콜릿을 받아요.',name:'동물의 왕국', club:'글로브', b:'yh', f:2, room:'외국어강의실3'},
-  {id:22, photo:'img/booth-22.svg', t:[1,2,3], desc:'영화제작부 네오아트가 교실을 영화관으로 바꿔 영화를 상영해요.',name:'영화관.', club:'네오아트', b:'yh', f:2, room:'외국어강의실1'},
-  {id:23, photo:'img/booth-23.svg', t:[1], desc:'카지노처럼 꾸민 교실에서 포커 칩으로 베팅하며 확률과 심리 싸움을 해요. 가장 많이 딴 사람은 상품을 받아요.',name:'고잉고잉', club:'고잉고잉', b:'yh', f:1, room:'2학년 공강실'},
-  {id:24, photo:'img/booth-24.svg', t:[1,2], desc:'친구들과 미리 신청하고 오는 노래방이에요(한 타임 1시간·12명 이내, 신청 링크는 곧 추가돼요). 투표로 뽑힌 노래는 의행관 기상곡이 돼요.',name:'답답해서 기상곡 내가 직접 부른다', club:'방송반', b:'wa', f:1, room:'우암공통강의실'}
+  {id:1, photo:'img/booth-01.webp', t:[1,2,3], desc:'생명체에 점령된 우주선에서 탈출하는 공포 방탈출이에요. 4~5명이 한 팀으로 20분 안에 옥상과 관측실을 돌며 단서를 풀어요.', name:'인터스텔라 방탈출', club:'블랙홀', b:'yj', f:'R', room:'천문대'},
+  {id:2, photo:'img/booth-02.webp', t:[1,2], desc:'레드팀·블루팀으로 나뉘어 수학 문제를 맞히고 5×5 지도의 땅을 차지해요. 상대 팀 땅을 빼앗을 수도 있어요.', name:'수학 땅따먹기', club:'스패닝트리', b:'yj', f:4, room:'생물강의실2'},
+  {id:3, photo:'img/booth-03.webp', name:'빠스(PASS) 혹은 Fail', club:'Biosphere', b:'yj', f:4, room:'생물실험실2'},
+  {id:4, photo:'img/booth-04.webp', t:[1,2], desc:'놀이공원 미니게임 부스예요. 다트로 풍선 터뜨리기와 롤러 볼러에 도전해 간식과 인형을 받아요.', name:'한 판만 하고 가요', club:'Quantas', b:'yj', f:4, room:'생물강의실1'},
+  {id:5, photo:'img/booth-05.webp', t:[1,2,3], desc:'수학 퍼즐을 풀어 방에서 탈출해요. 쉬움·중간·어려움 방이 있고 1~4명이 한 조예요(어려움 방은 2명 이상).', name:'우리가 설곽에서 탈출을 할 수 있을리가 없잖아, 무리무리! (※무리가 아니었다?!)', club:'아이스가이', b:'yj', f:4, room:'세미나실'},
+  {id:6, photo:'img/booth-06.webp', t:[1,2,3], desc:'점집처럼 꾸민 교실에서 연애·학업·진로 중 고른 주제로 5분 타로 상담을 받아요. ‘오늘의 한 장’도 뽑을 수 있어요.', name:'타로앤티', club:'유.여.', b:'yj', f:3, room:'물리실험실3'},
+  {id:7, photo:'img/booth-07.webp', t:[1,2], desc:'블랙잭·포커와 직접 만든 룰렛·슬롯머신·경마 게임으로 토큰을 모아 간식과 소품으로 바꿔요.', name:'천년 카지노', club:'COM&C', b:'yj', f:3, room:'물리강의실2'},
+  {id:8, photo:'img/booth-08.webp', t:[1,2,3], desc:'2명이 한 팀으로 AI 캐릭터와 음성 소개팅, 그림 맞히기, 로봇 축구를 하며 호감도를 쌓아요. 예약제예요.', name:'AI 연애 시뮬레이터 <설렘.exe>', club:'LTE-ANN', b:'yj', f:3, room:'물리강의실1'},
+  {id:9, photo:'img/booth-09.webp', t:[1,2], desc:'메이드 카페 콘셉트의 수학 카페예요. 간식과 음료를 즐기며 수학 퀴즈·퍼즐에 도전하고 상품을 받아요.', name:'MㅔOㅣ드 카페', club:'MO', b:'yj', f:2, room:'지구과학실험실1'},
+  {id:10, photo:'img/booth-10.webp', t:[1,2], desc:'얼음과 소금으로 아이스크림을 직접 만들며 어는점 내림을 체험해요. 녹인 왁스로 왁뿌볼도 만들어요.',name:'네틱스라빈스31', club:'NeTix', b:'yj', f:2, room:'지구과학실험실2'},
+  {id:11, photo:'img/booth-11.webp', t:[1,2,3], desc:'얼굴 특징을 살린 캐리커처를 그려 드려요. 기다리는 동안 미니게임으로 상품에도 도전할 수 있어요.',name:'캐리커쳐 그려드립니다', club:'그림자들', b:'yj', f:2, room:'3학년 공강실'},
+  {id:12, photo:'img/booth-12.webp', t:[1,2,3], desc:'실험 가운을 입고 화학 연구소에 잠입하는 방탈출이에요. 세 구역의 화학 문제를 풀어 실종된 연구원을 구해요.',name:'방탈출 + 카페', club:'Periodics', b:'yj', f:2, room:'지구과학강의실1'},
+  {id:13, photo:'img/booth-13.webp', t:[1,2,3], desc:'레트로 다방에서 차를 마시며 쉬어 가요. 다 마신 잔의 찻잎으로 점을 보고, 타로와 차 야바위도 해요.',name:'차임', club:'티팟', b:'yj', f:2, room:'지구과학강의실2'},
+  {id:14, photo:'img/booth-14.webp', t:[1,2], desc:'부원이 찍어 준 사진을 바로 인화하고 1년 뒤의 나에게 엽서를 써서 봉인해요. 내년 천년제에 돌려받아요.',name:'1년 뒤의 나에게 : 청춘 타임캡슐 사진관', club:'Shutterbug', b:'yj', f:2, room:'1학년 공강실'},
+  {id:15, photo:'img/booth-15.webp', t:[1,2,3], desc:'동아리가 만든 AI 로봇과 물병 세우기, 0.2초 만에 손을 읽는 가위바위보로 대결해요.',name:'인간 vs AI: 기계를 이겨라', club:'사고뭉치', b:'yj', f:1, room:'상상토의실'},
+  {id:16, photo:'img/booth-16.webp', t:[1], desc:'직접 만든 전기카트를 예지관 앞 도로에서 타 봐요. F1 출발 신호 반응속도와 10초 맞추기에도 도전해요.',name:'부릉부릉 자동차', club:'LTE-SM', b:'yj', f:1, room:'융합과학실험실'},
+  {id:17, photo:'img/booth-17.webp', t:[1,2,3], desc:'찹쌀떡 피에 그릭요거트와 과일을 얹어 한정선을 5개 만들어요. 30분에 10명씩 선착순이에요.',name:'나만의 한정선 공방', club:'베이킹부', b:'yh', f:3, room:'탕비실'},
+  {id:18, photo:'img/booth-18.webp', t:[1,2], desc:'머리 움직임에 따라 화면이 창문처럼 바뀌는 게임이에요. 손목 장치로 거미줄을 쏘며 맨해튼을 날아요.',name:'창문 너머 맨해튼 (Manhattan Swing)', club:'Dalgac', b:'yh', f:3, room:'외국어강의실4'},
+  {id:19, photo:'img/booth-19.webp', t:[1,2,3], desc:'아발론·늑대인간·러브레터·쿠 같은 추리 게임을 해요. 진행자가 먼저 시범을 보여 줘서 처음이어도 괜찮아요.',name:'한 장의 단서: 수학 추리 게임실', club:'수학문제연구부', b:'yh', f:3, room:'외국어강의실5'},
+  {id:20, photo:'img/booth-20.webp', t:[1,2,3], desc:'외국어·점자·국제음성기호로 쓰인 메뉴판을 해독해 재료를 고르고 샌드위치를 받아요. 와사비가 나올 수도 있어요.',name:'Lingua Sandwich: 읽을 수 없는 메뉴판', club:'언어학연구부(Lingua)', b:'yh', f:2, room:'외국어강의실2'},
+  {id:21, photo:'img/booth-21.webp', t:[1,2,3], desc:'매트 위에 무릎을 꿇고 마주 앉아 상대의 균형을 무너뜨리는 대결이에요. 이기면 금화 초콜릿을 받아요.',name:'동물의 왕국', club:'글로브', b:'yh', f:2, room:'외국어강의실3'},
+  {id:22, photo:'img/booth-22.webp', t:[1,2,3], desc:'영화제작부 네오아트가 교실을 영화관으로 바꿔 영화를 상영해요.',name:'영화관.', club:'네오아트', b:'yh', f:2, room:'외국어강의실1'},
+  {id:23, photo:'img/booth-23.webp', t:[1], desc:'카지노처럼 꾸민 교실에서 포커 칩으로 베팅하며 확률과 심리 싸움을 해요. 가장 많이 딴 사람은 상품을 받아요.',name:'고잉고잉', club:'고잉고잉', b:'yh', f:1, room:'2학년 공강실'},
+  {id:24, photo:'img/booth-24.webp', t:[1,2], desc:'친구들과 미리 신청하고 오는 노래방이에요(한 타임 1시간·12명 이내, 신청 링크는 곧 추가돼요). 투표로 뽑힌 노래는 의행관 기상곡이 돼요.',name:'답답해서 기상곡 내가 직접 부른다', club:'방송반', b:'wa', f:1, room:'우암공통강의실'}
 ];
 var BOOTH={};BOOTHS.forEach(function(b){BOOTH[b.id]=b});
 window.SITE_BOOTHS=BOOTHS; /* yj3d/ 페이지가 최신 부스 이름과 설명을 읽어 가요 */
@@ -1281,6 +1269,8 @@ var Y2DECO=[['S',.060,'ybd'],['S',.098,'ybd'],['S',.140,'art'],['S',.175,'pst'],
   ['N',.300,'pst'],['N',.330,'art'],['S',.395,'pst'],['N',.400,'pst'],['N',.420,'art'],['S',.430,'art'],['N',.455,'bins'],['N',.4625,'pur'],
   ['N',.5280,'elp'],['N',.6125,'bins'],['N',.6205,'pur']];
 var Y2ZN=[['N',.537,.607,'sth']];
+/* 1층: 로비 북쪽 같은 자리에 가운데 계단(올라가기만). 1층 복도는 기본 모양이라 계단실 구멍만 따로 내요 */
+var Y1ZN=[['N',.537,.607,'sth']];
 /* 사진으로 맞춘 층: R 방별 문, info 화장실까지 포함한 문 정보, DECO 벽에 붙은 것, ZN 벽 구간 마감, BEAM 방화문 틀 자리, endE 동쪽 끝 벽 */
 /* 끝 벽이 방일 때(endR): 3층은 체육관 양문 두 짝, 4층은 같은 자리 동아리실 흰 문 하나 */
 var GYMPL='<i class="plate" style="left:150px;top:30px">체육관</i>',CLUBPL='<i class="plate" style="left:150px;top:30px">동아리실</i>';
@@ -1552,6 +1542,7 @@ fcard.addEventListener('click',function(e){
   if(t.dataset.open){openBooth(+t.dataset.open,{from:'map'});return}
   if(t.dataset.yj3d){hideFcard();open3D('model.html',0);return}
   var f=t.dataset.ff;
+  if(f&&fcard.dataset.bld==='yj'){hideFcard();open3D('model.html?f='+(f==='R'?5:f),0);return}
   if(f){
     hideFcard();
     if(f==='R'){setFloor('all',{noFly:true});var p=boothPos(BOOTH[1]);fly({x:p.x,y:p.y,z:Math.max(cam.z,Math.min(2.4,fitZ*3))},650,function(){highlightPin(1)});}
@@ -1562,9 +1553,12 @@ fcard.addEventListener('click',function(e){
     }
   }
 });
+/* 층을 누르면 예지관 층별 모형이 그 층으로 바로 열려요. 전체는 지도를 처음처럼 모든 층으로 */
 $('#fpick').addEventListener('click',function(e){
   var b=e.target.closest('.fp');if(!b) return;
-  hideFcard();miniTitle();setFloor(b.dataset.f);
+  hideFcard();
+  if(b.dataset.f!=='all'){open3D('model.html?f='+b.dataset.f,0);return}
+  miniTitle();setFloor('all');
 });
 $('#zin').addEventListener('click',function(){miniTitle();fly({x:cam.x,y:cam.y,z:cam.z*1.6},380)});
 $('#zout').addEventListener('click',function(){fly({x:cam.x,y:cam.y,z:cam.z/1.6},380)});
@@ -1668,7 +1662,7 @@ world.addEventListener('click',function(e){
    6. 로드뷰 — 복도를 STEP 간격의 '지점'으로 나눠서 화살표로 한 지점씩 걸어가요.
       실제 학교 사진이 생기면 이 지점마다 사진을 붙여서 바꿀 수 있어요.
    ===================================================================== */
-var svCompass=null,street=$('#street'),svScene=$('#svScene'),svWorld=$('#svWorld'),svRoof=$('#svRoof'),svMini=$('#svMini'),svLoc=$('#svLoc'),svHint=$('#svHint'),svFloors=$('#svFloors'),svStair=$('#svStair');
+var svCompass=null,street=$('#street'),svScene=$('#svScene'),svWorld=$('#svWorld'),svRoof=$('#svRoof'),svMini=$('#svMini'),svLoc=$('#svLoc'),svHint=$('#svHint'),svFloors=$('#svFloors');
 var mapwrap=$('#mapwrap'),panel=$('#panel');svCompass=$('#svCompass');
 var U=20,CW=300,CH=270,MAXD=120,STEP=22,NEAR=0,EDGE=8,YAWMAX=25,FOG='62,62,70',FOG_DEF=FOG;
 function normYaw(y){y=((y+180)%360+360)%360-180;return y}
@@ -1781,7 +1775,6 @@ function canMove(v,s){
   var seg=snapA(v.b,v.f,v.a).seg,na=clamp(v.a+v.dir*STEP*s,seg[0],seg[1]);
   return Math.abs(na-v.a)>=2;
 }
-var CHEV='<svg viewBox="0 0 92 110" width="92" height="110" aria-hidden="true"><path d="M46 6 L86 46 L66 46 L46 26 L26 46 L6 46Z" fill="#fff"/><path d="M46 56 L86 96 L66 96 L46 76 L26 96 L6 96Z" fill="#fff" opacity=".7"/></svg>';
 function streetHTML(v){
   return corridorHTML(v,false)+'<div class="svb">'+corridorHTML({b:v.b,f:v.f,a:v.a,dir:-v.dir,focus:v.focus},true)+'</div>';
 }
@@ -1794,16 +1787,17 @@ var CK=176;
 function chunkHTML(cls,w,h,tf,inner,ax,st){
   var L=ax==='x'?w:h;st=st?';'+st:'';
   if(L<=CK*1.3) return '<div class="p '+cls+'" style="width:'+w+'px;height:'+h+'px;transform:'+tf+st+'">'+inner+'</div>';
-  var out='',n=Math.ceil(L/CK);
+  /* 계단(stup·stdn)은 조각마다 눌러야 하니 바깥 조각에도 같은 표시를 달아요 */
+  var out='',n=Math.ceil(L/CK),tm=/\bst(up|dn)\b/.exec(cls),tap=tm?' '+tm[0]:'';
   for(var i=0;i<n;i++){
     var o=i*CK,sz=Math.min(CK+1,L-o);
-    out+='<div class="p pk" style="width:'+(ax==='x'?sz:w)+'px;height:'+(ax==='x'?h:sz)+'px;transform:'+tf+' translate('+(ax==='x'?o:0)+'px,'+(ax==='x'?0:o)+'px)">'+
+    out+='<div class="p pk'+tap+'" style="width:'+(ax==='x'?sz:w)+'px;height:'+(ax==='x'?h:sz)+'px;transform:'+tf+' translate('+(ax==='x'?o:0)+'px,'+(ax==='x'?0:o)+'px)">'+
       '<div class="'+cls+'" style="position:absolute;left:'+(ax==='x'?-o:0)+'px;top:'+(ax==='x'?0:-o)+'px;width:'+w+'px;height:'+h+'px'+st+'">'+inner+'</div></div>';
   }
   return out;
 }
 function corridorHTML(v,isBack){
-  var C=corridorAt(v),Sc=C.Sc,h='',signs=[],isBr=v.b==='br',PF=pfOf(v.b,v.f),y3=!!PF,sdz=sidesFor(C.g,C.dir);
+  var C=corridorAt(v),Sc=C.Sc,h='',signs=[],isBr=v.b==='br',PF=pfOf(v.b,v.f),y3=!!PF,sdz=sidesFor(C.g,C.dir),ZN0=y3?PF.ZN:(v.b==='yj'&&String(v.f)==='1'?Y1ZN:null),g1=!y3&&!!ZN0;
   var FOG=isBr?'214,226,238':FOG_DEF,fogA=isBr?function(d){return fogA_DEF(d)*.5}:fogA_DEF;
   function z(s){return -(s-Sc)*U}
   function dpx(s){return (s-Sc)*U}
@@ -1842,7 +1836,7 @@ function corridorHTML(v,isBack){
         if(du2>hw2+2&&du2<len-hw2-2&&Y2.sn2) signs.push({s:d2,isR:isR,n:Y2.sn2,wc:false,b:null});
       }
     }
-    var ZNS=y3?PF.ZN:(isBr?BRZN:null),holes=[];
+    var ZNS=y3?PF.ZN:(isBr?BRZN:ZN0),holes=[];
     if(y3||ZNS){
       var side=isR?sdz[0]:sdz[1],GL=C.g.L,under='';
       /* 구간 마감: 그림은 학교 안 자리에 고정하고, 지금 보이는 벽 조각 밖은 잘라요.
@@ -1879,7 +1873,7 @@ function corridorHTML(v,isBack){
   }
   C.right.forEach(function(o){h+=wallHTML(o,true)});
   C.left.forEach(function(o){h+=wallHTML(o,false)});
-  if(y3) PF.ZN.forEach(function(q){if(OPN[q[3]]) h+=opHTML(q)});
+  if(ZN0) ZN0.forEach(function(q){if(OPN[q[3]]) h+=opHTML(q)});
   /* 벽이 뚫린 곳 안쪽 공간. u = 복도 벽에서 안쪽으로 들어간 깊이(px), s = 복도 방향 자리, y = 높이(아래가 +, 바닥 CH/2).
      면은 모두 카메라에서 보이는 쪽으로만 세워요(뒷면은 안 그려요) */
   function opHTML(q){
@@ -1934,7 +1928,7 @@ function corridorHTML(v,isBack){
       var mid=(f0+f1)/2,cA=mid-6.5,cB=mid+6.5,pA=f0,qB=f1,FR=80,N=10,T=26,H=15,RU=FR+N*T,Lh=F-N*H,Bt=F+N*H,CT=-F-150,UP=F-300;
       out+=pY('flr',F,0,FR,f0,f1,true);
       out+=pY('ceil',-F,0,FR,f0,f1,false)+pY('ceil hi',CT,FR,D,f0,f1,false);
-      out+=pX('opw',D,f0,f1,CT,F)+pX('opw',D,pA,cA,F,Bt)+pX('opw',D,cB,qB,F,Bt);
+      out+=pX('opw',D,f0,f1,CT,F)+(g1?'':pX('opw',D,pA,cA,F,Bt)+pX('opw',D,cB,qB,F,Bt));
       /* 둥근 창: 카메라가 창 앞에 서도 그림이 줄지 않게, 잘린 만큼 배경 자리를 옮겨요 */
       (function(SA,SB){var sa=Math.max(SA,lo),sb=Math.min(SB,C.Se);if(sb-sa<.1) return;
         var w=(sb-sa)*U,off=isR?(SB-sb)*U:(sa-SA)*U,tf=isR?'translate3d('+(CW/2+D-1)+'px,'+(Lh-178)+'px,'+z(sb)+'px) rotateY(-90deg)':'translate3d('+(-CW/2-D+1)+'px,'+(Lh-178)+'px,'+z(sa)+'px) rotateY(90deg)';
@@ -1943,28 +1937,36 @@ function corridorHTML(v,isBack){
       out+=pS('opw',f1,0,D,CT,F);
       for(var i=0;i<N;i++){
         var yT=F-(i+1)*H,uA=FR+i*T;
-        out+=pX('stR',uA,cA,cB,yT,yT+H);
-        if(yT>2) out+=pY('stT'+(isR?' nl':' nr'),yT,uA,uA+T,cA,cB,true);
+        out+=pX('stR stup',uA,cA,cB,yT,yT+H);
+        if(yT>2) out+=pY('stT stup'+(isR?' nl':' nr'),yT,uA,uA+T,cA,cB,true);
       }
-      var pts=[[0,Bt-Lh],[0,F-Lh]];
+      var BB=g1?F:Bt,pts=[[0,BB-Lh],[0,F-Lh]];
       for(i=0;i<N;i++){pts.push([i*T,F-Lh-(i+1)*H]);pts.push([(i+1)*T,F-Lh-(i+1)*H])}
-      pts.push([D-FR,0],[D-FR,Bt-Lh]);
-      out+=pS('stS',cA,FR,D,Lh,Bt,poly(pts,D-FR));
+      pts.push([D-FR,0],[D-FR,BB-Lh]);
+      out+=pS('stS stup',cA,FR,D,Lh,BB,poly(pts,D-FR));
       [[pA,cA],[cB,qB]].forEach(function(pp){
-        for(var j=0;j<N;j++) out+=pY('stT'+(isR?' nr':' nl'),F+(j+1)*H,FR+j*T,FR+(j+1)*T,pp[0],pp[1],true);
-        out+=pY('flr',Bt,RU,D,pp[0],pp[1],true);
+        /* 1층은 아래층이 없어서 옆은 그냥 바닥이에요 */
+        if(g1) out+=pY('flr',F,FR,D,pp[0],pp[1],true);
+        else{for(var j=0;j<N;j++) out+=pY('stT stdn'+(isR?' nr':' nl'),F+(j+1)*H,FR+j*T,FR+(j+1)*T,pp[0],pp[1],true);
+        out+=pY('flr stdn',Bt,RU,D,pp[0],pp[1],true)}
         /* 위층으로 이어지는 옆 계단 밑면: 계단참(뒤)에서 복도 쪽 위로 비스듬히 */
         var sa=Math.max(pp[0],lo),sb=Math.min(pp[1],C.Se);
         if(sb-sa>.1){
           var tf=isR?'translate3d('+(CW/2+FR)+'px,'+(UP+20)+'px,'+z(sa)+'px) rotateZ(30deg) rotateX(-90deg)':'translate3d('+(-CW/2-RU)+'px,'+(Lh+20)+'px,'+z(sa)+'px) rotateZ(-30deg) rotateX(-90deg)';
-          out+='<div class="p sof" style="width:300px;height:'+((sb-sa)*U).toFixed(1)+'px;transform:'+tf+'">'+fogG('to bottom',sa,sb)+'</div>';
+          out+='<div class="p sof stup" style="width:300px;height:'+((sb-sa)*U).toFixed(1)+'px;transform:'+tf+'">'+fogG('to bottom',sa,sb)+'</div>';
         }
       });
-      out+=pS('opw',qB,FR,D,F,Bt);
-      out+=rail(cA,FR,F,RU,Lh)+rail(cA,RU,Lh,D,Lh)+rail(cB,FR,F,RU,Lh)+rail(cB,RU,Lh,D,Lh);
+      if(!g1) out+=pS('opw',qB,FR,D,F,Bt);
+      /* 난간은 가운데 계단 쪽에만 있어요(12월 9일 사진 18): 가운데 계단 양옆 선을 따라
+         올라가는 가운데 계단, 계단참에서 위층으로 가는 옆 계단, 아래층으로 내려가는 옆 계단.
+         계단참을 가로막는 난간이나 옆 벽까지 이어지는 난간은 없고, 첫 기둥 옆에 짧은 문만 있어요 */
+      out+=rail(cA,FR,F,RU,Lh)+rail(cB,FR,F,RU,Lh);
       out+=rail(cA,RU,Lh,FR,UP)+rail(cB,RU,Lh,FR,UP);
-      /* 내려가는 계단 입구: 가운데 계단 첫 기둥에서 옆 벽까지 낮은 문(사진 9, 3층 동영상 13초) */
-      out+=railX(FR,pA,cA)+railX(FR,cB,qB);
+      if(!g1){
+        out+=rail(cA,FR,F,RU,Bt)+rail(cB,FR,F,RU,Bt);
+        var gw=Math.min(2.4,(cA-pA)*.38);
+        out+=railX(FR,cA-gw,cA)+railX(FR,cB,cB+gw);
+      }
     } else if(q[3]==='shoe'){
       /* 신발장·운동 공간 (사진 51·54·55·58·59, 3층 동영상): 입구 가운데 흰 둥근 기둥.
          서쪽 절반은 나무 벽과 신발장·공 수레, 동쪽 절반은 바깥 창 앞 안내물 꽂이·타이어 운동기구·탁자·화분 */
@@ -2060,7 +2062,6 @@ function corridorHTML(v,isBack){
       h+='<div class="p lnk'+(lkR?' r':' l')+'" data-link="yj" style="transform:translate3d('+lkx+'px,'+lky+'px,'+(z(Math.min(lkS,C.Se))+lkdz)+'px) rotateY(calc(var(--yaw,0deg) * -1'+(isBack?' - 180deg':'')+'))'+(lkR?' translateX(-'+(100*lkk).toFixed(1)+'%)':'')+' scale('+lkk.toFixed(3)+')"><span class="lnk-a">←</span><span class="lnk-t">예지관으로 이어져요</span></div>';
     }
   }
-  if(!isBack&&canMove(v,1)) h+='<div class="p farrow" data-walk="1" style="transform:translate3d(-46px,'+(CH/2-1)+'px,'+z(Sc+Math.min(15,Math.max(7,C.Se-Sc-1)))+'px) rotateX(90deg)">'+CHEV+'</div>';
   return h;
 }
 function roofSVG(bo){
@@ -2079,7 +2080,7 @@ function roofSVG(bo){
     '<g><rect x="232" y="146" width="104" height="74" fill="#C5CBE5"/><path d="M226 150 A58 58 0 0 1 342 150 Z" fill="url(#rdome)" stroke="#7E88B8"/><path d="M276 94 H292 V150 H276Z" fill="#4A5288"/><rect x="264" y="182" width="40" height="38" fill="#5D669E"/></g>'+
     '<g transform="translate(200 78)"><rect x="-84" y="0" width="168" height="32" rx="8" fill="#fff" stroke="'+BLD.yj.c+'" stroke-width="2"/><circle cx="-66" cy="16" r="11" fill="'+BLD.yj.c+'"/><path d="M-66 9.6l1.9 3.9 4.3.6-3.1 3 .7 4.2-3.8-2-3.8 2 .7-4.2-3.1-3 4.3-.6z" fill="#fff"/><text x="10" y="21" text-anchor="middle" font-family="Pretendard Variable,Pretendard,sans-serif" font-weight="900" font-size="12.5" fill="#141A3A">'+esc(bo.name)+'</text><path d="M84 32 V54" stroke="'+BLD.yj.c+'" stroke-width="2"/><circle cx="84" cy="56" r="3" fill="'+BLD.yj.c+'"/></g>'+
     '<rect x="176" y="232" width="48" height="62" fill="#fff"/>'+(bo.photo?'<image href="'+esc(bo.photo)+'" x="179" y="235" width="42" height="56" preserveAspectRatio="xMidYMid slice"/>':'<rect x="179" y="235" width="42" height="56" fill="#F1F3FB"/>')+
-    '<g transform="translate(1000 0)"><rect x="-70" y="120" width="140" height="106" fill="#B4BBDA"/><rect x="-80" y="110" width="160" height="14" fill="#9AA2C9"/><rect x="-26" y="150" width="52" height="76" fill="#4A5288"/><circle cx="16" cy="190" r="3" fill="#E9ECF8"/><rect x="-20" y="132" width="40" height="12" rx="2" fill="#7CF0B5"/><text x="0" y="141.5" text-anchor="middle" font-family="Pretendard Variable,Pretendard,sans-serif" font-weight="900" font-size="8" fill="#0B3B2A">비상구 · 계단</text></g>'+
+    '<g class="stdn" transform="translate(1000 0)"><rect x="-70" y="120" width="140" height="106" fill="#B4BBDA"/><rect x="-80" y="110" width="160" height="14" fill="#9AA2C9"/><rect x="-26" y="150" width="52" height="76" fill="#4A5288"/><circle cx="16" cy="190" r="3" fill="#E9ECF8"/><rect x="-20" y="132" width="40" height="12" rx="2" fill="#7CF0B5"/><text x="0" y="141.5" text-anchor="middle" font-family="Pretendard Variable,Pretendard,sans-serif" font-weight="900" font-size="8" fill="#0B3B2A">4층 가는 계단</text></g>'+
     '<g transform="translate(1400 196)"><rect x="-90" y="-24" width="180" height="24" fill="#5D669E"/><g fill="#7E88B8">'+(function(){var t='';for(var q=-84;q<84;q+=12) t+='<rect x="'+q+'" y="-22" width="9" height="20"/>';return t})()+'</g></g>'+
     '</svg>';
 }
@@ -2178,12 +2179,14 @@ function renderStreet(){
   var fl=SVF[v.b]||[];
   svFloors.hidden=!fl.length;svFloors.classList.toggle('fold',!sv.floorOpen);
   svFloors.innerHTML=fl.map(function(f){return '<button class="svf'+(f==='R'?' ko':'')+'" data-svf="'+f+'" aria-pressed="'+(String(v.f)===f)+'">'+(f==='R'?'옥상':f+'F')+'</button>'}).join('');
-  $('#svFwd').disabled=!canMove(v,1);$('#svBk').disabled=!canMove(v,-1);$('#svTurn').disabled=false;
-  /* 계단실 앞이면 위층·아래층 버튼 */
+  $('#svTurn').disabled=false;
+  /* 계단실 앞에 오면, 계단을 눌러 층을 옮기는 법을 잠깐 알려 줘요(버튼 없이 계단 자체를 눌러요) */
   var fN=v.f==='R'?YJTOP+1:+v.f,stOn=v.b==='yj'&&(v.f==='R'||(fN>=1&&fN<=YJTOP&&v.a>=YJSTAIR[0]*CG.yj.L-4&&v.a<=YJSTAIR[1]*CG.yj.L+4));
-  svStair.hidden=!stOn;
-  svStair.innerHTML=stOn?[['up',fN+1,'↑'],['dn',fN-1,'↓']].filter(function(q){return q[1]>=1&&q[1]<=YJTOP+1})
-    .map(function(q){return '<button class="sv-st" data-st="'+q[0]+'"><span class="lnk-a" aria-hidden="true">'+q[2]+'</span>'+(q[1]>YJTOP?'옥상 천문대로 올라가기':q[1]+(q[0]==='up'?'층으로 올라가기':'층으로 내려가기'))+'</button>'}).join(''):'';
+  if(stOn&&(!sv.stOn||sv.stF!==String(v.f))){
+    var upT=fN+1>YJTOP?'옥상 천문대로':(fN+1)+'층으로',dnT=(fN-1)+'층으로';
+    stairHint(v.f==='R'?'계단 문을 누르면 '+YJTOP+'층으로 내려가요':fN<=1?'계단을 누르면 2층으로 올라가요':'가운데 계단을 누르면 '+upT+' 올라가고, 옆 계단을 누르면 '+dnT+' 내려가요');
+  }
+  sv.stOn=stOn;sv.stF=String(v.f);
   applyStreet();
 }
 function go(nv,kind){
@@ -2230,6 +2233,28 @@ function glideTo(na){
     sv.glide=0;sv.view=nv;sv.sheet=0;renderStreet();renderSidePanel();sv.busy=false;
   })(t0);
 }
+/* 계단을 누르면 층을 옮겨요. 3D 면은 누른 자리를 잘 못 잡아서, 바닥 걷기처럼 화면 자리로 계산해요.
+   누른 곳이 계단실 입구 안쪽이면: 가운데 계단은 위층, 양옆 아래로 내려가는 계단은 아래층, 양옆 위쪽(위층 가는 옆 계단)은 위층 */
+function stairTap(e,dry){
+  var v=sv.view;if(!v||v.f==='R'||v.b!=='yj'||sv.busy) return false;
+  var PF=pfOf(v.b,v.f),ZN=PF?PF.ZN:(String(v.f)==='1'?Y1ZN:null);if(!ZN) return false;
+  var r=svScene.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+  var th=sv.yaw*Math.PI/180,lx=sv.P*Math.sin(th)+dx*Math.cos(th),fz=sv.P*Math.cos(th)-dx*Math.sin(th);
+  var C=corridorAt(v),sdz=sidesFor(C.g,C.dir),GL=C.g.L,hit=null;
+  ZN.forEach(function(q){
+    if(q[3]!=='sth'||hit) return;
+    var isR=q[0]===sdz[0];if(isR?lx<=1:lx>=-1) return;
+    var t=(CW/2)/Math.abs(lx),y=t*dy,sw=C.Sc+t*fz/U,qa=C.dir*q[1]*GL,qb=C.dir*q[2]*GL,f0=Math.min(qa,qb),f1=Math.max(qa,qb);
+    if(sw<f0||sw>f1||y>CH/2||y<-CH/2) return;
+    var mid=(f0+f1)/2,t2=(CW/2+80)/Math.abs(lx),s2=C.Sc+t2*fz/U;
+    hit=(s2>=mid-6.5&&s2<=mid+6.5)||t2*dy<0?'up':'dn';
+  });
+  if(hit&&+v.f<=1) hit='up';
+  if(!hit) return false;
+  if(dry) return hit;
+  if(sv.sheet) closeSheet();
+  linkGo(hit);return true;
+}
 /* 바닥을 누른 곳까지 걸어가요. 화면 가운데가 눈높이, 바닥은 눈에서 CH/2 아래예요. */
 function floorTap(e){
   var v=sv.view;if(!v||v.f==='R'||sv.busy) return false;
@@ -2239,6 +2264,8 @@ function floorTap(e){
   if(f<2) return false;
   var seg=snapA(v.b,v.f,v.a).seg,na=clamp(v.a+v.dir*Math.min(f,MAXD*.85),seg[0],seg[1]);
   if(sv.sheet) closeSheet();
+  /* 복도 끝에서 더 앞을 누르면 이어진 건물이나 다리로 넘어가요 */
+  if(Math.abs(na-v.a)<2){walk(1);return true}
   glideTo(na);return true;
 }
 function turn(){
@@ -2259,11 +2286,7 @@ function setStreetFloor(f){
 svFloors.addEventListener('click',function(e){var b=e.target.closest('[data-svf]');if(!b) return;
   if(b.getAttribute('aria-pressed')==='true'){sv.floorOpen=!sv.floorOpen;svFloors.classList.toggle('fold',!sv.floorOpen);return}
   sv.floorOpen=false;svFloors.classList.add('fold');setStreetFloor(b.dataset.svf)});
-$('#svFwd').addEventListener('click',function(){walk(1)});
-$('#svBk').addEventListener('click',function(){walk(-1)});
 $('#svTurn').addEventListener('click',turn);
-$('#m3d').addEventListener('click',function(){hideFcard();open3D('model.html',0)});
-svStair.addEventListener('click',function(e){var b=e.target.closest('[data-st]');if(b) linkGo(b.dataset.st)});
 svMini.addEventListener('click',function(e){
   var v=sv.view;if(!v) return;
   if(e.target.closest('[data-mt]')){sv.miniFold=!sv.miniFold;svMini.innerHTML=miniPanel(v);return}
@@ -2298,24 +2321,30 @@ function endSv(e){
   if(p){boothTap(+p.dataset.poi);return}
   var lk=d.t.closest('[data-link]');
   if(lk){linkGo(lk.dataset.link);return}
-  if(d.t.closest('[data-walk]')){walk(1);return}
+  var st=d.t.closest('.stup,.stdn');
+  if(st){linkGo(st.classList.contains('stup')?'up':'dn');return}
+  if(stairTap(e)) return;
   if(floorTap(e)) return;
   if(sv.sheet) closeSheet();
 }
 street.addEventListener('pointerup',endSv);street.addEventListener('pointercancel',endSv);
 var hintT=0;
-function showHint(){if(sv.hinted){hideHint();return}sv.hinted=1;svHint.classList.remove('off');clearTimeout(hintT);hintT=setTimeout(hideHint,3200)}
+var HINT0=svHint.textContent;
+function showHint(){if(sv.hinted){hideHint();return}sv.hinted=1;svHint.textContent=HINT0;svHint.classList.remove('off');clearTimeout(hintT);hintT=setTimeout(hideHint,3200)}
+function stairHint(t){svHint.textContent=t;svHint.classList.remove('off');clearTimeout(hintT);hintT=setTimeout(hideHint,4200)}
 function hideHint(){svHint.classList.add('off')}
 
 function lockScroll(on){document.documentElement.style.overflow=on?'hidden':''}
 /* 예지관 3D 창: yj3d/ 페이지를 화면 가득 띄우고, 닫으면 보던 부스를 지도나 노선도에서 다시 짚어 줘요.
    휴대폰 뒤로 가기로도 닫혀요. */
 var rv3={el:null,id:0};
+var M3V=4;
 function open3D(page,id){
   if(rv3.el) return;
   rv3.id=id||0;
   var w=document.createElement('div');w.id='yj3d';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','예지관 3D');
-  var f=document.createElement('iframe');f.src='yj3d/'+page;f.title='예지관 3D';f.setAttribute('allow','fullscreen');
+  /* 모형 파일을 고치면 M3V를 올려요. 예전 모형이 캐시에 남아 있어도 새것을 받아요 */
+  var f=document.createElement('iframe');f.src='yj3d/'+page+(page.indexOf('?')<0?'?':'&')+'v='+M3V;f.title='예지관 3D';f.setAttribute('allow','fullscreen');
   w.appendChild(f);document.body.appendChild(w);rv3.el=w;lockScroll(true);
   try{history.pushState({yj3d:1},'')}catch(e){}
   requestAnimationFrame(function(){requestAnimationFrame(function(){w.classList.add('on');f.focus()})});
@@ -2397,6 +2426,7 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Escape'){if(sv.sheet) closeSheet(); else exitStreet()}
   else if(e.key==='ArrowUp'){e.preventDefault();walk(1)}
   else if(e.key==='ArrowDown'){e.preventDefault();walk(-1)}
+  else if((e.key==='PageUp'||e.key==='PageDown')&&sv.stOn){e.preventDefault();linkGo(e.key==='PageUp'?'up':'dn')}
   else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();sv.yaw=normYaw(sv.yaw+(e.key==='ArrowRight'?15:-15));applyStreet();clearTimeout(faceT);faceT=setTimeout(faceFwd,450)}
 });
 
