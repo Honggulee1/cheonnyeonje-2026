@@ -26,6 +26,10 @@ button{font:inherit;color:inherit}
 #legend{left:16px;bottom:calc(22px + env(safe-area-inset-bottom));display:flex;gap:14px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:var(--sh);font-size:13px;font-weight:600;color:var(--ink2)}
 #legend span{display:flex;align-items:center;gap:6px}
 #legend i{width:12px;height:12px;border-radius:4px}
+#times{left:50%;top:16px;transform:translateX(-50%);display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.95);box-shadow:var(--sh)}
+#times button{border:0;background:none;height:36px;padding:0 13px;border-radius:999px;font:inherit;font-size:14px;font-weight:700;color:#838AAB;cursor:pointer;white-space:nowrap}
+#times button[aria-pressed="true"]{background:#FFE3EF;color:#C2306E}
+#times button:focus-visible{outline:3px solid #C2306E;outline-offset:1px}
 #hint{left:50%;top:74px;transform:translateX(-50%);padding:10px 16px;border-radius:999px;background:rgba(20,26,58,.86);color:#fff;font-size:14px;font-weight:600;white-space:nowrap;transition:opacity .6s;pointer-events:none}
 #hint.off{opacity:0}
 #pins{position:fixed;inset:0;pointer-events:none;z-index:4}
@@ -58,6 +62,7 @@ button{font:inherit;color:inherit}
 #veil i{width:40px;height:40px;border-radius:50%;border:3px solid rgba(20,26,58,.12);border-top-color:var(--yj);animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (max-width:640px){
+  #ttl{display:none}#times{left:auto;right:12px;transform:none}#times button{height:34px;padding:0 9px;font-size:13px}
   #back{left:12px}#floors{left:12px}#ttl{right:12px;font-size:13px;padding:10px 14px}
   #legend{display:none}
   #mode{right:12px;padding:11px 14px 11px 12px;font-size:14px}
@@ -81,6 +86,7 @@ button{font:inherit;color:inherit}
 <div id="pins" aria-label="부스 위치"></div>
 <a id="back" class="ui" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>부스 지도</a>
 <div id="ttl" class="ui">예지관 건물 모형</div>
+<div id="times" class="ui" role="group" aria-label="운영 타임으로 보기"><button data-t="0" aria-pressed="true">전체</button><button data-t="1" aria-pressed="false">1타임</button><button data-t="2" aria-pressed="false">2타임</button><button data-t="3" aria-pressed="false">3타임</button></div>
 <div id="floors" class="ui" role="group" aria-label="층 고르기"></div>
 <div id="hint" class="ui">끌어서 돌려 보고, 층을 누르면 그 층 부스가 보여요</div>
 <div id="legend" class="ui" aria-hidden="true"><span><i style="background:#3D5BD9"></i>부스</span><span><i style="background:#FFD66B"></i>가운데 계단</span><span><i style="background:#CFE0F0"></i>화장실</span></div>
@@ -134,7 +140,7 @@ function label(text,w,d,light,big){const px=36,cw=Math.min(640,Math.max(64,Math.
  const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;return m}
 
 /* ---------- 층 만들기 ---------- */
-const FLR={},PINS=[];
+const FLR={},PINS=[],HL=[];
 function roomKind(n,r){if(r.k==='wc')return'wc';if(r.k==='hall')return'hall';if(r.b)return'booth';if(r.r[2]<.47&&r.r[3]>.56)return'end';return'room'}
 function wcName(n,r){if(n==4)return'화장실';if(n==3)return r.r[0]<.5?'여자화장실':'남자화장실';return'화장실'}
 function buildFloor(n){const B={},M=mats(),g=new THREE.Group(),fac=new THREE.Group(),labs=new THREE.Group(),rooms=D.floors[n];
@@ -146,11 +152,11 @@ function buildFloor(n){const B={},M=mats(),g=new THREE.Group(),fac=new THREE.Gro
  bx(B,'stepL',S0,S1,.07,.1,ZLD-.06,ZLD+.06);bx(B,'wall',CA-.06,CA+.06,.07,.7,ZLD,ZST);bx(B,'wall',CB-.06,CB+.06,.07,.7,ZLD,ZST);
  rooms.forEach(r=>{const k=roomKind(n,r);let x0=X(r.r[0]),x1=X(r.r[1]),z0=Z(r.r[2]),z1=Z(r.r[3]);
   if(k!=='end'&&k!=='hall'){if(r.r[3]<=.5)z1=Math.min(ZN,Math.max(z1,ZN));else z0=Math.max(ZS,Math.min(z0,ZS))}
-  if(k==='hall'){bx(B,'hall',x0,x1,0,.06,ZS,z1);}else bx(B,k,x0,x1,0,.07,z0,z1);
+  if(k==='hall'){bx(B,'hall',x0,x1,0,.06,ZS,z1);}else bx(B,k==='booth'?'room':k,x0,x1,0,.07,z0,z1);let hm=null;if(k==='booth'){hm=new THREE.Mesh(new THREE.BoxGeometry(Math.max(x1-x0-.04,.1),.02,Math.max(z1-z0-.04,.1)),M.booth);hm.position.set((x0+x1)/2,.085,(z0+z1)/2);hm.userData.k='booth';hm.receiveShadow=true;g.add(hm)}
   const inf=(D.doors[n]||{})[r.n]||{},wk=inf.wl==='glz'?'glass':'wall';
   if(k!=='hall'){const t=.12;bx(B,'wall',x0,x1,0,WH,z0,z0+t);bx(B,'wall',x0,x1,0,WH,z1-t,z1);bx(B,'wall',x0,x0+t,0,WH,z0,z1);bx(B,'wall',x1-t,x1,0,WH,z0,z1);if(wk==='glass')bx(B,'glass',x0,x1,0,WH*1.4,r.r[3]<=.5?z1-.06:z0,r.r[3]<=.5?z1:z0+.06)}
   const name=r.k==='wc'?wcName(n,r):r.n,lw=x1-x0-.5,ld=(k==='hall'?z1-ZS:z1-z0)-.5;
-  if(lw>1&&ld>1){const lb=label(name,lw,ld,k==='booth',k==='end');lb.position.set((x0+x1)/2,.11,k==='hall'?(ZS+z1)/2:(z0+z1)/2);labs.add(lb)}
+  let lb=null,lb2=null;if(lw>1&&ld>1){lb=label(name,lw,ld,k==='booth',k==='end');lb.position.set((x0+x1)/2,.11,k==='hall'?(ZS+z1)/2:(z0+z1)/2);labs.add(lb);if(hm){lb2=label(name,lw,ld,false,false);lb2.position.copy(lb.position);lb2.visible=false;labs.add(lb2)}}if(hm)HL.push({id:r.b,hm,lb,lb2});
   if(r.b){const bo=D.booths.find(q=>q.id===r.b);if(bo)PINS.push({bo,n,p:new THREE.Vector3((x0+x1)/2,1.6,(z0+z1)/2)})}});
  const sl=label('가운데 계단',S1-S0-.4,3.2,false,false);sl.position.set(SM,.13,ZBK+2);labs.add(sl);
  /* 건물로 합쳤을 때 보이는 바깥벽 */
@@ -178,13 +184,13 @@ const yOf=n=>(n-1)*st.gap;
 function layout(){for(let n=1;n<=5;n++)FLR[n].g.position.y=yOf(n);const top=4*st.gap;shaft.scale.y=Math.max(.01,top-.2);shaft.position.set(SM,top/2+.1,(ZN+ZBK)/2);const exp=(st.gap-H)/(GAP-H);shaft.material.opacity=.22*exp;shaft.visible=exp>.02;
  for(let n=1;n<=4;n++){FLR[n].fac.visible=exp<.06;FLR[n].edge.visible=exp>.06}}
 function setOpacity(n,o){const F=FLR[n];for(const k in F.M){const m=F.M[k],base=k==='glass'?.6:1,v=base*o,tr=v<.999||k==='glass';if(m.transparent!==tr){m.transparent=tr;m.needsUpdate=true}m.opacity=v;m.depthWrite=o>.6||k!=='glass'&&o>.6}if(F.edge)F.edge.material.opacity=o;F.labs.children.forEach(c=>c.material.opacity=o)}
-function fitDist(r){const hv=THREE.MathUtils.degToRad(cam.fov/2),hh=Math.atan(Math.tan(hv)*cam.aspect);return .8*(r||(cam.aspect<1?40:57))/Math.sin(Math.min(hv,hh))}
+function fitDist(r){const hv=THREE.MathUtils.degToRad(cam.fov/2),hh=Math.atan(Math.tan(hv)*cam.aspect);return .8*(r||(cam.aspect<.62?40:57))/Math.sin(Math.min(hv,hh))}
 function camTo(target,dist,polar,dur){const az=Math.atan2(cam.position.x-ctl.target.x,cam.position.z-ctl.target.z);const pos=new THREE.Vector3(target.x+Math.sin(az)*Math.sin(polar)*dist,target.y+Math.cos(polar)*dist,target.z+Math.cos(az)*Math.sin(polar)*dist);
  if(REDUCED||!dur){ctl.target.copy(target);cam.position.copy(pos);return}st.tw={t:0,dur,p0:cam.position.clone(),p1:pos,t0:ctl.target.clone(),t1:target.clone()}}
 function focus(n){st.focus=n;for(let k=1;k<=5;k++){FLR[k].to=!n||k===n?1:.05;FLR[k].labs.visible=n?k===n:false}
  document.querySelectorAll('.fl').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n?'true':'false'));
  if(st.gap<GAP-.5&&n){st.gapTo=GAP;setMode()}
- if(n){ctl.autoRotate=false;camTo(new THREE.Vector3(0,(n-1)*GAP,0),fitDist(cam.aspect<1?31:47),Math.PI*(cam.aspect<1?.2:.24),1.1)}else camTo(new THREE.Vector3(0,(st.gapTo*4)/2,0),fitDist(),Math.PI*.36,1.1);
+ if(n){ctl.autoRotate=false;camTo(new THREE.Vector3(0,(n-1)*GAP,0),fitDist(cam.aspect<.62?31:47),Math.PI*(cam.aspect<.62?.2:.24),1.1)}else camTo(new THREE.Vector3(0,(st.gapTo*4)/2,0),fitDist(),Math.PI*.36,1.1);
  if(n)$('#hint').classList.add('off')}
 function setMode(){const asm=st.gapTo<GAP-.5;$('#mode span').textContent=asm?'층별로 펼치기':'건물로 합치기';$('#mode').setAttribute('aria-pressed',asm?'true':'false')}
 $('#mode').addEventListener('click',()=>{st.gapTo=st.gapTo>H+.5?H:GAP;setMode();if(st.gapTo===H){focus(0)}else camTo(new THREE.Vector3(0,GAP*2,0),fitDist(),Math.PI*.36,1.1)});
@@ -199,13 +205,13 @@ const TAGS=[1,2,3,4,5].map(n=>{const b=document.createElement('button');b.classN
 const stag=document.createElement('div');stag.className='stag';stag.textContent='가운데 계단, 옥상까지 이어져요';pinsEl.appendChild(stag);
 const v3=new THREE.Vector3();
 function place(el,p,off,minX){v3.copy(p).project(cam);const ok=v3.z<1&&Math.abs(v3.x)<1.2&&Math.abs(v3.y)<1.2;if(ok)el.style.transform=`translate(${Math.max(minX||0,(v3.x+1)/2*innerWidth).toFixed(1)}px,${((1-v3.y)/2*innerHeight).toFixed(1)}px) ${off}`;return ok}
-function pins(){const exp=(st.gap-H)/(GAP-H);
- PINS.forEach(P=>{const p=P.p.clone();p.y+=yOf(P.n);const vis=place(P.el,p,'translate(-9px,-50%)')&&FLR[P.n].op>.5&&(exp>.5||P.n===5);P.el.classList.toggle('hid',!vis);P.el.classList.toggle('lab',st.focus===P.n)});
- TAGS.forEach(T=>{const vis=place(T.el,new THREE.Vector3(XW-1,yOf(T.n)-.1,ZBK),'translate(calc(-100% - 6px),-50%)',(innerWidth<640?64:80)+T.el.offsetWidth)&&exp>.5&&!st.focus;T.el.classList.toggle('hid',!vis)});
+function pins(){const exp=(st.gap-H)/(GAP-H);const FR=$('#floors').getBoundingClientRect().right;
+ PINS.forEach(P=>{const p=P.p.clone();p.y+=yOf(P.n);const vis=!P.off&&place(P.el,p,'translate(-9px,-50%)')&&FLR[P.n].op>.5&&(exp>.5||P.n===5);P.el.classList.toggle('hid',!vis);P.el.classList.toggle('lab',st.focus===P.n)});
+ TAGS.forEach(T=>{const vis=place(T.el,new THREE.Vector3(XW-1,yOf(T.n)-.1,ZBK),'translate(calc(-100% - 6px),-50%)',FR+10+T.el.offsetWidth)&&exp>.5&&!st.focus;T.el.classList.toggle('hid',!vis)});
  const sv=place(stag,new THREE.Vector3(SM,4*st.gap+3.6,(ZN+ZBK)/2),'translate(-50%,-140%)')&&exp>.5&&!st.focus;stag.classList.toggle('hid',!sv)}
 
 /* ---------- 카드 ---------- */
-function showCard(bo){const c=$('#card');c.querySelector('img').src='../'+bo.photo;c.querySelector('.where').textContent=bo.f==='R'?'예지관 옥상 천문대':`예지관 ${bo.f}층 ${bo.room}`;c.querySelector('h2').textContent=bo.name;c.querySelector('.club').textContent=bo.club;c.querySelector('p').textContent=bo.desc||'부스 설명이 곧 올라와요.';c.querySelector('.go').href='walk.html?b='+bo.id;c.classList.add('on')}
+function showCard(bo){const c=$('#card');c.dataset.id=bo.id;c.querySelector('.go').dataset.booth=bo.id;c.querySelector('img').src='../'+bo.photo;c.querySelector('.where').textContent=bo.f==='R'?'예지관 옥상 천문대':`예지관 ${bo.f}층 ${bo.room}`;c.querySelector('h2').textContent=bo.name;c.querySelector('.club').textContent=bo.club;c.querySelector('p').textContent=bo.desc||'부스 설명이 곧 올라와요.';c.querySelector('.go').href='walk.html?b='+bo.id;c.classList.add('on')}
 function hideCard(){$('#card').classList.remove('on')}
 $('#card .x').addEventListener('click',hideCard);
 
@@ -219,8 +225,18 @@ R.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-dow
 /* ---------- 시작 ---------- */
 for(let n=1;n<=5;n++)FLR[n].labs.visible=false;
 const q=new URLSearchParams(location.search);
+/* ---------- 운영 타임: 사이트에서 열렸으면 사이트에서 고른 타임으로 시작하고, 여기서 바꾸면 사이트도 같이 바뀌어요 ---------- */
+let TT=0;const SITE=(()=>{try{return window.parent!==window&&parent.SITE_TT||null}catch(e){return null}})();
+const runs=bo=>!TT||!!(bo&&bo.t&&bo.t.indexOf(TT)>=0);
+function applyTT(){
+ HL.forEach(h=>{const on=runs(D.booths.find(q=>q.id===h.id));h.hm.visible=on;if(h.lb)h.lb.visible=on;if(h.lb2)h.lb2.visible=!on});
+ PINS.forEach(P=>P.off=!runs(P.bo));
+ document.querySelectorAll('#times [data-t]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.t===TT)));
+ const c=$('#card');if(c.classList.contains('on')&&!runs(D.booths.find(q=>q.id===+c.dataset.id)))hideCard()}
+TT=SITE?SITE.get():(+q.get('t')||0);applyTT();
+$('#times').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||+b.dataset.t===TT)return;TT=+b.dataset.t;applyTT();if(SITE)try{SITE.set(TT)}catch(_){}});
 st.gap=REDUCED?GAP:H;layout();
-const az0=cam.aspect<1?-1.05:-.62;cam.position.set(Math.sin(az0)*100,70,Math.cos(az0)*100);ctl.target.set(0,8,0);camTo(new THREE.Vector3(0,GAP*2,0),fitDist(),Math.PI*.36,0);
+const az0=cam.aspect<.62?-1.05:-.62;cam.position.set(Math.sin(az0)*100,70,Math.cos(az0)*100);ctl.target.set(0,8,0);camTo(new THREE.Vector3(0,GAP*2,0),fitDist(),Math.PI*.36,0);
 const camEnd=cam.position.clone();if(!REDUCED){cam.position.set(-150,30,170);st.tw={t:0,dur:2.2,p0:cam.position.clone(),p1:camEnd,t0:new THREE.Vector3(0,6,0),t1:new THREE.Vector3(0,GAP*2,0)}}
 $('#veil').classList.add('off');setTimeout(()=>$('#veil').remove(),800);setTimeout(()=>$('#hint').classList.add('off'),9000);
 if(+q.get('f'))setTimeout(()=>focus(+q.get('f')),REDUCED?0:1600);
@@ -235,6 +251,6 @@ addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProje
 frame();
 </script>
 <script>/* 사이트 안에서 열렸을 때: 뒤로 버튼은 3D 창을 닫고, 다른 링크는 기록을 쌓지 않고 바꿔요 */
-(function(){if(window.parent===window)return;document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;e.preventDefault();if(a.id==='back')parent.postMessage({yj3d:'close'},location.origin);else location.replace(a.href)})})();</script>
+(function(){if(window.parent===window)return;document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;e.preventDefault();if(a.id==='back')parent.postMessage({yj3d:'close'},location.origin);else if(a.dataset.booth)parent.postMessage({yj3d:'booth',id:+a.dataset.booth},location.origin);else location.replace(a.href)});var g=document.querySelector('#card .go');if(g)g.textContent='이 부스 로드뷰 보기'})();</script>
 </body>
 </html>
