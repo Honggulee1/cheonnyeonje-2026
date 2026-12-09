@@ -200,11 +200,16 @@ function setOpacity(n,o){const F=FLR[n];for(const k in F.M){const m=F.M[k],base=
 function fitDist(r){const hv=THREE.MathUtils.degToRad(cam.fov/2),hh=Math.atan(Math.tan(hv)*cam.aspect);return .8*(r||(cam.aspect<.62?40:57))/Math.sin(Math.min(hv,hh))}
 function camTo(target,dist,polar,dur){const az=Math.atan2(cam.position.x-ctl.target.x,cam.position.z-ctl.target.z);const pos=new THREE.Vector3(target.x+Math.sin(az)*Math.sin(polar)*dist,target.y+Math.cos(polar)*dist,target.z+Math.cos(az)*Math.sin(polar)*dist);
  if(REDUCED||!dur){ctl.target.copy(target);cam.position.copy(pos);return}st.tw={t:0,dur,p0:cam.position.clone(),p1:pos,t0:ctl.target.clone(),t1:target.clone()}}
-function focus(n,now){st.focus=n;for(let k=1;k<=5;k++){FLR[k].to=!n||k===n?1:.05;FLR[k].labs.visible=n?k===n:false}
+function focus(n,now){st.focus=n;freshCards();for(let k=1;k<=5;k++){FLR[k].to=!n||k===n?1:.05;FLR[k].labs.visible=n?k===n:false}
  document.querySelectorAll('.fl').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n?'true':'false'));
  if(st.gap<GAP-.5&&n){st.gapTo=GAP;setMode()}
- if(n){ctl.autoRotate=false;camTo(new THREE.Vector3(0,(n-1)*GAP,0),fitDist(cam.aspect<.62?31:47),Math.PI*(cam.aspect<.62?.2:.24),now?0:1.1)}else camTo(new THREE.Vector3(0,(st.gapTo*4)/2,0),fitDist(),Math.PI*.36,1.1);
+ if(n){ctl.autoRotate=false;const pl=Math.PI*(cam.aspect<.62?.2:.24),tg=new THREE.Vector3(0,(n-1)*GAP,0);camTo(tg,floorDist(n,tg,pl,fitDist(cam.aspect<.62?31:47)),pl,now?0:1.1)}else camTo(new THREE.Vector3(0,(st.gapTo*4)/2,0),fitDist(),Math.PI*.36,1.1);
  if(n)$('#hint').classList.add('off')}
+/* 층을 고르면 그 층 부스 점이 모두 화면 안에 들어올 때까지 카메라를 조금씩 뒤로 빼요(좁은 휴대폰에서 끝 교실이 잘리지 않게) */
+function floorDist(n,tg,polar,d0){const pts=PINS.filter(P=>P.n===n).map(P=>P.p.clone().add(new THREE.Vector3(0,(n-1)*GAP,0)));if(!pts.length)return d0;
+ const tc=cam.clone(),az=Math.atan2(cam.position.x-ctl.target.x,cam.position.z-ctl.target.z),v=new THREE.Vector3();let d=d0;
+ for(let i=0;i<10;i++){tc.position.set(tg.x+Math.sin(az)*Math.sin(polar)*d,tg.y+Math.cos(polar)*d,tg.z+Math.cos(az)*Math.sin(polar)*d);tc.lookAt(tg);tc.updateMatrixWorld();
+  if(pts.every(p=>{v.copy(p).project(tc);return Math.abs(v.x)<.84&&v.y<.74&&v.y>-.78}))break;d*=1.1}return d}
 function setMode(){const asm=st.gapTo<GAP-.5;$('#mode span').textContent=asm?'층별로 펼치기':'건물로 합치기';$('#mode').setAttribute('aria-pressed',asm?'true':'false')}
 $('#mode').addEventListener('click',()=>{st.gapTo=st.gapTo>H+.5?H:GAP;setMode();if(st.gapTo===H){focus(0)}else camTo(new THREE.Vector3(0,GAP*2,0),fitDist(),Math.PI*.36,1.1)});
 const FB=[[0,'전체','s'],[5,'옥상','s'],[4,'4F'],[3,'3F'],[2,'2F'],[1,'1F']];
@@ -231,7 +236,9 @@ function pins(){const exp=(st.gap-H)/(GAP-H);const FR=$('#floors').getBoundingCl
  const sv=place(stag,new THREE.Vector3(SM,4*st.gap+3.6,(ZN+ZBK)/2),'translate(-50%,-140%)')&&exp>.5&&!st.focus;stag.classList.toggle('hid',!sv);
  layoutCards(items)}
 /* 사진 카드 자리 잡기: 점 바로 위가 먼저, 겹치면 옆·더 위·아래 순서로 비켜요. 지난번 자리를 먼저 시도해서 떨리지 않게 해요 */
-const OFFS=[0,-.62,.62,-1.15,1.15,-1.7,1.7];
+const OFFS=[0,-.15,.15,-.3,.3,-.62,.62,-1.15,1.15,-1.7,1.7];
+/* 끌어서 돌리는 동안은 지난 자리를 지켜 떨리지 않고, 층을 바꾸거나 화면 크기가 바뀌거나 카메라가 멈추면 처음부터 가장 좋은 자리를 다시 찾아요 */
+function freshCards(){PINS.forEach(P=>P.prev=null)}
 function layoutCards(items){
  const W=innerWidth,Hh=innerHeight,c0=PINS[0]&&PINS[0].card,bw=c0?c0.offsetWidth||132:132,bh=c0?c0.offsetHeight||118:118,placed=[],obst=[];let lines='';
  ['#back','#times','#floors','#mode','#legend'].forEach(q=>{const e=$(q);if(e){const r=e.getBoundingClientRect();if(r.width)obst.push(r)}});
@@ -292,9 +299,9 @@ const clock=new THREE.Clock(),ease=t=>1-Math.pow(1-t,3);
 function frame(){const dt=Math.min(clock.getDelta(),.05);
  if(Math.abs(st.gap-st.gapTo)>.005){st.gap+=(st.gapTo-st.gap)*(1-Math.exp(-dt*(REDUCED?60:3.2)));layout()}
  for(let n=1;n<=5;n++){const F=FLR[n];if(Math.abs(F.op-F.to)>.003){F.op+=(F.to-F.op)*(1-Math.exp(-dt*7));setOpacity(n,F.op)}}
- if(st.tw){const T=st.tw;T.t+=dt/T.dur;const k=ease(Math.min(1,T.t));cam.position.lerpVectors(T.p0,T.p1,k);ctl.target.lerpVectors(T.t0,T.t1,k);if(T.t>=1)st.tw=null}
+ if(st.tw){const T=st.tw;T.t+=dt/T.dur;const k=ease(Math.min(1,T.t));cam.position.lerpVectors(T.p0,T.p1,k);ctl.target.lerpVectors(T.t0,T.t1,k);if(T.t>=1){st.tw=null;freshCards()}}
  ctl.update();R.render(scene,cam);pins();requestAnimationFrame(frame)}
-addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)});
+addEventListener('resize',()=>{freshCards();cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)});
 frame();
 </script>
 <script>/* 사이트 안에서 열렸을 때: 뒤로 버튼은 3D 창을 닫고, 다른 링크는 기록을 쌓지 않고 바꿔요 */
