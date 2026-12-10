@@ -117,7 +117,7 @@ body.mode-show .live i{background:#7C5CFF}
 .marks{position:absolute;left:0;top:0;width:0;height:0}
 .pin,.badge{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;cursor:pointer;will-change:transform}
 .bb{position:absolute;left:-70px;bottom:0;width:140px;display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%;transform:scale(var(--iz,1));pointer-events:none}
-.pin-name{pointer-events:auto;max-width:98px;padding:4px 8px;margin-bottom:4px;border-radius:9px;background:#fff;box-shadow:0 3px 10px rgba(20,26,58,.2);font-size:11px;font-weight:700;line-height:1.3;text-align:center;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;opacity:0;transition:opacity .25s}
+.pin-name{pointer-events:auto;max-width:98px;padding:4px 8px;margin-bottom:4px;border-radius:9px;background:#fff;box-shadow:0 3px 10px rgba(20,26,58,.2);font-size:11px;font-weight:700;line-height:1.3;text-align:center;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;opacity:0;transition:opacity .25s}
 .lod-n .pin-name,.pin.hl .pin-name{opacity:1}
 .pin-stem{width:2px;height:9px;background:var(--c);border-radius:1px}
 @keyframes hl{50%{transform:scale(1.35);box-shadow:0 0 0 8px rgba(124,92,255,.25)}}
@@ -153,7 +153,7 @@ body.mode-show .live i{background:#7C5CFF}
 .fc-row:hover{background:rgba(20,26,58,.05)}
 .fc-n{grid-row:span 2;align-self:center;font-family:var(--ff);font-size:19px;font-weight:700}
 .fc-c{font-size:12.5px;font-weight:800;color:var(--c)}
-.fc-names{font-size:12px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc-names{font-size:12px;color:var(--ink2);word-break:keep-all;overflow-wrap:anywhere}
 .mtoast{left:50%;top:14px;transform:translateX(-50%);padding:10px 16px;border-radius:20px;background:rgba(20,26,58,.9);color:#fff;font-size:13px;font-weight:700;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;animation:tin .35s ease}
 @keyframes tin{from{opacity:0;transform:translate(-50%,-8px)}}
 @media(max-width:420px){.legend{gap:8px;padding:8px 10px;font-size:11px}}
@@ -201,7 +201,7 @@ body.mode-show .live i{background:#7C5CFF}
 .bn-no{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;background:var(--c);box-shadow:0 0 0 2px var(--c)}
 .bn-no img{display:block;width:100%;height:100%;object-fit:cover}
 .bn-no .ph0{display:none}
-.bn-t{font-weight:900;font-size:16px;line-height:1.3;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bn-t{font-weight:900;font-size:16px;line-height:1.3;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
 .sv-roof{position:absolute;inset:-30px;transition:opacity .22s,transform .35s}
 .sv-roof svg{display:block;width:100%;height:100%}
 .sv-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 55%,rgba(10,12,40,.42) 100%)}
@@ -222,9 +222,9 @@ body.mode-show .live i{background:#7C5CFF}
 .street.bump .sv-scene{animation:bump .35s ease}
 @keyframes bump{30%{transform:translateY(-6px)}60%{transform:translateY(3px)}}
 .poi{cursor:pointer}
-.poi:not(.on){padding:6px 10px 6px 6px;border-width:2px;max-width:132px;opacity:.95}
+.poi:not(.on){padding:6px 10px 6px 6px;border-width:2px;max-width:150px;opacity:.95}
 .poi:not(.on) .bn-no{width:28px;height:28px}
-.poi:not(.on) .bn-t{font-size:12px;-webkit-line-clamp:1;word-break:break-all}
+.poi:not(.on) .bn-t{font-size:12px}
 .poi.r .poi-stem{left:auto;right:28px}.poi.l .poi-stem{left:28px}
 .sv-floors{left:12px;top:64px;display:flex;flex-direction:column;gap:2px;padding:4px;border-radius:13px}
 .svf{width:42px;height:34px;border:0;border-radius:9px;background:none;font:700 13px var(--ff);color:var(--ink2);cursor:pointer}
@@ -370,7 +370,7 @@ body.mode-show .live i{background:#7C5CFF}
 @media(min-width:960px){#setsec{padding-top:64px}}
 .js .mtitle{animation:blurRise .9s var(--ease-x) .45s both;--rise:12px;--blur:8px}
 @media (prefers-reduced-motion:reduce){.js [data-rv]{opacity:1!important;transform:none!important;filter:none!important}}
-/* ---------- 공연 순서: 휴대폰 한 화면에 그 부의 공연을 모두 (줄 높이는 fitList 가 팀 수에 맞춰 정해요) ---------- */
+/* ---------- 공연 순서: 줄과 글자 크기는 늘 똑같아요. 화면 높이나 스크롤, 팀 수에 따라 바꾸지 않아요 ---------- */
 #setsec{padding:12px 0 36px}
 @media(min-width:960px){#setsec{padding:56px 0 80px}}
 .set-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;text-align:left}
@@ -378,51 +378,32 @@ body.mode-show .live i{background:#7C5CFF}
 .set-h .seg{margin:0;flex:none}
 .set-h .seg button{height:36px;padding:0 13px;font-size:13.5px}
 #setsec .notice{margin:10px 0 0;max-width:none;padding:8px 12px;font-size:12.5px}
-.slist{list-style:none;padding:0;margin:10px 0 0;gap:6px;--rowh:clamp(44px,calc((100svh - var(--hh) - 272px) / 8),68px)}
-@media(min-width:860px){.slist{gap:8px 12px;--rowh:64px}
-  /* 두 줄일 때도 왼쪽 줄을 위에서 아래로 다 읽고 오른쪽 줄로 넘어가요 (줄 수는 fitList 가 --rows 로 정해요) */
+.slist{list-style:none;padding:0;margin:10px 0 0;gap:6px}
+@media(min-width:860px){.slist{gap:8px 12px}
+  /* 두 줄일 때도 왼쪽 줄을 위에서 아래로 다 읽고 오른쪽 줄로 넘어가요 (줄 수 --rows 는 renderSetlist 가 정해요) */
   .slist{grid-auto-flow:column;grid-template-rows:repeat(var(--rows,8),auto)}}
-.scard{grid-template-columns:30px minmax(0,1fr) auto;gap:0 12px;height:var(--rowh);padding:0 14px;border-radius:var(--ax-r-container)}
+.scard{grid-template-columns:30px minmax(0,1fr) auto;gap:0 12px;box-sizing:border-box;min-height:60px;padding:7px 14px;border-radius:var(--ax-r-container)}
 .s-no{grid-row:auto;font-size:20px;-webkit-text-stroke:1px rgba(255,255,255,.8)}
 .s-main{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px}
-.s-title{font-size:14.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 긴 제목은 자르지 않고 다음 줄로 넘겨요 */
+.s-title{font-size:14.5px;line-height:1.25;word-break:keep-all;overflow-wrap:anywhere}
 /* 재생 버튼·지금 표시와 곡 제목을 한 줄 가운데에 나란히 */
 .s-title:has(.s-tx){display:flex;align-items:center;min-width:0}
-.s-tx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s-tx{min-width:0}
 .s-title .lv-tag{flex:none}
-.s-who{font-size:12px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-who{font-size:12px;line-height:1.25;word-break:keep-all;overflow-wrap:anywhere}
 .s-genre{padding:3px 8px;font-size:11px;border-radius:var(--ax-r-inner)}
 .scard .sk{height:10px}
 .set-foot{margin:12px 0 0;font-size:12px;color:var(--ink3)}
-#svhProbe{position:fixed;left:0;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none}
-/* 팀이 많아 줄이 낮아지면 곡 이름과 팀 이름을 한 줄에 나란히 써요 */
-.slist.fit{gap:var(--gap,6px)}
-.slist.tight .scard{grid-template-columns:22px minmax(0,1fr) auto;gap:0 9px;padding:0 11px}
-.slist.tight .s-no{font-size:15px}
-.slist.tight .s-main{flex-direction:row;justify-content:flex-start;align-items:center;gap:7px}
-.slist.tight .s-title{flex:0 1 auto;font-size:13.5px}
-.slist.tight .s-who{flex:1 1 0;min-width:0;font-size:11px}
-.slist.tight .s-genre{padding:2px 6px;font-size:10px}
-.slist.tight .lv-tag{margin-right:4px;padding:0 5px;font-size:10px}
-/* 아주 얇은 칸(팀이 아주 많을 때): 글씨를 줄이고 장르 표시는 빼요 */
-.slist.xs .scard{grid-template-columns:20px minmax(0,1fr);gap:0 7px;padding:0 9px;border-radius:7px}
-.slist.xs .s-no{font-size:12px}
-.slist.xs .s-title{font-size:12px}
-.slist.xs .s-who{font-size:10px}
-.slist.xs .s-genre{display:none}
 .s-play{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;margin:0 6px 0 0;padding:0;border:0;border-radius:50%;background:var(--ink,#1B1540);color:#fff;vertical-align:middle;cursor:pointer;position:relative}
 .s-play::before{content:"";margin-left:2px;border-left:7px solid currentColor;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
 .s-play::after{content:"";position:absolute;inset:-8px}
 .lv-done .s-play{background:#9A95B2}
-.slist.tight .s-play{width:18px;height:18px;margin-right:5px}
-.slist.tight .s-play::before{border-left-width:6px;border-top-width:3.5px;border-bottom-width:3.5px}
-.slist.xs .s-play{width:14px;height:14px;margin-right:4px}
-.slist.xs .s-play::before{border-left-width:5px;border-top-width:3px;border-bottom-width:3px;margin-left:1px}
 .mv-back{position:fixed;inset:0;z-index:80;background:rgba(14,10,40,.45)}
 .mv-sheet{position:fixed;left:50%;bottom:0;z-index:81;width:min(560px,100%);transform:translateX(-50%);max-height:88svh;overflow:auto;padding:14px 16px calc(16px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;background:#fff;color:var(--ink,#1B1540);box-shadow:0 -8px 30px rgba(20,12,60,.25)}
 .mv-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .mv-top p{flex:1;min-width:0;margin:0;display:flex;flex-direction:column}
-.mv-top b{font-size:16px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mv-top b{font-size:16px;font-weight:800;word-break:keep-all;overflow-wrap:anywhere}
 .mv-top span{font-size:12px;color:var(--ink2,#6A6585)}
 .mv-x{width:36px;height:36px;border:0;border-radius:50%;background:#F1EEFA;cursor:pointer;position:relative}
 .mv-x::before,.mv-x::after{content:"";position:absolute;left:11px;top:17px;width:14px;height:2px;border-radius:1px;background:currentColor;transform:rotate(45deg)}
@@ -435,15 +416,6 @@ body.mode-show .live i{background:#7C5CFF}
 .mv-list small{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--ink2,#6A6585)}
 .mv-list [aria-pressed=true]{border-color:#FF4F98;background:#FFEEF5}
 .mv-yt{display:block;margin-top:10px;text-align:center;font-size:13px;font-weight:700;color:#6A4CE0}
-/* 그래도 넘치면 두 줄로 나눠요: 왼쪽 줄을 다 읽고 오른쪽 줄로 */
-.slist.c2{grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(var(--rows),var(--rowh));column-gap:6px}
-.slist.c2 .scard{grid-template-columns:22px minmax(0,1fr);gap:0 7px;padding:0 9px}
-.slist.c2 .s-no{font-size:14px;white-space:nowrap}
-.slist.c2 .s-genre{display:none}
-.slist.c2 .s-main{flex-direction:column;justify-content:center;align-items:stretch;gap:1px}
-.slist.c2 .s-title{font-size:12.5px}
-.slist.c2 .s-who{flex:none;font-size:10.5px}
-.slist.c2.tight .s-who{display:none}
 /* =====================================================================
    Astryx 디자인 시스템 (meta/astryx) 토큰과 컴포넌트 규칙을 옮겨 적용.
    반경·그림자·간격·모션 시간은 Astryx neutral 테마 값 그대로, 색은 천년제 테마.
@@ -630,7 +602,7 @@ body.mode-show .live i{background:#7C5CFF}
   .sched .sh{margin-top:0;font-size:22px}
   .sched .sp{margin-top:4px;font-size:13px;line-height:1.5}
   .sched .tl{margin-top:10px}
-  .sched .tli{grid-template-columns:78px minmax(0,1fr);gap:0 10px;padding:clamp(4px,calc((100svh - 600px)/24),12px) 4px clamp(4px,calc((100svh - 600px)/24),12px) 28px}
+  .sched .tli{grid-template-columns:78px minmax(0,1fr);gap:0 10px;padding:9px 4px 9px 28px}
   .sched .tli::before{left:9px}
   .sched .tli::after{left:3px}
   .sched .tli.now{border-radius:12px}
@@ -929,8 +901,8 @@ body.mode-show .live i{background:#7C5CFF}
 .foot-btn{border:1px solid #DED6F6;background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(76,52,170,.06)}
 .foot-btn:hover{border-color:#C7B9F4}
 </style>
-<link rel="stylesheet" href="live.css?v=5">
-<link rel="stylesheet" href="perf.css?v=8">
+<link rel="stylesheet" href="live.css?v=6">
+<link rel="stylesheet" href="perf.css?v=9">
 <link rel="stylesheet" href="gate.css?v=1">
 </head>
 <body class="mode-booth">
@@ -1082,8 +1054,8 @@ body.mode-show .live i{background:#7C5CFF}
 <script defer src="live-config.js"></script>
 <script defer src="live-core.js?v=6"></script>
 <script defer src="gate.js?v=2"></script>
-<script defer src="live.js?v=7"></script>
-<script defer src="perf.js?v=12"></script>
+<script defer src="live.js?v=8"></script>
+<script defer src="perf.js?v=13"></script>
 <script>
 (function(){
 'use strict';
@@ -2527,7 +2499,7 @@ function lockScroll(on){document.documentElement.style.overflow=on?'hidden':''}
 /* 예지관 3D 창: yj3d/ 페이지를 화면 가득 띄우고, 닫으면 보던 부스를 지도나 노선도에서 다시 짚어 줘요.
    휴대폰 뒤로 가기로도 닫혀요. */
 var rv3={el:null,id:0};
-var M3V=12;
+var M3V=13;
 function open3D(page,id){
   if(rv3.el) return;
   rv3.id=id||0;
@@ -2895,7 +2867,9 @@ $('#mtSheet').addEventListener('click',function(e){
   var g=e.target.closest('[data-mgo]');if(g){var id=+g.dataset.mgo;mtClose();openBooth(id,{from:'metro'})}
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!state.sv&&!$('#mtSheet').hidden) mtClose()});
-window.addEventListener('resize',function(){if(state.mode==='booth'&&state.view==='metro') mtSize()});
+/* 휴대폰에서 스크롤하면 주소창 때문에 높이만 바뀌어요. 그때는 크기를 그대로 둬요 */
+var mtW=window.innerWidth;
+window.addEventListener('resize',function(){if(window.innerWidth===mtW) return;mtW=window.innerWidth;if(state.mode==='booth'&&state.view==='metro') mtSize()});
 
 /* =====================================================================
    8. 아래 섹션들
@@ -2943,27 +2917,9 @@ function renderSetlist(){
     for(var i=0;i<8;i++) h+='<li class="scard" aria-hidden="true"><span class="s-no">'+p2(i+1)+'</span><span class="s-main"><span class="sk" style="width:'+(58+((i*37)%35))+'%;height:12px"></span><span class="sk" style="width:34%;height:9px"></span></span><span class="sk" style="width:38px;height:18px"></span></li>';
   }
   $('#slist').innerHTML=h;
-  fitList();
+  $('#slist').style.setProperty('--rows',Math.ceil($('#slist').children.length/2));
   rv($('#slist'),'.scard',60,0,'');
 }
-/* 휴대폰 한 화면에 그 부의 공연이 모두 보이게, 목록 아래로 남은 높이를 팀 수로 나눠 줄 높이를 정해요.
-   줄이 44px 보다 낮아지면 한 줄 쓰기(tight), 30px 보다 낮아지면 두 줄로 나눠요(c2). 넓은 화면은 원래대로 둬요 */
-var svhProbe=document.createElement('i');svhProbe.id='svhProbe';document.body.appendChild(svhProbe);
-function fitList(){
-  var el=$('#slist'),n=el.children.length,cl=el.classList;
-  if(!n) return;
-  if(window.matchMedia('(min-width:860px)').matches){cl.remove('fit','tight','c2');el.style.removeProperty('--rowh');el.style.setProperty('--rows',Math.ceil(n/2));return}
-  if(!el.offsetParent) return;                           /* 감춰져 있을 때는 잴 수 없어요 */
-  var top=el.getBoundingClientRect().top+window.scrollY,vh=svhProbe.offsetHeight||window.innerHeight,avail=vh-top-12;
-  function per(rows,g){return (avail-(rows-1)*g)/rows}
-  /* 휴대폰은 늘 한 줄로 위에서 아래로. 팀이 많으면 칸을 더 얇게 해서라도 한 화면에 다 넣어요 */
-  var g=n>14?2:n>9?4:6,rows=n,h=per(n,g);
-  h=clamp(h,17,68);
-  cl.add('fit');cl.remove('c2');cl.toggle('tight',h<44);cl.toggle('xs',h<26);
-  el.style.setProperty('--gap',g+'px');el.style.setProperty('--rows',rows);el.style.setProperty('--rowh',h.toFixed(1)+'px');
-}
-window.SITE_FIT=fitList;
-window.addEventListener('resize',fitList);
 $$('#vShow .seg button').forEach(function(b){b.addEventListener('click',function(){part=+b.dataset.part;$$('.seg button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});renderSetlist()})});
 
 /* =====================================================================

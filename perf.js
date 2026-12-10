@@ -164,7 +164,6 @@ function render(){
   view.classList.toggle('pf-stage',c!=='order');sgEl.hidden=!stage;meEl.hidden=!me;
   if(stageOn) window.STAGE.show(stage?c:'');
   else if(stage&&!sgEl.innerHTML) sgEl.innerHTML=waitHTML();
-  if(c==='order'&&window.SITE_FIT) window.SITE_FIT();
   if(!me) return;
   if(S.mine&&S.list) h=mineHTML();
   else if(S.mine||S.mine===undefined) h=waitHTML();
@@ -175,7 +174,6 @@ function render(){
 function go(k){
   S.sub=k;try{localStorage.setItem('cny26.sub',k)}catch(e){}
   render();window.scrollTo(0,0);
-  if(window.SITE_FIT) window.SITE_FIT();        /* 공연 순서로 돌아오면 줄 높이를 다시 맞춰요 */
 }
 
 /* ---------- 진행 화면(stage.js): 권한이 있는 사람만 내려받아요 ---------- */
