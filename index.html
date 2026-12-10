@@ -956,7 +956,7 @@ body.mode-show .live i{background:#7C5CFF}
         <button class="tab" role="tab" data-mode="day" id="dayTab" aria-selected="false">하루 일정</button>
       </div>
       <button class="me-btn" id="meBtn" type="button" hidden>내 4타임</button>
-      <span class="nav-note">12월 29일 15:40부터는 공연 순서가 먼저 열려요</span>
+      <span class="nav-note">12월 29일에는 각 활동 시작 20분 전부터 그 화면이 먼저 열려요</span>
     </div>
   </nav>
 </header>
@@ -1060,7 +1060,6 @@ body.mode-show .live i{background:#7C5CFF}
     </div>
   </section>
 
-  <section class="sec dark sched" id="schedS"></section>
   <footer class="foot" id="footS"></footer>
 </main>
 
@@ -1116,7 +1115,25 @@ var SCAT={booth:'부스',event:'행사',meal:'쉬는 시간',show:'공연'};
 var NOWOFF=(function(){var m=/[?&]now=(\d{2}):?(\d{2})/.exec(location.search);return m?T(+m[1],+m[2])-Date.now():0})();
 function nowMs(){return Date.now()+NOWOFF}
 /* 천년제 날 노선도가 먼저 보여 줄 타임: 10:30 전에는 1타임, 12:00 전에는 2타임, 점심부터 14:15 전까지는 3타임 */
-function autoTT(now){if(dayNo(now)!==dayNo(T(12,0))) return 0;if(now<T(10,30)) return 1;if(now<T(12,0)) return 2;if(now<T(14,15)) return 3;if(now<T(15,30)) return 4;return 0}
+/* 지금 먼저 보여 줄 화면: 하루 일정의 각 활동이 시작하기 20분 전부터 그 활동 화면이 기본이에요.
+   부스 준비·1타임 → 부스 지도 1타임, 2타임 → 2타임, 점심·3타임 → 3타임, 4타임 → 하루 일정(4타임 줄),
+   1부 공연 → 공연 순서 1부, 저녁·2부 공연 → 공연 순서 2부. 천년제 전에는 부스 지도 전체, 끝난 뒤에는 공연 순서예요.
+   k 는 바뀌었는지 알아보는 이름이에요 */
+var LEAD=20*6e4;
+function phase(now){
+  var dd=dayNo(T(12,0))-dayNo(now);
+  if(dd>0) return {k:'before',mode:'booth',tt:0};
+  if(dd<0||now>=T(21,0)) return {k:'after',mode:'show',tt:0,part:2};
+  var cur=null;SLOTS.forEach(function(x){if(now>=x.s-LEAD) cur=x});
+  var t=cur?cur.t:'부스 준비';
+  if(t==='부스 준비'||t==='1타임') return {k:'tt1',mode:'booth',tt:1};
+  if(t==='2타임') return {k:'tt2',mode:'booth',tt:2};
+  if(t==='점심시간'||t==='3타임') return {k:'tt3',mode:'booth',tt:3};
+  if(t==='4타임') return {k:'four',mode:'day',tt:4};
+  if(t==='1부 공연') return {k:'show1',mode:'show',tt:0,part:1};
+  return {k:'show2',mode:'show',tt:0,part:2};
+}
+function autoTT(now){return phase(now).tt}
 function dayNo(ms){return Math.floor((ms+9*3600e3)/864e5)}
 function liveText(now){
   var dd=dayNo(T(12,0))-dayNo(now);
@@ -2845,7 +2862,7 @@ function renderNow(){
   if(box.innerHTML!==h) box.innerHTML=h;
 }
 /* 4타임 20분 전부터 끝날 때까지: 처음 들어오면 하루 일정 탭(4타임 줄)이 먼저 열려요 */
-function fourWin(now){var s=SLOTS.filter(function(x){return x.t==='4타임'})[0];return !!s&&now>=s.s-20*6e4&&now<s.e}
+function fourWin(now){return phase(now).k==='four'}
 document.addEventListener('click',function(e){
   if(e.target.closest('[data-me4]')){if(window.ME4) ME4.open();return}
   if(e.target.closest('[data-four-go]')){ttUser=true;setMode('booth');setView('map');setTT(4)}
@@ -2979,9 +2996,10 @@ function initMap(){
 }
 $$('.tab').forEach(function(t){t.addEventListener('click',function(){setMode(t.dataset.mode)})});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-go-mode]');if(b){setMode(b.dataset.goMode)}});
-$('#logo').addEventListener('click',function(){var n=nowMs();setMode(fourWin(n)?'day':n>=CUTOFF?'show':'booth')});
+$('#logo').addEventListener('click',function(){var P=phase(nowMs());setMode(P.mode);autoPart(P)});
+/* 공연 순서의 1부·2부도 시간에 맞춰 골라 둬요 (직접 고른 뒤에는 다음 활동이 될 때까지 그대로) */
+function autoPart(P){if(!P.part||P.part===part) return;var b=document.querySelector('#vShow .seg button[data-part="'+P.part+'"]');if(b) b.click()}
 
-var cutoffShown=false;
 function tick(){
   var now=nowMs();
   /* 1타임에서 2타임으로 넘어가면, 직접 골라 둔 사람도 새 타임을 먼저 보여 줘요 */
@@ -2989,18 +3007,11 @@ function tick(){
   if(!ttUser) setTT(at);
   $('#liveT').textContent=liveText(now);
   renderNow();
-  /* 사이트를 켜 둔 채 4타임 20분 전이 되면 한 번 하루 일정 탭으로 넘겨요(로드뷰를 보는 중이면 그대로 둬요) */
-  if(typeof fourShown!=='undefined'&&!fourShown&&fourWin(now)&&!state.sv){fourShown=true;if(state.mode!=='day') setMode('day')}
+  /* 사이트를 켜 둔 채 다음 활동 20분 전이 되면 그 활동 화면으로 한 번 넘겨요(로드뷰를 보는 중이면 그대로 둬요) */
+  var P=phase(now);
+  if(typeof phaseK!=='undefined'&&P.k!==phaseK&&!state.sv){phaseK=P.k;if(state.mode!==P.mode) setMode(P.mode);autoPart(P)}
   $$('.tli').forEach(function(li){var s=SLOTS[+li.dataset.i],on=now>=s.s&&now<s.e;li.classList.toggle('now',on);var tg=li.querySelector('.now-tag');if(on&&!tg) li.querySelector('.tl-t').insertAdjacentHTML('beforeend','<span class="now-tag">NOW</span>');if(!on&&tg) tg.remove()});
-  if(!cutoffShown&&state.mode==='booth'&&now>=CUTOFF&&now<T(21,0)&&startedBefore){
-    cutoffShown=true;
-    var gt=$('#gtoast');
-    gt.innerHTML='<span>공연 시간이 다가와요</span><button data-go-mode="show">공연 순서 보기</button><button class="gx" aria-label="닫기">✕</button>';
-    gt.hidden=false;
-    gt.addEventListener('click',function(e){if(e.target.closest('button')) gt.hidden=true});
-  }
 }
-var startedBefore=nowMs()<CUTOFF;
 
 var ro=new ResizeObserver(function(){
   if(state.mode!=='booth') return;
@@ -3092,7 +3103,7 @@ function motionInit(){
 buildWorld();
 buildSections();
 mtDraw();
-$('#schedS').innerHTML=schedHTML();$('#schedD').innerHTML=schedHTML();
+$('#schedD').innerHTML=schedHTML();
 /* 하루 일정 탭: 4타임 줄 안에 내 4타임 카드를 펼쳐요 */
 $$('#schedD .tli').forEach(function(li){if(SLOTS[+li.dataset.i].t==='4타임'){li.classList.add('f4open');li.appendChild($('#dayFour'))}});
 $('#footB').innerHTML=footHTML('show');$('#footS').innerHTML=footHTML('booth');
@@ -3102,9 +3113,10 @@ var hash=(location.hash||'').replace('#','');
 /* 주소 끝의 #booth, #show, #perf(공연자) 로 바로 열 수 있어요 */
 var HASH={booth:'booth',show:'show',perf:'show',day:'day',four:'day'};   /* #perf: 진행 권한을 요청하는 주소. 공연 탭이 열리고 요청 버튼이 보여요 */
 if(hash==='perf') window.CNY_ASK=1;
-var fourShown=fourWin(nowMs());
-var initial=HASH[hash]||(fourShown?'day':nowMs()>=CUTOFF?'show':'booth');
+var P0=phase(nowMs()),phaseK=P0.k;
+var initial=HASH[hash]||P0.mode;
 setMode(initial,true);
+if(!HASH[hash]) autoPart(P0);
 window.addEventListener('hashchange',function(){var h=(location.hash||'').replace('#','');if(h==='perf') window.CNY_ASK=1;if(HASH[h]) setMode(HASH[h])});
 tick();setInterval(tick,20000);
 })();
