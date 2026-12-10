@@ -71,31 +71,16 @@ body.mode-show .live i{background:#7C5CFF}
 }
 .peek{display:flex;align-items:center;justify-content:center;gap:6px;height:50px;font-size:13px;font-weight:700;color:var(--ink2);text-decoration:none;background:#fff;border-top:1px solid var(--line)}
 @media(min-width:960px){.peek{height:40px}}
-.stage{position:absolute;inset:0;overflow:hidden;perspective:2000px;background:var(--snow);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.stage{position:absolute;inset:0;overflow:hidden;background:var(--snow);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .stage.dragging{cursor:grabbing}
 .stage.cov .world{visibility:hidden}
-.world{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;transform-origin:0 0}
-.ground{position:absolute;left:-500px;top:-500px;width:2000px;height:1450px}
-.ground svg{display:block;width:100%;height:100%}
-.mfog{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(214,222,245,.96),rgba(237,241,251,0) 34%);opacity:0}
-.tree{position:absolute;width:0;height:0;transform-style:preserve-3d;pointer-events:none}
-.tree i{position:absolute;bottom:0;background:var(--tree) center bottom/contain no-repeat;transform-origin:50% 100%;transform:rotateX(calc(var(--tilt,0deg) * -1))}
-.bld{position:absolute;transform-style:preserve-3d;transform-origin:50% 50%;cursor:pointer}
-.face{position:absolute;left:0;top:0;transform-origin:0 0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .6s cubic-bezier(.3,.7,.2,1),height .6s cubic-bezier(.3,.7,.2,1)}
-.f-top{width:100%;height:100%;transform:translateZ(var(--h));transform-style:preserve-3d;background:#D8DCEC}
-.f-s,.f-n,.f-e,.f-w{height:var(--h);background-color:#B3BADA;background-image:repeating-linear-gradient(90deg,rgba(120,128,176,.9) 0 1.4px,transparent 1.4px 9px),repeating-linear-gradient(180deg,transparent 0 4px,#FFD992 4px 11px,transparent 11px 16px)}
-.f-s{width:var(--w);transform:translate3d(0,var(--d),var(--h)) rotateX(-90deg);background-color:#C0C6E2}
-.f-n{width:var(--w);transform:translate3d(var(--w),0,var(--h)) rotateZ(180deg) rotateX(-90deg)}
-.f-e{width:var(--d);transform:translate3d(var(--w),var(--d),var(--h)) rotateZ(-90deg) rotateX(-90deg);background-color:#9FA7CC}
-.f-w{width:var(--d);transform:translate3d(0,0,var(--h)) rotateZ(90deg) rotateX(-90deg);background-color:#B8BFDD}
-.layer{position:absolute;inset:0;transform-style:preserve-3d}
-.roof{background:linear-gradient(135deg,#E4E7F3,#CED3E7)}
-.roof-edge{position:absolute;inset:0;border:2px solid var(--c);opacity:.5;pointer-events:none}
-.unit{position:absolute;background:#C3C9DF;box-shadow:1.6px -1.6px 0 #A3AACA}
-.dome{position:absolute;width:0;height:0;transform-style:preserve-3d;pointer-events:none}
-.dome i{position:absolute;left:-14px;bottom:0;width:28px;height:22px;background:var(--dome) center bottom/contain no-repeat;transform-origin:50% 100%;transform:rotateX(calc(var(--tilt,0deg) * -1))}
-.pin,.badge{position:absolute;width:0;height:0;padding:0;border:0;background:none;transform-style:preserve-3d;cursor:pointer}
-.bb{position:absolute;left:-70px;bottom:0;width:140px;display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%;transform:translateZ(1px) rotateZ(var(--unrot,0deg)) rotateX(calc(var(--tilt,0deg) * -1)) scale(var(--iz,1));pointer-events:none}
+.world{position:absolute;left:0;top:0;width:0;height:0}
+.cmap{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.cmap-img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+.bhit{position:absolute;cursor:pointer}
+.marks{position:absolute;left:0;top:0;width:0;height:0}
+.pin,.badge{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;cursor:pointer;will-change:transform}
+.bb{position:absolute;left:-70px;bottom:0;width:140px;display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%;transform:scale(var(--iz,1));pointer-events:none}
 .pin-name{pointer-events:auto;max-width:98px;padding:4px 8px;margin-bottom:4px;border-radius:9px;background:#fff;box-shadow:0 3px 10px rgba(20,26,58,.2);font-size:11px;font-weight:700;line-height:1.3;text-align:center;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;opacity:0;transition:opacity .25s}
 .lod-n .pin-name,.pin.hl .pin-name{opacity:1}
 .pin-stem{width:2px;height:9px;background:var(--c);border-radius:1px}
@@ -504,10 +489,6 @@ body.mode-show .live i{background:#7C5CFF}
 .sjd-l,.sjd-r{position:absolute;top:0;bottom:0;width:22%;background:linear-gradient(90deg,#ECE6D0,#E0D8BC);box-shadow:0 0 0 1px rgba(120,105,70,.2)}
 .sjd-l{left:0;transform:skewY(6deg)}.sjd-r{right:0;transform:skewY(-6deg)}
 /* ---------- 예지관 2·3층 ↔ 우암관 1층 연결 다리 ---------- */
-.brg{pointer-events:none}
-.brg .f-s,.brg .f-n,.brg .f-e,.brg .f-w{background-color:#9CC6E4;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.85) 0 1.2px,transparent 1.2px 8px),linear-gradient(to bottom,#EEF2F8 0 2px,transparent 2px calc(50% - 1px),#EEF2F8 calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px))}
-.brg .f-top{background:#DCE3F0;box-shadow:inset 0 0 0 1.5px #5E95BE}
-.brg-leg{position:absolute;width:3px;height:16px;margin-left:-1.5px;background:#8E98BE;transform-origin:0 0;transform:rotateX(-90deg)}
 .mat{background:#3E7550;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 4px,transparent 4px 10px);box-shadow:inset 0 0 0 4px #2F5A3D}
 .endw.brick{background-color:#A4523D;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='28'%3E%3Crect width='60' height='28' fill='%23D6C8B8'/%3E%3Crect x='1' y='1' width='28' height='12' fill='%23A4523D'/%3E%3Crect x='31' y='1' width='28' height='12' fill='%23B0604A'/%3E%3Crect x='-14' y='15' width='28' height='12' fill='%239A4B38'/%3E%3Crect x='16' y='15' width='28' height='12' fill='%23AA5843'/%3E%3Crect x='46' y='15' width='28' height='12' fill='%239A4B38'/%3E%3C/svg%3E");background-size:60px 28px}
 .endw.brick::before,.endw.brick::after{display:none}
@@ -918,7 +899,6 @@ body.mode-show .live i{background:#7C5CFF}
       <div class="mapcol">
         <div class="stage" id="stage">
           <div class="world" id="world"></div>
-          <div class="mfog" id="mfog"></div>
           <div class="ui glass mtitle" id="mtitle">
             
             <h2>청춘랜드 부스 지도</h2>
@@ -1118,7 +1098,6 @@ var WING={id:'wa2',bid:'wa',name:'우암관',c:'#D98A12',x:-6,y:258,w:215,d:52,f
 /* 예지관 2·3층 ↔ 우암관 1층 연결 다리 (위성 사진 기준, 예지관 서쪽 면에서 북서쪽 광장으로) */
 var BRG={x0:381,y0:445,x1:274,y1:343};
 function brPt(t){return {x:BRG.x0+(BRG.x1-BRG.x0)*t,y:BRG.y0+(BRG.y1-BRG.y0)*t}}
-function nearBridge(x,y,m){var dx=BRG.x1-BRG.x0,dy=BRG.y1-BRG.y0,t=clamp(((x-BRG.x0)*dx+(y-BRG.y0)*dy)/(dx*dx+dy*dy),0,1);return Math.hypot(BRG.x0+t*dx-x,BRG.y0+t*dy-y)<m}
 var TR=[.10,.47],BR=[.56,.92];
 function R(x0,x1,row,n,b,k){return {r:[x0,x1,row[0],row[1]],n:n,b:b||0,k:k||''}}
 function Q(x0,x1,y0,y1,n,b,k){return {r:[x0,x1,y0,y1],n:n,b:b||0,k:k||''}}
@@ -1306,142 +1285,109 @@ function bakePatterns(){
   if(document.readyState==='complete') later();else window.addEventListener('load',later);
 })();
 function svgUrl(s){return 'url("data:image/svg+xml,'+encodeURIComponent(s)+'")'}
-var TREE_SVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 30"><rect x="9.8" y="22" width="2.4" height="8" fill="#5A4A60"/><path d="M11 1 L18 12 H14.6 L20.5 22.5 H1.5 L7.4 12 H4 Z" fill="#2F5A8C"/><path d="M11 1 L14 6.6 C12.6 5.7 10.3 7.2 8.2 6.1 Z M4.3 12 H17.7 L19 14.2 C15 12.7 9.4 15.8 3.2 14.2 Z M1.6 22.5 H20.4 L19.4 20.9 C14.2 19.7 8 22.8 2.6 20.9 Z" fill="#FFFFFF"/></svg>';
-var DOME_SVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 22"><rect x="3" y="13" width="22" height="9" fill="#C5CBE3"/><path d="M3 13.5 A11 11 0 0 1 25 13.5 Z" fill="#F5F7FE" stroke="#8C95BD" stroke-width=".8"/><path d="M12.4 2.6 H15.6 V13.5 H12.4 Z" fill="#59639A"/></svg>';
 var FLAG_SVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 14"><path d="M0 1.5 Q15 4 30 1.5" fill="none" stroke="#fff" stroke-width="1"/><path d="M2 2 L8 2.6 L5 12 Z" fill="#FF7EB6"/><path d="M12 2.9 L18 2.9 L15 13 Z" fill="#FFD25E"/><path d="M22 2.6 L28 2 L25 12 Z" fill="#7C9BFF"/></svg>';
 
 /* =====================================================================
-   5. 위성 → 입체 지도
+   5. 입체 지도 — 미리 그려 둔 학교 입체 그림(img/campus-*.webp) 한 장을 깔고, 그 위에 이름표와 누르는 자리만 얹어요.
+      그림은 map-tools/campus.html 이 그려요. 건물 자리(BLD)를 바꾸면 그림도 다시 그리고 IMG 값도 고쳐요.
    ===================================================================== */
-var stage=$('#stage'),world=$('#world'),mfog=$('#mfog'),fcard=$('#fcard'),mtoast=$('#mtoast');
-world.style.setProperty('--tree',svgUrl(TREE_SVG));
-world.style.setProperty('--dome',svgUrl(DOME_SVG));
+var stage=$('#stage'),world=$('#world'),fcard=$('#fcard'),mtoast=$('#mtoast');
 $('#street').style.setProperty('--flags',svgUrl(FLAG_SVG));
 
-var BOUNDS={x0:0,x1:985,y0:60,y1:590};
-var W=0,H=0,fitZ=.4,LODN=1.45,MAXZ=3.3;
-var cam={x:(BOUNDS.x0+BOUNDS.x1)/2,y:(BOUNDS.y0+BOUNDS.y1)/2,z:.4};
+/* 그림의 크기(지도 안에서 쓰는 단위)와, 지도 좌표(x 동쪽, y 남쪽, z 높이)를 그림 위의 점으로 옮기는 값. campus.html 이 화면에 적어 줘요 */
+var IMG={w:1600,h:1600,v:1,u:[0.000753808,0.0003045582,0,-0.00809166],t:[-0.0001957662,0.0004845385,-0.0006228004,0.3473182]};
+function mapPt(p,z){z=z||0;return {x:(IMG.u[0]*p.x+IMG.u[1]*p.y+IMG.u[2]*z+IMG.u[3])*IMG.w,y:(IMG.t[0]*p.x+IMG.t[1]*p.y+IMG.t[2]*z+IMG.t[3])*IMG.h}}
+function roofZ(B){return B?B.fl*FH+7:40}
+/* 건물 상자의 여덟 꼭짓점이 그림에서 찍히는 자리 */
+function boxPts(B){var o=[];[[0,0],[1,0],[1,1],[0,1]].forEach(function(c){o.push(mapPt(planPt(B,c[0],c[1]),0),mapPt(planPt(B,c[0],c[1]),roofZ(B)))});return o}
+var BOUNDS=(function(){
+  var xs=[],ys=[];[BLD.yj,BLD.yh,BLD.wa,WING].forEach(function(B){boxPts(B).forEach(function(q){xs.push(q.x);ys.push(q.y)})});
+  return {x0:Math.min.apply(0,xs)-20,x1:Math.max.apply(0,xs)+20,y0:Math.min.apply(0,ys)-56,y1:Math.max.apply(0,ys)+150};   /* 아래로는 앞마당 천막까지 */
+})();
+var W=0,H=0,fitZ=.3,LODN=1.05,MAXZ=2.6;
+var cam={x:(BOUNDS.x0+BOUNDS.x1)/2,y:(BOUNDS.y0+BOUNDS.y1)/2,z:.3};
 var state={sv:false,mode:'booth',view:'metro',t:0,back:null};
 function runs(bo){return !state.t||!!(bo.t&&bo.t.indexOf(state.t)>=0)}
 var mapReady=false,introDone=false,hinted=false,saved=null;
 
-/* 지도 바닥: OpenStreetMap 기여자 데이터(ODbL)를 이 지도 좌표로 옮긴 것 */
-var OSM_G="<g fill=\"#E3E7F3\" stroke=\"#D3D9EC\" stroke-width=\"2\"><path d=\"M1028 130 L1055 202 L1077 281 L1096 397 L1085 501 L1147 537 L1203 495 L1265 472 L1339 455 L1417 439 L1475 443 L1524 472 L1553 506 L1554 590 L1519 615 L1511 677 L1543 755 L1592 813 L1649 864 L1659 943 L1665 1000 L1959 1073 L2023 905 L2017 753 L1968 578 L1926 478 L1845 355 L1768 246 L1706 181 L1575 160 L1390 167 L1201 143 L1016 109 L1028 130 Z\"/><path d=\"M901 950 L422 930 L405 697 L287 698 L248 404 L-3 426 L-21 280 L15 271 L60 244 L100 199 L124 172 L113 158 L139 121 L183 114 L208 126 L404 64 L411 62 L662 16 L897 72 L967 166 L1008 319 L971 600 L973 725 L932 890 L901 950 Z\"/><path d=\"M-664 101 L-83 197 L-97 274 L-204 860 L-361 855 L-570 631 L-619 584 L-718 547 L-664 101 Z\"/></g><g fill=\"url(#ggr)\"><path d=\"M329 -123 L386 -161 L628 -68 L433 -20 L333 -16 L329 -123 Z\"/><path d=\"M-718 547 L-761 518 L-808 459 L-831 421 L-816 263 L-898 254 L-804 169 L-654 10 L-586 -50 L-567 -58 L-531 -57 L-413 -16 L-147 110 L-116 112 L-78 88 L-2 45 L38 29 L239 61 L377 29 L411 62 L208 126 L183 114 L139 121 L113 158 L124 172 L100 199 L60 244 L15 271 L-21 280 L-97 274 L-83 197 L-664 101 L-718 547 Z\"/><path d=\"M1396 321 L1329 388 L1338 415 L1466 399 L1471 325 L1396 321 Z\"/><path d=\"M357 403 L310 349 L280 322 L267 287 L269 263 L280 244 L267 222 L340 180 L340 168 L369 156 L394 142 L418 137 L444 151 L393 321 L357 403 Z\"/><path d=\"M334 435 L324 449 L302 449 L289 415 L276 394 L236 388 L64 399 L123 323 L143 299 L180 302 L277 364 L334 435 Z\"/></g><path d=\"M414 665 L726 661 L730 916 L417 919 L414 665 Z\" fill=\"#BFD6C8\" stroke=\"#fff\" stroke-width=\"3\"/><path d=\"M570 663 L574 917\" stroke=\"#fff\" stroke-width=\"2\" opacity=\".85\"/><circle cx=\"572\" cy=\"790\" r=\"26\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" opacity=\".85\"/><g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M961 924 L1038 864 L1071 785 L1098 644 L1113 542 L1152 501 L1189 479 L1235 464 L1289 441 L1329 432 L1344 428 L1411 414 L1474 407 L1479 340 L1478 309 L1391 304 L1307 390 L1329 432\" stroke=\"#FFFFFF\" stroke-width=\"30\"/><path d=\"M1479 340 L1598 338 L1668 322 L1718 298 L1752 273\" stroke=\"#FFFFFF\" stroke-width=\"30\"/><path d=\"M1474 407 L1508 434 L1546 466 L1571 514 L1591 587 L1651 824\" stroke=\"#FFFFFF\" stroke-width=\"30\"/><path d=\"M2455 2499 L2486 2364 L2463 2312 L2418 2274 L2292 2220 L2188 2135 L2162 2113 L2103 2039 L2078 1965 L2061 1891 L2047 1795 L2007 1665 L1965 1509 L1950 1393 L1950 1343 L1936 1247 L1939 1180 L1940 1169 L1955 1125 L1962 1078 L2033 906 L2051 843 L2034 817 L2032 765 L2012 609 L1984 496 L1928 419 L1821 300 L1780 240 L1763 217 L1733 189 L1710 168 L1685 150 L1638 140 L1565 135 L1387 143 L1211 131 L970 80\" stroke=\"#FFFFFF\" stroke-width=\"30\"/><path d=\"M1141 -184 L1191 -164 L1211 -156 L1287 -141 L1383 -148 L1479 -173 L1634 -236 L1739 -275 L1785 -290\" stroke=\"#FFFFFF\" stroke-width=\"30\"/><path d=\"M1192 1711 L1205 1370\" stroke=\"#FFFFFF\" stroke-width=\"37\"/><path d=\"M986 825 L918 622\" stroke=\"#FFFFFF\" stroke-width=\"37\"/><path d=\"M1227 868 L1277 1018\" stroke=\"#FFFFFF\" stroke-width=\"37\"/><path d=\"M687 -94 L700 -206 L702 -279\" stroke=\"#FFFFFF\" stroke-width=\"37\"/><path d=\"M1218 1371 L1221 1252 L1261 1160\" stroke=\"#FFFFFF\" stroke-width=\"37\"/><path d=\"M856 1346 L1205 1370 L1218 1371 L1432 1386\" stroke=\"#FFFFFF\" stroke-width=\"37\"/><path d=\"M1384 972 L1359 889 L1364 828 L1387 799 L1387 679 L1419 502\" stroke=\"#FFFFFF\" stroke-width=\"37\"/><path d=\"M899 -283 L900 -141 L938 -118 L963 -80 L967 -73 L979 -48 L997 -32\" stroke=\"#FFFFFF\" stroke-width=\"37\"/><path d=\"M881 1323 L998 1271 L1085 1209 L1148 1121 L1197 1053 L1277 1018 L1384 972 L1533 1001 L1522 910\" stroke=\"#FFFFFF\" stroke-width=\"37\"/><path d=\"M-156 -680 L-160 -608 L-129 -526 L-59 -397 L-28 -349 L-2 -322 L68 -254 L97 -228 L161 -173 L216 -132 L272 -104 L322 -136 L356 -173 L371 -208 L380 -227\" stroke=\"#FFFFFF\" stroke-width=\"37\"/><path d=\"M-304 -93 L-303 -156 L-309 -184 L-293 -247 L-287 -259 L-280 -272 L-253 -292 L-206 -319 L-184 -324 L-146 -314 L-119 -286 L-94 -264 L-82 -263 L-37 -308 L-2 -322 L21 -325 L68 -353 L97 -374 L122 -401\" stroke=\"#FFFFFF\" stroke-width=\"37\"/><path d=\"M-475 908 L-485 937 L-527 1049 L-521 1108 L-501 1150 L-468 1182 L-418 1200 L-365 1196 L-299 1176 L-281 1186 L-267 1193 L-174 1266 L-157 1279 L-111 1314 L-94 1337 L-81 1391 L-81 1437 L-81 1474 L-63 1502 L-37 1562 L-15 1585\" stroke=\"#FFFFFF\" stroke-width=\"37\"/><path d=\"M-281 1186 L-252 1110 L-238 1067 L-239 1023 L-274 968 L-403 833 L-545 684 L-559 666 L-583 636 L-629 600 L-711 570 L-728 563 L-756 551 L-789 529 L-823 476 L-834 457 L-847 433 L-900 409 L-964 405 L-1039 418 L-1055 425 L-1083 439 L-1117 476 L-1128 504\" stroke=\"#FFFFFF\" stroke-width=\"37\"/><path d=\"M725 1263 L721 1379 L764 1443\" stroke=\"#FFFFFF\" stroke-width=\"37\"/><path d=\"M-31 544 L137 545 L173 569 L170 935 L161 964\" stroke=\"#FFFFFF\" stroke-width=\"37\"/><path d=\"M401 957 L401 1158 L486 1244 L532 1284\" stroke=\"#FFFFFF\" stroke-width=\"37\"/><path d=\"M-287 -259 L-345 -265 L-403 -300 L-455 -313 L-463 -350 L-539 -397 L-591 -424 L-618 -393 L-670 -347 L-695 -353 L-741 -386\" stroke=\"#FFFFFF\" stroke-width=\"37\"/><path d=\"M-35 375 L-31 544 L-24 887 L0 917 L95 940 L127 953 L161 964 L201 976 L401 957\" stroke=\"#FFFFFF\" stroke-width=\"37\"/><path d=\"M-157 1279 L-27 1115 L-5 1113 L77 1172 L89 1194 L138 1335\" stroke=\"#FFFFFF\" stroke-width=\"37\"/><path d=\"M596 -341 L633 -307 L702 -279\" stroke=\"#FFFFFF\" stroke-width=\"37\"/><path d=\"M702 -279 L899 -283 L1392 -293 L1450 -347\" stroke=\"#FFFFFF\" stroke-width=\"37\"/><path d=\"M355 -684 L356 -628 L353 -599 L347 -540 L329 -382 L343 -344 L374 -312\" stroke=\"#FFFFFF\" stroke-width=\"37\"/><path d=\"M398 822 L401 957\" stroke=\"#FFFFFF\" stroke-width=\"37\"/><path d=\"M15 -112 L42 -151 L97 -228\" stroke=\"#FFFFFF\" stroke-width=\"37\"/><path d=\"M147 -379 L264 -295 L380 -227\" stroke=\"#FFFFFF\" stroke-width=\"42\"/><path d=\"M380 -227 L493 -186\" stroke=\"#FFFFFF\" stroke-width=\"42\"/><path d=\"M546 -150 L527 -206 L537 -268 L577 -340\" stroke=\"#FFFFFF\" stroke-width=\"42\"/><path d=\"M374 -312 L493 -186 L546 -150 L623 -117 L687 -94\" stroke=\"#FFFFFF\" stroke-width=\"52\"/><path d=\"M-448 2340 L-427 2301 L-378 2206 L-321 2082 L-274 1978 L-228 1878 L-170 1769 L-153 1738 L-108 1674 L-82 1646 L-15 1585 L-0 1571 L29 1554 L107 1529 L153 1514 L322 1465 L358 1427 L397 1404 L532 1284 L598 1340 L764 1443\" stroke=\"#FFFFFF\" stroke-width=\"52\"/><path d=\"M687 -94 L764 -63 L896 -3 L939 31 L950 39 L970 80\" stroke=\"#FFFFFF\" stroke-width=\"52\"/><path d=\"M970 80 L997 155 L1012 196 L1035 270 L1047 354 L1057 432 L1042 468 L1008 571 L1005 674 L1007 746 L986 825 L961 924 L938 983 L917 1036 L902 1072 L900 1219 L905 1302 L881 1323 L856 1346 L849 1353 L764 1443\" stroke=\"#FFFFFF\" stroke-width=\"52\"/><path d=\"M374 -312 L260 -342 L204 -357 L147 -379 L122 -401 L-36 -544 L-147 -666 L-156 -680 L-214 -765\" stroke=\"#FFFFFF\" stroke-width=\"66\"/><path d=\"M1178 -371 L1073 -363 L935 -356 L748 -350 L596 -341 L577 -340 L567 -339 L467 -326 L374 -312\" stroke=\"#FFFFFF\" stroke-width=\"66\"/><path d=\"M961 924 L1038 864 L1071 785 L1098 644 L1113 542 L1152 501 L1189 479 L1235 464 L1289 441 L1329 432 L1344 428 L1411 414 L1474 407 L1479 340 L1478 309 L1391 304 L1307 390 L1329 432\" stroke=\"#BCC3DB\" stroke-width=\"22\"/><path d=\"M1479 340 L1598 338 L1668 322 L1718 298 L1752 273\" stroke=\"#BCC3DB\" stroke-width=\"22\"/><path d=\"M1474 407 L1508 434 L1546 466 L1571 514 L1591 587 L1651 824\" stroke=\"#BCC3DB\" stroke-width=\"22\"/><path d=\"M2455 2499 L2486 2364 L2463 2312 L2418 2274 L2292 2220 L2188 2135 L2162 2113 L2103 2039 L2078 1965 L2061 1891 L2047 1795 L2007 1665 L1965 1509 L1950 1393 L1950 1343 L1936 1247 L1939 1180 L1940 1169 L1955 1125 L1962 1078 L2033 906 L2051 843 L2034 817 L2032 765 L2012 609 L1984 496 L1928 419 L1821 300 L1780 240 L1763 217 L1733 189 L1710 168 L1685 150 L1638 140 L1565 135 L1387 143 L1211 131 L970 80\" stroke=\"#BCC3DB\" stroke-width=\"22\"/><path d=\"M1141 -184 L1191 -164 L1211 -156 L1287 -141 L1383 -148 L1479 -173 L1634 -236 L1739 -275 L1785 -290\" stroke=\"#BCC3DB\" stroke-width=\"22\"/><path d=\"M1192 1711 L1205 1370\" stroke=\"#BCC3DB\" stroke-width=\"29\"/><path d=\"M986 825 L918 622\" stroke=\"#BCC3DB\" stroke-width=\"29\"/><path d=\"M1227 868 L1277 1018\" stroke=\"#BCC3DB\" stroke-width=\"29\"/><path d=\"M687 -94 L700 -206 L702 -279\" stroke=\"#BCC3DB\" stroke-width=\"29\"/><path d=\"M1218 1371 L1221 1252 L1261 1160\" stroke=\"#BCC3DB\" stroke-width=\"29\"/><path d=\"M856 1346 L1205 1370 L1218 1371 L1432 1386\" stroke=\"#BCC3DB\" stroke-width=\"29\"/><path d=\"M1384 972 L1359 889 L1364 828 L1387 799 L1387 679 L1419 502\" stroke=\"#BCC3DB\" stroke-width=\"29\"/><path d=\"M899 -283 L900 -141 L938 -118 L963 -80 L967 -73 L979 -48 L997 -32\" stroke=\"#BCC3DB\" stroke-width=\"29\"/><path d=\"M881 1323 L998 1271 L1085 1209 L1148 1121 L1197 1053 L1277 1018 L1384 972 L1533 1001 L1522 910\" stroke=\"#BCC3DB\" stroke-width=\"29\"/><path d=\"M-156 -680 L-160 -608 L-129 -526 L-59 -397 L-28 -349 L-2 -322 L68 -254 L97 -228 L161 -173 L216 -132 L272 -104 L322 -136 L356 -173 L371 -208 L380 -227\" stroke=\"#BCC3DB\" stroke-width=\"29\"/><path d=\"M-304 -93 L-303 -156 L-309 -184 L-293 -247 L-287 -259 L-280 -272 L-253 -292 L-206 -319 L-184 -324 L-146 -314 L-119 -286 L-94 -264 L-82 -263 L-37 -308 L-2 -322 L21 -325 L68 -353 L97 -374 L122 -401\" stroke=\"#BCC3DB\" stroke-width=\"29\"/><path d=\"M-475 908 L-485 937 L-527 1049 L-521 1108 L-501 1150 L-468 1182 L-418 1200 L-365 1196 L-299 1176 L-281 1186 L-267 1193 L-174 1266 L-157 1279 L-111 1314 L-94 1337 L-81 1391 L-81 1437 L-81 1474 L-63 1502 L-37 1562 L-15 1585\" stroke=\"#BCC3DB\" stroke-width=\"29\"/><path d=\"M-281 1186 L-252 1110 L-238 1067 L-239 1023 L-274 968 L-403 833 L-545 684 L-559 666 L-583 636 L-629 600 L-711 570 L-728 563 L-756 551 L-789 529 L-823 476 L-834 457 L-847 433 L-900 409 L-964 405 L-1039 418 L-1055 425 L-1083 439 L-1117 476 L-1128 504\" stroke=\"#BCC3DB\" stroke-width=\"29\"/><path d=\"M725 1263 L721 1379 L764 1443\" stroke=\"#BCC3DB\" stroke-width=\"29\"/><path d=\"M-31 544 L137 545 L173 569 L170 935 L161 964\" stroke=\"#BCC3DB\" stroke-width=\"29\"/><path d=\"M401 957 L401 1158 L486 1244 L532 1284\" stroke=\"#BCC3DB\" stroke-width=\"29\"/><path d=\"M-287 -259 L-345 -265 L-403 -300 L-455 -313 L-463 -350 L-539 -397 L-591 -424 L-618 -393 L-670 -347 L-695 -353 L-741 -386\" stroke=\"#BCC3DB\" stroke-width=\"29\"/><path d=\"M-35 375 L-31 544 L-24 887 L0 917 L95 940 L127 953 L161 964 L201 976 L401 957\" stroke=\"#BCC3DB\" stroke-width=\"29\"/><path d=\"M-157 1279 L-27 1115 L-5 1113 L77 1172 L89 1194 L138 1335\" stroke=\"#BCC3DB\" stroke-width=\"29\"/><path d=\"M596 -341 L633 -307 L702 -279\" stroke=\"#BCC3DB\" stroke-width=\"29\"/><path d=\"M702 -279 L899 -283 L1392 -293 L1450 -347\" stroke=\"#BCC3DB\" stroke-width=\"29\"/><path d=\"M355 -684 L356 -628 L353 -599 L347 -540 L329 -382 L343 -344 L374 -312\" stroke=\"#BCC3DB\" stroke-width=\"29\"/><path d=\"M398 822 L401 957\" stroke=\"#BCC3DB\" stroke-width=\"29\"/><path d=\"M15 -112 L42 -151 L97 -228\" stroke=\"#BCC3DB\" stroke-width=\"29\"/><path d=\"M147 -379 L264 -295 L380 -227\" stroke=\"#A9B1CC\" stroke-width=\"34\"/><path d=\"M380 -227 L493 -186\" stroke=\"#A9B1CC\" stroke-width=\"34\"/><path d=\"M546 -150 L527 -206 L537 -268 L577 -340\" stroke=\"#A9B1CC\" stroke-width=\"34\"/><path d=\"M374 -312 L493 -186 L546 -150 L623 -117 L687 -94\" stroke=\"#A9B1CC\" stroke-width=\"44\"/><path d=\"M-448 2340 L-427 2301 L-378 2206 L-321 2082 L-274 1978 L-228 1878 L-170 1769 L-153 1738 L-108 1674 L-82 1646 L-15 1585 L-0 1571 L29 1554 L107 1529 L153 1514 L322 1465 L358 1427 L397 1404 L532 1284 L598 1340 L764 1443\" stroke=\"#A9B1CC\" stroke-width=\"44\"/><path d=\"M687 -94 L764 -63 L896 -3 L939 31 L950 39 L970 80\" stroke=\"#A9B1CC\" stroke-width=\"44\"/><path d=\"M970 80 L997 155 L1012 196 L1035 270 L1047 354 L1057 432 L1042 468 L1008 571 L1005 674 L1007 746 L986 825 L961 924 L938 983 L917 1036 L902 1072 L900 1219 L905 1302 L881 1323 L856 1346 L849 1353 L764 1443\" stroke=\"#A9B1CC\" stroke-width=\"44\"/><path d=\"M374 -312 L260 -342 L204 -357 L147 -379 L122 -401 L-36 -544 L-147 -666 L-156 -680 L-214 -765\" stroke=\"#A9B1CC\" stroke-width=\"58\"/><path d=\"M1178 -371 L1073 -363 L935 -356 L748 -350 L596 -341 L577 -340 L567 -339 L467 -326 L374 -312\" stroke=\"#A9B1CC\" stroke-width=\"58\"/><path d=\"M374 -312 L493 -186 L546 -150 L623 -117 L687 -94\" stroke=\"#F6F7FC\" stroke-width=\"1.6\" stroke-dasharray=\"10 12\"/><path d=\"M-448 2340 L-427 2301 L-378 2206 L-321 2082 L-274 1978 L-228 1878 L-170 1769 L-153 1738 L-108 1674 L-82 1646 L-15 1585 L-0 1571 L29 1554 L107 1529 L153 1514 L322 1465 L358 1427 L397 1404 L532 1284 L598 1340 L764 1443\" stroke=\"#F6F7FC\" stroke-width=\"1.6\" stroke-dasharray=\"10 12\"/><path d=\"M687 -94 L764 -63 L896 -3 L939 31 L950 39 L970 80\" stroke=\"#F6F7FC\" stroke-width=\"1.6\" stroke-dasharray=\"10 12\"/><path d=\"M970 80 L997 155 L1012 196 L1035 270 L1047 354 L1057 432 L1042 468 L1008 571 L1005 674 L1007 746 L986 825 L961 924 L938 983 L917 1036 L902 1072 L900 1219 L905 1302 L881 1323 L856 1346 L849 1353 L764 1443\" stroke=\"#F6F7FC\" stroke-width=\"1.6\" stroke-dasharray=\"10 12\"/><path d=\"M374 -312 L260 -342 L204 -357 L147 -379 L122 -401 L-36 -544 L-147 -666 L-156 -680 L-214 -765\" stroke=\"#F6F7FC\" stroke-width=\"1.6\" stroke-dasharray=\"10 12\"/><path d=\"M1178 -371 L1073 -363 L935 -356 L748 -350 L596 -341 L577 -340 L567 -339 L467 -326 L374 -312\" stroke=\"#F6F7FC\" stroke-width=\"1.6\" stroke-dasharray=\"10 12\"/><path d=\"M-2955 -12 L-2944 -20 L-2928 -33 L-2823 -40 L-2675 -57 L-2568 -31 L-2449 31 L-2379 62 L-2347 64 L-2247 20 L-2200 -44 L-2165 -100 L-2109 -160 L-2029 -196 L-1966 -194 L-1887 -178 L-1787 -124 L-1724 -81 L-1545 -4 L-1439 39 L-1374 131 L-1221 268 L-1125 318 L-1036 307 L-987 284 L-856 198 L-815 158 L-688 8 L-590 -80 L-551 -94 L-527 -90 L-310 17 L-279 33 L-146 91 L-54 62 L12 4 L53 -4 L79 4 L106 13 L237 33 L376 38 L653 -23 L681 -46 L683 -63 L687 -94\" stroke=\"#D9CDBB\" stroke-width=\"11\" stroke-dasharray=\"3 4\"/><path d=\"M997 -32 L1010 -29 L1038 -22 L1072 -42 L1110 -118 L1141 -184\" stroke=\"#D9CDBB\" stroke-width=\"11\" stroke-dasharray=\"3 4\"/><path d=\"M1191 -164 L1146 -14\" stroke=\"#D9CDBB\" stroke-width=\"11\" stroke-dasharray=\"3 4\"/><path d=\"M-310 17 L-313 49 L-307 63 L-162 126 L-134 135\" stroke=\"#D9CDBB\" stroke-width=\"11\" stroke-dasharray=\"3 4\"/><path d=\"M-215 186 L-154 143 L-134 135 L-114 130 L-69 114 L-27 87 L12 59 L60 23 L79 4\" stroke=\"#D9CDBB\" stroke-width=\"11\" stroke-dasharray=\"3 4\"/><path d=\"M985 -3 L1010 -29\" stroke=\"#D9CDBB\" stroke-width=\"11\" stroke-dasharray=\"3 4\"/><path d=\"M133 -376 L221 -296 L246 -274 L307 -242 L347 -218\" stroke=\"#D9CDBB\" stroke-width=\"11\" stroke-dasharray=\"3 4\"/><path d=\"M347 -218 L371 -208 L431 -182\" stroke=\"#D9CDBB\" stroke-width=\"11\" stroke-dasharray=\"3 4\"/><path d=\"M431 -182 L481 -154 L580 -111 L671 -68 L683 -63 L721 -44\" stroke=\"#D9CDBB\" stroke-width=\"11\" stroke-dasharray=\"3 4\"/></g><g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M1470 153 L1360 149 L1210 138 L1024 105\" stroke=\"#A39684\" stroke-width=\"9\"/><path d=\"M1478 152 L1647 163 L1749 186 L1814 259 L1861 332 L1926 385 L1992 484 L2023 581 L2038 714 L2040 846 L2034 926 L2016 1019 L1953 1143 L1939 1210 L1950 1326 L1976 1514 L2015 1661 L2075 1844 L2110 1978 L2171 2110 L2181 2148\" stroke=\"#B9B1A4\" stroke-width=\"5\"/><path d=\"M635 -28 L475 -13 L409 6 L330 7 L232 8 L132 -8 L66 -19 L-26 16 L-81 48 L-128 43 L-176 21 L-244 -17 L-332 -58 L-456 -108 L-531 -131 L-561 -132 L-737 39 L-844 153 L-967 238 L-1052 273 L-1083 277 L-1153 275 L-1226 200 L-1302 154 L-1332 120 L-1374 49 L-1407 28 L-1633 -75 L-1822 -171 L-1862 -190 L-1963 -212 L-2052 -208 L-2112 -187 L-2150 -153 L-2185 -98 L-2232 -22 L-2252 4 L-2298 30 L-2338 47 L-2372 40 L-2424 17 L-2492 -24 L-2551 -63 L-2602 -74 L-2662 -78 L-2734 -76 L-2849 -57 L-2961 -68 L-3034 -73 L-3068 -70 L-3121 -71 L-3229 -27 L-3304 -5 L-3348 -7 L-3381 -46 L-3400 -125 L-3434 -190 L-3477 -266 L-3565 -394 L-3590 -421 L-3600 -443 L-3657 -474 L-3841 -592 L-3912 -657 L-3967 -734 L-4005 -825 L-4042 -895 L-4079 -926 L-4111 -940 L-4155 -943 L-4240 -950 L-4273 -968 L-4308 -1061 L-4398 -1228 L-4424 -1268 L-4439 -1374 L-4451 -1547 L-4451 -1606 L-4476 -1678 L-4495 -1692 L-4517 -1745 L-4504 -1779 L-4509 -1786 L-4528 -1834 L-4561 -1889 L-4709 -2004 L-4749 -2023 L-4843 -2035 L-5049 -2021 L-5158 -2031 L-5246 -2061 L-5304 -2096 L-5370 -2164 L-5388 -2224 L-5487 -2301 L-5513 -2330 L-5564 -2347 L-5665 -2362 L-5754 -2361 L-5832 -2478 L-5852 -2551 L-5875 -2590 L-6018 -2651 L-6150 -2723 L-6253 -2746 L-6355 -2825 L-6374 -2816 L-6390 -2844\" stroke=\"#A39684\" stroke-width=\"9\"/></g><g fill=\"#7F8CBC\" opacity=\".22\"><path d=\"M-392 316 L-633 273 L-620 200 L-456 229 L-451 201 L-374 214 L-392 316 Z\" transform=\"translate(10 -8)\"/><path d=\"M-310 232 L-321 302 L-127 332 L-123 307 L-107 302 L-101 264 L-310 232 Z\" transform=\"translate(10 -8)\"/><path d=\"M788 732 L835 731 L834 716 L889 714 L890 741 L878 741 L883 880 L794 883 L788 732 Z\" transform=\"translate(10 -8)\"/><path d=\"M505 194 L503 266 L850 277 L848 331 L901 333 L904 234 L886 234 L886 220 L833 219 L833 231 L770 229 L770 213 L715 211 L716 189 L623 186 L623 198 L505 194 Z\" transform=\"translate(10 -8)\"/><path d=\"M424 983 L815 1000 L809 1181 L417 1162 L424 983 Z\" transform=\"translate(10 -8)\"/></g><g fill=\"#D5DAEA\" stroke=\"#AEB6D2\" stroke-width=\"2\"><path d=\"M-392 316 L-633 273 L-620 200 L-456 229 L-451 201 L-374 214 L-392 316 Z\"/><path d=\"M-310 232 L-321 302 L-127 332 L-123 307 L-107 302 L-101 264 L-310 232 Z\"/><path d=\"M788 732 L835 731 L834 716 L889 714 L890 741 L878 741 L883 880 L794 883 L788 732 Z\"/><path d=\"M505 194 L503 266 L850 277 L848 331 L901 333 L904 234 L886 234 L886 220 L833 219 L833 231 L770 229 L770 213 L715 211 L716 189 L623 186 L623 198 L505 194 Z\"/><path d=\"M424 983 L815 1000 L809 1181 L417 1162 L424 983 Z\"/></g><g font-family=\"Pretendard Variable,Pretendard,sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#8C94B5\" text-anchor=\"middle\"><text x=\"849\" y=\"772\">창의인재관</text><text x=\"572\" y=\"795\">운동장</text><text x=\"760\" y=\"240\">의행관</text></g>";
-var OSM_GREEN=[[[329, -123], [386, -161], [628, -68], [433, -20], [333, -16], [329, -123]], [[-718, 547], [-761, 518], [-808, 459], [-831, 421], [-816, 263], [-898, 254], [-804, 169], [-654, 10], [-586, -50], [-567, -58], [-531, -57], [-413, -16], [-147, 110], [-116, 112], [-78, 88], [-2, 45], [38, 29], [239, 61], [377, 29], [411, 62], [208, 126], [183, 114], [139, 121], [113, 158], [124, 172], [100, 199], [60, 244], [15, 271], [-21, 280], [-97, 274], [-83, 197], [-664, 101], [-718, 547]], [[1396, 321], [1329, 388], [1338, 415], [1466, 399], [1471, 325], [1396, 321]], [[357, 403], [310, 349], [280, 322], [267, 287], [269, 263], [280, 244], [267, 222], [340, 180], [340, 168], [369, 156], [394, 142], [418, 137], [444, 151], [393, 321], [357, 403]], [[334, 435], [324, 449], [302, 449], [289, 415], [276, 394], [236, 388], [64, 399], [123, 323], [143, 299], [180, 302], [277, 364], [334, 435]]];
-var OSM_BLDS=[[[-392, 316], [-633, 273], [-620, 200], [-456, 229], [-451, 201], [-374, 214], [-392, 316]], [[-310, 232], [-321, 302], [-127, 332], [-123, 307], [-107, 302], [-101, 264], [-310, 232]], [[788, 732], [835, 731], [834, 716], [889, 714], [890, 741], [878, 741], [883, 880], [794, 883], [788, 732]], [[505, 194], [503, 266], [850, 277], [848, 331], [901, 333], [904, 234], [886, 234], [886, 220], [833, 219], [833, 231], [770, 229], [770, 213], [715, 211], [716, 189], [623, 186], [623, 198], [505, 194]], [[424, 983], [815, 1000], [809, 1181], [417, 1162], [424, 983]]];
-var OSM_ROADS=[[58, [[374, -312], [260, -342], [204, -357], [147, -379], [122, -401], [-36, -544], [-147, -666], [-156, -680], [-214, -765]]], [44, [[374, -312], [493, -186], [546, -150], [623, -117], [687, -94]]], [11, [[-2955, -12], [-2944, -20], [-2928, -33], [-2823, -40], [-2675, -57], [-2568, -31], [-2449, 31], [-2379, 62], [-2347, 64], [-2247, 20], [-2200, -44], [-2165, -100], [-2109, -160], [-2029, -196], [-1966, -194], [-1887, -178], [-1787, -124], [-1724, -81], [-1545, -4], [-1439, 39], [-1374, 131], [-1221, 268], [-1125, 318], [-1036, 307], [-987, 284], [-856, 198], [-815, 158], [-688, 8], [-590, -80], [-551, -94], [-527, -90], [-310, 17], [-279, 33], [-146, 91], [-54, 62], [12, 4], [53, -4], [79, 4], [106, 13], [237, 33], [376, 38], [653, -23], [681, -46], [683, -63], [687, -94]]], [11, [[997, -32], [1010, -29], [1038, -22], [1072, -42], [1110, -118], [1141, -184]]], [29, [[1192, 1711], [1205, 1370]]], [29, [[986, 825], [918, 622]]], [29, [[1227, 868], [1277, 1018]]], [11, [[1191, -164], [1146, -14]]], [29, [[687, -94], [700, -206], [702, -279]]], [29, [[1218, 1371], [1221, 1252], [1261, 1160]]], [29, [[856, 1346], [1205, 1370], [1218, 1371], [1432, 1386]]], [22, [[961, 924], [1038, 864], [1071, 785], [1098, 644], [1113, 542], [1152, 501], [1189, 479], [1235, 464], [1289, 441], [1329, 432], [1344, 428], [1411, 414], [1474, 407], [1479, 340], [1478, 309], [1391, 304], [1307, 390], [1329, 432]]], [29, [[1384, 972], [1359, 889], [1364, 828], [1387, 799], [1387, 679], [1419, 502]]], [29, [[899, -283], [900, -141], [938, -118], [963, -80], [967, -73], [979, -48], [997, -32]]], [29, [[881, 1323], [998, 1271], [1085, 1209], [1148, 1121], [1197, 1053], [1277, 1018], [1384, 972], [1533, 1001], [1522, 910]]], [29, [[-156, -680], [-160, -608], [-129, -526], [-59, -397], [-28, -349], [-2, -322], [68, -254], [97, -228], [161, -173], [216, -132], [272, -104], [322, -136], [356, -173], [371, -208], [380, -227]]], [29, [[-304, -93], [-303, -156], [-309, -184], [-293, -247], [-287, -259], [-280, -272], [-253, -292], [-206, -319], [-184, -324], [-146, -314], [-119, -286], [-94, -264], [-82, -263], [-37, -308], [-2, -322], [21, -325], [68, -353], [97, -374], [122, -401]]], [29, [[-475, 908], [-485, 937], [-527, 1049], [-521, 1108], [-501, 1150], [-468, 1182], [-418, 1200], [-365, 1196], [-299, 1176], [-281, 1186], [-267, 1193], [-174, 1266], [-157, 1279], [-111, 1314], [-94, 1337], [-81, 1391], [-81, 1437], [-81, 1474], [-63, 1502], [-37, 1562], [-15, 1585]]], [29, [[-281, 1186], [-252, 1110], [-238, 1067], [-239, 1023], [-274, 968], [-403, 833], [-545, 684], [-559, 666], [-583, 636], [-629, 600], [-711, 570], [-728, 563], [-756, 551], [-789, 529], [-823, 476], [-834, 457], [-847, 433], [-900, 409], [-964, 405], [-1039, 418], [-1055, 425], [-1083, 439], [-1117, 476], [-1128, 504]]], [11, [[-310, 17], [-313, 49], [-307, 63], [-162, 126], [-134, 135]]], [29, [[725, 1263], [721, 1379], [764, 1443]]], [29, [[-31, 544], [137, 545], [173, 569], [170, 935], [161, 964]]], [29, [[401, 957], [401, 1158], [486, 1244], [532, 1284]]], [29, [[-287, -259], [-345, -265], [-403, -300], [-455, -313], [-463, -350], [-539, -397], [-591, -424], [-618, -393], [-670, -347], [-695, -353], [-741, -386]]], [11, [[-215, 186], [-154, 143], [-134, 135], [-114, 130], [-69, 114], [-27, 87], [12, 59], [60, 23], [79, 4]]], [29, [[-35, 375], [-31, 544], [-24, 887], [0, 917], [95, 940], [127, 953], [161, 964], [201, 976], [401, 957]]], [22, [[1479, 340], [1598, 338], [1668, 322], [1718, 298], [1752, 273]]], [22, [[1474, 407], [1508, 434], [1546, 466], [1571, 514], [1591, 587], [1651, 824]]], [22, [[2455, 2499], [2486, 2364], [2463, 2312], [2418, 2274], [2292, 2220], [2188, 2135], [2162, 2113], [2103, 2039], [2078, 1965], [2061, 1891], [2047, 1795], [2007, 1665], [1965, 1509], [1950, 1393], [1950, 1343], [1936, 1247], [1939, 1180], [1940, 1169], [1955, 1125], [1962, 1078], [2033, 906], [2051, 843], [2034, 817], [2032, 765], [2012, 609], [1984, 496], [1928, 419], [1821, 300], [1780, 240], [1763, 217], [1733, 189], [1710, 168], [1685, 150], [1638, 140], [1565, 135], [1387, 143], [1211, 131], [970, 80]]], [29, [[-157, 1279], [-27, 1115], [-5, 1113], [77, 1172], [89, 1194], [138, 1335]]], [44, [[-448, 2340], [-427, 2301], [-378, 2206], [-321, 2082], [-274, 1978], [-228, 1878], [-170, 1769], [-153, 1738], [-108, 1674], [-82, 1646], [-15, 1585], [0, 1571], [29, 1554], [107, 1529], [153, 1514], [322, 1465], [358, 1427], [397, 1404], [532, 1284], [598, 1340], [764, 1443]]], [58, [[1178, -371], [1073, -363], [935, -356], [748, -350], [596, -341], [577, -340], [567, -339], [467, -326], [374, -312]]], [22, [[1141, -184], [1191, -164], [1211, -156], [1287, -141], [1383, -148], [1479, -173], [1634, -236], [1739, -275], [1785, -290]]], [34, [[147, -379], [264, -295], [380, -227]]], [34, [[380, -227], [493, -186]]], [34, [[546, -150], [527, -206], [537, -268], [577, -340]]], [29, [[596, -341], [633, -307], [702, -279]]], [29, [[702, -279], [899, -283], [1392, -293], [1450, -347]]], [29, [[355, -684], [356, -628], [353, -599], [347, -540], [329, -382], [343, -344], [374, -312]]], [11, [[985, -3], [1010, -29]]], [29, [[398, 822], [401, 957]]], [44, [[687, -94], [764, -63], [896, -3], [939, 31], [950, 39], [970, 80]]], [44, [[970, 80], [997, 155], [1012, 196], [1035, 270], [1047, 354], [1057, 432], [1042, 468], [1008, 571], [1005, 674], [1007, 746], [986, 825], [961, 924], [938, 983], [917, 1036], [902, 1072], [900, 1219], [905, 1302], [881, 1323], [856, 1346], [849, 1353], [764, 1443]]], [11, [[133, -376], [221, -296], [246, -274], [307, -242], [347, -218]]], [11, [[347, -218], [371, -208], [431, -182]]], [11, [[431, -182], [481, -154], [580, -111], [671, -68], [683, -63], [721, -44]]], [29, [[15, -112], [42, -151], [97, -228]]]];
 function planPt(B,nx,ny){
   var lx=nx*B.w,ly=ny*B.d;
   if(!B.rot) return {x:B.x+lx,y:B.y+ly};
   var cx=B.w/2,cy=B.d/2,a=B.rot*Math.PI/180,dx=lx-cx,dy=ly-cy;
   return {x:B.x+cx+dx*Math.cos(a)-dy*Math.sin(a),y:B.y+cy+dx*Math.sin(a)+dy*Math.cos(a)};
 }
-function inRot(B,x,y,m){
-  var cx=B.x+B.w/2,cy=B.y+B.d/2,a=-(B.rot||0)*Math.PI/180,dx=x-cx,dy=y-cy;
-  var lx=dx*Math.cos(a)-dy*Math.sin(a),ly=dx*Math.sin(a)+dy*Math.cos(a);
-  return Math.abs(lx)<B.w/2+m&&Math.abs(ly)<B.d/2+m;
-}
 function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function inPoly(P,x,y){var c=false;for(var i=0,j=P.length-1;i<P.length;j=i++){var a=P[i],b=P[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]) c=!c}return c}
-function nearRoad(x,y){
-  return OSM_ROADS.some(function(r){var w=r[0]/2+12,L=r[1];for(var i=1;i<L.length;i++){var ax=L[i-1][0],ay=L[i-1][1],bx=L[i][0],by=L[i][1],dx=bx-ax,dy=by-ay,t=clamp(((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy||1),0,1);if(Math.hypot(ax+t*dx-x,ay+t*dy-y)<w) return true}return false});
-}
-var TREES=(function(){
-  var rnd=rng(29),out=[];
-  function ok(x,y){
-    if(inRot(BLD.yj,x,y,16)||inRot(BLD.yh,x,y,16)||inRot(BLD.wa,x,y,16)||inRot(WING,x,y,16)||nearBridge(x,y,18)) return false;
-    if(OSM_BLDS.some(function(P){return inPoly(P,x,y)})) return false;
-    if(nearRoad(x,y)) return false;
-    return !out.some(function(t){return Math.hypot(t.x-x,t.y-y)<19});
-  }
-  OSM_GREEN.forEach(function(P){
-    var xs=P.map(function(q){return q[0]}),ys=P.map(function(q){return q[1]});
-    var x0=Math.min.apply(0,xs),x1=Math.max.apply(0,xs),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys);
-    var n=Math.min(60,Math.round((x1-x0)*(y1-y0)/2600)),guard=0,k=0;
-    while(k<n&&guard<n*40){guard++;var x=x0+rnd()*(x1-x0),y=y0+rnd()*(y1-y0);if(inPoly(P,x,y)&&ok(x,y)){out.push({x:Math.round(x),y:Math.round(y),s:Math.round(18+rnd()*12)});k++}}
-  });
-  return out.sort(function(a,b){return a.y-b.y});
-})();
 
-function groundSVG(){
-  var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-500 -500 2000 1450" aria-hidden="true"><defs>'+
-    '<pattern id="gsn" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#EDF1FB"/><circle cx="4" cy="6" r="1" fill="#fff"/><circle cx="18" cy="3" r=".8" fill="#D2DAEF"/><circle cx="12" cy="16" r="1.2" fill="#fff"/><circle cx="23" cy="21" r=".9" fill="#D5DCF0"/><circle cx="6" cy="24" r=".7" fill="#fff"/></pattern>'+
-    '<pattern id="ggr" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#D3E1D9"/><circle cx="5" cy="5" r="1.6" fill="#fff" opacity=".9"/><circle cx="15" cy="12" r="1.2" fill="#fff" opacity=".8"/><circle cx="9" cy="18" r="1" fill="#BCD0C4"/></pattern></defs>'+
-    '<rect x="-500" y="-500" width="2000" height="1450" fill="url(#gsn)"/>'+OSM_G;
-  function sh(B,dx,dy,o){return '<rect x="'+(B.x+dx)+'" y="'+(B.y+dy)+'" width="'+B.w+'" height="'+B.d+'" fill="#7F8CBC" opacity="'+o+'"'+(B.rot?' transform="rotate('+B.rot+' '+(B.x+dx+B.w/2)+' '+(B.y+dy+B.d/2)+')"':'')+'/>'}
-  [BLD.yj,BLD.yh,BLD.wa,WING].forEach(function(B){s+=sh(B,18,-14,.14)+sh(B,9,-7,.2)});
-  s+='<path d="M'+BRG.x0+' '+BRG.y0+' L'+BRG.x1+' '+BRG.y1+'" transform="translate(12 -9)" stroke="#7F8CBC" stroke-width="14" stroke-linecap="round" opacity=".16"/>';
-  TREES.forEach(function(t){s+='<ellipse cx="'+(t.x+t.s*.4)+'" cy="'+(t.y-t.s*.14)+'" rx="'+(t.s*.48)+'" ry="'+(t.s*.2)+'" fill="#7F8CBC" opacity=".2"/>'});
-  return s+'</svg>';
-}
 function roomName(bo){return bo.f==='R'?'천문대':bo.room}
-function pinHTML(id,nx,ny,chip){
+function pinHTML(id){
   var bo=BOOTH[id],B=BLD[bo.b],rn=roomName(bo);
-  return '<button class="pin'+(chip?' chip':'')+'" data-booth="'+id+'" style="left:'+(nx*100)+'%;top:'+(ny*100)+'%;--c:'+B.c+'" aria-label="'+esc(rn)+' · '+esc(bo.name)+' 로드뷰 열기"><span class="bb"><span class="pin-name">'+esc(bo.name)+'</span>'+(chip?'<span class="pin-room">'+esc(rn)+'</span>':'<span class="pin-dot"></span>')+'<span class="pin-stem"></span></span></button>';
+  return '<button class="pin chip" data-booth="'+id+'" style="--c:'+B.c+'" aria-label="'+esc(rn)+' · '+esc(bo.name)+' 로드뷰 열기"><span class="bb"><span class="pin-name">'+esc(bo.name)+'</span><span class="pin-room">'+esc(rn)+'</span><span class="pin-stem"></span></span></button>';
 }
-function badgeHTML(B,nx,ny,count){
-  return '<button class="badge" data-bld="'+B.id+'" style="left:'+(nx*100)+'%;top:'+(ny*100)+'%;--c:'+B.c+'" aria-label="'+B.name+' 층별 부스 보기"><span class="bb"><span class="badge-in"><i></i>'+B.name+' <b>'+count+'곳</b></span><span class="pin-stem"></span></span></button>';
+function badgeHTML(B,count){
+  return '<button class="badge" data-bld="'+B.id+'" style="--c:'+B.c+'" aria-label="'+B.name+' 층별 부스 보기"><span class="bb"><span class="badge-in"><i></i>'+B.name+' <b>'+count+'곳</b></span><span class="pin-stem"></span></span></button>';
 }
 function countOf(bid){return BOOTHS.filter(function(b){return b.b===bid&&runs(b)}).length}
-function bldHTML(B,isWing){
-  var h0=B.fl*FH+3,id=isWing?'b-wa2':'b-'+B.id,bid=isWing?'wa':B.id,base=isWing?BLD.wa:B;
-  var top='<div class="face f-top" style="--c:'+base.c+';--t:'+base.t+'">';
-  top+='<div class="layer roof"><i class="roof-edge"></i>';
-  if(!isWing){
-    if(B.id==='yj'){
-      top+='<i class="unit" style="left:44%;top:18%;width:5%;height:20%"></i><i class="unit" style="left:52%;top:62%;width:7%;height:16%"></i><i class="unit" style="left:80%;top:22%;width:12%;height:46%"></i>';
-      top+='<div class="dome" style="left:11%;top:64%"><i></i></div><div class="dome" style="left:24%;top:52%"><i></i></div>';
-      top+=pinHTML(1,.18,.44,true)+badgeHTML(B,.62,.5,countOf('yj'));
-    }else if(B.id==='yh'){
-      top+='<i class="unit" style="left:22%;top:12%;width:30%;height:8%"></i><i class="unit" style="left:58%;top:70%;width:24%;height:9%"></i>'+badgeHTML(B,-.45,.3,countOf('yh'));
-    }else{
-      top+='<i class="unit" style="left:58%;top:22%;width:6%;height:50%"></i>'+pinHTML(24,.36,.5,true)+badgeHTML(B,.78,.5,countOf('wa'));
-    }
-  }
-  top+='</div>';
-  top+='</div>';
-  return '<div class="bld" id="'+id+'" data-bld="'+bid+'" style="left:'+B.x+'px;top:'+B.y+'px;width:'+B.w+'px;height:'+B.d+'px;--w:'+B.w+'px;--d:'+B.d+'px;--h:'+h0+'px;'+(B.rot?'transform:rotateZ('+B.rot+'deg);--unrot:'+(-B.rot)+'deg;':'')+'">'+
-    '<div class="face f-s"></div><div class="face f-n"></div><div class="face f-e"></div><div class="face f-w"></div>'+top+'</div>';
+/* 볼록한 테두리: 건물을 누르는 자리를 그림 속 건물 모양에 맞춰요 */
+function hull(P){
+  P=P.slice().sort(function(a,b){return a.x-b.x||a.y-b.y});
+  function cr(o,a,b){return (a.x-o.x)*(b.y-o.y)-(a.y-o.y)*(b.x-o.x)}
+  var lo=[],up=[],i;
+  for(i=0;i<P.length;i++){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],P[i])<=0) lo.pop();lo.push(P[i])}
+  for(i=P.length-1;i>=0;i--){while(up.length>1&&cr(up[up.length-2],up[up.length-1],P[i])<=0) up.pop();up.push(P[i])}
+  return lo.slice(0,-1).concat(up.slice(0,-1));
 }
-function bridgeHTML(){
-  var cx=(BRG.x0+BRG.x1)/2,cy=(BRG.y0+BRG.y1)/2,L=Math.hypot(BRG.x1-BRG.x0,BRG.y1-BRG.y0)+4,d=16,ang=Math.atan2(BRG.y0-BRG.y1,BRG.x0-BRG.x1)*180/Math.PI,legs='';
-  [.07,.38,.7].forEach(function(t){legs+='<i class="brg-leg" style="left:'+(t*L).toFixed(1)+'px;top:'+(d/2)+'px"></i>'});
-  return '<div class="bld brg" id="b-br" aria-hidden="true" style="left:'+(cx-L/2).toFixed(1)+'px;top:'+(cy-d/2).toFixed(1)+'px;width:'+L.toFixed(1)+'px;height:'+d+'px;--w:'+L.toFixed(1)+'px;--d:'+d+'px;--h:'+(2*FH)+'px;transform:rotateZ('+ang.toFixed(2)+'deg) translateZ('+FH+'px)">'+legs+
-    '<div class="face f-s"></div><div class="face f-n"></div><div class="face f-e"></div><div class="face f-w"></div><div class="face f-top"></div></div>';
+function hitHTML(B,bid){
+  var P=hull(boxPts(B)),xs=P.map(function(q){return q.x}),ys=P.map(function(q){return q.y});
+  var x0=Math.min.apply(0,xs),y0=Math.min.apply(0,ys),w=Math.max.apply(0,xs)-x0,h=Math.max.apply(0,ys)-y0;
+  return '<div class="bhit" data-bld="'+bid+'" style="left:'+x0.toFixed(1)+'px;top:'+y0.toFixed(1)+'px;width:'+w.toFixed(1)+'px;height:'+h.toFixed(1)+'px;clip-path:polygon('+P.map(function(q){return ((q.x-x0)/w*100).toFixed(2)+'% '+((q.y-y0)/h*100).toFixed(2)+'%'}).join(',')+')"></div>';
 }
+/* 이름표 자리: [만드는 글, 건물, 건물 안 가로·세로 비율] 지붕 높이에 세워요 */
+var cmap=null,cimg=null,MARKS=[];
 function buildWorld(){
-  var h='<div class="ground">'+groundSVG()+'</div>';
-  TREES.forEach(function(t){h+='<div class="tree" style="left:'+t.x+'px;top:'+t.y+'px"><i style="width:'+t.s+'px;height:'+Math.round(t.s*1.36)+'px;left:'+(-t.s/2)+'px"></i></div>'});
-  h+=bldHTML(WING,true)+bldHTML(BLD.wa)+bridgeHTML()+bldHTML(BLD.yj)+bldHTML(BLD.yh);
-  world.innerHTML=h;
+  var L=[[badgeHTML(BLD.yj,countOf('yj')),BLD.yj,.42,.5],[badgeHTML(BLD.yh,countOf('yh')),BLD.yh,.5,.5],[badgeHTML(BLD.wa,countOf('wa')),BLD.wa,.78,.5],
+         [pinHTML(1),BLD.yj,.7,.61,13],[pinHTML(24),BLD.wa,.36,.5]];
+  world.innerHTML='<div class="cmap" id="cmap"><img class="cmap-img" id="cimg" width="'+IMG.w+'" height="'+IMG.h+'" alt="" decoding="async" draggable="false">'+
+    hitHTML(WING,'wa')+hitHTML(BLD.wa,'wa')+hitHTML(BLD.yj,'yj')+hitHTML(BLD.yh,'yh')+'</div><div class="marks">'+L.map(function(m){return m[0]}).join('')+'</div>';
+  cmap=$('#cmap');cimg=$('#cimg');cmap.style.width=IMG.w+'px';cmap.style.height=IMG.h+'px';
+  MARKS=L.map(function(m,i){var q=mapPt(planPt(m[1],m[2],m[3]),roofZ(m[1])+(m[4]||0));return {el:world.lastChild.children[i],x:q.x,y:q.y}});
+}
+/* 그림 받기: 지도를 처음 열 때 가벼운 그림부터, 확대하면 선명한 그림으로 바꿔요. 노선도만 보는 사람은 받지 않아요 */
+var imgOn=0;
+function wantImg(){
+  if(!imgOn){imgOn=1;cimg.src='img/campus-1600.webp?v='+IMG.v}
+  if(imgOn>1||cam.z*(window.devicePixelRatio||1)<1.02) return;
+  var slow=navigator.connection&&navigator.connection.saveData;if(slow&&cam.z<1.3) return;
+  imgOn=2;
+  var im=new Image();im.src='img/campus-3200.webp?v='+IMG.v;
+  (im.decode?im.decode():new Promise(function(ok,no){im.onload=ok;im.onerror=no})).then(function(){cimg.src=im.src},function(){imgOn=1});
 }
 
-function tiltFor(z){var rel=z/fitZ,s=clamp((rel-1.05)/.95,0,1);s=s*s*(3-2*s);return 50*s}
-function clampZ(z){return clamp(z,fitZ*.85,MAXZ)}
-function clampCam(){cam.x=clamp(cam.x,BOUNDS.x0-60,BOUNDS.x1+60);cam.y=clamp(cam.y,BOUNDS.y0-60,BOUNDS.y1+90)}
+function clampZ(z){return clamp(z,fitZ*.8,MAXZ)}
+function clampCam(){cam.x=clamp(cam.x,IMG.w*.1,IMG.w*.9);cam.y=clamp(cam.y,IMG.h*.1,IMG.h*.9)}
 function measure(){
   var r=stage.getBoundingClientRect();
   if(!r.width||!r.height) return false;
   W=r.width;H=r.height;
-  fitZ=Math.min((W-PICK-16)/(BOUNDS.x1-BOUNDS.x0+30),H/(BOUNDS.y1-BOUNDS.y0+130));
+  fitZ=Math.min((W-PICK-16)/(BOUNDS.x1-BOUNDS.x0),H/(BOUNDS.y1-BOUNDS.y0));
   return true;
 }
 var PICK=58;
-function home(){return {x:(BOUNDS.x0+BOUNDS.x1)/2+PICK/2/fitZ,y:(BOUNDS.y0+BOUNDS.y1)/2,z:fitZ}}
+/* 처음 보이는 자리. 세로로 긴 휴대폰에서는 건물이 너무 작아지지 않게 조금 더 당겨 보여 줘요(양옆은 끌어서 봐요) */
+function home(){
+  var z=fitZ;if(H>W*1.15) z=clamp(H/(IMG.h*.8),fitZ,fitZ*1.08);
+  return {x:(BOUNDS.x0+BOUNDS.x1)/2+PICK/2/z,y:(BOUNDS.y0+BOUNDS.y1)/2,z:z};
+}
 var applyZ=0;
 function apply(){
-  var t=tiltFor(cam.z);
-  world.style.transform='translate3d('+(W/2)+'px,'+(H/2)+'px,0) rotateX('+t.toFixed(2)+'deg) scale3d('+cam.z+','+cam.z+','+cam.z+') translate3d('+(-cam.x)+'px,'+(-cam.y)+'px,0)';
-  /* 끌기만 할 때는 여기서 끝나요. 아래 값은 지도 안 모든 글자에 영향을 줘서 확대가 바뀔 때만 고쳐요 */
-  if(cam.z===applyZ) return;
-  applyZ=cam.z;
-  world.style.setProperty('--tilt',t.toFixed(2)+'deg');
-  var ps=clamp(cam.z/1.3,.62,1);
-  world.style.setProperty('--iz',(ps/cam.z).toFixed(4));
-  world.style.setProperty('--z',cam.z.toFixed(4));
-  world.style.setProperty('--lz',(1/cam.z).toFixed(4));
-  mfog.style.opacity=(t/50).toFixed(3);
-  stage.classList.toggle('lod-n',cam.z>=LODN);
+  var z=cam.z,ox=W/2-cam.x*z,oy=H/2-cam.y*z;
+  cmap.style.transform='translate3d('+ox.toFixed(2)+'px,'+oy.toFixed(2)+'px,0) scale('+z.toFixed(5)+')';
+  /* 이름표는 그림과 같이 커지지 않고 자리만 옮겨요. 그래서 글자가 늘 또렷해요 */
+  for(var i=0;i<MARKS.length;i++){var m=MARKS[i];m.el.style.transform='translate3d('+(ox+m.x*z).toFixed(1)+'px,'+(oy+m.y*z).toFixed(1)+'px,0)'}
+  if(z===applyZ) return;
+  applyZ=z;
+  world.style.setProperty('--iz',clamp(z/.62,.72,1).toFixed(3));
+  stage.classList.toggle('lod-n',z>=LODN);
+  wantImg();
 }
 var flyRaf=0,flying=false;
 function stopFly(){cancelAnimationFrame(flyRaf);flying=false}
@@ -1468,17 +1414,18 @@ var toastT=0;
 function toast(msg){mtoast.textContent=msg;mtoast.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){mtoast.hidden=true},3200)}
 function miniTitle(){$('#mtitle').classList.add('mini')}
 
+/* 부스가 있는 자리(지도 좌표). 로드뷰 안의 작은 지도도 같이 써요 */
 function boothPos(bo){
-  if(bo.f==='R') return planPt(BLD.yj,.18,.44);
+  if(bo.f==='R') return planPt(BLD.yj,.7,.61);
   if(bo.b==='wa') return planPt(BLD.wa,.36,.5);
   var r=roomOf(bo);
   return planPt(BLD[bo.b],(r.r[0]+r.r[1])/2,(r.r[2]+r.r[3])/2);
 }
 function focusBuilding(id){
   if(id!=='wa'){openFloor('all',id);return}
-  var B=BLD[id],c={x:B.x+B.w/2,y:B.y+B.d/2},z;
-  z=Math.min(W/440,H/440);
-  z=Math.min(Math.max(z,fitZ*1.3),2.3);
+  var B=BLD[id],c=mapPt(planPt(B,.4,.5),roofZ(B)/2),z;
+  z=Math.min(W/420,H/420);
+  z=Math.min(Math.max(z,fitZ*1.3),2);
   fly({x:c.x+PICK/2/z,y:c.y,z:z},650);
   showFcard(id);miniTitle();
 }
@@ -1512,21 +1459,26 @@ function highlightPin(id){
 }
 
 /* --- 지도 끌기 · 두 손가락 확대 · 휠 · 탭 --- */
-var ptrs={},gest=null,lastTap={t:0,x:0,y:0};
+var ptrs={},gest=null,lastTap={t:0,x:0,y:0},stageR=null;
 function ptrList(){return Object.keys(ptrs).map(function(k){return ptrs[k]})}
+/* 화면의 한 점(sx, sy)이 가리키는 그림 속 자리를 그대로 둔 채 nz 배율로 바꿔요 */
 function zoomAt(sx,sy,nz,base){
   base=base||cam;
-  var r=stage.getBoundingClientRect(),ox=sx-r.left-W/2,oy=sy-r.top-H/2;
-  var t0=tiltFor(base.z)*Math.PI/180,px=base.x+ox/base.z,py=base.y+oy/(base.z*Math.cos(t0));
-  nz=clampZ(nz);var t1=tiltFor(nz)*Math.PI/180;
-  cam.z=nz;cam.x=px-ox/nz;cam.y=py-oy/(nz*Math.cos(t1));
+  var r=stageR||stage.getBoundingClientRect(),ox=sx-r.left-W/2,oy=sy-r.top-H/2;
+  var px=base.x+ox/base.z,py=base.y+oy/base.z;
+  nz=clampZ(nz);
+  cam.z=nz;cam.x=px-ox/nz;cam.y=py-oy/nz;
   clampCam();apply();
 }
+/* 손가락이 움직일 때마다 그리지 않고, 화면이 새로 그려질 때 한 번만 옮겨요 */
+var moveRaf=0,moveFn=null;
+function onFrame(fn){moveFn=fn;if(!moveRaf) moveRaf=requestAnimationFrame(function(){moveRaf=0;var f=moveFn;moveFn=null;if(f) f()})}
 stage.addEventListener('pointerdown',function(e){
   if(e.target.closest('.ui')) return;
   stopFly();
   try{stage.setPointerCapture(e.pointerId)}catch(_){}
   ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
+  stageR=stage.getBoundingClientRect();
   var L=ptrList();
   if(L.length===1){gest={type:'pan',sx:e.clientX,sy:e.clientY,moved:0,t0:performance.now(),target:e.target,c:{x:cam.x,y:cam.y,z:cam.z}};}
   else if(L.length===2){
@@ -1543,18 +1495,14 @@ stage.addEventListener('pointermove',function(e){
     gest.moved=Math.max(gest.moved,Math.hypot(dx,dy));
     if(gest.moved<5) return;
     stage.classList.add('dragging');
-    var t=tiltFor(gest.c.z)*Math.PI/180;
-    cam.x=gest.c.x-dx/gest.c.z;cam.y=gest.c.y-dy/(gest.c.z*Math.cos(t));
-    clampCam();apply();
+    cam.x=gest.c.x-dx/gest.c.z;cam.y=gest.c.y-dy/gest.c.z;
+    clampCam();onFrame(apply);
   }else if(gest.type==='pinch'&&L.length>=2){
-    var a=L[0],b=L[1],d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
-    var nz=gest.c.z*d/gest.d0;
-    var r=stage.getBoundingClientRect();
-    var ox0=gest.mx-r.left-W/2,oy0=gest.my-r.top-H/2;
-    var t0=tiltFor(gest.c.z)*Math.PI/180,px=gest.c.x+ox0/gest.c.z,py=gest.c.y+oy0/(gest.c.z*Math.cos(t0));
-    nz=clampZ(nz);var t1=tiltFor(nz)*Math.PI/180,ox=mx-r.left-W/2,oy=my-r.top-H/2;
-    cam.z=nz;cam.x=px-ox/nz;cam.y=py-oy/(nz*Math.cos(t1));
-    clampCam();apply();miniTitle();
+    var a=L[0],b=L[1],d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2,g=gest,r=stageR;
+    /* 처음 두 손가락 사이에 있던 자리가 지금 두 손가락 사이에 오게 */
+    var px=g.c.x+(g.mx-r.left-W/2)/g.c.z,py=g.c.y+(g.my-r.top-H/2)/g.c.z,nz=clampZ(g.c.z*d/g.d0);
+    cam.z=nz;cam.x=px-(mx-r.left-W/2)/nz;cam.y=py-(my-r.top-H/2)/nz;
+    clampCam();onFrame(function(){apply();miniTitle()});
   }
 });
 function endPtr(e){
@@ -1575,6 +1523,7 @@ stage.addEventListener('pointercancel',endPtr);
 stage.addEventListener('wheel',function(e){
   if(e.target.closest('.ui')) return;
   e.preventDefault();stopFly();miniTitle();
+  stageR=stage.getBoundingClientRect();
   var k=Math.exp(-e.deltaY*(e.ctrlKey?.012:.0018));
   zoomAt(e.clientX,e.clientY,cam.z*k);
   clearTimeout(stage._wt);stage._wt=setTimeout(afterZoom,250);
@@ -1587,10 +1536,9 @@ function handleTap(target,x,y){
   if(b){focusBuilding(b.dataset.bld);return}
   var now=performance.now();
   if(now-lastTap.t<320&&Math.hypot(x-lastTap.x,y-lastTap.y)<30){
-    miniTitle();var base={x:cam.x,y:cam.y,z:cam.z};
-    var tz=clampZ(cam.z*1.8),r=stage.getBoundingClientRect(),ox=x-r.left-W/2,oy=y-r.top-H/2;
-    var t0=tiltFor(base.z)*Math.PI/180,px=base.x+ox/base.z,py=base.y+oy/(base.z*Math.cos(t0));
-    fly({x:px,y:py,z:tz},420);lastTap.t=0;return;
+    miniTitle();
+    var r=stage.getBoundingClientRect(),ox=x-r.left-W/2,oy=y-r.top-H/2,tz=clampZ(cam.z*1.8);
+    fly({x:cam.x+ox/cam.z-ox/tz,y:cam.y+oy/cam.z-oy/tz,z:tz},420);lastTap.t=0;return;
   }
   lastTap={t:now,x:x,y:y};
   hideFcard();
@@ -2469,12 +2417,12 @@ function openBooth(id,opt){
   if(state.view!=='map'&&!state.sv){state.back='metro';showMapNow()}
   hideFcard();miniTitle();
   if(state.sv){focusBooth(id);return}
-  var pos=boothPos(bo);
+  var pos=mapPt(boothPos(bo),roofZ(BLD[bo.b]));
   if(opt.from==='map'&&!REDUCED&&mapReady){
-    fly({x:pos.x,y:pos.y,z:Math.max(cam.z*1.6,2.4)},620);
+    fly({x:pos.x,y:pos.y,z:Math.max(cam.z*1.6,2)},620);
     setTimeout(function(){enterStreet(id)},330);
   }else{
-    cam.x=pos.x;cam.y=pos.y;cam.z=clampZ(Math.max(1.8,fitZ*1.6));if(mapReady) apply();
+    cam.x=pos.x;cam.y=pos.y;cam.z=clampZ(Math.max(1.5,fitZ*1.6));if(mapReady) apply();
     enterStreet(id);
   }
 }
@@ -2514,8 +2462,8 @@ function exitStreet(silent){
     }
     if(silent||!v) return;
     if(toM){var hh=home();cam.x=hh.x;cam.y=hh.y;cam.z=hh.z;apply();return}
-    var p=viewPlanePt(v);
-    var z=clampZ(Math.min(Math.max(cam.z,fitZ*1.8,1.3),2.4));
+    var p=mapPt(viewPlanePt(v),roofZ(BLD[v.b]));
+    var z=clampZ(Math.min(Math.max(cam.z,fitZ*1.8,1.1),2));
     cam.x=p.x+PICK/2/z;cam.y=p.y;cam.z=clampZ(z*1.5);apply();
     fly({x:p.x+PICK/2/z,y:p.y,z:z},650,function(){if(v.focus) highlightPin(v.focus)});
     if(!isDesk()){
@@ -2858,7 +2806,7 @@ function initMap(){
     if(!measure()) return;
     if(!mapReady){
       mapReady=true;
-      var hm=home();cam.x=hm.x;cam.y=hm.y;cam.z=fitZ*.72;apply();
+      var hm=home();cam.x=hm.x;cam.y=hm.y;cam.z=hm.z*.72;apply();
       setTimeout(function(){fly(home(),1100)},120);
       renderList();applyTimeMap();
     }else{clampCam();apply()}
