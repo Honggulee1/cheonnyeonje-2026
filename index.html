@@ -394,6 +394,31 @@ body.mode-show .live i{background:#7C5CFF}
 .slist.xs .s-title{font-size:12px}
 .slist.xs .s-who{font-size:10px}
 .slist.xs .s-genre{display:none}
+.s-play{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;margin:0 6px 0 0;padding:0;border:0;border-radius:50%;background:var(--ink,#1B1540);color:#fff;vertical-align:-4px;cursor:pointer;position:relative}
+.s-play::before{content:"";margin-left:2px;border-left:7px solid currentColor;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+.s-play::after{content:"";position:absolute;inset:-8px}
+.lv-done .s-play{background:#9A95B2}
+.slist.tight .s-play{width:18px;height:18px;margin-right:5px;vertical-align:-3px}
+.slist.tight .s-play::before{border-left-width:6px;border-top-width:3.5px;border-bottom-width:3.5px}
+.slist.xs .s-play{width:14px;height:14px;margin-right:4px;vertical-align:-2px}
+.slist.xs .s-play::before{border-left-width:5px;border-top-width:3px;border-bottom-width:3px;margin-left:1px}
+.mv-back{position:fixed;inset:0;z-index:80;background:rgba(14,10,40,.45)}
+.mv-sheet{position:fixed;left:50%;bottom:0;z-index:81;width:min(560px,100%);transform:translateX(-50%);max-height:88svh;overflow:auto;padding:14px 16px calc(16px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;background:#fff;color:var(--ink,#1B1540);box-shadow:0 -8px 30px rgba(20,12,60,.25)}
+.mv-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.mv-top p{flex:1;min-width:0;margin:0;display:flex;flex-direction:column}
+.mv-top b{font-size:16px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mv-top span{font-size:12px;color:var(--ink2,#6A6585)}
+.mv-x{width:36px;height:36px;border:0;border-radius:50%;background:#F1EEFA;cursor:pointer;position:relative}
+.mv-x::before,.mv-x::after{content:"";position:absolute;left:11px;top:17px;width:14px;height:2px;border-radius:1px;background:currentColor;transform:rotate(45deg)}
+.mv-x::after{transform:rotate(-45deg)}
+.mv-frame{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.mv-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mv-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.mv-list button,.mv-list a{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 12px;border:1px solid #ECE8F7;border-radius:12px;background:#fff;color:inherit;font:inherit;font-size:14px;font-weight:700;text-align:left;text-decoration:none;cursor:pointer}
+.mv-list i{flex:none;width:0;height:0;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.mv-list small{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--ink2,#6A6585)}
+.mv-list [aria-pressed=true]{border-color:#7B5CF0;background:#F4F0FF}
+.mv-yt{display:block;margin-top:10px;text-align:center;font-size:13px;font-weight:700;color:#6A4CE0}
 /* 그래도 넘치면 두 줄로 나눠요: 왼쪽 줄을 다 읽고 오른쪽 줄로 */
 .slist.c2{grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(var(--rows),var(--rowh));column-gap:6px}
 .slist.c2 .scard{grid-template-columns:22px minmax(0,1fr);gap:0 7px;padding:0 9px}
@@ -1011,10 +1036,10 @@ body.mode-show .live i{background:#7C5CFF}
 
 <!-- 공연 탭: 순서와 진행 표시(live.js), 공연자의 내 차례와 진행 담당 화면(perf.js, stage.js) -->
 <script defer src="live-config.js"></script>
-<script defer src="live-core.js?v=5"></script>
+<script defer src="live-core.js?v=6"></script>
 <script defer src="gate.js?v=2"></script>
-<script defer src="live.js?v=5"></script>
-<script defer src="perf.js?v=10"></script>
+<script defer src="live.js?v=6"></script>
+<script defer src="perf.js?v=11"></script>
 <script>
 (function(){
 'use strict';
