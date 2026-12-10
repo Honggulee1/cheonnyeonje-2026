@@ -3,7 +3,7 @@
    - 진행 담당이 "이 팀 끝났어요"를 누르면 모든 화면에 지금 팀과 다음 팀이 표시되고, 끝난 팀은 회색이 돼요.
      ??? 였던 공연은 끝나는 순간 진짜 이름이 나와요.
    - 누가 봐도 똑같은 화면이에요. 예상 시간은 여기서 받지 않아요. 공연자만 보는 내 차례는 공연자 탭(perf.js)에 있어요.
-   - 휴대폰 한 화면에 그 부의 공연이 모두 들어오게 줄 높이를 맞춰요 (index.html 의 SITE_FIT).
+   - 줄 크기는 index.html 의 CSS 로 늘 똑같아요. 여기서 바꾸지 않아요.
    - 연결 설정(live-config.js)이 없으면 아무것도 하지 않아요. */
 (function(){
 'use strict';
@@ -133,7 +133,7 @@ slist.addEventListener('click',function(e){
   e.stopPropagation();var k=b.dataset.mv.split('-');mvOpen(+k[0],+k[1]);
 });
 
-function paint(){decorate();renderStrip();if(window.SITE_FIT) window.SITE_FIT()}
+function paint(){decorate();renderStrip()}
 new MutationObserver(function(ms){if(ms.some(function(m){return m.target===slist})) paint()}).observe(slist,{childList:true});
 
 /* ---------- 받기: 공연 순서 화면이 보일 때만 연결해요 ---------- */

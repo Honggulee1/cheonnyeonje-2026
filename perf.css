@@ -49,8 +49,8 @@
 .pf-rn{font-size:11.5px;font-weight:800;line-height:1.15;color:var(--ink3);text-align:center}
 .pf-rn b{display:block;font-size:20px;font-weight:900;color:#7C5CFF;font-variant-numeric:tabular-nums}
 .pf-rt{min-width:0;display:flex;flex-direction:column;gap:2px}
-.pf-rt b{font-size:14.5px;font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pf-rt span{font-size:12px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-rt b{font-size:14.5px;font-weight:800;line-height:1.25;word-break:keep-all;overflow-wrap:anywhere}
+.pf-rt span{font-size:12px;color:var(--ink2);word-break:keep-all;overflow-wrap:anywhere}
 .pf-rl{font-size:13px;font-weight:800;color:#6A48E8;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pf-row.pf-r-now{border-color:#FF9AC5;background:linear-gradient(120deg,#EEE8FF,#FFE8F2)}
 .pf-row.pf-r-now .pf-rl{color:#C2306E}

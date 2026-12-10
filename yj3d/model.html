@@ -51,12 +51,15 @@ button{font:inherit;color:inherit}
 .bub.sel{box-shadow:0 10px 26px rgba(20,26,58,.32),0 0 0 3px var(--c)}
 .bub-ph{display:block;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#E4E8F4}
 .bub-ph img{display:block;width:100%;height:100%;object-fit:cover}
-.bub-r{display:block;padding:0 4px;font-size:11px;font-weight:800;color:var(--c);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bub-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em;padding:0 4px;font-size:12px;font-weight:800;line-height:1.3;color:var(--ink)}
+.bub-r{display:block;padding:0 4px;font-size:11px;font-weight:800;color:var(--c);line-height:1.25;word-break:keep-all;overflow-wrap:anywhere}
+/* 제목은 자르지 않아요. 아주 긴 제목(long)은 카드를 조금 넓혀요 */
+.bub.long{width:168px}
+.bub-t{display:block;word-break:keep-all;overflow-wrap:anywhere;padding:0 4px;font-size:12px;font-weight:800;line-height:1.3;color:var(--ink)}
 .many .bub{width:92px;padding:3px 3px 5px;border-radius:12px;gap:3px}
-.many .bub-ph{aspect-ratio:16/9;border-radius:9px}
+.many .bub.long{width:128px}
+.many .bub-ph{aspect-ratio:2/1;border-radius:9px}
 .many .bub-r{font-size:10px;padding:0 3px}
-.many .bub-t{font-size:10.5px;line-height:1.25;min-height:2.5em;padding:0 3px}
+.many .bub-t{font-size:10.5px;line-height:1.25;padding:0 3px}
 .ftag{all:unset;position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;padding:6px 12px;border-radius:10px;background:var(--ink);color:#fff;font-weight:800;font-size:13px;box-shadow:0 4px 14px rgba(20,26,58,.25);transition:opacity .3s}
 .ftag.hid{opacity:0;pointer-events:none}
 .stag{position:absolute;left:0;top:0;padding:6px 11px;border-radius:999px;background:var(--y);color:var(--ink);font-weight:800;font-size:12.5px;box-shadow:0 4px 14px rgba(20,26,58,.2);white-space:nowrap;transition:opacity .3s}
@@ -67,9 +70,10 @@ button{font:inherit;color:inherit}
 #card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #card .bd{padding:14px 18px 18px}
 #card .where{font-size:13px;font-weight:700;color:var(--yj)}
-#card h2{margin:4px 0 2px;font-size:19px;line-height:1.3}
+#card h2{margin:4px 0 2px;font-size:19px;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}
 #card .club{font-size:14px;color:var(--ink2);font-weight:600}
-#card p{margin:10px 0 14px;font-size:14px;line-height:1.55;color:#343B5C}
+#card .when{margin-top:2px;font-size:13px;color:var(--ink2);font-weight:600}
+#card p{word-break:keep-all;overflow-wrap:anywhere;margin:10px 0 14px;font-size:14px;line-height:1.55;color:#343B5C}
 #card .go{box-sizing:border-box;margin:0 18px 18px;display:flex;justify-content:center;align-items:center;gap:8px;padding:13px 16px;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;text-decoration:none}
 #card .x{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.92);cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 #back:focus-visible,.fl:focus-visible,#mode:focus-visible,#card a:focus-visible,#card button:focus-visible,.ftag:focus-visible{outline:3px solid var(--yj);outline-offset:3px}
@@ -87,15 +91,17 @@ button{font:inherit;color:inherit}
   #card .ph{position:static;flex:0 0 96px;aspect-ratio:auto}
   #card img{position:static;width:96px;height:100%;min-height:112px}
   #card .bd{flex:1;padding:12px 44px 12px 14px;min-width:0}
-  #card h2{font-size:16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  #card p{margin:6px 0 0;font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #card h2{font-size:16px}
+  #card p{margin:6px 0 0;font-size:13px}
   #card .go{flex:1 0 calc(100% - 24px);max-width:calc(100% - 24px);margin:0 12px 12px;border-radius:12px}
   #card .x{top:8px;right:8px;width:30px;height:30px}
   #hint{top:70px;left:84px;right:12px;transform:none;white-space:normal;text-align:center;border-radius:16px}
   .pin b{max-width:120px;font-size:12px}
-  .bub{width:104px;padding:3px 3px 6px;border-radius:12px}.bub-ph{border-radius:9px}.bub-r{font-size:10px}.bub-t{font-size:11px}
+  .bub{width:104px;padding:3px 3px 6px;border-radius:12px}.bub.long{width:136px}.bub-ph{border-radius:9px}.bub-r{font-size:10px}.bub-t{font-size:11px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* 키가 작은 휴대폰: 사진을 낮춰서 카드가 모두 들어가게 해요 */
+@media (max-height:740px){.many .bub-ph{aspect-ratio:5/2}}
 /* 휴대폰을 가로로 눕힌 낮은 화면 */
 @media (max-height:480px){#legend,#ttl{display:none!important}}
 </style>
@@ -116,7 +122,7 @@ button{font:inherit;color:inherit}
 <button id="mode" class="ui" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>건물로 합치기</span></button>
 <div id="card" class="ui" role="dialog" aria-label="부스 설명">
   <div class="ph"><img alt=""><button class="x" aria-label="닫기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141A3A" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="bd"><div class="where"></div><h2></h2><div class="club"></div><p></p></div>
+  <div class="bd"><div class="where"></div><h2></h2><div class="club"></div><div class="when"></div><p></p></div>
   <a class="go" href="../index.html">이 부스 로드뷰 보기</a>
 </div>
 <div id="veil"><div><i></i>모형을 만드는 중이에요</div></div>
@@ -277,11 +283,12 @@ $('#floors').addEventListener('click',e=>{const b=e.target.closest('[data-n]');i
 const pinsEl=$('#pins');
 const whereOf=bo=>bo.f==='R'?'예지관 옥상 천문대':`${bo.b==='yh'?'융합인재관':'예지관'} ${bo.f}층 ${bo.room}`;
 const plines=document.createElementNS('http://www.w3.org/2000/svg','svg');plines.id='plines';plines.setAttribute('aria-hidden','true');pinsEl.appendChild(plines);
+const tie=t=>String(t).replace(/<(?=\S)/g,'<\u2060');   /* '<설렘.exe>' 가 '<' 뒤에서 갈라지지 않게 */
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 PINS.forEach(P=>{const where=P.n===5?'옥상 천문대':P.bo.room,pick=()=>{if(st.focus!==P.n)focus(P.n,0,st.b);else if(st.b&&st.b!==P.bo.b){st.b='';freshCards()}showCard(P.bo)};
  const b=document.createElement('button');b.className='pin hid'+(P.r?' r':'');b.innerHTML='<i></i>';b.tabIndex=-1;b.setAttribute('aria-hidden','true');b.addEventListener('click',pick);pinsEl.appendChild(b);P.el=b;
- const c=document.createElement('button');c.className='bub';P.col=P.r?'#7C5CE0':P.h?'#E0568A':'#3D5BD9';b.style.setProperty('--c',P.col);c.style.setProperty('--c',P.col);
- c.innerHTML=`<span class="bub-ph"><img src="../${esc(P.bo.photo.replace(/^img\/(booth-)/,'img/s/$1'))}" alt="" loading="lazy" decoding="async"></span><span class="bub-r">${esc(where)}</span><span class="bub-t">${esc(P.bo.name)}</span>`;
+ const c=document.createElement('button');c.className='bub'+(P.bo.name.length>18?' long':'');P.col=P.r?'#7C5CE0':P.h?'#E0568A':'#3D5BD9';b.style.setProperty('--c',P.col);c.style.setProperty('--c',P.col);
+ c.innerHTML=`<span class="bub-ph"><img src="../${esc(P.bo.photo.replace(/^img\/(booth-)/,'img/s/$1'))}" alt="" loading="lazy" decoding="async"></span><span class="bub-r">${esc(where)}</span><span class="bub-t">${esc(tie(P.bo.name))}</span>`;
  c.setAttribute('aria-label',`${P.bo.name}, ${whereOf(P.bo)}`);c.addEventListener('click',pick);pinsEl.appendChild(c);P.card=c});
 const TAGS=[1,2,3,4,5].map(n=>{const b=document.createElement('button');b.className='ftag hid';b.textContent=n===5?'옥상':n+'층';b.addEventListener('click',()=>focus(n));pinsEl.appendChild(b);return{n,el:b}});
 const stag=document.createElement('div');stag.className='stag hid';stag.textContent='가운데 계단, 옥상까지 이어져요';pinsEl.appendChild(stag);
@@ -300,8 +307,10 @@ function freshCards(){st.snap=true}
 /* 2층에서는 자습실을 지나 융합인재관으로 가는 길도 카드로 가리지 않아요 */
 const WAY=[...Array(9)].map((_,i)=>new THREE.Vector3(X(.82)+(HX(.45)-X(.82))*i/8,.1,0));
 function layoutCards(items){
- const N=innerWidth<620;pinsEl.classList.toggle('many',N&&items.length>7||innerHeight<480&&items.length>3);
- const W=innerWidth,Hh=innerHeight,c0=items[0]&&items[0].P.card,bw=c0?c0.offsetWidth||132:132,bh=c0?c0.offsetHeight||118:118,G=6,wall=[];let lines='';
+ const N=innerWidth<620,many=N&&items.length>7||innerHeight<480&&items.length>3;pinsEl.classList.toggle('many',many);
+ const W=innerWidth,Hh=innerHeight,G=6,wall=[],key=many+'/'+W;let lines='';
+ /* 제목 길이에 따라 카드 높이가 달라서 카드마다 크기를 재요. 크기가 바뀔 수 있을 때만 다시 재요 */
+ items.forEach(it=>{const P=it.P;if(st.snap||P.k!==key){P.k=key;P.w=P.card.offsetWidth||132;P.h=P.card.offsetHeight||118}it.w=P.w;it.h=P.h});
  ['#back','#times','#floors','#mode','#legend','#ttl'].forEach(q=>{const e=$(q);if(e){const r=e.getBoundingClientRect();if(r.width)wall.push({l:r.left,r:r.right,t:r.top,b:r.bottom,w:1})}});
  const cd=$('#card');if(cd.classList.contains('on')){const r=cd.getBoundingClientRect();wall.push({l:r.left,r:r.right,t:r.top,b:r.bottom,w:1})}
  const dot=(x,y,r,own)=>({l:x-r,r:x+r,t:y-r,b:y+r,own});
@@ -310,26 +319,26 @@ function layoutCards(items){
  /* 1. 원래 자리: 방 바깥쪽으로, 점을 막 벗어난 곳 */
  items.forEach(it=>{const P=it.P;let ux=0,uy=-1;
   if(P.o){v3.copy(P.p).addScaledVector(P.o,5);v3.y+=yOf(P.n);v3.project(cam);const dx=(v3.x+1)/2*W-it.ax,dy=(1-v3.y)/2*Hh-it.ay,L=Math.hypot(dx,dy);if(L>1){ux=dx/L;uy=dy/L}}
-  const d=Math.min((bw/2+15)/Math.max(Math.abs(ux),.01),(bh/2+15)/Math.max(Math.abs(uy),.01));
+  const d=Math.min((it.w/2+15)/Math.max(Math.abs(ux),.01),(it.h/2+15)/Math.max(Math.abs(uy),.01));
   it.hx=it.cx=it.ax+ux*d;it.hy=it.cy=it.ay+uy*d});
  /* 2. 겹치면 벌려요. 벌리는 방향은 늘 원래 자리의 앞뒤 순서를 따라서, 카드끼리 자리가 뒤바뀌지 않아요 */
- const inB=it=>{it.cx=Math.min(Math.max(it.cx,bw/2+6),W-bw/2-6);it.cy=Math.min(Math.max(it.cy,bh/2+6),Hh-bh/2-6)};
+ const inB=it=>{const bw=it.w,bh=it.h;it.cx=Math.min(Math.max(it.cx,bw/2+6),W-bw/2-6);it.cy=Math.min(Math.max(it.cy,bh/2+6),Hh-bh/2-6)};
  const apart=()=>{let hit=0;
-  for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const A=items[i],B=items[j],dx=B.cx-A.cx,dy=B.cy-A.cy;if(Math.abs(dx)>=bw+G||Math.abs(dy)>=bh+G)continue;hit++;
+  for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const A=items[i],B=items[j],bw=(A.w+B.w)/2,bh=(A.h+B.h)/2,dx=B.cx-A.cx,dy=B.cy-A.cy;if(Math.abs(dx)>=bw+G||Math.abs(dy)>=bh+G)continue;hit++;
    const hx=B.hx-A.hx,hy=B.hy-A.hy,sx=hx<0?-1:1,sy=hy<0?-1:1,ox=bw+G-sx*dx,oy=bh+G-sy*dy;
    /* 원래 자리에서 더 떨어져 있는 쪽으로 벌리면 조금만 움직여도 돼요 */
    if(ox<=oy){A.cx-=sx*ox/2;B.cx+=sx*ox/2}else{A.cy-=sy*oy/2;B.cy+=sy*oy/2}}
-  items.forEach(it=>{wall.forEach(o=>{const g=o.w?6:3,l=it.cx-bw/2-g,r=it.cx+bw/2+g,t=it.cy-bh/2-g,b=it.cy+bh/2+g;if(l>=o.r||r<=o.l||t>=o.b||b<=o.t)return;hit++;
+  items.forEach(it=>{const bw=it.w,bh=it.h;wall.forEach(o=>{const g=o.w?6:3,l=it.cx-bw/2-g,r=it.cx+bw/2+g,t=it.cy-bh/2-g,b=it.cy+bh/2+g;if(l>=o.r||r<=o.l||t>=o.b||b<=o.t)return;hit++;
     const c=[[o.l-r,0],[o.r-l,0],[0,o.t-b],[0,o.b-t]].filter(m=>{const x=it.cx+m[0],y=it.cy+m[1];return x>=bw/2+5&&x<=W-bw/2-5&&y>=bh/2+5&&y<=Hh-bh/2-5}).sort((p,q)=>Math.hypot(...p)-Math.hypot(...q))[0];
     if(c){it.cx+=c[0];it.cy+=c[1]}});inB(it)});return hit};
  items.forEach(inB);
  for(let k=0;k<70;k++){const w=.16*(1-k/70);items.forEach(it=>{it.cx+=(it.hx-it.cx)*w;it.cy+=(it.hy-it.cy)*w});apart()}
  for(let k=0;k<40&&apart();k++);
  /* 3. 그래도 겹치는 카드는 가장 가까운 빈 곳으로 (아주 좁은 화면) */
- const bad=(it,x,y)=>items.some(q=>q!==it&&!q.out&&Math.abs(q.cx-x)<bw+2&&Math.abs(q.cy-y)<bh+2)||wall.some(o=>x-bw/2-2<o.r&&x+bw/2+2>o.l&&y-bh/2-2<o.b&&y+bh/2+2>o.t);
- items.forEach(it=>{if(!bad(it,it.cx,it.cy))return;let best=1e9,bx,by;for(let y=bh/2+6;y<=Hh-bh/2-6;y+=9)for(let x=bw/2+6;x<=W-bw/2-6;x+=9){const d=Math.hypot(x-it.hx,y-it.hy);if(d<best&&!bad(it,x,y)){best=d;bx=x;by=y}}if(best<1e9){it.cx=bx;it.cy=by}else it.out=true});
+ const bad=(it,x,y)=>{const bw=it.w,bh=it.h;return items.some(q=>q!==it&&!q.out&&Math.abs(q.cx-x)<(q.w+bw)/2+2&&Math.abs(q.cy-y)<(q.h+bh)/2+2)||wall.some(o=>x-bw/2-2<o.r&&x+bw/2+2>o.l&&y-bh/2-2<o.b&&y+bh/2+2>o.t)};
+ items.forEach(it=>{if(!bad(it,it.cx,it.cy))return;const bw=it.w,bh=it.h;let best=1e9,bx,by;for(let y=bh/2+6;y<=Hh-bh/2-6;y+=9)for(let x=bw/2+6;x<=W-bw/2-6;x+=9){const d=Math.hypot(x-it.hx,y-it.hy);if(d<best&&!bad(it,x,y)){best=d;bx=x;by=y}}if(best<1e9){it.cx=bx;it.cy=by}else it.out=true});
  const now=performance.now(),k=st.snap||REDUCED?1:1-Math.exp(-Math.min(60,now-(st.ct||now))/90);st.ct=now;let moving=false;
- items.forEach(it=>{const P=it.P;if(it.out){P.card.style.visibility='hidden';P.at=null;return}
+ items.forEach(it=>{const P=it.P,bw=it.w,bh=it.h;if(it.out){P.card.style.visibility='hidden';P.at=null;return}
   const ox=it.cx-it.ax,oy=it.cy-it.ay;if(!P.at||k===1)P.at={x:ox,y:oy};else{P.at.x+=(ox-P.at.x)*k;P.at.y+=(oy-P.at.y)*k;if(Math.hypot(ox-P.at.x,oy-P.at.y)>.4)moving=true}
   const x=it.ax+P.at.x-bw/2,y=it.ay+P.at.y-bh/2,qx=Math.min(Math.max(it.ax,x+14),x+bw-14),side=it.ay>y+4&&it.ay<y+bh-4,below=!side&&y+bh/2>it.ay;
   /* 카드에서 점까지 잇는 막대: 위아래로 서 있으면 꼬리에서, 옆에 서 있으면 옆면에서 나와요 */
@@ -340,7 +349,7 @@ function layoutCards(items){
  plines.innerHTML=lines}
 
 /* ---------- 카드 ---------- */
-function showCard(bo){PINS.forEach(P=>P.card.classList.toggle('sel',P.bo.id===bo.id));const c=$('#card');c.dataset.id=bo.id;c.querySelector('.go').dataset.booth=bo.id;c.querySelector('img').src='../'+bo.photo;c.querySelector('.where').textContent=whereOf(bo);c.querySelector('.where').style.color=bo.b==='yh'?'#C2306E':'';c.querySelector('h2').textContent=bo.name;c.querySelector('.club').textContent=bo.club;c.querySelector('p').textContent=bo.desc||'부스 설명이 곧 올라와요.';c.classList.add('on')}
+function showCard(bo){PINS.forEach(P=>P.card.classList.toggle('sel',P.bo.id===bo.id));const c=$('#card');c.dataset.id=bo.id;c.querySelector('.go').dataset.booth=bo.id;c.querySelector('img').src='../'+bo.photo;c.querySelector('.where').textContent=whereOf(bo);c.querySelector('.where').style.color=bo.b==='yh'?'#C2306E':'';c.querySelector('h2').textContent=tie(bo.name);c.querySelector('.club').textContent=bo.club;c.querySelector('.when').textContent=bo.t&&bo.t.length?(bo.t.length===3?'1타임, 2타임, 3타임 모두':bo.t.map(n=>n+'타임').join(', '))+' 운영':'운영 타임 곧 공개';c.querySelector('p').textContent=bo.desc||'부스 설명이 곧 올라와요.';c.classList.add('on')}
 function hideCard(){$('#card').classList.remove('on');PINS.forEach(P=>P.card.classList.remove('sel'))}
 $('#card .x').addEventListener('click',hideCard);
 
@@ -379,6 +388,7 @@ if(F0){focus(F0,true,B0);{const P=PINS.find(P=>P.bo.id===+q.get('id'));if(P)P.ca
    wake: 이 시각까지는 계속 그려요. shade: 이 시각까지는 그림자도 새로 그려요(그림자는 층이 움직이거나 바뀔 때만). */
 let wake=performance.now()+4000,shade=wake,slow=0;
 const stir=(ms,sh)=>{const t=performance.now()+ms;wake=Math.max(wake,t);if(sh)shade=Math.max(shade,t)};
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{freshCards();stir(400)});   /* 글꼴이 오면 카드 높이를 다시 재요 */
 ['pointerdown','pointermove','pointerup','wheel'].forEach(k=>addEventListener(k,()=>stir(700),{capture:true,passive:true}));
 ['click','keydown','resize','message','visibilitychange','pageshow'].forEach(k=>addEventListener(k,()=>stir(1200,true),true));
 const clock=new THREE.Clock(),ease=t=>1-Math.pow(1-t,3);let drew=false;
