@@ -980,8 +980,8 @@ body.mode-show .live i{background:#7C5CFF}
         <p class="mt-hint" id="mtHint" role="status"></p>
         <div class="mt-lg" aria-hidden="true">
           <span><i style="background:var(--yj)"></i>예지관</span><span><i style="background:var(--yh)"></i>융합인재관</span><span><i style="background:var(--wa)"></i>우암관으로 가는 다리</span>
-          <span><svg width="16" height="16" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6" fill="#fff" stroke="#141A3A" stroke-width="2.5"/></svg>계단, 갈아타는 곳</span>
-          <span><svg width="16" height="16" viewBox="0 0 18 18"><rect x="3" y="3" width="12" height="12" rx="3" fill="#fff" stroke="#141A3A" stroke-width="2"/></svg>공연장과 로비</span>
+          <span><svg width="16" height="16" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6" fill="#fff" stroke="#141A3A" stroke-width="2.5"/></svg>계단</span>
+          <span><svg width="16" height="16" viewBox="0 0 18 18"><rect x="3" y="3" width="12" height="12" rx="3" fill="#fff" stroke="#141A3A" stroke-width="2"/></svg>공연장</span>
         </div>
       </div>
       <div class="mt-sheet" id="mtSheet" role="dialog" aria-label="부스 설명" hidden></div>
@@ -1040,7 +1040,6 @@ body.mode-show .live i{background:#7C5CFF}
     </div>
   </section>
 
-  <section class="sec dark sched" id="schedB"></section>
   <footer class="foot" id="footB"></footer>
 </main>
 
@@ -2686,8 +2685,7 @@ var MT_WIDE={
     9:[235,374],12:[285,374],10:[335,374],13:[385,374],11:[435,374],14:[605,374],16:[290,486],15:[410,486],
     21:[775,374],22:[830,374],20:[885,374],19:[775,262],18:[830,262],17:[885,262],23:[820,486],24:[140,318,'l']},
   deco:'<text x="118" y="292" text-anchor="end">다리</text>'+
-    '<text x="546" y="320">가운데 계단</text><text x="736" y="320">융합인재관 계단</text>'+
-    '<rect x="518" y="508" width="24" height="18" rx="4" fill="#fff" stroke="#141A3A" stroke-width="2"/><path d="M526 526v-9h8v9" fill="none" stroke="#141A3A" stroke-width="2"/><text x="550" y="522">로비 입구</text>'+
+    '<text x="736" y="320">융합인재관 계단</text>'+
     '<rect x="632" y="252" width="20" height="20" rx="5" fill="#fff" stroke="#141A3A" stroke-width="2.5"/><text x="642" y="296" text-anchor="middle">체육관 (공연)</text>'
 };
 var MT_NARROW={
@@ -2701,8 +2699,7 @@ var MT_NARROW={
   st:{1:[278,34,'l'],3:[141,124],2:[204,124],4:[267,124],5:[358,124],6:[141,214],7:[204,214],8:[267,214],
     9:[120,304],12:[162,304],10:[204,304],13:[246,304],11:[288,304],14:[354,304],16:[166,394],15:[267,394],
     21:[442,304],22:[484,304],20:[526,304],19:[442,214],18:[484,214],17:[526,214],23:[484,394],24:[54,259,'r']},
-  deco:'<text x="332" y="38">가운데 계단</text>'+
-    '<rect x="306" y="410" width="24" height="18" rx="4" fill="#fff" stroke="#141A3A" stroke-width="2"/><path d="M314 428v-9h8v9" fill="none" stroke="#141A3A" stroke-width="2"/><text x="300" y="424" text-anchor="end">로비 입구</text>'+
+  deco:''+
     '<rect x="345" y="205" width="18" height="18" rx="5" fill="#fff" stroke="#141A3A" stroke-width="2.5"/><text x="354" y="196" text-anchor="middle">체육관</text>'
 };
 /* 노선도에서만 쓰는 짧은 이름. 카드에는 원래 이름이 그대로 나와요 */
@@ -2715,7 +2712,7 @@ var MT_TAG=[['옥상','R'],['4층',4],['3층',3],['2층',2],['1층',1]];
 function mtDraw(){
   var L=MT.L||MT_WIDE,g='',Y=L.Y;
   L.lines.forEach(function(l){g+='<path d="'+l[1]+'" fill="none" stroke="'+l[0]+'" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>'});
-  L.pass[1].forEach(function(f){var x=L.pass[0],y=Y[f];g+='<rect x="'+(x-4)+'" y="'+(y-12)+'" width="8" height="24" rx="2" fill="#fff" stroke="#141A3A" stroke-width="2"/><text x="'+x+'" y="'+(y+L.pass[2])+'" text-anchor="middle">통로</text>'});
+  /* 예지관·융합인재관 사이 통로, 가운데 계단 이름, 로비 입구 표시는 필요 없다고 해서 뺐어요 (12월 10일) */
   /* 계단 기둥: 가운데 계단은 옥상 천문대까지 이어져요 */
   L.stairs.forEach(function(sx){
     var x=sx[0],ys=sx[1].map(function(f){return Y[f]}),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys);
@@ -3095,7 +3092,7 @@ function motionInit(){
 buildWorld();
 buildSections();
 mtDraw();
-$('#schedB').innerHTML=schedHTML();$('#schedS').innerHTML=schedHTML();$('#schedD').innerHTML=schedHTML();
+$('#schedS').innerHTML=schedHTML();$('#schedD').innerHTML=schedHTML();
 /* 하루 일정 탭: 4타임 줄 안에 내 4타임 카드를 펼쳐요 */
 $$('#schedD .tli').forEach(function(li){if(SLOTS[+li.dataset.i].t==='4타임'){li.classList.add('f4open');li.appendChild($('#dayFour'))}});
 $('#footB').innerHTML=footHTML('show');$('#footS').innerHTML=footHTML('booth');
