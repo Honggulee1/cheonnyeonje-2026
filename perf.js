@@ -182,7 +182,7 @@ function go(k){
 var stageP=null,stageOn=false;
 function loadStage(){
   if(window.STAGE) return Promise.resolve();
-  if(!stageP) stageP=Promise.all([['link','stage.css?v=1'],['script','stage.js?v=6']].map(function(f){return new Promise(function(ok,no){
+  if(!stageP) stageP=Promise.all([['link','stage.css?v=2'],['script','stage.js?v=6']].map(function(f){return new Promise(function(ok,no){
     var e=document.createElement(f[0]);
     if(f[0]==='link'){e.rel='stylesheet';e.href=f[1]}else e.src=f[1];
     e.onload=ok;e.onerror=no;document.head.appendChild(e);

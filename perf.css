@@ -7,7 +7,7 @@
 .pf-tabs{display:flex;gap:4px;max-width:560px;margin:0 auto;padding:10px 16px 0}
 .pf-tabs[hidden],.pf[hidden],.sg[hidden]{display:none}
 .pf-tabs button{flex:1 1 0;min-width:0;height:42px;padding:0 4px;border:0;border-radius:12px;background:#F1EDFB;font-size:15px;font-weight:800;color:var(--ink2);white-space:nowrap;cursor:pointer}
-.pf-tabs button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.pf-tabs button[aria-pressed="true"]{background:#FF4F98;color:#fff}
 .pf-tabs button:focus-visible{outline:3px solid rgba(124,92,255,.45);outline-offset:2px}
 .pf-tabs i{display:inline-block;min-width:18px;margin-left:5px;padding:0 5px;border-radius:9px;background:#FF4F98;color:#fff;font-size:11.5px;font-style:normal;line-height:18px;vertical-align:1px}
 /* 버튼이 다섯 개(진행 권한)면 글자를 조금 줄여요 */
