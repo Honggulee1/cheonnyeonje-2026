@@ -1,4 +1,4 @@
-/* 공연 데이터를 주고받는 부분이에요. 사이트(live.js, perf.js)와 진행 페이지(admin.html)가 같이 써요.
+/* 공연 데이터를 주고받는 부분이에요. 사이트(live.js, perf.js)와 공연자 탭의 진행 화면(stage.js)이 같이 써요.
    Firestore 문서
      show/state   {part, idx, updatedAt, open}   누구나 읽어요. 지금 몇 부 몇 번째 팀인지, 끝나서 공개된 ??? 공연의 이름
                   idx -1 = 그 부가 아직 시작 전, idx = 팀 수 = 그 부가 끝남

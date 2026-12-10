@@ -1,20 +1,25 @@
-/* 내 공연 (perf.js) */
+/* 공연자 탭 (perf.js). 로그인 버튼 같은 공통 모양은 me.css 를 같이 써요 */
 .tab#mineTab b{display:inline-block;margin-left:5px;font-size:12.5px;font-weight:900;color:#D02A72;white-space:nowrap}
 .tab#mineTab.pf-hot b{padding:2px 7px;border-radius:8px;background:#FF4F98;color:#fff}
 @media(max-width:560px){.tab#mineTab b{display:block;width:max-content;margin:1px auto 0;font-size:10.5px;line-height:1.25}.tab#mineTab.pf-hot b{padding:0 6px}}
 
-/* 공연 순서 화면의 안내 줄 */
-.pf-row{display:flex;align-items:center;gap:10px;margin:10px 0 0;font-size:12.5px;line-height:1.4;color:var(--ink2);text-align:left}
-.pf-row[hidden]{display:none}
-@media(max-width:859px){.pf-row:not([hidden])~.slist{--rowh:clamp(44px,calc((100svh - var(--hh) - 320px) / 8),64px)}}   /* 안내 줄이 있어도 8번까지 한 화면에 들어와요 */
-.pf-in,.pf-staff{flex:none;display:inline-flex;align-items:center;height:38px;padding:0 14px;border:1.5px solid #D9CEFF;border-radius:12px;background:#fff;color:var(--ink);font:800 13.5px var(--ff);text-decoration:none;cursor:pointer}
-.pf-in:hover{border-color:#7C5CFF}
-.pf-staff{border:0;background:var(--ink);color:#fff}
-.pf-in:focus-visible,.pf-staff:focus-visible{outline:3px solid rgba(124,92,255,.45);outline-offset:2px}
+/* 탭 안의 화면 고르기 */
+.pf-tabs{display:flex;gap:4px;max-width:560px;margin:0 auto;padding:14px 16px 0}
+.pf-tabs[hidden],.pf-foot[hidden],.pf[hidden],.sg[hidden]{display:none}
+.pf-tabs button{flex:1;height:44px;padding:0 4px;border:0;border-radius:12px;background:#F1EDFB;font-size:15px;font-weight:800;color:var(--ink2);white-space:nowrap;cursor:pointer}
+.pf-tabs button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.pf-tabs button:focus-visible{outline:3px solid rgba(124,92,255,.45);outline-offset:2px}
+.pf-tabs i{display:inline-block;min-width:18px;margin-left:5px;padding:0 5px;border-radius:9px;background:#FF4F98;color:#fff;font-size:11.5px;font-style:normal;line-height:18px;vertical-align:1px}
+.pf-t1{margin:12px 0 0;font-size:24px;font-weight:900;line-height:1.3;letter-spacing:-.02em;color:var(--ink)}
+.pf-p{margin:10px 0 0;font-size:14.5px;line-height:1.6;color:var(--ink2)}
+.pf .me-alt{margin-top:12px}
+.pf .me-actions .me-alt{margin-top:0}
+.pf-ok{margin:18px 0 0;padding:14px 16px;border-radius:14px;background:#EFEBFF;color:#4B32C3;font-size:14.5px;font-weight:700;line-height:1.5}
+.pf-foot{max-width:560px;margin:0 auto;padding:8px 16px calc(40px + env(safe-area-inset-bottom))}
 
 /* 내 공연 화면 */
-.pf{max-width:560px;margin:0 auto;padding:20px 16px calc(48px + env(safe-area-inset-bottom));text-align:left}
-@media(min-width:960px){.pf{padding-top:44px}}
+.pf{max-width:560px;margin:0 auto;padding:18px 16px 24px;text-align:left}
+@media(min-width:960px){.pf-tabs{padding-top:34px}.pf-tabs[hidden]+.pf{padding-top:44px}.pf-tabs[hidden]~.sg{padding-top:44px}}
 #vMine{min-height:calc(100svh - var(--hh,110px));background:linear-gradient(180deg,#fff 0%,#F8F5FF 100%)}
 .pf-card{position:relative;padding:22px 22px 20px;border-radius:24px;background:linear-gradient(125deg,#6E4BF5 0%,#B45BE0 52%,#F25C9F 100%);color:#fff;box-shadow:0 14px 34px rgba(124,92,255,.3)}
 .pf-no{margin:0;font-size:14px;font-weight:800;color:rgba(255,255,255,.88)}
