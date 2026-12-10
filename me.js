@@ -95,9 +95,13 @@ function refresh(){
   });
 }
 
-/* ---------- 위쪽 버튼 ---------- */
+/* ---------- 위쪽 버튼 ----------
+   예전에는 위쪽 "내 4타임" 버튼이 따로 있었어요. 지금은 버튼을 숨기고, 사이트의 "지금·다음" 카드와 지도의 4타임 칩이
+   window.ME4 로 내 활동을 읽어서 보여 줘요. 활동이 바뀌면 'cny:me4' 이벤트를 보내요. */
+var mineAct=null;
 function setBtn(act){
   var a=act&&ACTS[act];
+  if(mineAct!==(act||null)){mineAct=act||null;try{document.dispatchEvent(new CustomEvent('cny:me4'))}catch(e){}}
   btn.classList.toggle('has',!!a);
   btn.innerHTML=a?'<small>내 4타임</small><b>'+esc(a.short)+'</b>':'내 4타임';
   btn.setAttribute('aria-label',a?'내 4타임: '+a.name:'내 4타임 보기');
@@ -188,7 +192,7 @@ function close(){
 
 dlg.addEventListener('close',function(){
   if(location.hash==='#me') history.replaceState(null,'',location.pathname+location.search);
-  btn.focus();
+  if(!btn.hidden) btn.focus();
 });
 dlg.addEventListener('click',function(e){
   if(e.target===dlg){close();return}            /* 바깥 어두운 곳을 누르면 닫혀요 */
@@ -204,9 +208,12 @@ function byHash(){if(location.hash==='#me') open()}
 window.addEventListener('hashchange',byHash);
 document.addEventListener('cny:in',byHash);          /* 로그인을 마쳤을 때 (gate.js) */
 
-/* 처음: 사이트에 들어올 때 로그인한 계정으로 바로 확인해서 버튼에 내 활동을 보여 줘요 */
+window.ME4={acts:ACTS,order:ORDER,time:TIME,demo:DEMO,
+  mine:function(){return mineAct},           /* 내 활동 키 ('run' 같은 것) 또는 null */
+  open:open};
+/* 처음: 사이트에 들어올 때 로그인한 계정으로 바로 확인해서 내 활동을 알려 줘요 */
 if(cache&&cache.act) setBtn(cache.act);
 start();
-btn.hidden=false;
 byHash();
+try{document.dispatchEvent(new CustomEvent('cny:me4'))}catch(e){}   /* 사이트에 ME4 가 생겼다고 알려요 */
 })();

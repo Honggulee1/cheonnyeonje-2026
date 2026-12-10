@@ -2,7 +2,8 @@
    - 순서표는 Firestore 의 show/list 에서 받아요. 공연 탭의 순서 수정에서 올리고, 공개하지 않는 공연은 ??? 로 와요.
    - 진행 담당이 "이 팀 끝났어요"를 누르면 모든 화면에 지금 팀과 다음 팀이 표시되고, 끝난 팀은 회색이 돼요.
      ??? 였던 공연은 끝나는 순간 진짜 이름이 나와요.
-   - 예상 시간은 여기서 받지 않아요. 공연자만 보는 화면은 perf.js 예요.
+   - 누가 봐도 똑같은 화면이에요. 예상 시간은 여기서 받지 않아요. 공연자만 보는 내 차례는 공연자 탭(perf.js)에 있어요.
+   - 휴대폰 한 화면에 그 부의 공연이 모두 들어오게 줄 높이를 맞춰요 (index.html 의 SITE_FIT).
    - 연결 설정(live-config.js)이 없으면 아무것도 하지 않아요. */
 (function(){
 'use strict';
@@ -30,7 +31,6 @@ function early(s){
   var t0=(window.SITE_START||{})[s.part],t=window.SITE_NOW?window.SITE_NOW():Date.now();
   return s.idx<0&&!!t0&&t<t0-3600e3;
 }
-function mine(p,i){return (window.CNY_MINE||[]).some(function(m){return m.p===p&&m.i===i})}
 
 /* ---------- 순서표 ---------- */
 function setList(l){
@@ -68,29 +68,26 @@ strip.addEventListener('click',function(){
   if(c) c.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 });
 
-/* ---------- 카드: 지금 / 다음 / 끝남 / ??? / 내 팀 ---------- */
+/* ---------- 카드: 지금 / 다음 / 끝남 / ??? ---------- */
 function decorate(){
   var p=selPart(),L=teams(p),cards=slist.querySelectorAll('.scard'),s=state;
   if(!L.length) return;                           /* 순서표가 없을 때의 빈 카드 */
   for(var i=0;i<cards.length;i++){
-    var c=cards[i],t=face(p,i),d=LIVE.two(t),now=!!s&&s.part===p&&i===s.idx,next=!!s&&s.part===p&&i===s.idx+1&&!early(s),done=LIVE.isDone(s,p,i,L.length),me=mine(p,i);
+    var c=cards[i],t=face(p,i),d=LIVE.two(t),now=!!s&&s.part===p&&i===s.idx,next=!!s&&s.part===p&&i===s.idx+1&&!early(s),done=LIVE.isDone(s,p,i,L.length);
     c.classList.toggle('lv-now',now);c.classList.toggle('lv-next',next);c.classList.toggle('lv-done',done);
-    c.classList.toggle('lv-mine',me);c.classList.toggle('lv-secret',!!t.secret);
+    c.classList.toggle('lv-secret',!!t.secret);
     var tag=now?'<span class="lv-tag now">지금</span>':next?'<span class="lv-tag next">다음</span>':'';
-    if(me) tag+='<span class="lv-tag mine">내 팀</span>';
     var tt=c.querySelector('.s-title'),w=c.querySelector('.s-who'),g=c.querySelector('.s-genre'),h=tag+esc(d[0]);
     if(tt&&tt.innerHTML!==h) tt.innerHTML=h;
     if(w&&w.textContent!==d[1]) w.textContent=d[1];
-    var left=!done&&window.CNY_LEFT?window.CNY_LEFT(p,i):'';   /* 공연자에게만 와요: 이 팀까지 몇 분 남았는지 (perf.js) */
-    var gt=done?'끝':left||t.genre||'';            /* 끝난 팀은 색만이 아니라 글자로도 알려요 */
+    var gt=done?'끝':t.genre||'';                  /* 끝난 팀은 색만이 아니라 글자로도 알려요 */
     if(gt&&!g){g=document.createElement('span');g.className='s-genre';c.appendChild(g)}
-    if(g){if(gt){if(g.textContent!==gt) g.textContent=gt;g.classList.toggle('s-left',!!left)}else g.remove()}
-    c.setAttribute('aria-label',(i+1)+'번 '+d[0]+(d[1]?', '+d[1]:'')+(now?', 지금 공연 중':next?', 다음 차례':done?', 끝남':'')+(me?', 내 팀':'')+(left?', '+left:''));
+    if(g){if(gt){if(g.textContent!==gt) g.textContent=gt}else g.remove()}
+    c.setAttribute('aria-label',(i+1)+'번 '+d[0]+(d[1]?', '+d[1]:'')+(now?', 지금 공연 중':next?', 다음 차례':done?', 끝남':''));
   }
 }
-function paint(){decorate();renderStrip()}
+function paint(){decorate();renderStrip();if(window.SITE_FIT) window.SITE_FIT()}
 new MutationObserver(function(ms){if(ms.some(function(m){return m.target===slist})) paint()}).observe(slist,{childList:true});
-document.addEventListener('cny:mine',paint);       /* 공연자에게는 내 팀과 남은 시간을 표시해요 (perf.js) */
 
 /* ---------- 받기: 공연 순서 화면이 보일 때만 연결해요 ---------- */
 document.addEventListener('click',function(e){if(e.isTrusted&&e.target.closest('#vShow .seg button')) userPicked=true},true);

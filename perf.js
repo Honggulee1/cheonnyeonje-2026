@@ -1,7 +1,8 @@
-/* 공연 탭의 개인 화면: 사이트에 들어올 때 로그인한 계정(gate.js)에 맞는 것만 더해요. 공연 순서 목록은 live.js 가 그려요.
-   - 공연자(perf/<학교 이메일>): 목록 위에 내 차례 카드, 카드마다 오른쪽에 남은 시간(CNY_LEFT), 탭 글자 옆에 내 차례까지.
+/* 공연 탭 안의 화면 고르기: "공연 순서"와 "공연자"는 누구에게나 있고, 진행 권한이 있으면 버튼이 더 생겨요.
+   - 공연 순서: 누가 봐도 똑같은 순서표예요. 목록은 live.js 가 그려요. 여기서는 아무것도 더하지 않아요.
+   - 공연자(perf/<학교 이메일>): 내 차례까지 남은 시간을 크게, 그 아래에 내 공연을 모두 보여 줘요. 탭 글자 옆에도 내 차례까지.
      팀별 예상 시간(stage/times)과 지금 순서(show/state)로 계산해요. 예상 시간은 Firestore 규칙이 공연자와 진행 담당에게만 줘요.
-   - 진행 권한(admins/<학교 이메일>): 위에 "진행", "담당자", "순서 수정" 버튼. stage.js 를 그때 내려받아요.
+   - 진행 권한(admins/<학교 이메일>): "진행", "담당자", "순서 수정" 버튼. stage.js 를 그때 내려받아요.
    - 주소 끝에 #perf 를 붙여 들어오면 진행 권한을 요청할 수 있어요. 미리 보기: ?live=demo#show */
 (function(){
 'use strict';
@@ -12,10 +13,11 @@ var KEY=LIVE.demo?'cny26.mine.demo':'cny26.mine';   /* 이 기기에 남기는 �
 /* mine, role: undefined 는 아직 확인 중, null 은 없음 */
 var S={started:false,known:false,user:null,email:'',role:undefined,mine:undefined,asked:null,sub:'',list:null,times:null,st:null,err:''};
 try{S.sub=localStorage.getItem('cny26.sub')||''}catch(e){}
+if(window.CNY_ASK) S.sub='me';        /* #perf 주소로 들어오면 권한 요청 버튼이 있는 공연자 탭부터 */
 var offs=[],feed=[],timer=0;
 var cache=read();
 function add(tag,cls,parent,before){var e=document.createElement(tag);e.className=cls;e.hidden=true;parent.insertBefore(e,before);return e}
-var navEl=add('nav','pf-tabs',view,sec),sgEl=add('div','sg',view,sec),meEl=add('div','pf',sec.querySelector('.wrap'),sec.querySelector('.set-h'));
+var navEl=add('nav','pf-tabs',view,sec),sgEl=add('div','sg',view,sec),meEl=add('div','pf',view,sec);
 navEl.setAttribute('aria-label','공연 화면 고르기');
 
 function read(){try{var o=JSON.parse(localStorage.getItem(KEY)||'null');return o&&o.email&&Array.isArray(o.t)?o:null}catch(e){return null}}
@@ -52,15 +54,15 @@ function mins(ms){return Math.max(1,Math.round(ms/60000))}
 function long(ms){var m=mins(ms);return m<60?m+'분':Math.floor(m/60)+'시간'+(m%60?' '+m%60+'분':'')}
 function soon(at){return day(at)===day(now())&&at-now()<3*3600e3}
 
-/* 공연 순서의 카드 오른쪽에 쓸 말. 공연자에게만 줘요. 공연 중에는 남은 시간, 시작 전에는 시작 시각 */
-window.CNY_LEFT=function(p,i){
-  if(!S.mine||LIVE.isDone(S.st,p,i,count(p))) return '';
-  var r=look({p:p,i:i}),d;
-  if(r.k==='now') return !dur(p,i)?'':(d=leftNow())<60000?'곧 끝나요':'약 '+long(d)+' 남음';
-  if(!r.live) return r.ok&&dur(p,i)?clock(r.at)+'쯤':'';
+/* 내 공연 줄 오른쪽에 쓸 말. 공연 중에는 남은 시간, 시작 전에는 시작 시각 */
+function leftText(m,r){
+  var p=m.p,i=m.i,d;
+  if(r.k==='done') return '끝';
+  if(r.k==='now') return !dur(p,i)||(d=leftNow())<60000?'지금 무대':'약 '+long(d)+' 남음';
+  if(!r.live) return r.ok&&dur(p,i)?clock(r.at)+'쯤':p+'부';
   if(r.ok) return (d=r.at-now())<60000?'곧 시작해요':'약 '+long(d)+' 뒤';
-  return r.ahead+'팀 뒤';          /* 예상 시간이 아직 비어 있어요 */
-};
+  return r.k==='next'?'바로 다음':r.ahead+'팀 뒤';          /* 예상 시간이 아직 비어 있어요 */
+}
 
 /* ---------- 탭 글자 ---------- */
 function nextMine(){
@@ -68,9 +70,14 @@ function nextMine(){
   for(var i=0;i<L.length;i++){var r=look(L[i]);if(r.k!=='done') return {m:L[i],r:r}}
   return null;
 }
+/* 탭 옆에 붙이는 짧은 말: 내 차례가 가까울 때만 */
+function tabText(){
+  var x=S.times&&S.mine?nextMine():null;
+  if(!x) return '';
+  return x.r.k==='now'?'지금 무대':!x.r.ok?(x.r.k==='next'?'다음 차례':x.r.live?x.r.ahead+'팀 뒤':''):soon(x.r.at)?(x.r.at-now()<60000?'곧 차례':long(x.r.at-now())+' 뒤'):'';
+}
 function drawTab(){
-  var x=S.times&&S.mine?nextMine():null,t='';
-  if(x) t=x.r.k==='now'?'지금 무대':!x.r.ok?(x.r.k==='next'?'다음 차례':x.r.live?x.r.ahead+'팀 뒤':''):soon(x.r.at)?(x.r.at-now()<60000?'곧 차례':long(x.r.at-now())+' 뒤'):'';
+  var x=S.times&&S.mine?nextMine():null,t=tabText();
   var h='공연'+(t?'<b>'+esc(t)+'</b>':'');
   if(tab.innerHTML!==h) tab.innerHTML=h;
   tab.classList.toggle('pf-hot',!!x&&(x.r.k==='now'||x.r.k==='next'));
@@ -109,7 +116,19 @@ function bigHTML(m,r){
 }
 function mineHTML(){
   var x=nextMine();
-  return x?bigHTML(x.m,x.r):'<div class="pf-card pf-done"><p class="pf-no">내 공연</p><h2 class="pf-team">공연이 끝났어요</h2><p class="pf-sub">수고했어요! 남은 공연도 즐겨 주세요.</p></div>';
+  return (x?bigHTML(x.m,x.r):'<div class="pf-card pf-done"><p class="pf-no">내 공연</p><h2 class="pf-team">공연이 끝났어요</h2><p class="pf-sub">수고했어요! 남은 공연도 즐겨 주세요.</p></div>')+rowsHTML();
+}
+/* 내 공연을 순서대로 모두: 몇 부 몇 번째인지, 언제쯤인지 */
+function rowsHTML(){
+  var L=S.mine||[];if(!L.length) return '';
+  return '<h3 class="pf-h">내 공연 '+L.length+'개</h3><ol class="pf-rows">'+L.map(function(m){
+    var r=look(m),d=lines(m);
+    return '<li class="pf-row pf-r-'+r.k+'"><span class="pf-rn">'+m.p+'부<b>'+(m.i+1)+'</b></span><span class="pf-rt"><b>'+esc(nameOf(m.p,m.i))+'</b>'+(d[1]?'<span>'+esc(d[1])+'</span>':'')+'</span><span class="pf-rl">'+esc(leftText(m,r))+'</span></li>';
+  }).join('')+'</ol>';
+}
+/* 공연자가 아닌 계정이 공연자 탭을 열었을 때 */
+function noneHTML(){
+  return '<div class="pf-none"><h2 class="pf-t1">공연자로 등록된 계정이 아니에요</h2><p class="pf-p">공연에 나가는 사람이 로그인하면 이 탭에 내 차례까지 남은 시간이 크게 보여요. 순서표에 내 교번이 빠졌다면 진행 담당에게 알려 주세요.</p><button class="me-alt" type="button" data-pf="sub" data-sub="order">공연 순서 보기</button></div>';
 }
 
 /* ---------- 진행 권한 요청: #perf 주소로 들어온 사람에게만 보여요 ---------- */
@@ -120,28 +139,32 @@ function askHTML(){
 }
 
 /* ---------- 그리기 ---------- */
-function subs(){return S.role?[['order','공연 순서']].concat(window.STAGE&&stageOn?window.STAGE.tabs():[['run','진행']]):[]}
+function subs(){return [['order','공연 순서'],['me','공연자',tabText()]].concat(S.role?(window.STAGE&&stageOn?window.STAGE.tabs():[['run','진행']]):[])}
 function cur(T){return T.some(function(t){return t[0]===S.sub})?S.sub:'order'}
 function put(el,h){if(el._h!==h){el._h=h;el.innerHTML=h}}
 function render(){
   drawTab();
-  if(S.mine) document.dispatchEvent(new CustomEvent('cny:mine'));   /* 공연 순서의 남은 시간도 같이 바꿔요 */
   if(view.hidden) return;
   askOn();
-  var T=subs(),c=cur(T),stage=c!=='order',h='';
-  navEl.hidden=!T.length;
-  put(navEl,T.map(function(t){return '<button type="button" data-pf="sub" data-sub="'+t[0]+'" aria-pressed="'+(t[0]===c)+'">'+t[1]+(t[2]?'<i aria-label="새 요청 '+t[2]+'개">'+t[2]+'</i>':'')+'</button>'}).join(''));
-  view.classList.toggle('pf-stage',stage);sgEl.hidden=!stage;
+  var T=subs(),c=cur(T),me=c==='me',stage=c!=='order'&&!me,h='';
+  navEl.hidden=false;navEl.classList.toggle('pf-many',T.length>4);
+  put(navEl,T.map(function(t){return '<button type="button" data-pf="sub" data-sub="'+t[0]+'" aria-pressed="'+(t[0]===c)+'">'+t[1]+(t[2]?'<i'+(t[2]>0?' aria-label="새 요청 '+t[2]+'개"':' class="pf-txt"')+'>'+esc(t[2])+'</i>':'')+'</button>'}).join(''));
+  /* 공연 순서가 아닌 화면에서는 순서표와 하루 일정을 감춰요 */
+  view.classList.toggle('pf-stage',c!=='order');sgEl.hidden=!stage;meEl.hidden=!me;
   if(stageOn) window.STAGE.show(stage?c:'');
   else if(stage&&!sgEl.innerHTML) sgEl.innerHTML=waitHTML();
-  if(stage) return;
+  if(c==='order'&&window.SITE_FIT) window.SITE_FIT();
+  if(!me) return;
   if(S.mine&&S.list) h=mineHTML();
+  else if(S.mine||S.mine===undefined) h=waitHTML();
+  else h=noneHTML();
   if(window.CNY_ASK&&S.user&&S.role===null) h+=askHTML();
-  meEl.hidden=!h;put(meEl,(h&&LIVE.demo?'<p class="me-demo">미리 보기예요. 실제 공연이 아니에요.</p>':'')+h);
+  put(meEl,(LIVE.demo?'<p class="me-demo">미리 보기예요. 실제 공연이 아니에요.</p>':'')+h);
 }
 function go(k){
   S.sub=k;try{localStorage.setItem('cny26.sub',k)}catch(e){}
   render();window.scrollTo(0,0);
+  if(window.SITE_FIT) window.SITE_FIT();        /* 공연 순서로 돌아오면 줄 높이를 다시 맞춰요 */
 }
 
 /* ---------- 진행 화면(stage.js): 권한이 있는 사람만 내려받아요 ---------- */
@@ -173,7 +196,6 @@ var inside=false;
 function changed(){if(inside) return;inside=true;try{render()}finally{inside=false}}
 
 /* ---------- 로그인 상태와 데이터 ---------- */
-function tell(){window.CNY_MINE=S.mine||[];document.dispatchEvent(new CustomEvent('cny:mine'))}
 /* 권한 요청을 보냈는지는 #perf 주소로 들어온 사람만 확인해요 */
 function askOn(){
   if(S.asked!==null||!window.CNY_ASK||!S.user||S.role!==null) return;
@@ -193,7 +215,7 @@ function feedOff(){feed.forEach(function(f){f()});feed=[];clearInterval(timer);S
 function setMine(t){
   S.mine=t;
   if(t) feedOn();else feedOff();
-  tell();render();
+  render();
 }
 function drop(){offs.forEach(function(f){f()});offs=[]}
 function start(){
@@ -226,6 +248,6 @@ window.addEventListener('hashchange',function(){setTimeout(sync,0)});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='hidden') render()});
 
 /* 이 기기가 공연자 것이면 탭에 남은 시간이 바로 나오게 처음부터 확인해요 */
-if(cache){S.email=cache.email;S.mine=cache.t;tell();start()}
+if(cache){S.email=cache.email;S.mine=cache.t;start()}
 sync();
 })();

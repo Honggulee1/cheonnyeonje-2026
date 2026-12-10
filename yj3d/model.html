@@ -144,17 +144,18 @@ R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.aut
 const scene=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(30,innerWidth/innerHeight,1,2000);
 const ctl=new OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.minDistance=28;ctl.maxDistance=480;ctl.maxPolarAngle=Math.PI*.48;ctl.autoRotate=!REDUCED;ctl.autoRotateSpeed=.5;
-scene.add(new THREE.AmbientLight(0xffffff,1.55));
-const sun=new THREE.DirectionalLight(0xffffff,2.5);sun.position.set(-27,95,55);sun.target.position.set(CX,14,0);scene.add(sun,sun.target);
-sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-80,right:80,top:76,bottom:-76,near:10,far:260});sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(600,600),new THREE.ShadowMaterial({opacity:.1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.5;ground.receiveShadow=true;scene.add(ground);
+/* 위에서는 하늘빛, 아래에서는 바닥에 되비친 따뜻한 빛. 벽 윗면과 옆면의 밝기가 달라서 방 모양이 또렷해요 */
+scene.add(new THREE.HemisphereLight(0xF6F8FF,0xCFC6BC,2.05));
+const sun=new THREE.DirectionalLight(0xFFF0DA,2.0);sun.position.set(-27,95,55);sun.target.position.set(CX,14,0);scene.add(sun,sun.target);
+sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-80,right:80,top:76,bottom:-76,near:10,far:260});sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;sun.shadow.radius=3.2;
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(600,600),new THREE.ShadowMaterial({opacity:.17}));ground.rotation.x=-Math.PI/2;ground.position.y=-.5;ground.receiveShadow=true;scene.add(ground);
 
 function ctex(w,h,draw,rep){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());if(rep)t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
 const facT=ctex(256,256,(g,w,h)=>{g.fillStyle='#F4F2EC';g.fillRect(0,0,w,h);const y0=h*.22,y1=h*.72;const gr=g.createLinearGradient(0,y0,0,y1);gr.addColorStop(0,'#7F95C9');gr.addColorStop(1,'#B9C6E6');g.fillStyle=gr;g.fillRect(20,y0,w-40,y1-y0);g.fillStyle='#E8E5DE';g.fillRect(w/2-3,y0,6,y1-y0);g.fillStyle='#DAD6CC';g.fillRect(0,h-12,w,12)},true);
 const roofT=ctex(256,256,(g,w,h)=>{g.fillStyle='#8DB39B';g.fillRect(0,0,w,h);g.fillStyle='#7FA48C';g.fillRect(0,0,w,3);g.fillRect(0,0,3,h)},true);
 function wuv(g,s){const p=g.attributes.position,n=g.attributes.normal,uv=g.attributes.uv;for(let i=0;i<p.count;i++){const ax=Math.abs(n.getX(i)),ay=Math.abs(n.getY(i)),az=Math.abs(n.getZ(i));let u,v;if(ay>=ax&&ay>=az){u=p.getX(i);v=p.getZ(i)}else if(ax>=az){u=p.getZ(i);v=p.getY(i)}else{u=p.getX(i);v=p.getY(i)}uv.setXY(i,u/s,v/s)}}
 const L=(c,o)=>new THREE.MeshLambertMaterial({color:c,...(o||{})});
-const mats=()=>({slab:L(0xFFFFFF),corr:L(0xF8F3E8),stair:L(0xFFD66B),stepL:L(0xE3AE2E),room:L(0xE4E8F3),booth:L(0x3D5BD9),boothH:L(0xE0568A),wood:L(0xE0B67C),study:L(0xDDE2EA),path:L(0xFFE9B8),wc:L(0xCFE0F0),end:L(0xDCEBDF),hall:L(0xF4E7CC),wall:L(0xFFFFFF),glass:L(0xA9CBE6,{transparent:true,opacity:.6}),fac:L(0xffffff,{map:facT}),roof:L(0xffffff,{map:roofT}),dome:new THREE.MeshStandardMaterial({color:0xE9ECF3,roughness:.35,metalness:.25}),dark:L(0x3A3F52),rail:L(0xD9DDE6)});
+const mats=()=>({slab:L(0xFCFDFF),corr:L(0xF3E7D2),stair:L(0xFFD66B),stepL:L(0xE3AE2E),room:L(0xE3E9F6),booth:L(0x3D5BD9),boothH:L(0xE0568A),wood:L(0xE0B67C),study:L(0xDDE2EA),path:L(0xFFE9B8),wc:L(0xCFE0F0),end:L(0xDCEBDF),hall:L(0xF4E7CC),wall:L(0xFFFFFF),glass:L(0xA9CBE6,{transparent:true,opacity:.6}),fac:L(0xffffff,{map:facT}),roof:L(0xffffff,{map:roofT}),dome:new THREE.MeshStandardMaterial({color:0xE9ECF3,roughness:.35,metalness:.25}),dark:L(0x3A3F52),rail:L(0xD9DDE6),trimJ:L(0x3D5BD9),trimH:L(0xE0568A)});
 const UVS={fac:3.6,roof:2};
 function bx(B,k,x0,x1,y0,y1,z0,z1){if(x1<x0)[x0,x1]=[x1,x0];if(z1<z0)[z0,z1]=[z1,z0];const g=new THREE.BoxGeometry(Math.max(x1-x0,.01),Math.max(y1-y0,.01),Math.max(z1-z0,.01));g.translate((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);(B[k]||(B[k]=[])).push(g)}
 function addG(B,k,g){(B[k]||(B[k]=[])).push(g)}
@@ -222,11 +223,14 @@ function buildFloor(n){const B={},M=mats(),g=new THREE.Group(),fac=new THREE.Gro
  scene.add(g);FLR[n]={g,M,fac,labs,edge,op:1,to:1}}
 function buildRoof(){const B={},M=mats(),g=new THREE.Group(),fac=new THREE.Group(),labs=new THREE.Group();
  bx(B,'roof',XW,XE,-.35,0,ZBK-.15,ZEX);bx(B,'slab',XW-.15,XE+.15,0,.9,ZEX,ZEX+.15);bx(B,'slab',XW-.15,XE+.15,0,.9,ZBK-.3,ZBK-.15);bx(B,'slab',XW-.15,XW,0,.9,ZBK-.3,ZEX+.15);bx(B,'slab',XE,XE+.15,0,.9,ZBK-.3,ZEX+.15);
+ /* 지도 그림과 같은 건물 색 띠 */
+ bx(B,'trimJ',XW-.22,XE+.22,.5,.92,ZEX+.15,ZEX+.22);bx(B,'trimJ',XW-.22,XE+.22,.5,.92,ZBK-.37,ZBK-.3);bx(B,'trimJ',XW-.22,XW-.15,.5,.92,ZBK-.37,ZEX+.22);bx(B,'trimJ',XE+.15,XE+.22,.5,.92,ZBK-.37,ZEX+.22);
  bx(B,'wall',S0-.15,S1+.15,0,3,ZBK-.15,ZN);bx(B,'dark',CA,CB,0,2.2,ZN,ZN+.04);bx(B,'slab',S0-.35,S1+.35,3,3.2,ZBK-.35,ZN+.15);
  const DM=[{x:X(.70),z:2.2,r:2.6},{x:X(.36),z:-4.2,r:1.9}];
  for(const d of DM){const c=new THREE.CylinderGeometry(d.r,d.r,2.3,48);c.translate(d.x,1.15,d.z);addG(B,'wall',c);const s=new THREE.SphereGeometry(d.r*1.02,48,18,0,Math.PI*2,0,Math.PI/2);s.translate(d.x,2.3,d.z);addG(B,'dome',s);const sl=new THREE.SphereGeometry(d.r*1.035,6,14,Math.PI/2-.13,.26,0,Math.PI/2);sl.translate(d.x,2.3,d.z);addG(B,'dark',sl)}
  /* 융합인재관 5층은 예지관 옥상과 같은 높이예요. 그 지붕은 건물로 합쳤을 때만 보여요 */
- buildWing(5,B,M,g,labs);const C={};bx(C,'roof',HX(0)-.1,HX(1)+.1,H-.35,H,HZ(0)-.1,HZ(1)+.1);flush(C,M,fac,fac);
+ buildWing(5,B,M,g,labs);const C={};bx(C,'roof',HX(0)-.1,HX(1)+.1,H-.35,H,HZ(0)-.1,HZ(1)+.1);
+ {const a=HX(0)-.18,b=HX(1)+.18,c=HZ(0)-.18,d=HZ(1)+.18;bx(C,'trimH',a,b,H-.2,H+.5,d-.14,d);bx(C,'trimH',a,b,H-.2,H+.5,c,c+.14);bx(C,'trimH',a,a+.14,H-.2,H+.5,c,d);bx(C,'trimH',b-.14,b,H-.2,H+.5,c,d)}flush(C,M,fac,fac);
  flush(B,M,g,fac);g.add(fac,labs);scene.add(g);
  const bo=D.booths.find(q=>q.f==='R');if(bo)PINS.push({bo,n:5,p:new THREE.Vector3(DM[0].x,6.2,DM[0].z),r:1});
  FLR[5]={g,M,fac,labs,op:1,to:1}}
