@@ -41,6 +41,18 @@ a{color:inherit}
 .live span{overflow:hidden;text-overflow:ellipsis}
 /* 지금·다음 카드 (4타임도 하루 흐름 속 한 칸) */
 .nowc{background:#fff;border-bottom:1px solid var(--line)}
+.sched.day .tl{grid-template-columns:1fr!important;grid-template-rows:none!important;grid-auto-flow:row!important}
+.sched.day{padding-top:28px}
+.sched .tli.f4open{grid-template-columns:150px 1fr}
+.day-four{grid-column:1/-1;margin:14px 0 4px}
+.sched.day .tli.cs::before{top:0}.sched.day .tli.ce::before{bottom:0}.sched.day .tli:first-child::before{top:50%}.sched.day .tli:last-child::before{bottom:50%}
+.sched .tli.f4open::after{top:36px}
+.four-me{position:relative;max-width:560px;padding:22px 20px;border-radius:20px;background:#fff;border:1px solid #ECE8F7;box-shadow:0 6px 24px rgba(76,52,170,.08)}
+.four-me .me-when{display:none}
+.four-go{display:block;width:100%;max-width:560px;min-height:48px;margin:12px 0 0;border:0;border-radius:14px;background:#F2A623;color:#2B1A00;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.four-all{max-width:560px;margin-top:22px;display:grid;gap:8px}
+.f4-h{margin:0 0 2px;font-size:15px;font-weight:800}
+.four-all .f4-row{margin:0;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid #ECE8F7}
 .nowc-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
 .nc-col{flex:1 1 150px;min-width:0;display:flex;flex-direction:column;gap:1px;padding:9px 12px;border-radius:12px;background:var(--soft)}
 .nc-next{background:#F7F5FF}
@@ -394,6 +406,31 @@ body.mode-show .live i{background:#7C5CFF}
 .slist.xs .s-title{font-size:12px}
 .slist.xs .s-who{font-size:10px}
 .slist.xs .s-genre{display:none}
+.s-play{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;margin:0 6px 0 0;padding:0;border:0;border-radius:50%;background:var(--ink,#1B1540);color:#fff;vertical-align:-4px;cursor:pointer;position:relative}
+.s-play::before{content:"";margin-left:2px;border-left:7px solid currentColor;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+.s-play::after{content:"";position:absolute;inset:-8px}
+.lv-done .s-play{background:#9A95B2}
+.slist.tight .s-play{width:18px;height:18px;margin-right:5px;vertical-align:-3px}
+.slist.tight .s-play::before{border-left-width:6px;border-top-width:3.5px;border-bottom-width:3.5px}
+.slist.xs .s-play{width:14px;height:14px;margin-right:4px;vertical-align:-2px}
+.slist.xs .s-play::before{border-left-width:5px;border-top-width:3px;border-bottom-width:3px;margin-left:1px}
+.mv-back{position:fixed;inset:0;z-index:80;background:rgba(14,10,40,.45)}
+.mv-sheet{position:fixed;left:50%;bottom:0;z-index:81;width:min(560px,100%);transform:translateX(-50%);max-height:88svh;overflow:auto;padding:14px 16px calc(16px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;background:#fff;color:var(--ink,#1B1540);box-shadow:0 -8px 30px rgba(20,12,60,.25)}
+.mv-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.mv-top p{flex:1;min-width:0;margin:0;display:flex;flex-direction:column}
+.mv-top b{font-size:16px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mv-top span{font-size:12px;color:var(--ink2,#6A6585)}
+.mv-x{width:36px;height:36px;border:0;border-radius:50%;background:#F1EEFA;cursor:pointer;position:relative}
+.mv-x::before,.mv-x::after{content:"";position:absolute;left:11px;top:17px;width:14px;height:2px;border-radius:1px;background:currentColor;transform:rotate(45deg)}
+.mv-x::after{transform:rotate(-45deg)}
+.mv-frame{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.mv-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mv-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.mv-list button,.mv-list a{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 12px;border:1px solid #ECE8F7;border-radius:12px;background:#fff;color:inherit;font:inherit;font-size:14px;font-weight:700;text-align:left;text-decoration:none;cursor:pointer}
+.mv-list i{flex:none;width:0;height:0;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.mv-list small{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--ink2,#6A6585)}
+.mv-list [aria-pressed=true]{border-color:#7B5CF0;background:#F4F0FF}
+.mv-yt{display:block;margin-top:10px;text-align:center;font-size:13px;font-weight:700;color:#6A4CE0}
 /* 그래도 넘치면 두 줄로 나눠요: 왼쪽 줄을 다 읽고 오른쪽 줄로 */
 .slist.c2{grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(var(--rows),var(--rowh));column-gap:6px}
 .slist.c2 .scard{grid-template-columns:22px minmax(0,1fr);gap:0 7px;padding:0 9px}
@@ -650,6 +687,24 @@ body.mode-show .live i{background:#7C5CFF}
 .y3 .ceil{background-color:#F5F4F0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='320'%3E%3Crect x='128' y='50' width='44' height='200' fill='%23DCDFE2'/%3E%3Crect x='131' y='53' width='38' height='194' fill='%23F7FAFF'/%3E%3Crect x='131' y='53' width='38' height='194' fill='none' stroke='%23FFFFFF' stroke-width='2'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='200'%3E%3Cpath d='M.5 0V200M50.5 0V200M0 .5H50M0 100.5H50M50 50.5H100M50 150.5H100' stroke='%23B7B3A8' stroke-width='1' fill='none'/%3E%3Cg fill='%238E8A81' fill-opacity='.55'%3E%3Ccircle cx='5' cy='5' r='1.1'/%3E%3Ccircle cx='45' cy='96' r='1.1'/%3E%3Ccircle cx='55' cy='55' r='1.1'/%3E%3Ccircle cx='95' cy='146' r='1.1'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M10.6 44.1L10.5 43.2L11.4 44.2' stroke='%2377716A' stroke-opacity='0.55' stroke-width='0.67' stroke-linecap='round' fill='none'/%3E%3Cpath d='M0.2 23.7L-1.2 24.7L-2.0 23.8L-3.5 25.4' stroke='%234E4A45' stroke-opacity='0.60' stroke-width='0.57' stroke-linecap='round' fill='none'/%3E%3Cpath d='M21.1 31.8L21.5 33.2' stroke='%235F5A53' stroke-opacity='0.41' stroke-width='0.96' stroke-linecap='round' fill='none'/%3E%3Cpath d='M8.0 59.4L6.9 60.1L6.6 59.0L7.1 58.9' stroke='%2377716A' stroke-opacity='0.38' stroke-width='0.65' stroke-linecap='round' fill='none'/%3E%3Cpath d='M43.1 51.4L41.9 51.3' stroke='%234E4A45' stroke-opacity='0.43' stroke-width='1.01' stroke-linecap='round' fill='none'/%3E%3Cpath d='M56.8 26.2L58.3 26.2L57.7 26.2' stroke='%238A847B' stroke-opacity='0.36' stroke-width='0.60' stroke-linecap='round' fill='none'/%3E%3Cpath d='M46.0 63.5L44.4 62.2L44.7 62.2L44.9 61.7' stroke='%235F5A53' stroke-opacity='0.42' stroke-width='0.64' stroke-linecap='round' fill='none'/%3E%3Cpath d='M22.3 59.3L23.1 60.7L22.3 59.6' stroke='%2377716A' stroke-opacity='0.66' stroke-width='0.74' stroke-linecap='round' fill='none'/%3E%3Cpath d='M43.7 43.3L43.4 44.8L44.9 45.1' stroke='%238A847B' stroke-opacity='0.55' stroke-width='0.74' stroke-linecap='round' fill='none'/%3E%3Cpath d='M15.8 56.1L16.0 55.9L15.7 56.7' stroke='%235F5A53' stroke-opacity='0.68' stroke-width='0.58' stroke-linecap='round' fill='none'/%3E%3Cpath d='M16.5 18.6L15.7 18.2L16.9 18.7L15.8 17.6' stroke='%234E4A45' stroke-opacity='0.37' stroke-width='0.62' stroke-linecap='round' fill='none'/%3E%3Cpath d='M41.6 58.3L40.1 57.4L41.2 58.4L42.4 58.7' stroke='%234E4A45' stroke-opacity='0.54' stroke-width='1.00' stroke-linecap='round' fill='none'/%3E%3Cpath d='M30.5 8.9L29.4 9.6L29.0 8.4' stroke='%235F5A53' stroke-opacity='0.46' stroke-width='0.71' stroke-linecap='round' fill='none'/%3E%3Cpath d='M16.0 61.2L15.2 60.9L16.7 62.2L15.5 60.9' stroke='%235F5A53' stroke-opacity='0.42' stroke-width='0.87' stroke-linecap='round' fill='none'/%3E%3Cpath d='M50.3 4.6L50.8 3.4' stroke='%238A847B' stroke-opacity='0.51' stroke-width='0.99' stroke-linecap='round' fill='none'/%3E%3Cpath d='M39.8 11.6L38.8 12.4L39.6 12.7L39.6 13.5' stroke='%235F5A53' stroke-opacity='0.67' stroke-width='0.55' stroke-linecap='round' fill='none'/%3E%3Cpath d='M29.7 4.1L30.8 3.2L32.3 3.5' stroke='%235F5A53' stroke-opacity='0.45' stroke-width='0.63' stroke-linecap='round' fill='none'/%3E%3Cpath d='M46.5 63.4L47.9 62.1L48.2 62.1L49.0 63.6' stroke='%238A847B' stroke-opacity='0.47' stroke-width='0.86' stroke-linecap='round' fill='none'/%3E%3Cpath d='M48.5 12.1L50.0 11.7L49.4 13.2' stroke='%235F5A53' stroke-opacity='0.70' stroke-width='0.88' stroke-linecap='round' fill='none'/%3E%3Cpath d='M40.1 51.7L40.1 53.1L40.7 53.8L40.6 53.8' stroke='%234E4A45' stroke-opacity='0.38' stroke-width='0.56' stroke-linecap='round' fill='none'/%3E%3Cpath d='M42.3 2.7L43.0 3.7L43.7 3.6' stroke='%2377716A' stroke-opacity='0.51' stroke-width='0.71' stroke-linecap='round' fill='none'/%3E%3Cpath d='M14.6 58.5L13.1 57.5' stroke='%238A847B' stroke-opacity='0.64' stroke-width='1.00' stroke-linecap='round' fill='none'/%3E%3Cpath d='M49.9 40.1L49.1 41.4L48.7 41.8' stroke='%235F5A53' stroke-opacity='0.41' stroke-width='0.65' stroke-linecap='round' fill='none'/%3E%3Cpath d='M56.0 45.9L56.2 44.5' stroke='%238A847B' stroke-opacity='0.60' stroke-width='0.74' stroke-linecap='round' fill='none'/%3E%3Cpath d='M47.6 62.9L48.2 62.0L47.7 62.4' stroke='%2377716A' stroke-opacity='0.45' stroke-width='1.03' stroke-linecap='round' fill='none'/%3E%3Cpath d='M20.6 16.3L21.9 16.3L21.1 16.9' stroke='%234E4A45' stroke-opacity='0.41' stroke-width='0.75' stroke-linecap='round' fill='none'/%3E%3Cpath d='M25.7 29.5L26.3 30.0L26.6 28.7' stroke='%2377716A' stroke-opacity='0.36' stroke-width='0.96' stroke-linecap='round' fill='none'/%3E%3Cpath d='M59.8 45.1L58.5 45.4' stroke='%234E4A45' stroke-opacity='0.59' stroke-width='0.90' stroke-linecap='round' fill='none'/%3E%3Cpath d='M15.4 0.5L14.1 -0.1L13.9 1.1' stroke='%238A847B' stroke-opacity='0.42' stroke-width='0.84' stroke-linecap='round' fill='none'/%3E%3Cpath d='M58.4 27.7L57.8 27.4' stroke='%2377716A' stroke-opacity='0.44' stroke-width='0.95' stroke-linecap='round' fill='none'/%3E%3Cpath d='M54.0 59.2L54.5 57.8' stroke='%234E4A45' stroke-opacity='0.71' stroke-width='0.92' stroke-linecap='round' fill='none'/%3E%3Cpath d='M48.6 12.1L48.6 12.1' stroke='%234E4A45' stroke-opacity='0.54' stroke-width='0.95' stroke-linecap='round' fill='none'/%3E%3Cpath d='M21.6 17.3L21.0 17.7L19.4 18.7' stroke='%235F5A53' stroke-opacity='0.42' stroke-width='0.60' stroke-linecap='round' fill='none'/%3E%3Cpath d='M53.0 23.1L51.6 21.6L51.6 22.1' stroke='%234E4A45' stroke-opacity='0.41' stroke-width='0.60' stroke-linecap='round' fill='none'/%3E%3Cpath d='M59.6 34.5L58.6 33.5L60.1 33.2L59.5 32.3' stroke='%235F5A53' stroke-opacity='0.64' stroke-width='0.85' stroke-linecap='round' fill='none'/%3E%3Cpath d='M40.5 41.1L41.2 41.1' stroke='%2377716A' stroke-opacity='0.70' stroke-width='0.77' stroke-linecap='round' fill='none'/%3E%3Cpath d='M1.2 17.9L0.3 18.8' stroke='%235F5A53' stroke-opacity='0.74' stroke-width='0.75' stroke-linecap='round' fill='none'/%3E%3Cpath d='M60.3 60.0L58.7 59.5L59.1 59.8' stroke='%234E4A45' stroke-opacity='0.61' stroke-width='0.63' stroke-linecap='round' fill='none'/%3E%3Cpath d='M59.6 34.3L58.6 35.9L58.8 36.8L59.6 38.0' stroke='%238A847B' stroke-opacity='0.71' stroke-width='0.67' stroke-linecap='round' fill='none'/%3E%3Cpath d='M38.4 22.5L38.6 24.1L39.9 25.6' stroke='%235F5A53' stroke-opacity='0.74' stroke-width='0.92' stroke-linecap='round' fill='none'/%3E%3Cpath d='M47.5 13.6L48.7 13.7L47.5 12.8' stroke='%234E4A45' stroke-opacity='0.60' stroke-width='0.78' stroke-linecap='round' fill='none'/%3E%3Cpath d='M31.7 12.2L30.9 12.0L30.5 12.0' stroke='%238A847B' stroke-opacity='0.37' stroke-width='0.98' stroke-linecap='round' fill='none'/%3E%3Cpath d='M13.2 50.5L13.4 51.5L14.2 52.2' stroke='%2377716A' stroke-opacity='0.50' stroke-width='0.75' stroke-linecap='round' fill='none'/%3E%3Cpath d='M0.2 42.5L0.5 44.1L-0.5 43.2' stroke='%234E4A45' stroke-opacity='0.62' stroke-width='0.56' stroke-linecap='round' fill='none'/%3E%3Cpath d='M58.6 8.5L58.5 8.1L58.9 8.4' stroke='%235F5A53' stroke-opacity='0.70' stroke-width='0.93' stroke-linecap='round' fill='none'/%3E%3Cpath d='M24.0 16.0L24.9 17.4L24.0 18.5L25.2 17.2' stroke='%238A847B' stroke-opacity='0.45' stroke-width='0.61' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='48.1' cy='59.9' r='0.34' fill='%236E6961' fill-opacity='0.54'/%3E%3Ccircle cx='41.3' cy='32.9' r='0.35' fill='%236E6961' fill-opacity='0.58'/%3E%3Ccircle cx='31.7' cy='2.1' r='0.62' fill='%236E6961' fill-opacity='0.63'/%3E%3Ccircle cx='33.4' cy='0.6' r='0.59' fill='%236E6961' fill-opacity='0.44'/%3E%3Ccircle cx='16.8' cy='52.8' r='0.32' fill='%236E6961' fill-opacity='0.58'/%3E%3Ccircle cx='38.5' cy='32.7' r='0.65' fill='%236E6961' fill-opacity='0.42'/%3E%3Ccircle cx='45.1' cy='31.2' r='0.49' fill='%236E6961' fill-opacity='0.51'/%3E%3Ccircle cx='27.7' cy='1.4' r='0.63' fill='%236E6961' fill-opacity='0.39'/%3E%3Ccircle cx='25.7' cy='28.4' r='0.53' fill='%236E6961' fill-opacity='0.57'/%3E%3Ccircle cx='37.5' cy='28.1' r='0.38' fill='%236E6961' fill-opacity='0.61'/%3E%3Ccircle cx='57.4' cy='54.0' r='0.57' fill='%236E6961' fill-opacity='0.62'/%3E%3Ccircle cx='47.9' cy='22.1' r='0.35' fill='%236E6961' fill-opacity='0.35'/%3E%3Ccircle cx='17.4' cy='44.3' r='0.40' fill='%236E6961' fill-opacity='0.64'/%3E%3Ccircle cx='29.2' cy='12.9' r='0.30' fill='%236E6961' fill-opacity='0.40'/%3E%3C/svg%3E");background-size:300px 320px,100px 200px,64px 64px;background-position:0 0,25px 0,0 0;background-repeat:repeat-y,repeat,repeat}
 .y3 .brd{--fr:#B9BFC6}
 .y3 .garl{top:27px}
+.y3.yhp .wall{background:linear-gradient(to bottom,#F5F5F2 0 94.4%,#1E1F23 94.4%)}
+.y3.yhp .wall::before,.y3.yhp .wall::after{background:linear-gradient(to bottom,#E9E9E5 94.4%,#1E1F23 94.4%)}
+.y3.yhp .flr{background-color:#DCDCD8;background-image:repeating-linear-gradient(0deg,transparent 0 160px,#2B2C31 160px 200px),linear-gradient(90deg,transparent 22%,rgba(255,255,255,.4) 50%,transparent 78%),repeating-linear-gradient(90deg,rgba(150,150,146,.5) 0 1px,transparent 1px 75px),repeating-linear-gradient(0deg,rgba(150,150,146,.5) 0 1px,transparent 1px 75px)}
+.y3.yhp .ceil{background-color:#F4F4F1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Ccircle cx='150' cy='100' r='9' fill='%23FFFFF6' stroke='%23D7D7D2' stroke-width='2'/%3E%3C/svg%3E"),repeating-linear-gradient(90deg,rgba(196,196,190,.55) 0 1px,transparent 1px 50px),repeating-linear-gradient(0deg,rgba(196,196,190,.55) 0 1px,transparent 1px 50px)}
+.d3.yd,.d3.yd1{top:44px;width:184px;height:226px;border:6px solid #C8B08E;border-bottom:0;background:linear-gradient(90deg,#E9E4D3 0 50%,#E2DCC9 50%);box-shadow:inset -1px 0 0 rgba(90,70,40,.25)}
+.d3.yd::before{content:'';position:absolute;left:-6px;right:-6px;top:-40px;height:40px;box-sizing:border-box;border:6px solid #C8B08E;border-bottom:0;background:linear-gradient(160deg,#F4F6F5,#D6DCDB)}
+.d3.yd .lf{position:absolute;right:0;top:0;bottom:0;width:50%;box-sizing:border-box;border-left:2px solid #B9AC92;background:linear-gradient(#F2E7E2,#E8D9D4) 28% 40%/48% 13% no-repeat,linear-gradient(#A9ADB1,#A9ADB1) 26% 39.4%/52% 14.2% no-repeat,linear-gradient(#2A2C30,#2A2C30) 80% 58%/6% 9% no-repeat}
+.d3.yd.b3{box-shadow:0 0 0 3px var(--c),inset -1px 0 0 rgba(90,70,40,.25)}
+.d3.yd1{width:72px;height:220px;top:50px;border-width:5px;background:linear-gradient(#E9E4D3,#DED7C4)}
+.yhp .zn.pnk{background:linear-gradient(to bottom,#EDDDE0 0 94.4%,#1E1F23 94.4%)}
+.dc.deer{top:30px;width:150px;height:170px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 17' shape-rendering='crispEdges'%3E%3Cg fill='%23F2B532'%3E%3Crect x='9' y='0' width='1' height='2'/%3E%3Crect x='12' y='0' width='1' height='2'/%3E%3Crect x='9' y='2' width='4' height='1'/%3E%3Crect x='9' y='3' width='4' height='3'/%3E%3Crect x='3' y='7' width='9' height='4'/%3E%3Crect x='3' y='11' width='1' height='5'/%3E%3Crect x='5' y='11' width='1' height='5'/%3E%3Crect x='9' y='11' width='1' height='5'/%3E%3Crect x='11' y='11' width='1' height='5'/%3E%3Crect x='9' y='6' width='2' height='1'/%3E%3Crect x='1' y='6' width='2' height='2'/%3E%3C/g%3E%3Cg fill='%23D23A32'%3E%3Crect x='4' y='8' width='1' height='1'/%3E%3Crect x='6' y='9' width='1' height='1'/%3E%3Crect x='8' y='8' width='1' height='1'/%3E%3Crect x='5' y='10' width='1' height='1'/%3E%3Crect x='10' y='9' width='1' height='1'/%3E%3C/g%3E%3Cg fill='%23222'%3E%3Crect x='11' y='4' width='1' height='1'/%3E%3Crect x='13' y='5' width='1' height='1'/%3E%3Crect x='3' y='16' width='1' height='1'/%3E%3Crect x='5' y='16' width='1' height='1'/%3E%3Crect x='9' y='16' width='1' height='1'/%3E%3Crect x='11' y='16' width='1' height='1'/%3E%3C/g%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.dc.elv{top:40px;width:120px;height:230px;border:6px solid #A9ADB2;border-bottom:0;background:linear-gradient(90deg,#C5C9CD,#E6E8EA 30%,#B9BDC2 50%,#C5C9CD 50%,#E6E8EA 80%,#B9BDC2)}
+.dc.elv::after{content:'';position:absolute;right:-22px;top:92px;width:10px;height:26px;border-radius:2px;background:#C7CACE;box-shadow:inset 0 0 0 2px #9A9EA3}
+.endw .ylg{position:absolute;inset:0}
+.endw .ylg-w{position:absolute;left:30px;right:30px;top:24px;height:150px;border:6px solid #B9BDC0;background:linear-gradient(90deg,transparent 0 49%,#B9BDC0 49% 51%,transparent 51%),linear-gradient(#CFE0EA,#EAF1F4)}
+.endw .ylg-b{position:absolute;left:14px;width:120px;top:96px;height:174px;background:repeating-linear-gradient(to bottom,#7D5A33 0 4px,transparent 4px 40px) 0 0/100% 80px no-repeat,linear-gradient(#D88A3A,#C97A2A) 0 80px/100% 94px no-repeat,linear-gradient(#EDE6D8,#E1D7C3);box-shadow:inset 0 0 0 3px #A9733C}
+.endw .ylg-s{position:absolute;left:160px;width:110px;top:84px;height:100px;border:4px solid #C4C7CA;background:#FBFBFA;box-shadow:0 60px 0 -46px #8C9095}
+.endw .ygw{position:absolute;inset:0;background:linear-gradient(to bottom,#C9D2B5 0 94.4%,#1E1F23 94.4%)}
 /* 문 */
 .d3{position:absolute;display:block;box-sizing:border-box;font-style:normal}
 .d3.b3{box-shadow:0 0 0 3px rgba(255,255,255,.8),0 0 0 6px var(--c),0 0 28px var(--c)}
@@ -898,6 +953,7 @@ body.mode-show .live i{background:#7C5CFF}
       <div class="nav-tabs" role="tablist">
         <button class="tab" role="tab" data-mode="booth" aria-selected="true">부스 지도</button>
         <button class="tab" role="tab" data-mode="show" id="showTab" aria-selected="false">공연</button>
+        <button class="tab" role="tab" data-mode="day" id="dayTab" aria-selected="false">하루 일정</button>
       </div>
       <button class="me-btn" id="meBtn" type="button" hidden>내 4타임</button>
       <span class="nav-note">12월 29일 15:40부터는 공연 순서가 먼저 열려요</span>
@@ -1009,12 +1065,23 @@ body.mode-show .live i{background:#7C5CFF}
   <footer class="foot" id="footS"></footer>
 </main>
 
+<!-- =============== 하루 일정 보기 (4타임 시안 A): 하루 일정 타임라인의 4타임 줄이 내 4타임 카드로 펼쳐져요 =============== -->
+<main id="vDay" hidden>
+  <section class="sec dark sched day" id="schedD"></section>
+  <!-- 시작할 때 일정의 4타임 줄 안으로 옮겨요. #me4In 은 me.js 가 그려요 -->
+  <div class="day-four" id="dayFour">
+    <div class="four-me" id="me4In"></div>
+    <button type="button" class="four-go" data-four-go>지도에서 4타임 장소 보기</button>
+    <div class="four-all" id="fourAll"></div>
+  </div>
+</main>
+
 <!-- 공연 탭: 순서와 진행 표시(live.js), 공연자의 내 차례와 진행 담당 화면(perf.js, stage.js) -->
 <script defer src="live-config.js"></script>
-<script defer src="live-core.js?v=5"></script>
+<script defer src="live-core.js?v=6"></script>
 <script defer src="gate.js?v=2"></script>
-<script defer src="live.js?v=5"></script>
-<script defer src="perf.js?v=10"></script>
+<script defer src="live.js?v=6"></script>
+<script defer src="perf.js?v=11"></script>
 <script>
 (function(){
 'use strict';
@@ -1154,8 +1221,8 @@ var FLOORS={
   yh:{
     5:[P(AS,1,8,'기숙사',0,'dorm')],
     4:[P(AS,1,8,'기숙사',0,'dorm')],
-    3:[P(AS,1,3,'게스트하우스'),P(AS,4,1,''),P(AS,5,1,''),P(ES,7,1,'탕비실',17),P(WS,7,1,'외국어강의실4',18),P(ES,8,1,''),P(WS,8,1,'외국어강의실5',19)],
-    2:[P(AS,1,1,'상담실'),P(ES,2,1,'외국어강의실2',20),P(ES,3,1,'외국어강의실3',21),P(WS,2,2,'외국어강의실1',22),P(ES,4,1,''),P(WS,4,1,'국제교류부'),P(AS,5,1,''),P(AS,7,2,'도서관')],
+    3:[P(AS,1,3,'게스트하우스'),P(AS,4,1,''),P(AS,5,1,''),P(ES,6,1,'화장실',0,'wc'),P(ES,7,1,'탕비실',17),P(WS,7,1,'외국어강의실4',18),P(ES,8,.5,'회의실1'),P(ES,8.5,.5,'회의실2'),P(WS,8,1,'외국어강의실5',19)],
+    2:[P(AS,1,1,'상담실'),P(ES,2,1,'외국어강의실2',20),P(ES,3,1,'외국어강의실3',21),P(WS,2,2,'외국어강의실1',22),P(ES,4,1,''),P(WS,4,1,'국제교류부'),P(AS,5,1,''),P(ES,6,1,'화장실',0,'wc'),P(AS,7,2,'도서관')],
     1:[P(ES,1,1,'통신실'),P(ES,2,1,'음악연주실'),P(ES,3,2,'음악실'),P(ES,5,1,''),P(WS,1,2,''),P(WS,3,2,'2학년 공강실',23),P(WS,5,1,'시설관리실'),P(AS,7,2,'')]
   }
 };
@@ -1165,7 +1232,7 @@ var FLOORS={
 var Y3R={'물리첨단기자재실':{d:'gl',p:.5},'물리실험실2':{d:'gl',p:.3},'물리실험실3':{d:'gl',p:.72},'물리연구실2':{d:'sl',p:.55},'물리강의실2':{d:'sl',p:.78,p2:.2,dk2:1},
   '물리실험실1':{d:'gl',p:.67},'준비실':{d:'sl',p:.3,sn:'물리준비실'},'물리연구실1':{d:'sl',p:.45},'물리강의실1':{d:'hg',p:.84,p2:.12},'생활안전부':{d:'wd',p:.8,wl:'wdp'},'체육관':{d:'gd',p:.3,p2:.66}};
 /* wt 흰 칸막이 방 문, none 문 없음(4층 동아리실 쪽 벽: 문은 끝 벽에 하나) */
-var Y3W={gl:150,sl:176,hg:100,wc:120,wd:96,gd:150,wt:96,wg:118,dg:124,none:0};
+var Y3W={yd:184,gl:150,sl:176,hg:100,wc:120,wd:96,gd:150,wt:96,wg:118,dg:124,none:0};
 /* 3층 여자화장실은 서쪽(생활안전부 맞은편) 한 곳뿐이고, 체육관 앞은 남자화장실 한 칸이에요.
    남자화장실 문은 소화전 바로 옆, 체육관 문과 모서리 하나를 사이에 두고 붙어 있어요(12월 9일 사진) */
 function y3Info(r){if(r.k==='wc') return r.r[0]<.5?{d:'wc',sn:'여자화장실',wl:'wcz'}:{d:'wc',p:.66,sn:'남자화장실',wl:'wcz'};return Y3R[r.n]||{}}
@@ -1179,7 +1246,7 @@ var Y3DECO=[['N',.170,'hyd'],['N',.1775,'ext'],['N',.214,'pst'],['N',.2255,'pst'
   ['S',.4412,'swb'],['S',.4447,'fdf'],['S',.4500,'fdl s'],['S',.4515,'ext'],['S',.4605,'lp'],['S',.5265,'col'],['S',.5502,'scl',[304,'성찰교실']],
   /* 동쪽 로비 (12월 9일 사진·동영상): 계단실 서쪽 분전함, 계단실 동쪽 쓰레기통·정수기·소화전, 그 옆 화장실, 끝 벽이 체육관 문 */
   ['N',.5280,'elp'],['N',.6125,'bins'],['N',.6205,'pur'],['N',.6300,'hyd'],['N',.6345,'ext']];
-var Y3DW={hyd:62,ext:16,pst:80,'pst w':96,wb:46,art:88,evac:50,bins:96,pur:36,peg:124,cal:58,gwb:331,nbd:250,pnl:300,swb:44,fdf:10,'fdl n':88,'fdl s':88,lp:60,col:44,scl:380,
+var Y3DW={hyd:62,ext:16,pst:80,'pst w':96,wb:46,art:88,evac:50,bins:96,pur:36,peg:124,cal:58,gwb:331,nbd:250,pnl:300,swb:44,fdf:10,'fdl n':88,'fdl s':88,lp:60,col:44,scl:380,deer:150,elv:120,
   prtA:72,prtB:92,prtC:150,prtD:74,gbd:230,shw:70,elp:150,rack:62,ybd:150};
 var Y3DCIN={hyd:'<b>소화전</b>',scl:'<i class="cw"></i><i class="sp"></i><i class="sp b"></i><i class="sd"></i>'};
 var Y3BEAM=.4447;
@@ -1241,6 +1308,22 @@ var PFL={yj1:{R:Y1R,info:y1Info,DECO:Y1DECO,ZN:Y1ZN,BEAM:[],endE:Y1END,endW:Y1WE
   yj3:{R:Y3R,info:y3Info,DECO:Y3DECO,ZN:Y3ZN,BEAM:[Y3BEAM],endE:Y3END,endR:{'체육관':'<i class="d3 gd gd2" style="left:22px"><i class="lf"></i><i class="lf r"></i></i><i class="d3 gd gd2" style="left:166px"><i class="lf"></i><i class="lf r"></i></i>'+GYMPL}},
   yj4:{R:Y4R,info:y4Info,DECO:Y4DECO,ZN:Y4ZN,BEAM:[.5245],endE:Y4END,endR:{'동아리실':Y4END+CLUBPL},y4:1},
   yj2:{R:Y2R,info:y2Info,DECO:Y2DECO,ZN:Y2ZN,BEAM:[.5275],GATE:{a:.808,n:'자습실'}}};
+/* 융합인재관 2·3층 로드뷰: 12월 10일 사진 120장(photos/convergence-hall 브랜치) 기준.
+   흰 벽에 검은 걸레받이, 연회색 큰 타일 바닥에 검은 띠, 방문은 크림색 미닫이 두 짝(오른쪽 짝에 작은 창)과 베이지 틀, 위는 유리 띠(yd).
+   2층: 북쪽 끝은 책장과 화이트보드가 있는 트인 공간, 동쪽 벽에 사슴 픽셀 그림, 외국어강의실 앞마다 액자와 소화기.
+   3층: 엘리베이터·화장실 앞 로비는 분홍 벽(pnk)이고 정수기가 있어요. 남쪽 복도 끝은 초록 벽에 문 하나.
+   사진에 방 이름이 안 보이는 곳(화장실·엘리베이터 자리)은 두 층이 같은 자리라고 보고 6번째 칸에 뒀어요 */
+var YHR={'외국어강의실1':{d:'yd',p:.5,p2:.85},'외국어강의실2':{d:'yd',p:.5},'외국어강의실3':{d:'yd',p:.5},'외국어강의실4':{d:'yd',p:.5},'외국어강의실5':{d:'yd',p:.5},
+  '국제교류부':{d:'yd',p:.5},'탕비실':{d:'yd',p:.5},'회의실1':{d:'yd',p:.5},'회의실2':{d:'yd',p:.5}};
+function yhInfo(r){if(r.k==='wc') return {d:'wc',p:.3,p2:.75,sn:'여자화장실',sn2:'남자화장실'};return YHR[r.n]||{d:'yd',p:.5}}
+var YH2DECO=[['W',.135,'evac'],['W',.15,'ext'],['W',.21,'art'],['W',.33,'art'],['W',.365,'ext'],['W',.44,'art'],
+  ['E',.14,'deer'],['E',.245,'ext'],['E',.31,'art'],['E',.37,'ext'],['E',.44,'art'],['W',.665,'elv'],['W',.71,'pur']];
+var YH3DECO=[['W',.665,'elv'],['W',.715,'pur'],['W',.74,'ext'],['E',.745,'ext'],['W',.81,'art'],['E',.81,'art'],['W',.925,'art'],['W',.99,'ext']];
+var YHZN=[['W',.625,.75,'pnk'],['E',.625,.75,'pnk']];
+var YHLNG='<i class="ylg"><i class="ylg-w"></i><i class="ylg-b"></i><i class="ylg-s"></i></i><i class="plate" style="left:236px;top:30px">상담실</i>';
+var YHGRN='<i class="ygw"><i class="d3 yd1" style="left:114px"></i></i>';
+PFL.yh2={R:YHR,info:yhInfo,DECO:YH2DECO,ZN:YHZN,BEAM:[],endR:{'상담실':YHLNG},yh:1};
+PFL.yh3={R:YHR,info:yhInfo,DECO:YH3DECO,ZN:YHZN,BEAM:[],endE:YHGRN,yh:1};
 function pfOf(b,f){return PFL[b+String(f)]||null}
 /* 바깥 다리 (12월 9일 사진): 예지관 3층 서쪽 유리문 → 초록 바닥 다리. 문 앞 오른쪽(남쪽)에 4층 서쪽 문으로 올라가는 바깥 계단이 있어요 */
 var BRZN=[['S',.04,.36,'stu']];
@@ -2241,7 +2324,7 @@ function renderStreet(only){
   clearTimeout(settleT);sv.off=sv.glide=0;
   measureStreet();
   if(v.f==='R'){svScene.hidden=true;svRoof.hidden=false;var rs=roofSVG(BOOTH[1]);svRoof.innerHTML='<div class="roof-track">'+rs+rs+rs+'</div>';sv.roofW=(svRoof.clientHeight||300)*1600/300}
-  else{svRoof.hidden=true;svScene.hidden=false;var PF=pfOf(v.b,v.f);svScene.classList.toggle('y3',!!PF);svScene.classList.toggle('y4',!!(PF&&PF.y4));svWorld.innerHTML=streetHTML(v)}
+  else{svRoof.hidden=true;svScene.hidden=false;var PF=pfOf(v.b,v.f);svScene.classList.toggle('y3',!!PF);svScene.classList.toggle('y4',!!(PF&&PF.y4));svScene.classList.toggle('yhp',!!(PF&&PF.yh));svWorld.innerHTML=streetHTML(v)}
   sv.back=null;sv.nb=false;sv.nf=true;sv.tagOff=0;sv.base={b:v.b,f:v.f,a:v.a,dir:v.dir,focus:v.focus};
   if(!only) streetInfo();
   applyStreet();
@@ -2424,7 +2507,7 @@ function lockScroll(on){document.documentElement.style.overflow=on?'hidden':''}
 /* 예지관 3D 창: yj3d/ 페이지를 화면 가득 띄우고, 닫으면 보던 부스를 지도나 노선도에서 다시 짚어 줘요.
    휴대폰 뒤로 가기로도 닫혀요. */
 var rv3={el:null,id:0};
-var M3V=10;
+var M3V=11;
 function open3D(page,id){
   if(rv3.el) return;
   rv3.id=id||0;
@@ -2751,34 +2834,21 @@ function slotInfo(s){
     return m?{t:'4타임 · '+m.a.name,sub:m.a.place||'장소는 정해지면 알려 드려요',four:1}:{t:'4타임',sub:'5개 활동 중 배정된 곳',four:1}}
   return {t:s.t,sub:s.sub||'',four:0};
 }
+/* 예전 "지금·다음" 배너는 지도를 가려서 없앴어요(#nowc 는 늘 숨김). 4타임은 "하루 일정" 탭의 4타임 줄에 펼쳐지고, 4타임 20분 전부터 그 탭이 처음 화면이 돼요.
+   여기서는 하루 일정의 4타임 줄과 4타임 탭의 활동 목록만 내 활동에 맞춰요 */
 function renderNow(){
-  var el=$('#nowc'),box=$('#nowcIn');if(!el) return;
-  var now=nowMs(),dd=dayNo(T(12,0))-dayNo(now),h='',four=false,m=myFour(),now4=false;
-  /* 하루 일정의 4타임 줄에도 내 활동을 적어요 */
+  var el=$('#nowc'),m=myFour();if(el) el.hidden=true;
   $$('.tli').forEach(function(li){var s=SLOTS[+li.dataset.i];if(s.t!=='4타임') return;var sb=li.querySelector('.tl-s');if(!sb) return;
     var t=m?'나는 '+m.a.name+(m.a.place?' · '+m.a.place:''):s.sub;if(sb.textContent!==t) sb.textContent=t});
-  if(dd<0||(dd===0&&now>=T(21,0))){el.hidden=true;return}
-  if(dd>0){
-    /* 천년제 전: 내 4타임만 짧게 */
-    if(!window.ME4){el.hidden=true;return}
-    h='<div class="nc-col nc-four"><span class="nc-k">D-'+dd+' · 12월 29일 14:15</span><b class="nc-t">'+(m?'내 4타임은 '+esc(m.a.name):'내 4타임을 확인해요')+'</b><span class="nc-s">'+(m?esc(m.a.place||'장소는 정해지면 알려 드려요'):'5개 활동 중 배정된 곳에 가요')+'</span></div>';
-    four=true;
-  }else{
-    var cur=null,next=null;
-    SLOTS.forEach(function(s){if(now>=s.s&&now<s.e) cur=s;else if(s.s>now&&!next) next=s});
-    var ci=cur&&slotInfo(cur),ni=next&&slotInfo(next);
-    now4=!!(ci&&ci.four);
-    h='<div class="nc-col'+(now4?' nc-four':'')+'"><span class="nc-k">지금'+(cur?' · '+hm(cur.e)+'까지':'')+'</span><b class="nc-t">'+esc(ci?ci.t:now<T(8,30)?'천년제 준비':'쉬는 시간')+'</b><span class="nc-s">'+esc(ci?ci.sub:'')+'</span></div>';
-    if(ni){var mins=Math.max(1,Math.round((next.s-now)/6e4));
-      h+='<div class="nc-col nc-next'+(ni.four?' nc-four':'')+'"><span class="nc-k">다음 · '+hm(next.s)+' ('+(mins<60?mins+'분 뒤':Math.floor(mins/60)+'시간 '+(mins%60?mins%60+'분 ':'')+'뒤')+')</span><b class="nc-t">'+esc(ni.t)+'</b><span class="nc-s">'+esc(ni.sub)+'</span></div>'}
-    four=!!(now4||(ni&&ni.four));
-  }
-  if(four&&window.ME4) h+='<div class="nc-act"><button type="button" data-four-go>'+(m&&FOUR_SPOTS.some(function(f){return f[0]===m.k})?'가는 길':'4타임 장소')+'</button><button type="button" class="nc-alt" data-me4>'+(m?'내 4타임':'내 활동 확인')+'</button></div>';
-  /* 공연 탭에서는 공연 순서가 한 화면에 다 보여야 해서, 4타임과 상관없을 때는 카드를 접어요 */
-  if(state.mode==='show'&&!four){el.hidden=true;return}
+  var box=$('#fourAll'),M=window.ME4;if(!box) return;
+  var h='<h3 class="f4-h">4타임 활동 다섯 곳</h3>';
+  if(!M) h+='<p class="f4-sub">불러오는 중이에요</p>';
+  else M.order.forEach(function(k){var a=M.acts[k],me=m&&m.k===k;
+    h+='<div class="f4-row'+(me?' mine':'')+'"><b>'+(me?'★ ':'')+esc(a.name)+'</b><span>'+esc(a.place||'장소는 정해지면 알려 드려요')+(me?' · 내 활동':'')+'</span></div>'});
   if(box.innerHTML!==h) box.innerHTML=h;
-  el.hidden=false;
 }
+/* 4타임 20분 전부터 끝날 때까지: 처음 들어오면 하루 일정 탭(4타임 줄)이 먼저 열려요 */
+function fourWin(now){var s=SLOTS.filter(function(x){return x.t==='4타임'})[0];return !!s&&now>=s.s-20*6e4&&now<s.e}
 document.addEventListener('click',function(e){
   if(e.target.closest('[data-me4]')){if(window.ME4) ME4.open();return}
   if(e.target.closest('[data-four-go]')){ttUser=true;setMode('booth');setView('map');setTT(4)}
@@ -2887,7 +2957,10 @@ function setMode(m,first){
   if(m!=='booth') mtClose();
   document.body.classList.toggle('mode-show',m==='show');
   document.body.classList.toggle('mode-booth',m==='booth');
-  $('#vBooth').hidden=m!=='booth';$('#vShow').hidden=m!=='show';
+  $('#vBooth').hidden=m!=='booth';$('#vShow').hidden=m!=='show';$('#vDay').hidden=m!=='day';
+  document.body.classList.toggle('mode-day',m==='day');
+  if(m==='day'&&window.ME4&&ME4.paint) ME4.paint();
+  if(m==='day'&&fourWin(nowMs())) setTimeout(function(){var d=$('#dayFour'),nv=document.querySelector('.nav');if(d) window.scrollTo(0,d.parentNode.getBoundingClientRect().top+window.scrollY-(nv?Math.max(0,nv.getBoundingClientRect().bottom):0)-8)},60);   /* 4타임 무렵에는 4타임 줄부터 보여 줘요 */
   $$('.tab').forEach(function(t){t.setAttribute('aria-selected',String(t.dataset.mode===m))});
   if(!first) window.scrollTo(0,0);
   if(m==='booth') initMap();
@@ -2909,7 +2982,7 @@ function initMap(){
 }
 $$('.tab').forEach(function(t){t.addEventListener('click',function(){setMode(t.dataset.mode)})});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-go-mode]');if(b){setMode(b.dataset.goMode)}});
-$('#logo').addEventListener('click',function(){setMode(nowMs()>=CUTOFF?'show':'booth')});
+$('#logo').addEventListener('click',function(){var n=nowMs();setMode(fourWin(n)?'day':n>=CUTOFF?'show':'booth')});
 
 var cutoffShown=false;
 function tick(){
@@ -2919,6 +2992,8 @@ function tick(){
   if(!ttUser) setTT(at);
   $('#liveT').textContent=liveText(now);
   renderNow();
+  /* 사이트를 켜 둔 채 4타임 20분 전이 되면 한 번 하루 일정 탭으로 넘겨요(로드뷰를 보는 중이면 그대로 둬요) */
+  if(typeof fourShown!=='undefined'&&!fourShown&&fourWin(now)&&!state.sv){fourShown=true;if(state.mode!=='day') setMode('day')}
   $$('.tli').forEach(function(li){var s=SLOTS[+li.dataset.i],on=now>=s.s&&now<s.e;li.classList.toggle('now',on);var tg=li.querySelector('.now-tag');if(on&&!tg) li.querySelector('.tl-t').insertAdjacentHTML('beforeend','<span class="now-tag">NOW</span>');if(!on&&tg) tg.remove()});
   if(!cutoffShown&&state.mode==='booth'&&now>=CUTOFF&&now<T(21,0)&&startedBefore){
     cutoffShown=true;
@@ -3020,20 +3095,23 @@ function motionInit(){
 buildWorld();
 buildSections();
 mtDraw();
-$('#schedB').innerHTML=schedHTML();$('#schedS').innerHTML=schedHTML();
+$('#schedB').innerHTML=schedHTML();$('#schedS').innerHTML=schedHTML();$('#schedD').innerHTML=schedHTML();
+/* 하루 일정 탭: 4타임 줄 안에 내 4타임 카드를 펼쳐요 */
+$$('#schedD .tli').forEach(function(li){if(SLOTS[+li.dataset.i].t==='4타임'){li.classList.add('f4open');li.appendChild($('#dayFour'))}});
 $('#footB').innerHTML=footHTML('show');$('#footS').innerHTML=footHTML('booth');
 renderSetlist();
 motionInit();
 var hash=(location.hash||'').replace('#','');
 /* 주소 끝의 #booth, #show, #perf(공연자) 로 바로 열 수 있어요 */
-var HASH={booth:'booth',show:'show',perf:'show'};   /* #perf: 진행 권한을 요청하는 주소. 공연 탭이 열리고 요청 버튼이 보여요 */
+var HASH={booth:'booth',show:'show',perf:'show',day:'day',four:'day'};   /* #perf: 진행 권한을 요청하는 주소. 공연 탭이 열리고 요청 버튼이 보여요 */
 if(hash==='perf') window.CNY_ASK=1;
-var initial=HASH[hash]||(nowMs()>=CUTOFF?'show':'booth');
+var fourShown=fourWin(nowMs());
+var initial=HASH[hash]||(fourShown?'day':nowMs()>=CUTOFF?'show':'booth');
 setMode(initial,true);
 window.addEventListener('hashchange',function(){var h=(location.hash||'').replace('#','');if(h==='perf') window.CNY_ASK=1;if(HASH[h]) setMode(HASH[h])});
 tick();setInterval(tick,20000);
 })();
 </script>
-<script defer src="me.js?v=4"></script>
+<script defer src="me.js?v=5"></script>
 </body>
 </html>

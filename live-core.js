@@ -166,7 +166,21 @@ function cleanState(s){
   if(s.open&&typeof s.open==='object') Object.keys(s.open).forEach(function(k){if(/^[12]-\d{1,2}$/.test(k)&&s.open[k]) o[k]=cleanTeam(s.open[k])});
   return {part:p,idx:i,at:+s.updatedAt||0,open:o};
 }
-function cleanTeam(t){return t&&t.h?{h:1}:{title:str(t&&t.title),who:str(t&&t.who,160),genre:str(t&&t.genre,20)}}
+function cleanTeam(t){
+  if(t&&t.h) return {h:1};
+  var r={title:str(t&&t.title),who:str(t&&t.who,160),genre:str(t&&t.genre,20)};
+  if(t&&Array.isArray(t.mv)) r.mv=t.mv.slice(0,8).map(cleanMv).filter(function(m){return m.n});
+  return r;
+}
+/* 곡 하나: n 곡 이름, v 유튜브 영상 id(11자리, 없으면 '') */
+function cleanMv(m){return {n:str(m&&m.n,60),v:ytId(m&&m.v)}}
+/* 유튜브 주소나 id → id. youtu.be/ID, watch?v=ID, /shorts/ID, /embed/ID, music.youtube.com 모두 */
+function ytId(v){
+  v=String(v==null?'':v).trim();
+  if(/^[\w-]{11}$/.test(v)) return v;
+  var m=/(?:youtu\.be\/|[?&]v=|\/(?:shorts|embed|live|v)\/)([\w-]{11})(?![\w-])/.exec(v);
+  return m?m[1]:'';
+}
 function cleanList(d){
   if(!d) return null;
   var r={};[1,2].forEach(function(p){r[p]=(Array.isArray(d['p'+p])?d['p'+p]:[]).slice(0,99).map(cleanTeam)});
@@ -195,7 +209,7 @@ var S=DEMO?demoStore():(CFG.firebase&&CFG.firebase.apiKey?fbStore():null);
 if(!S){window.LIVE=null;return}
 
 window.LIVE={
-  demo:DEMO,school:SCHOOL,emailOf:emailOf,isSchool:isSchool,isDone:isDone,two:two,
+  demo:DEMO,school:SCHOOL,ytId:ytId,emailOf:emailOf,isSchool:isSchool,isDone:isDone,two:two,
   /* 누구나 */
   watch:function(cb,onErr){return S.watch('show/state',function(d){cb(cleanState(d))},onErr)},
   watchList:function(cb,onErr){return S.watch('show/list',function(d){cb(cleanList(d))},onErr)},

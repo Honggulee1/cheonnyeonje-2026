@@ -142,7 +142,15 @@ function askHTML(){
 }
 
 /* ---------- 그리기 ---------- */
-function subs(){return [['order','공연 순서'],['me','공연자',tabText()]].concat(S.role?(window.STAGE&&stageOn?window.STAGE.tabs():[['run','진행']]):[])}
+/* 공연자 탭은 공연자로 등록된 계정(perf/<학교 이메일>)에만 보여요. 아닌 사람은 버튼 줄 없이 공연 순서만 봐요.
+   (#perf 주소로 진행 권한을 요청하러 온 사람은 요청 버튼이 그 탭에 있어서 예외) */
+function hasMe(){return !!(S.mine&&S.mine.length)||!!(window.CNY_ASK&&S.user&&S.role===null)}
+function subs(){
+  var T=[['order','공연 순서']];
+  if(hasMe()) T.push(['me','공연자',tabText()]);
+  if(S.role) T=T.concat(window.STAGE&&stageOn?window.STAGE.tabs():[['run','진행']]);
+  return T.length>1?T:[];
+}
 function cur(T){return T.some(function(t){return t[0]===S.sub})?S.sub:'order'}
 function put(el,h){if(el._h!==h){el._h=h;el.innerHTML=h}}
 function render(){
@@ -150,7 +158,7 @@ function render(){
   if(view.hidden) return;
   askOn();
   var T=subs(),c=cur(T),me=c==='me',stage=c!=='order'&&!me,h='';
-  navEl.hidden=false;navEl.classList.toggle('pf-many',T.length>4);
+  navEl.hidden=!T.length;navEl.classList.toggle('pf-many',T.length>4);
   put(navEl,T.map(function(t){return '<button type="button" data-pf="sub" data-sub="'+t[0]+'" aria-pressed="'+(t[0]===c)+'">'+t[1]+(t[2]?'<i'+(t[2]>0?' aria-label="새 요청 '+t[2]+'개"':' class="pf-txt"')+'>'+esc(t[2])+'</i>':'')+'</button>'}).join(''));
   /* 공연 순서가 아닌 화면에서는 순서표와 하루 일정을 감춰요 */
   view.classList.toggle('pf-stage',c!=='order');sgEl.hidden=!stage;meEl.hidden=!me;
@@ -174,7 +182,7 @@ function go(k){
 var stageP=null,stageOn=false;
 function loadStage(){
   if(window.STAGE) return Promise.resolve();
-  if(!stageP) stageP=Promise.all([['link','stage.css?v=1'],['script','stage.js?v=4']].map(function(f){return new Promise(function(ok,no){
+  if(!stageP) stageP=Promise.all([['link','stage.css?v=1'],['script','stage.js?v=5']].map(function(f){return new Promise(function(ok,no){
     var e=document.createElement(f[0]);
     if(f[0]==='link'){e.rel='stylesheet';e.href=f[1]}else e.src=f[1];
     e.onload=ok;e.onerror=no;document.head.appendChild(e);

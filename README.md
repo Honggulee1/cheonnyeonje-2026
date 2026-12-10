@@ -22,7 +22,7 @@
 | `docs/` | 작업 정리(`HANDOFF.md`), 최적화 가이드(`OPTIMIZATION.md`), 4타임 시안(`4TIME-PROPOSALS.md`) |
 | `campus.webp` | 아래쪽 배경 그림 |
 | `yj3d/` | 층별 부스 모형 |
-| `me.js`, `me.css` | 내 4타임: 로그인한 계정의 4타임 활동을 읽어서 `window.ME4`로 알려 줘요. 화면 위 "지금·다음" 카드, 지도의 4타임 칩, 하루 일정이 이걸 써요. 자세히 보기 창도 여기 있어요 |
+| `me.js`, `me.css` | 내 4타임: 로그인한 계정의 4타임 활동을 읽어서 `window.ME4`로 알려 줘요. "하루 일정" 탭의 4타임 줄(#me4In, 4타임 20분 전부터 처음 화면), 지도의 4타임 칩, 하루 일정이 이걸 써요. 자세히 보기 창도 여기 있어요 |
 | `me-config.js` | 4타임 배정표를 올리는 `me-tools/upload.html`의 로그인 설정 (Firebase 값, 공개돼도 괜찮아요). 사이트 본문은 `live-config.js`를 써요 |
 | `me-tools/upload.html` | 4타임 배정표(CSV)를 올리는 페이지 |
 | `me-tools/match_roster.py` | 학번이나 이름으로 된 배정표에 교번을 붙여 올릴 CSV로 바꿔요 |

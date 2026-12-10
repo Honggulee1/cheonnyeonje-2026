@@ -68,7 +68,7 @@ function start(){
     if(!u){
       S.email='';S.res=null;
       if(cache){cache=null;writeCache(null)}
-      setBtn(null);if(dlg.open) close();return;
+      setBtn(null);if(dlg.open) close();paintInline();return;
     }
     S.email=email;
     if(cache&&cache.email===email&&cache.act) S.res={act:cache.act};   /* 기억해 둔 걸 먼저 보여 주고 */
@@ -160,7 +160,14 @@ function current(){
   return S.res?resultHTML(S.res):waitHTML();
 }
 var lastView='';
+/* 4타임 탭(index.html 의 #me4In)에도 같은 내용을 닫기 버튼 없이 그려요 */
+function paintInline(){
+  var el=document.getElementById('me4In');if(!el) return;
+  var h=current().replace(/<button class="me-x"[^>]*>[^<]*<\/button>/,'').replace('id="meTitle"','id="meTitleT"');
+  if(el.innerHTML!==h) el.innerHTML=h;
+}
 function render(){
+  paintInline();
   if(!dlg.open) return;
   var html=current();
   if(html===lastView) return;
@@ -173,7 +180,7 @@ function render(){
 function signOut(){
   cache=null;writeCache(null);
   S.email='';S.res=null;
-  setBtn(null);close();
+  setBtn(null);close();paintInline();
   B.signOut().catch(function(){});
 }
 
@@ -204,16 +211,25 @@ dlg.addEventListener('click',function(e){
 });
 
 btn.addEventListener('click',open);
+var inl=document.getElementById('me4In');
+if(inl) inl.addEventListener('click',function(e){
+  var t=e.target.closest('[data-me]');if(!t) return;
+  var k=t.getAttribute('data-me');
+  if(k==='out') signOut();
+  else if(k==='retry'){S.res=null;render();if(watching) refresh();else start()}
+});
 function byHash(){if(location.hash==='#me') open()}
 window.addEventListener('hashchange',byHash);
 document.addEventListener('cny:in',byHash);          /* 로그인을 마쳤을 때 (gate.js) */
 
 window.ME4={acts:ACTS,order:ORDER,time:TIME,demo:DEMO,
   mine:function(){return mineAct},           /* 내 활동 키 ('run' 같은 것) 또는 null */
+  paint:paintInline,
   open:open};
 /* 처음: 사이트에 들어올 때 로그인한 계정으로 바로 확인해서 내 활동을 알려 줘요 */
 if(cache&&cache.act) setBtn(cache.act);
 start();
+paintInline();
 byHash();
 try{document.dispatchEvent(new CustomEvent('cny:me4'))}catch(e){}   /* 사이트에 ME4 가 생겼다고 알려요 */
 })();

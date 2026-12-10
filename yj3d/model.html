@@ -70,7 +70,7 @@ button{font:inherit;color:inherit}
 #card h2{margin:4px 0 2px;font-size:19px;line-height:1.3}
 #card .club{font-size:14px;color:var(--ink2);font-weight:600}
 #card p{margin:10px 0 14px;font-size:14px;line-height:1.55;color:#343B5C}
-#card .go{display:flex;justify-content:center;align-items:center;gap:8px;padding:13px 16px;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+#card .go{box-sizing:border-box;margin:0 18px 18px;display:flex;justify-content:center;align-items:center;gap:8px;padding:13px 16px;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;text-decoration:none}
 #card .x{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.92);cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 #back:focus-visible,.fl:focus-visible,#mode:focus-visible,#card a:focus-visible,#card button:focus-visible,.ftag:focus-visible{outline:3px solid var(--yj);outline-offset:3px}
 #veil{position:fixed;inset:0;z-index:20;background:#EEF1F8;display:grid;place-items:center;color:var(--ink);transition:opacity .7s;font-weight:700}
@@ -89,7 +89,7 @@ button{font:inherit;color:inherit}
   #card .bd{flex:1;padding:12px 44px 12px 14px;min-width:0}
   #card h2{font-size:16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   #card p{margin:6px 0 0;font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  #card .go{flex:1 0 100%;margin:0 12px 12px;border-radius:12px}
+  #card .go{flex:1 0 calc(100% - 24px);max-width:calc(100% - 24px);margin:0 12px 12px;border-radius:12px}
   #card .x{top:8px;right:8px;width:30px;height:30px}
   #hint{top:70px;left:84px;right:12px;transform:none;white-space:normal;text-align:center;border-radius:16px}
   .pin b{max-width:120px;font-size:12px}

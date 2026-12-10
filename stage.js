@@ -103,8 +103,8 @@ function staffHTML(){
 function act(pr,ok){pr.then(function(){toast(ok)},function(e){toast(why(e),true)})}
 
 /* ---------- 순서표 올리기 ---------- */
-var COLS=[['part',/^(몇 ?)?부$/,'부'],['team',/팀|공연 ?이름/,'팀'],['song',/곡|노래/,'곡'],['prep',/준비|세팅|셋팅/,'준비 시간'],['time',/시간|길이|^분$/,'시간'],['genre',/종류|장르/,'종류'],['hide',/비공개|숨/,'비공개'],['who',/공연자|교번|계정/,'공연자 교번']];
-var SAMPLE=[['부','팀','곡','시간','준비 시간','종류','비공개','공연자 교번'],['1','가나다 밴드','첫 번째 노래','4:30','3:00','밴드','','24001 24002'],['1','가나다 밴드','두 번째 노래','3:50','','','',''],['1','라마바 댄스부','','6:00','','댄스','O','24003']];
+var COLS=[['part',/^(몇 ?)?부$/,'부'],['mv',/뮤직|뮤비|MV|유튜브|youtube|링크|영상/i,'뮤직비디오'],['team',/팀|공연 ?이름/,'팀'],['song',/곡|노래/,'곡'],['prep',/준비|세팅|셋팅/,'준비 시간'],['time',/시간|길이|^분$/,'시간'],['genre',/종류|장르/,'종류'],['hide',/비공개|숨/,'비공개'],['who',/공연자|교번|계정/,'공연자 교번']];
+var SAMPLE=[['부','팀','곡','뮤직비디오','시간','준비 시간','종류','비공개','공연자 교번'],['1','가나다 밴드','첫 번째 노래','https://youtu.be/...','4:30','3:00','밴드','','24001 24002'],['1','가나다 밴드','두 번째 노래','','3:50','','','',''],['1','라마바 댄스부','','','6:00','','댄스','O','24003']];
 function cells(text){
   var sep=text.split(/\r?\n/)[0].indexOf('\t')>=0?'\t':',',rows=[],row=[],f='',q=false;
   for(var i=0;i<text.length;i++){
@@ -149,7 +149,8 @@ function readPlan(text){
     /* 준비 시간: 이 팀이 무대에 오르기 전 세팅 시간. 팀의 첫 줄에만 쓰면 돼요. 비우면 아래 '팀 사이 준비 시간'을 써요 */
     if(g('prep')&&cur.q<0){var q=secs(g('prep'));if(q||/^0+([:.]0+)?(분)?$/.test(g('prep').replace(/\s/g,''))) cur.q=q;else bad.push(line+'번째 줄: 준비 시간을 알 수 없어요 ('+g('prep')+')')}
     var t=secs(g('time'));
-    if(g('song')||g('time')){cur.s.push({n:g('song'),t:t});if(!t&&g('time')) bad.push(line+'번째 줄: 시간을 알 수 없어요 ('+g('time')+')')}
+    var v=LIVE.ytId(g('mv'));if(g('mv')&&!v) bad.push(line+'번째 줄: 유튜브 주소가 아니에요 ('+g('mv').slice(0,40)+')');
+    if(g('song')||g('time')){cur.s.push({n:g('song'),t:t,v:v});if(!t&&g('time')) bad.push(line+'번째 줄: 시간을 알 수 없어요 ('+g('time')+')')}
     g('who').split(/[\s,;\/]+/).filter(Boolean).forEach(function(w){
       w=w.toLowerCase();var e=/^\d{5}$/.test(w)?w+'@'+LIVE.school:LIVE.isSchool(w)?w:'';
       if(!e) bad.push(line+'번째 줄: 교번 5자리가 아니에요 ('+w+')');else if(cur.e.indexOf(e)<0) cur.e.push(e);
@@ -157,11 +158,11 @@ function readPlan(text){
   });
   var out={list:{1:[],2:[]},times:{1:[],2:[],q:{1:[],2:[]},gap:0},names:{},perf:{},teams:T,bad:bad,late:0};
   [1,2].forEach(function(p){T[p].forEach(function(t,i){
-    var songs=t.s.map(function(x){return x.n}).filter(Boolean).join(', '),pub={title:t.n.slice(0,80),who:songs.slice(0,160),genre:t.g.slice(0,20)},sum=t.s.reduce(function(a,x){return a+x.t},0);
+    var songs=t.s.map(function(x){return x.n}).filter(Boolean).join(', '),pub={title:t.n.slice(0,80),who:songs.slice(0,160),genre:t.g.slice(0,20),mv:t.s.filter(function(x){return x.n}).slice(0,8).map(function(x){return {n:x.n.slice(0,60),v:x.v||''}})},sum=t.s.reduce(function(a,x){return a+x.t},0);
     if(!sum||t.s.some(function(x){return !x.t})){out.late++;sum=0}   /* 곡 하나라도 시간이 비면 그 팀은 아직 모르는 걸로 둬요 */
     if(t.h){out.list[p].push({h:1});out.names[p+'-'+i]=pub}else out.list[p].push(pub);
     out.times[p].push(sum);out.times.q[p].push(t.q);
-    t.e.forEach(function(e){(out.perf[e]=out.perf[e]||[]).push({p:p,i:i,n:pub.title,s:t.s})});
+    t.e.forEach(function(e){(out.perf[e]=out.perf[e]||[]).push({p:p,i:i,n:pub.title,s:t.s.map(function(x){return {n:x.n,t:x.t}})})});
   })});
   if(!T[1].length&&!T[2].length) bad.push('팀이 하나도 없어요.');
   return out;
