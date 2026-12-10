@@ -39,6 +39,30 @@ a{color:inherit}
 .logo-s{font-size:11px;line-height:1.3;font-weight:700;color:var(--ink2)}
 .live{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px;border-radius:16px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:700;white-space:nowrap;max-width:58vw;overflow:hidden}
 .live span{overflow:hidden;text-overflow:ellipsis}
+/* 지금·다음 카드 (4타임도 하루 흐름 속 한 칸) */
+.nowc{background:#fff;border-bottom:1px solid var(--line)}
+.nowc-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.nc-col{flex:1 1 150px;min-width:0;display:flex;flex-direction:column;gap:1px;padding:9px 12px;border-radius:12px;background:var(--soft)}
+.nc-next{background:#F7F5FF}
+.nc-four{background:#FFF4DE}
+.nc-k{font-size:11.5px;font-weight:700;color:var(--ink3)}
+.nc-four .nc-k{color:#94580A}
+.nc-t{font-size:15px;font-weight:800;line-height:1.3;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nc-s{font-size:12px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nc-act{flex:0 0 auto;display:flex;gap:6px;align-items:center}
+.nc-act button{font:inherit;font-size:13px;font-weight:800;min-height:40px;padding:0 14px;border:0;border-radius:10px;background:#F0A428;color:#2A1A00;cursor:pointer}
+.nc-act .nc-alt{background:var(--soft);color:var(--ink2)}
+@media(max-width:600px){.nc-act{flex:1 1 100%}.nc-act button{flex:1}}
+.tsel .tt4[aria-pressed="true"]{background:#F0A428;color:#2A1A00}
+.tsel .tt4.mine::before{content:'★';margin-right:2px;color:#D98A12}.tsel .tt4.mine[aria-pressed="true"]::before{color:#2A1A00}
+.pin4 .pin-room{background:#D98A12}
+.pin4.mine .pin-room{background:#F0A428;color:#2A1A00;font-size:13px}
+.f4-sub{margin:2px 0 0;font-size:12.5px;color:var(--ink3)}
+.f4-row{display:flex;flex-direction:column;gap:2px;padding:11px 14px;border-radius:12px;background:var(--soft);margin:0 0 8px}
+.f4-row b{font-size:14.5px}.f4-row span{font-size:12.5px;color:var(--ink2)}
+.f4-row.mine{background:#FFF4DE;box-shadow:inset 0 0 0 2px #F0A428}
+.f4-foot{padding:4px 0 8px}
+.f4-me{font:inherit;font-size:13.5px;font-weight:800;min-height:42px;padding:0 16px;border:0;border-radius:10px;background:var(--ink);color:#fff;cursor:pointer}
 .live i{flex:none;width:7px;height:7px;border-radius:50%;background:#7CF0B5;position:relative}
 .live i::after{content:'';position:absolute;inset:0;border-radius:50%;background:inherit;animation:ping 2s infinite}
 @keyframes ping{0%{transform:scale(1);opacity:.6}70%,100%{transform:scale(3.2);opacity:0}}
@@ -586,6 +610,7 @@ body.mode-show .live i{background:#7C5CFF}
 .tsel button{border:0;background:none;height:34px;padding:0 7px;border-radius:17px;font-size:13px;font-weight:700;color:var(--ink3);cursor:pointer;white-space:nowrap}
 .tsel button[aria-pressed="true"]{background:#FFE3EF;color:#C2306E}
 @media(min-width:420px){.tsel button{padding:0 11px}}
+@media(max-width:400px){.tsel button{padding:0 5px;font-size:12.5px}}
 .vsw button:focus-visible,.tsel button:focus-visible,.mt-go:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .metro{position:relative;display:flex;flex-direction:column;background:#fff}
 .mt-box{position:relative;flex:1;display:flex;align-items:center}
@@ -873,6 +898,8 @@ body.mode-show .live i{background:#7C5CFF}
     </div>
   </nav>
 </header>
+<!-- 지금·다음 카드: 하루 흐름(부스, 점심, 4타임, 공연) 속에서 지금 할 것과 다음 할 것. 4타임에는 내 활동이 들어가요 -->
+<section class="nowc" id="nowc" aria-label="지금과 다음" aria-live="polite" hidden><div class="nowc-in" id="nowcIn"></div></section>
 
 <!-- =============== 부스 지도 보기 =============== -->
 <main id="vBooth">
@@ -882,7 +909,7 @@ body.mode-show .live i{background:#7C5CFF}
         <button role="tab" data-view="metro" aria-selected="true">노선도</button><button role="tab" data-view="map" aria-selected="false">지도</button>
       </div>
       <div class="tsel" role="group" aria-label="운영 타임으로 보기">
-        <button data-tt="0" aria-pressed="true">전체</button><button data-tt="1" aria-pressed="false">1타임</button><button data-tt="2" aria-pressed="false">2타임</button><button data-tt="3" aria-pressed="false">3타임</button>
+        <button data-tt="0" aria-pressed="true">전체</button><button data-tt="1" aria-pressed="false">1타임</button><button data-tt="2" aria-pressed="false">2타임</button><button data-tt="3" aria-pressed="false">3타임</button><button data-tt="4" aria-pressed="false" class="tt4" id="tt4">4타임</button>
       </div>
     </div></div>
     <div class="metro" id="metro">
@@ -1022,7 +1049,7 @@ var SCAT={booth:'부스',event:'행사',meal:'쉬는 시간',show:'공연'};
 var NOWOFF=(function(){var m=/[?&]now=(\d{2}):?(\d{2})/.exec(location.search);return m?T(+m[1],+m[2])-Date.now():0})();
 function nowMs(){return Date.now()+NOWOFF}
 /* 천년제 날 노선도가 먼저 보여 줄 타임: 10:30 전에는 1타임, 12:00 전에는 2타임, 점심부터 14:15 전까지는 3타임 */
-function autoTT(now){if(dayNo(now)!==dayNo(T(12,0))) return 0;if(now<T(10,30)) return 1;if(now<T(12,0)) return 2;if(now<T(14,15)) return 3;return 0}
+function autoTT(now){if(dayNo(now)!==dayNo(T(12,0))) return 0;if(now<T(10,30)) return 1;if(now<T(12,0)) return 2;if(now<T(14,15)) return 3;if(now<T(15,30)) return 4;return 0}
 function dayNo(ms){return Math.floor((ms+9*3600e3)/864e5)}
 function liveText(now){
   var dd=dayNo(T(12,0))-dayNo(now);
@@ -1310,7 +1337,7 @@ var BOUNDS=(function(){
 var W=0,H=0,fitZ=.3,LODN=1.05,MAXZ=2.6;
 var cam={x:(BOUNDS.x0+BOUNDS.x1)/2,y:(BOUNDS.y0+BOUNDS.y1)/2,z:.3};
 var state={sv:false,mode:'booth',view:'metro',t:0,back:null};
-function runs(bo){return !state.t||!!(bo.t&&bo.t.indexOf(state.t)>=0)}
+function runs(bo){return !state.t||!!(bo.t&&bo.t.indexOf(state.t)>=0)}   /* 4타임(state.t 4)에는 여는 부스가 없어요 */
 var mapReady=false,introDone=false,hinted=false,saved=null;
 
 function planPt(B,nx,ny){
@@ -1344,11 +1371,15 @@ function hitHTML(B,bid){
   var x0=Math.min.apply(0,xs),y0=Math.min.apply(0,ys),w=Math.max.apply(0,xs)-x0,h=Math.max.apply(0,ys)-y0;
   return '<div class="bhit" data-bld="'+bid+'" style="left:'+x0.toFixed(1)+'px;top:'+y0.toFixed(1)+'px;width:'+w.toFixed(1)+'px;height:'+h.toFixed(1)+'px;clip-path:polygon('+P.map(function(q){return ((q.x-x0)/w*100).toFixed(2)+'% '+((q.y-y0)/h*100).toFixed(2)+'%'}).join(',')+')"></div>';
 }
+/* 4타임 활동 장소: [활동 키(me.js 의 ACTS), 건물, 가로·세로 비율]. 지도에서 자리를 아는 활동만 적어요.
+   강당, 대회의실, 시청각실은 지도 위 자리가 정해지면 여기에 더해요 */
+var FOUR_SPOTS=[['run',BLD.wa,.45,.5]];
+function four4HTML(f){return '<button class="pin chip pin4" data-four="'+f[0]+'" style="--c:#D98A12" hidden aria-label="4타임 활동 장소"><span class="bb"><span class="pin-room"></span><span class="pin-stem"></span></span></button>'}
 /* 이름표 자리: [만드는 글, 건물, 건물 안 가로·세로 비율] 지붕 높이에 세워요 */
 var cmap=null,cimg=null,MARKS=[];
 function buildWorld(){
   var L=[[badgeHTML(BLD.yj,countOf('yj')),BLD.yj,.42,.5],[badgeHTML(BLD.yh,countOf('yh')),BLD.yh,.5,.5],[badgeHTML(BLD.wa,countOf('wa')),BLD.wa,.78,.5],
-         [pinHTML(1),BLD.yj,.18,.52,13],[pinHTML(24),WING,.9,.6]];   /* 천문대는 예지관 서쪽 돔, 우공강4는 우암관 입구 계단 왼쪽 */
+         [pinHTML(1),BLD.yj,.18,.52,13],[pinHTML(24),WING,.9,.6]].concat(FOUR_SPOTS.map(function(f){return [four4HTML(f),f[1],f[2],f[3],22]}));   /* 천문대는 예지관 서쪽 돔, 우공강4는 우암관 입구 계단 왼쪽 */
   world.innerHTML='<div class="cmap" id="cmap"><img class="cmap-img" id="cimg" width="'+IMG.w+'" height="'+IMG.h+'" alt="" decoding="async" draggable="false">'+
     hitHTML(WING,'wa')+hitHTML(BLD.wa,'wa')+hitHTML(BLD.yj,'yj')+hitHTML(BLD.yh,'yh')+'</div><div class="marks">'+L.map(function(m){return m[0]}).join('')+'</div>';
   cmap=$('#cmap');cimg=$('#cimg');cmap.style.width=IMG.w+'px';cmap.style.height=IMG.h+'px';
@@ -1535,6 +1566,7 @@ function handleTap(target,x,y){
   if(!target) return;
   var pin=target.closest('[data-booth]');
   if(pin){openBooth(+pin.dataset.booth,{from:'map'});return}
+  if(target.closest('[data-four]')){if(window.ME4) ME4.open();return}
   var b=target.closest('[data-bld]');
   if(b){focusBuilding(b.dataset.bld);return}
   var now=performance.now();
@@ -1549,6 +1581,7 @@ function handleTap(target,x,y){
 world.addEventListener('click',function(e){
   if(e.detail!==0) return;
   var pin=e.target.closest('[data-booth]');if(pin){openBooth(+pin.dataset.booth,{from:'map'});return}
+  if(e.target.closest('[data-four]')){if(window.ME4) ME4.open();return}
   var b=e.target.closest('[data-bld]');if(b) focusBuilding(b.dataset.bld);
 });
 
@@ -2505,6 +2538,7 @@ function photoBox(bo){
 }
 function renderList(){
   if(state.sv) return;
+  if(state.t===4){panel.innerHTML=fourListHTML();return}
   panel.innerHTML='<div class="pl"><div class="pl-h"><h3>'+(state.t?state.t+'타임 부스 '+BOOTHS.filter(runs).length+'곳':'부스 24곳')+'</h3><label class="srch"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m11 11 3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input id="plq" type="search" placeholder="부스나 동아리 이름으로 찾기" aria-label="부스 검색"></label></div><div class="pl-b" id="plb"></div></div>';
   var q=$('#plq');q.addEventListener('input',function(){fillList(q.value)});
   fillList('');
@@ -2617,7 +2651,7 @@ function mtDraw(){
   MT_TAG.forEach(function(t){var y=Y[t[1]],T=L.tag;g+='<rect x="'+T[0]+'" y="'+(y-13)+'" width="'+T[1]+'" height="26" rx="13" fill="#F1F3F9" stroke="#fff" stroke-width="3"/><text x="'+(T[0]+T[1]/2)+'" y="'+(y+5)+'" text-anchor="middle">'+t[0]+'</text>'});
   g+='</g>';
   var svg=$('#mtSvg');svg.setAttribute('viewBox','0 0 '+L.W+' '+L.H);svg.style.fontSize=L.fs+'px';svg.innerHTML=g;
-  $('#mtHint').textContent=state.t?(!ttUser?(nowMs()<[0,T(9,0),T(10,30),T(13,0)][state.t]?'곧 ':'지금은 ')+state.t+'타임이에요. ':'')+state.t+'타임에 여는 부스 '+BOOTHS.filter(runs).length+'곳만 진하게 보여요. 역을 누르면 설명이 떠요.':'같은 높이의 줄이 같은 층 복도예요. 역을 누르면 부스 설명이 떠요.';
+  $('#mtHint').textContent=state.t===4?'4타임(14:15 – 15:30)에는 부스를 열지 않아요. 아래 목록에서 4타임 활동 장소를 보세요.':state.t?(!ttUser?(nowMs()<[0,T(9,0),T(10,30),T(13,0)][state.t]?'곧 ':'지금은 ')+state.t+'타임이에요. ':'')+state.t+'타임에 여는 부스 '+BOOTHS.filter(runs).length+'곳만 진하게 보여요. 역을 누르면 설명이 떠요.':'같은 높이의 줄이 같은 층 복도예요. 역을 누르면 부스 설명이 떠요.';
 }
 /* 화면 너비에 맞춰 한 벌을 골라 꽉 채워요. 옆으로 미는 일은 없어요 */
 function mtSize(){
@@ -2690,10 +2724,65 @@ function showMapNow(){
 }
 function applyTimeMap(){
   $$('.pin[data-booth]',world).forEach(function(p){p.classList.toggle('toff',!runs(BOOTH[+p.dataset.booth]))});
-  $$('.badge',world).forEach(function(b){var e=$('.badge-in b',b);if(e) e.textContent=countOf(b.dataset.bld)+'곳'});
+  var mine=window.ME4&&ME4.mine();
+  $$('.pin4',world).forEach(function(p){var k=p.dataset.four,a=window.ME4&&ME4.acts[k];p.hidden=state.t!==4||!a;if(!a) return;
+    p.classList.toggle('mine',k===mine);$('.pin-room',p).textContent=(k===mine?'★ 내 4타임 · ':'')+a.short;p.setAttribute('aria-label','4타임 '+a.name+(a.place?', '+a.place:'')+(k===mine?' (내 활동)':''))});
+  $$('.badge',world).forEach(function(b){var e=$('.badge-in b',b);if(e) e.textContent=state.t===4?'':countOf(b.dataset.bld)+'곳'});
   if(!fcard.hidden&&fcard.dataset.bld) showFcard(fcard.dataset.bld);
   if(!state.sv&&mapReady) renderList();
 }
+/* ---------- 4타임: 따로 탭 없이 하루 흐름 속 한 칸으로 ----------
+   - 지도의 타임 칩에 "4타임"이 있어요. 누르면 4타임 활동 장소를 보여 주고, 내 활동은 ★ 로 표시해요.
+   - 화면 위 "지금·다음" 카드가 하루 내내 지금 할 것과 다음 할 것을 알려 줘요. 4타임 칸에는 내 활동 이름이 들어가요.
+   - 내 활동은 me.js 가 로그인한 계정으로 읽어서 window.ME4 로 알려 줘요 (바뀌면 'cny:me4' 이벤트). */
+function myFour(){var k=window.ME4&&ME4.mine();return k&&ME4.acts[k]?{k:k,a:ME4.acts[k]}:null}
+function fourListHTML(){
+  var M=window.ME4,mine=M&&M.mine(),h='<div class="pl"><div class="pl-h"><h3>4타임 활동 5곳</h3><p class="f4-sub">14:15 – 15:30 · 배정된 활동 한 곳에 가요</p></div><div class="pl-b">';
+  if(!M) return h+'<p class="f4-sub">불러오는 중이에요</p></div></div>';
+  M.order.forEach(function(k){var a=M.acts[k];
+    h+='<div class="f4-row'+(k===mine?' mine':'')+'"><b>'+(k===mine?'★ ':'')+esc(a.name)+'</b><span>'+esc(a.place||'장소는 정해지면 알려 드려요')+(k===mine?' · 내 활동':'')+'</span></div>'});
+  h+='</div><div class="f4-foot"><button type="button" class="f4-me" data-me4>'+(mine?'내 4타임 자세히':'내 4타임 확인하기')+'</button></div></div>';
+  return h;
+}
+function hm(ms){var d=new Date(ms+9*3600e3);return ('0'+d.getUTCHours()).slice(-2)+':'+('0'+d.getUTCMinutes()).slice(-2)}
+function slotInfo(s){
+  if(s.t==='4타임'){var m=myFour();
+    return m?{t:'4타임 · '+m.a.name,sub:m.a.place||'장소는 정해지면 알려 드려요',four:1}:{t:'4타임',sub:'5개 활동 중 배정된 곳',four:1}}
+  return {t:s.t,sub:s.sub||'',four:0};
+}
+function renderNow(){
+  var el=$('#nowc'),box=$('#nowcIn');if(!el) return;
+  var now=nowMs(),dd=dayNo(T(12,0))-dayNo(now),h='',four=false,m=myFour(),now4=false;
+  /* 하루 일정의 4타임 줄에도 내 활동을 적어요 */
+  $$('.tli').forEach(function(li){var s=SLOTS[+li.dataset.i];if(s.t!=='4타임') return;var sb=li.querySelector('.tl-s');if(!sb) return;
+    var t=m?'나는 '+m.a.name+(m.a.place?' · '+m.a.place:''):s.sub;if(sb.textContent!==t) sb.textContent=t});
+  if(dd<0||(dd===0&&now>=T(21,0))){el.hidden=true;return}
+  if(dd>0){
+    /* 천년제 전: 내 4타임만 짧게 */
+    if(!window.ME4){el.hidden=true;return}
+    h='<div class="nc-col nc-four"><span class="nc-k">D-'+dd+' · 12월 29일 14:15</span><b class="nc-t">'+(m?'내 4타임은 '+esc(m.a.name):'내 4타임을 확인해요')+'</b><span class="nc-s">'+(m?esc(m.a.place||'장소는 정해지면 알려 드려요'):'5개 활동 중 배정된 곳에 가요')+'</span></div>';
+    four=true;
+  }else{
+    var cur=null,next=null;
+    SLOTS.forEach(function(s){if(now>=s.s&&now<s.e) cur=s;else if(s.s>now&&!next) next=s});
+    var ci=cur&&slotInfo(cur),ni=next&&slotInfo(next);
+    now4=!!(ci&&ci.four);
+    h='<div class="nc-col'+(now4?' nc-four':'')+'"><span class="nc-k">지금'+(cur?' · '+hm(cur.e)+'까지':'')+'</span><b class="nc-t">'+esc(ci?ci.t:now<T(8,30)?'천년제 준비':'쉬는 시간')+'</b><span class="nc-s">'+esc(ci?ci.sub:'')+'</span></div>';
+    if(ni){var mins=Math.max(1,Math.round((next.s-now)/6e4));
+      h+='<div class="nc-col nc-next'+(ni.four?' nc-four':'')+'"><span class="nc-k">다음 · '+hm(next.s)+' ('+(mins<60?mins+'분 뒤':Math.floor(mins/60)+'시간 '+(mins%60?mins%60+'분 ':'')+'뒤')+')</span><b class="nc-t">'+esc(ni.t)+'</b><span class="nc-s">'+esc(ni.sub)+'</span></div>'}
+    four=!!(now4||(ni&&ni.four));
+  }
+  if(four&&window.ME4) h+='<div class="nc-act"><button type="button" data-four-go>'+(m&&FOUR_SPOTS.some(function(f){return f[0]===m.k})?'가는 길':'4타임 장소')+'</button><button type="button" class="nc-alt" data-me4>'+(m?'내 4타임':'내 활동 확인')+'</button></div>';
+  /* 공연 탭에서는 공연 순서가 한 화면에 다 보여야 해서, 4타임과 상관없을 때는 카드를 접어요 */
+  if(state.mode==='show'&&!four){el.hidden=true;return}
+  if(box.innerHTML!==h) box.innerHTML=h;
+  el.hidden=false;
+}
+document.addEventListener('click',function(e){
+  if(e.target.closest('[data-me4]')){if(window.ME4) ME4.open();return}
+  if(e.target.closest('[data-four-go]')){ttUser=true;setMode('booth');setView('map');setTT(4)}
+});
+document.addEventListener('cny:me4',function(){renderNow();applyTimeMap();var b=$('#tt4');if(b) b.classList.toggle('mine',!!myFour())});
 $$('[data-view]').forEach(function(b){b.addEventListener('click',function(){if(state.view!==b.dataset.view) setView(b.dataset.view)})});
 /* 타임 고르기: 직접 누르기 전까지는 지금 시각의 타임을 따라가요 */
 var ttUser=false,ttSlot=0;
@@ -2704,11 +2793,11 @@ function setTT(t){
   mtDraw();applyTimeMap();
   return true;
 }
-window.SITE_TT={get:function(){return state.t||0},set:function(t){ttUser=true;setTT(t)}}; /* yj3d/model.html 이 타임을 맞춰요 */
+window.SITE_TT={get:function(){return state.t===4?0:(state.t||0)},set:function(t){ttUser=true;setTT(t)}}; /* yj3d/model.html 이 타임을 맞춰요 */
 $$('[data-tt]').forEach(function(b){b.addEventListener('click',function(){
   ttUser=true;
   if(!setTT(+b.dataset.tt)) return;
-  if(state.view==='map'&&mapReady) toast(state.t?state.t+'타임에 여는 부스만 보여요':'모든 부스를 보여요');
+  if(state.view==='map'&&mapReady) toast(state.t===4?'4타임 활동 장소를 보여요':state.t?state.t+'타임에 여는 부스만 보여요':'모든 부스를 보여요');
 })});
 $('#mtSvg').addEventListener('click',function(e){var s=e.target.closest('.mst');if(s) mtOpen(+s.dataset.id); else mtClose()});
 $('#mtSvg').addEventListener('keydown',function(e){var s=e.target.closest('.mst');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();mtOpen(+s.dataset.id)}});
@@ -2802,6 +2891,7 @@ function setMode(m,first){
   if(!first) window.scrollTo(0,0);
   if(m==='booth') initMap();
   if(m==='show') playHero();
+  if(typeof renderNow==='function') renderNow();
 }
 window.SITE_MODE=setMode;
 function initMap(){
@@ -2827,6 +2917,7 @@ function tick(){
   var at=autoTT(now);if(at!==ttSlot){ttSlot=at;ttUser=false}
   if(!ttUser) setTT(at);
   $('#liveT').textContent=liveText(now);
+  renderNow();
   $$('.tli').forEach(function(li){var s=SLOTS[+li.dataset.i],on=now>=s.s&&now<s.e;li.classList.toggle('now',on);var tg=li.querySelector('.now-tag');if(on&&!tg) li.querySelector('.tl-t').insertAdjacentHTML('beforeend','<span class="now-tag">NOW</span>');if(!on&&tg) tg.remove()});
   if(!cutoffShown&&state.mode==='booth'&&now>=CUTOFF&&now<T(21,0)&&startedBefore){
     cutoffShown=true;
@@ -2942,6 +3033,6 @@ window.addEventListener('hashchange',function(){var h=(location.hash||'').replac
 tick();setInterval(tick,20000);
 })();
 </script>
-<script defer src="me.js?v=3"></script>
+<script defer src="me.js?v=4"></script>
 </body>
 </html>
