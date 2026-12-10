@@ -19,12 +19,9 @@ var ACTS={
 };
 var ORDER=['war','run','sin','movie','arcade'];
 var TIME='14:15 ~ 15:30';
-var V='10.14.1', BASE='https://www.gstatic.com/firebasejs/'+V+'/';   /* live-core.js 와 같은 판이어야 같은 로그인을 나눠 써요 */
-var CFG=window.ME_CONFIG||{};
-var SCHOOL=String(CFG.school||'sshs.hs.kr').toLowerCase();
+var LIVE=window.LIVE,DEMO=!!(LIVE&&LIVE.demo),SCHOOL=LIVE?LIVE.school:'';   /* 로그인과 읽기는 live-core.js 를 같이 써요 */
 var KEY='cny26.me';           /* 이 기기에 남기는 것: 로그인한 이메일과 내 활동 (버튼에 바로 보여 주려고) */
 var DEMO_M=/[?&]me=demo-(pending|missing|error)(?:&|$)/.exec(location.search);
-var LIVE=window.LIVE,DEMO=!!(LIVE&&LIVE.demo);
 
 var btn=document.getElementById('meBtn');
 if(!btn) return;
@@ -39,53 +36,17 @@ function isSchool(email){return email.slice(-SCHOOL.length-1)==='@'+SCHOOL}
 /* ---------- 로그인과 배정 읽기 ---------- */
 /* 결과: {act:'run'} / {pending:true} 배정표가 아직 없음 / {missing:true} 명단에 없음 / {error:'net'|'denied'} */
 
-function demoBackend(){
-  return {
-    watch:LIVE.onUser,signOut:LIVE.signOut,
-    mine:function(){
-      var k=DEMO_M&&DEMO_M[1],r=k==='pending'?{pending:true}:k==='missing'?{missing:true}:k==='error'?{error:'net'}:{act:'run'};
-      return new Promise(function(res){setTimeout(function(){res(r)},350)});
-    }
-  };
+function demoMine(){
+  var k=DEMO_M&&DEMO_M[1],r=k==='pending'?{pending:true}:k==='missing'?{missing:true}:k==='error'?{error:'net'}:{act:'run'};
+  return new Promise(function(res){setTimeout(function(){res(r)},350)});
 }
-
-function fbBackend(){
-  var p=null,now=null;
-  function load(){
-    if(!p) p=Promise.all([
-      import(BASE+'firebase-app.js'),
-      import(BASE+'firebase-auth.js'),
-      import(BASE+'firebase-firestore.js')
-    ]).then(function(m){
-      var A=m[0];
-      /* 공연 진행(live-core.js)이 먼저 켰으면 그 연결을 같이 써요 */
-      var app=A.getApps().length?A.getApp():A.initializeApp(CFG.firebase);
-      now={a:m[1],fs:m[2],auth:m[1].getAuth(app),db:m[2].getFirestore(app)};
-      return now;
-    },function(e){p=null;throw e});     /* 인터넷이 끊겨 못 불러왔으면 다음에 다시 시도해요 */
-    return p;
-  }
-  return {
-    watch:function(cb,onFail){load().then(function(o){o.a.onAuthStateChanged(o.auth,cb)},onFail)},
-    signOut:function(){return load().then(function(o){return o.a.signOut(o.auth)})},
-    mine:function(email){
-      return load().then(function(o){
-        return Promise.all([
-          o.fs.getDoc(o.fs.doc(o.db,'me4',email)),
-          o.fs.getDoc(o.fs.doc(o.db,'meta','me4'))
-        ]).then(function(r){
-          var d=r[0].exists()?r[0].data():null;
-          if(d&&ACTS[d.act]) return {act:d.act};
-          return r[1].exists()?{missing:true}:{pending:true};
-        });
-      }).catch(function(e){
-        return {error:(e&&e.code==='permission-denied')?'denied':'net'};
-      });
-    }
-  };
+function realMine(email){
+  return LIVE.read('me4/'+email).then(function(d){
+    if(d&&ACTS[d.act]) return {act:d.act};
+    return LIVE.read('meta/me4').then(function(m){return m?{missing:true}:{pending:true}});
+  }).catch(function(e){return {error:e&&e.code==='permission-denied'?'denied':'net'}});
 }
-
-var B=DEMO?demoBackend():(CFG.firebase&&CFG.firebase.apiKey?fbBackend():null);
+var B=LIVE?{watch:LIVE.onUser,signOut:LIVE.signOut,mine:DEMO?demoMine:realMine}:null;
 
 /* ---------- 상태 ---------- */
 var S={

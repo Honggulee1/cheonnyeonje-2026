@@ -1,4 +1,4 @@
-/* 공연 진행, 담당자, 순서표: 공연자 탭(perf.js)에서 진행 권한이 있는 계정으로 로그인하면 불러와요.
+/* 공연 진행, 담당자, 순서표: 공연 탭(perf.js)에서 진행 권한이 있는 계정에만 불러와요.
    - 진행 담당(stage): 진행만.  관리자(admin): 진행, 순서표.  모든 권한(owner): 담당자까지.
    - 화면에 보이는 버튼을 숨겨도 막는 건 Firestore 규칙(firestore.rules)이에요. */
 (function(){
@@ -32,7 +32,7 @@ function curOf(p){
 function tabs(){
   var T=[['run','진행']];
   if(role==='owner') T.push(['staff','담당자',asks&&asks.length]);
-  if(canEdit()) T.push(['list','순서표']);
+  if(canEdit()) T.push(['list','순서 수정']);
   return T;
 }
 function render(){
@@ -91,8 +91,8 @@ function staffHTML(){
   var me=LIVE.emailOf(user),h='<h3 class="sg-first">권한 요청</h3>';
   h+=asks.length?'<ul class="sg-ppl">'+asks.map(function(a){
     return '<li><span class="sg-t"><b>'+esc(a.d&&a.d.name||idOf(a.id))+'</b><span>'+esc(idOf(a.id))+'</span></span><button class="sg-btn2" type="button" data-deny="'+esc(a.id)+'">거절</button><button class="sg-btn2 sg-ok" type="button" data-grant="'+esc(a.id)+'" data-name="'+esc(a.d&&a.d.name||'')+'">허락</button></li>';
-  }).join('')+'</ul>':'<p class="sg-hint">새 요청이 없어요. 담당자에게 공연자 탭 주소를 보내면, 로그인하고 권한을 요청할 수 있어요.</p>';
-  h+='<div class="sg-row"><button class="sg-btn2" type="button" id="sg-copy">공연자 탭 주소 복사</button></div>';
+  }).join('')+'</ul>':'<p class="sg-hint">새 요청이 없어요. 담당자에게 권한 요청 주소를 보내면, 로그인하고 권한을 요청할 수 있어요.</p>';
+  h+='<div class="sg-row"><button class="sg-btn2" type="button" id="sg-copy">권한 요청 주소 복사</button></div>';
   h+='<h3>직접 넣기</h3><form class="sg-add" id="sg-addF"><input id="sg-addId" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="교번 5자리" aria-label="담당자 교번 5자리"><button class="sg-btn2 sg-ok" type="submit">담당자로 넣기</button></form>';
   h+='<h3>지금 담당자</h3><p class="sg-hint">진행 담당은 공연 순서만 넘길 수 있어요. 다른 사람에게 권한을 주거나 순서표를 바꿀 수는 없어요.</p><ul class="sg-ppl">'+staff.slice().sort(function(a,b){return (b.id===me)-(a.id===me)||(a.id<b.id?-1:1)}).map(function(a){
     var r=a.d&&a.d.role;

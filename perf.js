@@ -1,24 +1,22 @@
-/* 공연자 탭: 사이트에 들어올 때 로그인한 계정(gate.js)의 권한에 맞는 화면이 나와요. 여기서는 따로 로그인하지 않아요.
-   - 공연자 명단(perf/<학교 이메일>)에 있으면 "내 공연": 내 차례까지 몇 분 남았는지.
+/* 공연 탭의 개인 화면: 사이트에 들어올 때 로그인한 계정(gate.js)에 맞는 것만 더해요. 공연 순서 목록은 live.js 가 그려요.
+   - 공연자(perf/<학교 이메일>): 목록 위에 내 차례 카드, 카드마다 오른쪽에 남은 시간(CNY_LEFT), 탭 글자 옆에 내 차례까지.
      팀별 예상 시간(stage/times)과 지금 순서(show/state)로 계산해요. 예상 시간은 Firestore 규칙이 공연자와 진행 담당에게만 줘요.
-   - 진행 권한(admins/<학교 이메일>)이 있으면 "진행", "담당자", "순서표": stage.js 를 그때 내려받아요.
-   - 둘 다 없으면 권한을 요청할 수 있어요.
-   - 공연 중에는 공연 순서의 카드마다 오른쪽에 남은 시간도 보여 줘요 (CNY_LEFT). 공연자에게만 보여요.
-   - 주소 끝에 #perf 를 붙이면 바로 이 탭이 열려요. 미리 보기: ?live=demo#perf */
+   - 진행 권한(admins/<학교 이메일>): 위에 "진행", "담당자", "순서 수정" 버튼. stage.js 를 그때 내려받아요.
+   - 주소 끝에 #perf 를 붙여 들어오면 진행 권한을 요청할 수 있어요. 미리 보기: ?live=demo#show */
 (function(){
 'use strict';
-var LIVE=window.LIVE,tab=document.getElementById('mineTab'),view=document.getElementById('vMine');
-if(!LIVE||!tab||!view||!window.SITE_MODE) return;
+var LIVE=window.LIVE,tab=document.getElementById('showTab'),view=document.getElementById('vShow'),sec=document.getElementById('setsec');
+if(!LIVE||!tab||!view||!sec) return;
 
 var KEY=LIVE.demo?'cny26.mine.demo':'cny26.mine';   /* 이 기기에 남기는 것: 로그인한 이메일과 내 순서 */
-var vShow=document.getElementById('vShow');
 /* mine, role: undefined 는 아직 확인 중, null 은 없음 */
-var S={started:false,known:false,user:null,email:'',role:undefined,mine:undefined,asked:null,sub:'',list:null,times:null,st:null,err:'',terr:''};
+var S={started:false,known:false,user:null,email:'',role:undefined,mine:undefined,asked:null,sub:'',list:null,times:null,st:null,err:''};
 try{S.sub=localStorage.getItem('cny26.sub')||''}catch(e){}
 var offs=[],feed=[],timer=0;
 var cache=read();
-view.innerHTML='<nav class="pf-tabs" hidden aria-label="공연자 화면 고르기"></nav><div class="pf"></div><div class="sg" hidden></div><div class="pf-foot" hidden></div>';
-var navEl=view.children[0],meEl=view.children[1],sgEl=view.children[2],footEl=view.children[3];
+function add(tag,cls,parent,before){var e=document.createElement(tag);e.className=cls;e.hidden=true;parent.insertBefore(e,before);return e}
+var navEl=add('nav','pf-tabs',view,sec),sgEl=add('div','sg',view,sec),meEl=add('div','pf',sec.querySelector('.wrap'),sec.querySelector('.set-h'));
+navEl.setAttribute('aria-label','공연 화면 고르기');
 
 function read(){try{var o=JSON.parse(localStorage.getItem(KEY)||'null');return o&&o.email&&Array.isArray(o.t)?o:null}catch(e){return null}}
 function save(o){cache=o;try{if(o) localStorage.setItem(KEY,JSON.stringify(o));else localStorage.removeItem(KEY)}catch(e){}}
@@ -54,11 +52,12 @@ function mins(ms){return Math.max(1,Math.round(ms/60000))}
 function long(ms){var m=mins(ms);return m<60?m+'분':Math.floor(m/60)+'시간'+(m%60?' '+m%60+'분':'')}
 function soon(at){return day(at)===day(now())&&at-now()<3*3600e3}
 
-/* 공연 순서의 카드 오른쪽에 쓸 말. 공연이 진행 중인 부에서, 공연자에게만 줘요 */
+/* 공연 순서의 카드 오른쪽에 쓸 말. 공연자에게만 줘요. 공연 중에는 남은 시간, 시작 전에는 시작 시각 */
 window.CNY_LEFT=function(p,i){
-  if(!S.mine||!running(p)||LIVE.isDone(S.st,p,i,count(p))) return '';
+  if(!S.mine||LIVE.isDone(S.st,p,i,count(p))) return '';
   var r=look({p:p,i:i}),d;
   if(r.k==='now') return !dur(p,i)?'':(d=leftNow())<60000?'곧 끝나요':'약 '+long(d)+' 남음';
+  if(!r.live) return r.ok&&dur(p,i)?clock(r.at)+'쯤':'';
   if(r.ok) return (d=r.at-now())<60000?'곧 시작해요':'약 '+long(d)+' 뒤';
   return r.ahead+'팀 뒤';          /* 예상 시간이 아직 비어 있어요 */
 };
@@ -72,7 +71,7 @@ function nextMine(){
 function drawTab(){
   var x=S.times&&S.mine?nextMine():null,t='';
   if(x) t=x.r.k==='now'?'지금 무대':!x.r.ok?(x.r.k==='next'?'다음 차례':x.r.live?x.r.ahead+'팀 뒤':''):soon(x.r.at)?(x.r.at-now()<60000?'곧 차례':long(x.r.at-now())+' 뒤'):'';
-  var h='공연자'+(t?'<b>'+esc(t)+'</b>':'');
+  var h='공연'+(t?'<b>'+esc(t)+'</b>':'');
   if(tab.innerHTML!==h) tab.innerHTML=h;
   tab.classList.toggle('pf-hot',!!x&&(x.r.k==='now'||x.r.k==='next'));
 }
@@ -108,68 +107,37 @@ function bigHTML(m,r){
   return '<div class="pf-card pf-'+r.k+'"><p class="pf-no">'+m.p+'부 '+(m.i+1)+'번째</p><h2 class="pf-team">'+esc(nameOf(m.p,m.i))+'</h2>'+(lines(m)[1]?'<p class="pf-by">'+esc(lines(m)[1])+'</p>':'')+
     '<p class="pf-big"><small>'+small+'</small><b>'+esc(big)+'</b></p><p class="pf-sub">'+esc(sub)+'</p></div>';
 }
-/* 지금부터 내 차례까지: 시각, 팀, 예상 시간 */
-function lineHTML(m,r){
-  if(r.k==='now'&&!dur(m.p,m.i)) return '';
-  var p=m.p,s=S.st,run=running(p),i=run?s.idx:0,at=run?now():startOf(p),h='',ok=true;
-  for(;i<=m.i;i++){
-    var on=run&&i===s.idx,me=i===m.i,d=on?leftNow():dur(p,i);
-    h+='<li class="'+(on?'on':'')+(me?' me':'')+'"><span class="pf-t">'+(on?'지금':ok?clock(at):(i+1)+'번째')+'</span><span class="pf-n">'+esc(nameOf(p,i))+(me?'<i>나</i>':'')+'</span>'+
-      '<span class="pf-d">'+(on&&dur(p,i)?(d<60000?'곧 끝나요':long(d)+' 남음'):dur(p,i)?long(d):'')+'</span></li>';
-    at+=d+gap();if(!dur(p,i)) ok=false;
-  }
-  return '<h3 class="pf-h">'+(m.i===(run?s.idx:0)?'예상 시간':'내 차례까지')+'</h3><ol class="pf-line">'+h+'</ol>';
-}
-function songsHTML(m){
-  var L=(m.s||[]).filter(function(x){return x.n});if(L.length<2&&!(L[0]&&L[0].t)) return '';
-  return '<h3 class="pf-h">내 곡</h3><ul class="pf-songs">'+L.map(function(x){return '<li><span>'+esc(x.n||'곡')+'</span>'+(x.t?'<b>'+Math.floor(x.t/60)+':'+('0'+x.t%60).slice(-2)+'</b>':'')+'</li>'}).join('')+'</ul>';
-}
 function mineHTML(){
-  if(!S.times) return '<div class="pf-card pf-wait"><p class="pf-no">내 공연</p><h2 class="pf-team">'+esc(S.mine[0]?lines(S.mine[0])[0]:'')+'</h2><p class="pf-sub">'+esc(S.terr||'예상 시간을 받고 있어요.')+'</p></div>';
-  var x=nextMine(),h='';
-  if(!x) h='<div class="pf-card pf-done"><p class="pf-no">내 공연</p><h2 class="pf-team">공연이 끝났어요</h2><p class="pf-sub">수고했어요! 남은 공연도 즐겨 주세요.</p></div>';
-  else{
-    h=bigHTML(x.m,x.r);
-    var more=S.mine.filter(function(m){return m!==x.m&&look(m).k!=='done'});
-    if(more.length) h+='<h3 class="pf-h">그다음 내 공연</h3><ul class="pf-more">'+more.map(function(m){return '<li><span>'+m.p+'부 '+(m.i+1)+'번째</span><b>'+esc(nameOf(m.p,m.i))+'</b>'+(look(m).ok?'<em>'+clock(look(m).at)+'쯤</em>':'')+'</li>'}).join('')+'</ul>';
-    h+=lineHTML(x.m,x.r)+songsHTML(x.m);
-  }
-  return h+'<p class="pf-note">예상 시간이라 실제와 조금 다를 수 있어요. 이 화면은 공연하는 사람에게만 보여요.</p>';
+  var x=nextMine();
+  return x?bigHTML(x.m,x.r):'<div class="pf-card pf-done"><p class="pf-no">내 공연</p><h2 class="pf-team">공연이 끝났어요</h2><p class="pf-sub">수고했어요! 남은 공연도 즐겨 주세요.</p></div>';
 }
 
-/* ---------- 내 공연이 없을 때 ---------- */
+/* ---------- 진행 권한 요청: #perf 주소로 들어온 사람에게만 보여요 ---------- */
 function waitHTML(){return '<h2 class="pf-t1">확인하고 있어요</h2><div class="me-wait" aria-hidden="true"><i></i><i></i></div>'}
-function failHTML(){return '<h2 class="pf-t1">불러오지 못했어요</h2><p class="pf-p">인터넷 연결을 확인하고 새로 고쳐 주세요.</p>'}
-function noneHTML(){
-  return '<h2 class="pf-t1">아직 볼 수 있는 화면이 없어요</h2><p class="pf-p">공연하는데 이 화면이 보이면 공연 담당에게 교번을 알려 주세요. 명단에 들어가면 이 화면이 바로 바뀌어요.</p>'+
-    (S.asked?'<p class="pf-ok">진행 권한을 요청했어요. 허락을 받으면 이 화면이 바로 바뀌어요.</p>':'<p class="pf-p">공연 진행을 맡았나요?</p><button class="me-alt" type="button" data-pf="ask">진행 권한 요청하기</button>')+
-    '<p class="me-err" role="alert">'+esc(S.err)+'</p>';
+function askHTML(){
+  return '<div class="pf-ask">'+(S.asked?'<p class="pf-ok">진행 권한을 요청했어요. 허락을 받으면 이 화면이 바로 바뀌어요.</p>':'<p class="pf-p">공연 진행을 맡았나요?</p><button class="me-alt" type="button" data-pf="ask">진행 권한 요청하기</button>')+
+    '<p class="me-err" role="alert">'+esc(S.err)+'</p></div>';
 }
 
 /* ---------- 그리기 ---------- */
-function subs(){
-  var T=S.mine?[['me','내 공연']]:[];
-  if(S.role) T=T.concat(window.STAGE&&stageOn?window.STAGE.tabs():[['run','진행']]);
-  return T;
-}
-function cur(T){return T.some(function(t){return t[0]===S.sub})?S.sub:T[0]?T[0][0]:''}
+function subs(){return S.role?[['order','공연 순서']].concat(window.STAGE&&stageOn?window.STAGE.tabs():[['run','진행']]):[]}
+function cur(T){return T.some(function(t){return t[0]===S.sub})?S.sub:'order'}
 function put(el,h){if(el._h!==h){el._h=h;el.innerHTML=h}}
 function render(){
   drawTab();
   if(S.mine) document.dispatchEvent(new CustomEvent('cny:mine'));   /* 공연 순서의 남은 시간도 같이 바꿔요 */
   if(view.hidden) return;
   askOn();
-  var T=subs(),c=cur(T),stage=!!c&&c!=='me',wait=!S.known||!S.email||S.mine===undefined||S.role===undefined;
-  navEl.hidden=T.length<2;
-  put(navEl,T.length<2?'':T.map(function(t){return '<button type="button" data-pf="sub" data-sub="'+t[0]+'" aria-pressed="'+(t[0]===c)+'">'+t[1]+(t[2]?'<i aria-label="새 요청 '+t[2]+'개">'+t[2]+'</i>':'')+'</button>'}).join(''));
-  meEl.hidden=stage;sgEl.hidden=!stage;
-  if(stage){if(stageOn) window.STAGE.show(c);else if(!sgEl.innerHTML) sgEl.innerHTML=waitHTML()}
-  else{
-    if(stageOn) window.STAGE.show('');
-    put(meEl,(LIVE.demo?'<p class="me-demo">미리 보기예요. 실제 공연이 아니에요.</p>':'')+(c==='me'?mineHTML():!wait?noneHTML():S.err?failHTML():waitHTML()));
-  }
-  footEl.hidden=!S.email;
-  put(footEl,S.email?'<div class="me-foot"><span class="me-who">'+esc(LIVE.demo?'미리 보기 계정':S.email)+'</span><button type="button" class="me-edit" data-pf="out">로그아웃</button></div>':'');
+  var T=subs(),c=cur(T),stage=c!=='order',h='';
+  navEl.hidden=!T.length;
+  put(navEl,T.map(function(t){return '<button type="button" data-pf="sub" data-sub="'+t[0]+'" aria-pressed="'+(t[0]===c)+'">'+t[1]+(t[2]?'<i aria-label="새 요청 '+t[2]+'개">'+t[2]+'</i>':'')+'</button>'}).join(''));
+  view.classList.toggle('pf-stage',stage);sgEl.hidden=!stage;
+  if(stageOn) window.STAGE.show(stage?c:'');
+  else if(stage&&!sgEl.innerHTML) sgEl.innerHTML=waitHTML();
+  if(stage) return;
+  if(S.mine&&S.list) h=mineHTML();
+  if(window.CNY_ASK&&S.user&&S.role===null) h+=askHTML();
+  meEl.hidden=!h;put(meEl,(h&&LIVE.demo?'<p class="me-demo">미리 보기예요. 실제 공연이 아니에요.</p>':'')+h);
 }
 function go(k){
   S.sub=k;try{localStorage.setItem('cny26.sub',k)}catch(e){}
@@ -180,7 +148,7 @@ function go(k){
 var stageP=null,stageOn=false;
 function loadStage(){
   if(window.STAGE) return Promise.resolve();
-  if(!stageP) stageP=Promise.all([['link','stage.css?v=1'],['script','stage.js?v=2']].map(function(f){return new Promise(function(ok,no){
+  if(!stageP) stageP=Promise.all([['link','stage.css?v=1'],['script','stage.js?v=3']].map(function(f){return new Promise(function(ok,no){
     var e=document.createElement(f[0]);
     if(f[0]==='link'){e.rel='stylesheet';e.href=f[1]}else e.src=f[1];
     e.onload=ok;e.onerror=no;document.head.appendChild(e);
@@ -206,17 +174,17 @@ function changed(){if(inside) return;inside=true;try{render()}finally{inside=fal
 
 /* ---------- 로그인 상태와 데이터 ---------- */
 function tell(){window.CNY_MINE=S.mine||[];document.dispatchEvent(new CustomEvent('cny:mine'))}
-/* 권한 요청을 보냈는지는 볼 수 있는 화면이 없는 사람만 확인해요 */
+/* 권한 요청을 보냈는지는 #perf 주소로 들어온 사람만 확인해요 */
 function askOn(){
-  if(S.asked!==null||!S.user||S.mine!==null||S.role!==null) return;
+  if(S.asked!==null||!window.CNY_ASK||!S.user||S.role!==null) return;
   S.asked=false;offs.push(LIVE.watchAsk(S.user,function(v){S.asked=v;render()}));
 }
 function feedOn(){
   if(feed.length) return;
-  function bad(){S.terr='예상 시간을 받지 못했어요. 인터넷 연결을 확인해 주세요.';render()}
+  function bad(){render()}
   feed=[
     LIVE.watchList(function(l){S.list=l;render()},bad),
-    LIVE.watchTimes(function(t){S.times=t;S.terr=t?'':'예상 시간이 아직 안 올라왔어요.';render()},bad),
+    LIVE.watchTimes(function(t){S.times=t;render()},bad),
     LIVE.watch(function(s){if(s&&LIVE.demo) s.at+=now()-Date.now();S.st=s;render()},bad)   /* 미리 보기는 ?now= 로 바꾼 시각에 맞춰요 */
   ];
   timer=setInterval(render,5000);
@@ -242,19 +210,19 @@ function start(){
     },function(){if(S.mine===undefined) setMine(null)}));
     offs.push(LIVE.watchRole(u,setRole));
     render();
-  },function(){S.started=false;if(!S.email) S.err='인터넷 연결을 확인해 주세요.';render()});   /* 인터넷이 끊겨 확인 못 했으면 기억해 둔 화면을 그대로 둬요 */
+  },function(){S.started=false;render()});   /* 인터넷이 끊겨 확인 못 했으면 기억해 둔 화면을 그대로 둬요 */
 }
 
 view.addEventListener('click',function(e){
   var b=e.target.closest('[data-pf]');if(!b||b.disabled) return;
   var k=b.getAttribute('data-pf');
   if(k==='sub') go(b.getAttribute('data-sub'));
-  else if(k==='out') LIVE.signOut();
   else if(k==='ask'){b.disabled=true;LIVE.ask(S.user).then(null,function(){b.disabled=false;S.err='요청을 보내지 못했어요. 다시 눌러 주세요.';render()})}
 });
-/* 공연자인지는 공연 순서나 공연자 탭을 열 때 확인해요. 부스 지도만 보는 사람은 확인하지 않아서 빨라요 */
-function sync(){if(!view.hidden||vShow&&!vShow.hidden) start();render()}
-[view,vShow].forEach(function(v){if(v) new MutationObserver(sync).observe(v,{attributes:true,attributeFilter:['hidden']})});
+/* 공연자인지는 공연 탭을 열 때 확인해요. 부스 지도만 보는 사람은 확인하지 않아서 빨라요 */
+function sync(){if(!view.hidden) start();render()}
+new MutationObserver(sync).observe(view,{attributes:true,attributeFilter:['hidden']});
+window.addEventListener('hashchange',function(){setTimeout(sync,0)});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='hidden') render()});
 
 /* 이 기기가 공연자 것이면 탭에 남은 시간이 바로 나오게 처음부터 확인해요 */
