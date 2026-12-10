@@ -388,6 +388,12 @@ body.mode-show .live i{background:#7C5CFF}
 .slist.tight .s-who{flex:1 1 0;min-width:0;font-size:11px}
 .slist.tight .s-genre{padding:2px 6px;font-size:10px}
 .slist.tight .lv-tag{margin-right:4px;padding:0 5px;font-size:10px}
+/* 아주 얇은 칸(팀이 아주 많을 때): 글씨를 줄이고 장르 표시는 빼요 */
+.slist.xs .scard{grid-template-columns:20px minmax(0,1fr);gap:0 7px;padding:0 9px;border-radius:7px}
+.slist.xs .s-no{font-size:12px}
+.slist.xs .s-title{font-size:12px}
+.slist.xs .s-who{font-size:10px}
+.slist.xs .s-genre{display:none}
 /* 그래도 넘치면 두 줄로 나눠요: 왼쪽 줄을 다 읽고 오른쪽 줄로 */
 .slist.c2{grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(var(--rows),var(--rowh));column-gap:6px}
 .slist.c2 .scard{grid-template-columns:22px minmax(0,1fr);gap:0 7px;padding:0 9px}
@@ -2867,10 +2873,10 @@ function fitList(){
   if(!el.offsetParent) return;                           /* 감춰져 있을 때는 잴 수 없어요 */
   var top=el.getBoundingClientRect().top+window.scrollY,vh=svhProbe.offsetHeight||window.innerHeight,avail=vh-top-12;
   function per(rows,g){return (avail-(rows-1)*g)/rows}
-  var g=n>9?4:6,rows=n,h=per(n,g),c2=false;
-  if(h<30){c2=true;rows=Math.ceil(n/2);h=per(rows,g)}
-  h=clamp(h,26,68);
-  cl.add('fit');cl.toggle('c2',c2);cl.toggle('tight',h<(c2?40:44));
+  /* 휴대폰은 늘 한 줄로 위에서 아래로. 팀이 많으면 칸을 더 얇게 해서라도 한 화면에 다 넣어요 */
+  var g=n>14?2:n>9?4:6,rows=n,h=per(n,g);
+  h=clamp(h,17,68);
+  cl.add('fit');cl.remove('c2');cl.toggle('tight',h<44);cl.toggle('xs',h<26);
   el.style.setProperty('--gap',g+'px');el.style.setProperty('--rows',rows);el.style.setProperty('--rowh',h.toFixed(1)+'px');
 }
 window.SITE_FIT=fitList;
