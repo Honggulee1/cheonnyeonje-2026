@@ -934,11 +934,6 @@ body.mode-show .live i{background:#7C5CFF}
       <div class="mapcol">
         <div class="stage" id="stage">
           <div class="world" id="world"></div>
-          <div class="ui glass mtitle" id="mtitle">
-            
-            <h2>청춘랜드 부스 지도</h2>
-            <p>건물이나 강의실 이름을 누르면 부스와 로드뷰가 열려요.</p>
-          </div>
           <div class="ui glass fpick" id="fpick" role="group" aria-label="층별 모형 열기">
             <button class="fp ko" data-f="all">전체</button>
             <button class="fp" data-f="4">4F</button>
@@ -1452,7 +1447,7 @@ function afterZoom(){
 }
 var toastT=0;
 function toast(msg){mtoast.textContent=msg;mtoast.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){mtoast.hidden=true},3200)}
-function miniTitle(){$('#mtitle').classList.add('mini')}
+function miniTitle(){var t=$('#mtitle');if(t) t.classList.add('mini')}
 
 /* 부스가 있는 자리(지도 좌표). 로드뷰 안의 작은 지도도 같이 써요 */
 function boothPos(bo){
