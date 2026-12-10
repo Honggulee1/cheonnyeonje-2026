@@ -349,8 +349,8 @@ body.mode-show .live i{background:#7C5CFF}
 @media(min-width:960px){#setsec{padding-top:64px}}
 .js .mtitle{animation:blurRise .9s var(--ease-x) .45s both;--rise:12px;--blur:8px}
 @media (prefers-reduced-motion:reduce){.js [data-rv]{opacity:1!important;transform:none!important;filter:none!important}}
-/* ---------- 공연 순서: 한 화면에 1~8번 ---------- */
-#setsec{padding:16px 0 36px}
+/* ---------- 공연 순서: 휴대폰 한 화면에 그 부의 공연을 모두 (줄 높이는 fitList 가 팀 수에 맞춰 정해요) ---------- */
+#setsec{padding:12px 0 36px}
 @media(min-width:960px){#setsec{padding:56px 0 80px}}
 .set-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;text-align:left}
 .set-h .sh{margin:2px 0 0;font-size:clamp(22px,6vw,34px)}
@@ -367,6 +367,25 @@ body.mode-show .live i{background:#7C5CFF}
 .s-genre{padding:3px 8px;font-size:11px;border-radius:var(--ax-r-inner)}
 .scard .sk{height:10px}
 .set-foot{margin:12px 0 0;font-size:12px;color:var(--ink3)}
+#svhProbe{position:fixed;left:0;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none}
+/* 팀이 많아 줄이 낮아지면 곡 이름과 팀 이름을 한 줄에 나란히 써요 */
+.slist.fit{gap:var(--gap,6px)}
+.slist.tight .scard{grid-template-columns:22px minmax(0,1fr) auto;gap:0 9px;padding:0 11px}
+.slist.tight .s-no{font-size:15px}
+.slist.tight .s-main{flex-direction:row;justify-content:flex-start;align-items:baseline;gap:7px}
+.slist.tight .s-title{flex:0 1 auto;font-size:13.5px}
+.slist.tight .s-who{flex:1 1 0;min-width:0;font-size:11px}
+.slist.tight .s-genre{padding:2px 6px;font-size:10px}
+.slist.tight .lv-tag{margin-right:4px;padding:0 5px;font-size:10px}
+/* 그래도 넘치면 두 줄로 나눠요: 왼쪽 줄을 다 읽고 오른쪽 줄로 */
+.slist.c2{grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(var(--rows),var(--rowh));column-gap:6px}
+.slist.c2 .scard{grid-template-columns:22px minmax(0,1fr);gap:0 7px;padding:0 9px}
+.slist.c2 .s-no{font-size:14px;white-space:nowrap}
+.slist.c2 .s-genre{display:none}
+.slist.c2 .s-main{flex-direction:column;justify-content:center;align-items:stretch;gap:1px}
+.slist.c2 .s-title{font-size:12.5px}
+.slist.c2 .s-who{flex:none;font-size:10.5px}
+.slist.c2.tight .s-who{display:none}
 /* =====================================================================
    Astryx 디자인 시스템 (meta/astryx) 토큰과 컴포넌트 규칙을 옮겨 적용.
    반경·그림자·간격·모션 시간은 Astryx neutral 테마 값 그대로, 색은 천년제 테마.
@@ -837,8 +856,8 @@ body.mode-show .live i{background:#7C5CFF}
 .foot-btn{border:1px solid #DED6F6;background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(76,52,170,.06)}
 .foot-btn:hover{border-color:#C7B9F4}
 </style>
-<link rel="stylesheet" href="live.css?v=4">
-<link rel="stylesheet" href="perf.css?v=6">
+<link rel="stylesheet" href="live.css?v=5">
+<link rel="stylesheet" href="perf.css?v=7">
 <link rel="stylesheet" href="gate.css?v=1">
 </head>
 <body class="mode-booth">
@@ -984,8 +1003,8 @@ body.mode-show .live i{background:#7C5CFF}
 <script defer src="live-config.js"></script>
 <script defer src="live-core.js?v=4"></script>
 <script defer src="gate.js?v=2"></script>
-<script defer src="live.js?v=4"></script>
-<script defer src="perf.js?v=8"></script>
+<script defer src="live.js?v=5"></script>
+<script defer src="perf.js?v=9"></script>
 <script>
 (function(){
 'use strict';
@@ -2795,8 +2814,26 @@ function renderSetlist(){
     for(var i=0;i<8;i++) h+='<li class="scard" aria-hidden="true"><span class="s-no">'+p2(i+1)+'</span><span class="s-main"><span class="sk" style="width:'+(58+((i*37)%35))+'%;height:12px"></span><span class="sk" style="width:34%;height:9px"></span></span><span class="sk" style="width:38px;height:18px"></span></li>';
   }
   $('#slist').innerHTML=h;
+  fitList();
   rv($('#slist'),'.scard',60,0,'');
 }
+/* 휴대폰 한 화면에 그 부의 공연이 모두 보이게, 목록 아래로 남은 높이를 팀 수로 나눠 줄 높이를 정해요.
+   줄이 44px 보다 낮아지면 한 줄 쓰기(tight), 30px 보다 낮아지면 두 줄로 나눠요(c2). 넓은 화면은 원래대로 둬요 */
+var svhProbe=document.createElement('i');svhProbe.id='svhProbe';document.body.appendChild(svhProbe);
+function fitList(){
+  var el=$('#slist'),n=el.children.length,cl=el.classList;
+  if(!n||!el.offsetParent) return;                       /* 감춰져 있을 때는 잴 수 없어요 */
+  if(window.matchMedia('(min-width:860px)').matches){cl.remove('fit','tight','c2');el.style.removeProperty('--rowh');return}
+  var top=el.getBoundingClientRect().top+window.scrollY,vh=svhProbe.offsetHeight||window.innerHeight,avail=vh-top-12;
+  function per(rows,g){return (avail-(rows-1)*g)/rows}
+  var g=n>9?4:6,rows=n,h=per(n,g),c2=false;
+  if(h<30){c2=true;rows=Math.ceil(n/2);h=per(rows,g)}
+  h=clamp(h,26,68);
+  cl.add('fit');cl.toggle('c2',c2);cl.toggle('tight',h<(c2?40:44));
+  el.style.setProperty('--gap',g+'px');el.style.setProperty('--rows',rows);el.style.setProperty('--rowh',h.toFixed(1)+'px');
+}
+window.SITE_FIT=fitList;
+window.addEventListener('resize',fitList);
 $$('#vShow .seg button').forEach(function(b){b.addEventListener('click',function(){part=+b.dataset.part;$$('.seg button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});renderSetlist()})});
 
 /* =====================================================================

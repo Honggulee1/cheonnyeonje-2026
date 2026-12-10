@@ -13,14 +13,10 @@
 /* 카드 */
 .scard.lv-now{background:linear-gradient(120deg,#EEE8FF,#FFE8F2);border-color:#FF9AC5;box-shadow:0 4px 16px rgba(255,79,152,.18)}
 .scard.lv-next{border-color:#C9BBFF}
-.scard.lv-mine{border-color:#7C5CFF;border-width:2px}
 .scard .s-who:empty{display:none}
 /* 아직 이름을 공개하지 않은 공연 */
 .scard.lv-secret .s-title{letter-spacing:.14em}
 .scard.lv-secret .lv-tag{letter-spacing:0}
-/* 공연자에게만 보이는 남은 시간 */
-.scard .s-left{background:none;padding:0;color:#6A48E8;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.scard.lv-now .s-left{color:#C2306E}
 /* 끝난 공연: 누구나 한눈에 알 수 있게 회색 */
 .scard.lv-done{background:#E4E3EA;border:1px solid #D6D4DF;box-shadow:none}
 .scard.lv-done .s-no{background:none;color:#8C8A9C}
@@ -31,6 +27,5 @@
 .lv-tag{display:inline-block;margin-right:6px;padding:1px 6px;border-radius:7px;font-size:10.5px;font-weight:900;line-height:16px;vertical-align:1px}
 .lv-tag.now{background:#FF4F98;color:#fff}
 .lv-tag.next{background:#EFEBFF;color:#5B3FE0}
-.lv-tag.mine{background:var(--ink);color:#fff}
 
 @media(prefers-reduced-motion:reduce){.lv-pill i{animation:none}.scard,.scard .s-title,.scard .s-no{transition:none}}
