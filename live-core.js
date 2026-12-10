@@ -15,7 +15,7 @@
 var V='10.14.1', BASE='https://www.gstatic.com/firebasejs/'+V+'/';   /* me.js 와 같은 판이어야 로그인을 나눠 써요 */
 var CFG=window.LIVE_CONFIG||{};
 var SCHOOL=String(CFG.school||'sshs.hs.kr').toLowerCase();
-var DEMO=/[?&]live=demo(&|$)/.test(location.search);
+var DEMO=/[?&](live=demo|me=demo(-[a-z]+)?)(&|$)/.test(location.search);
 var TS={ts:1};                                   /* "서버 시각으로 적어 주세요" 표시 */
 
 /* ---------- 저장소 1: 미리 보기. 같은 브라우저의 탭끼리 ---------- */
@@ -130,6 +130,12 @@ function fbStore(){
   };
 }
 
+/* 화면에 보일 두 줄: 위는 노래 이름, 아래는 동아리나 단체 이름. 순서표에 팀만 적었으면 그게 노래 이름이에요 */
+function two(t){
+  var g=str(t&&t.title),s=str(t&&t.who,160);
+  return s&&s!==g?[s,g]:[g||s,''];
+}
+
 /* ---------- 값 다듬기 ---------- */
 function str(v,n){return String(v==null?'':v).trim().slice(0,n||80)}
 function cleanState(s){
@@ -160,7 +166,7 @@ var S=DEMO?demoStore():(CFG.firebase&&CFG.firebase.apiKey?fbStore():null);
 if(!S){window.LIVE=null;return}
 
 window.LIVE={
-  demo:DEMO,school:SCHOOL,emailOf:emailOf,isSchool:isSchool,isDone:isDone,
+  demo:DEMO,school:SCHOOL,emailOf:emailOf,isSchool:isSchool,isDone:isDone,two:two,
   /* 누구나 */
   watch:function(cb,onErr){return S.watch('show/state',function(d){cb(cleanState(d))},onErr)},
   watchList:function(cb,onErr){return S.watch('show/list',function(d){cb(cleanList(d))},onErr)},

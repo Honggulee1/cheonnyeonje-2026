@@ -1,10 +1,10 @@
-/* 내 4타임: 학교 계정으로 로그인하면 4타임(14:15~15:30)에 내가 갈 활동과 장소를 보여 줘요.
+/* 내 4타임: 사이트에 들어올 때 로그인한 계정(gate.js)으로 4타임(14:15~15:30)에 내가 갈 활동과 장소를 보여 줘요.
    - 예전에는 학번을 넣었는데, 그러면 다른 사람 학번으로 그 사람 배정도 볼 수 있어서 로그인으로 바꿨어요.
    - 배정은 Firestore 의 me4/<학교 이메일> 문서에 있어요. 보안 규칙이 로그인한 본인 문서만 읽게 막아요.
      올리는 곳: me-tools/upload.html (명단 파일은 저장소에 올리지 않아요)
-   - 한 번 로그인하면 이 기기에서는 다음부터 자동으로 로그인돼요. 로그아웃하면 지워져요.
+   - 로그아웃하면 이 기기에 남긴 것도 지워져요.
    - 주소 끝에 #me 를 붙이면 바로 열려요.
-   - 미리 보기: ?me=demo 를 붙이면 로그인 없이 가짜 배정으로 화면을 볼 수 있어요.
+   - 미리 보기: ?me=demo 를 붙이면 가짜 계정과 가짜 배정으로 화면을 볼 수 있어요.
      ?me=demo-pending (배정표 전), ?me=demo-missing (명단에 없음), ?me=demo-error (못 불러옴) 도 있어요. */
 (function(){
 'use strict';
@@ -23,9 +23,8 @@ var V='10.14.1', BASE='https://www.gstatic.com/firebasejs/'+V+'/';   /* live-cor
 var CFG=window.ME_CONFIG||{};
 var SCHOOL=String(CFG.school||'sshs.hs.kr').toLowerCase();
 var KEY='cny26.me';           /* 이 기기에 남기는 것: 로그인한 이메일과 내 활동 (버튼에 바로 보여 주려고) */
-var DEMO_M=/[?&]me=demo(?:-(pending|missing|error))?(?:&|$)/.exec(location.search);
-var DEMO=!!DEMO_M;
-var KAKAO=/KAKAOTALK/i.test(navigator.userAgent);
+var DEMO_M=/[?&]me=demo-(pending|missing|error)(?:&|$)/.exec(location.search);
+var LIVE=window.LIVE,DEMO=!!(LIVE&&LIVE.demo);
 
 var btn=document.getElementById('meBtn');
 if(!btn) return;
@@ -41,17 +40,10 @@ function isSchool(email){return email.slice(-SCHOOL.length-1)==='@'+SCHOOL}
 /* 결과: {act:'run'} / {pending:true} 배정표가 아직 없음 / {missing:true} 명단에 없음 / {error:'net'|'denied'} */
 
 function demoBackend(){
-  var SKEY='cny26.me.demo',subs=[];
-  function cur(){try{return sessionStorage.getItem(SKEY)?{email:'미리보기@'+SCHOOL}:null}catch(e){return null}}
-  function emit(){var u=cur();subs.forEach(function(f){f(u)})}
   return {
-    watch:function(cb){subs.push(cb);setTimeout(function(){cb(cur())},0)},
-    signIn:function(){
-      return new Promise(function(res){setTimeout(function(){try{sessionStorage.setItem(SKEY,'1')}catch(e){}emit();res()},500)});
-    },
-    signOut:function(){try{sessionStorage.removeItem(SKEY)}catch(e){}emit();return Promise.resolve()},
+    watch:LIVE.onUser,signOut:LIVE.signOut,
     mine:function(){
-      var k=DEMO_M[1],r=k==='pending'?{pending:true}:k==='missing'?{missing:true}:k==='error'?{error:'net'}:{act:'run'};
+      var k=DEMO_M&&DEMO_M[1],r=k==='pending'?{pending:true}:k==='missing'?{missing:true}:k==='error'?{error:'net'}:{act:'run'};
       return new Promise(function(res){setTimeout(function(){res(r)},350)});
     }
   };
@@ -74,20 +66,7 @@ function fbBackend(){
     return p;
   }
   return {
-    load:load,
     watch:function(cb,onFail){load().then(function(o){o.a.onAuthStateChanged(o.auth,cb)},onFail)},
-    /* 휴대폰 사파리는 누른 순간에 창을 열어야 막지 않아요. 그래서 창을 열 때 미리 불러 둬요. */
-    signIn:function(hint){
-      function go(o){
-        var pr=new o.a.OAuthProvider('microsoft.com');
-        pr.addScope('email');pr.addScope('profile');
-        var q={tenant:SCHOOL};
-        if(hint) q.login_hint=hint; else q.prompt='select_account';
-        pr.setCustomParameters(q);
-        return o.a.signInWithPopup(o.auth,pr);
-      }
-      return now?go(now):load().then(go);
-    },
     signOut:function(){return load().then(function(o){return o.a.signOut(o.auth)})},
     mine:function(email){
       return load().then(function(o){
@@ -113,8 +92,7 @@ var S={
   known:false,     /* 로그인 여부를 확인했나 */
   email:'',        /* 로그인한 학교 이메일 */
   res:null,        /* 배정 결과 */
-  busy:false,      /* 로그인하는 중 */
-  err:''           /* 로그인 화면에 보일 말 */
+  fail:false       /* 인터넷이 끊겨 확인하지 못했나 */
 };
 var cache=DEMO?null:readCache();
 var watching=false;
@@ -124,26 +102,22 @@ function start(){
   watching=true;
   B.watch(function(u){
     var email=emailOf(u);
-    if(u&&!isSchool(email)){                       /* 학교 계정이 아니면 바로 내보내요 */
-      S.err='학교 계정(@'+SCHOOL+')으로 로그인해 주세요.';
-      B.signOut();return;
-    }
-    S.known=true;S.busy=false;
+    if(u&&!isSchool(email)) return;                /* 학교 계정이 아니면 gate.js 가 내보내요 */
+    S.known=true;S.fail=false;
     if(!u){
       S.email='';S.res=null;
       if(cache){cache=null;writeCache(null)}
-      setBtn(null);render();return;
+      setBtn(null);if(dlg.open) close();return;
     }
-    S.email=email;S.err='';
+    S.email=email;
     if(cache&&cache.email===email&&cache.act) S.res={act:cache.act};   /* 기억해 둔 걸 먼저 보여 주고 */
     else S.res=null;
     render();
     refresh();                                                          /* 최신 배정으로 바꿔요 */
   },function(){
     /* 로그인 도구를 못 불러왔어요 (인터넷 끊김). 로그아웃하지 않고 기억해 둔 걸 보여 줘요. */
-    watching=false;S.known=true;S.busy=false;
+    watching=false;S.known=true;S.fail=true;
     if(cache){S.email=cache.email;S.res=cache.act?{act:cache.act}:{error:'net'}}
-    else S.err='인터넷 연결을 확인해 주세요.';
     render();
   });
 }
@@ -174,32 +148,12 @@ dlg.className='me-dlg';
 dlg.setAttribute('aria-labelledby','meTitle');
 document.body.appendChild(dlg);
 
-var MS='<svg class="me-ms" viewBox="0 0 21 21" aria-hidden="true"><path fill="#F25022" d="M0 0h10v10H0z"/><path fill="#7FBA00" d="M11 0h10v10H11z"/><path fill="#00A4EF" d="M0 11h10v10H0z"/><path fill="#FFB900" d="M11 11h10v10H11z"/></svg>';
-
 function shell(inner){
   return '<button class="me-x" type="button" data-me="close" aria-label="닫기">✕</button>'+
     (DEMO?'<p class="me-demo">미리 보기예요. 실제 배정이 아니에요.</p>':'')+inner;
 }
 var WHEN='<p class="me-when">4타임 <b>'+TIME+'</b></p>';
 
-function loginHTML(){
-  var b=S.busy;
-  var main='<button class="me-login" type="button" data-me="login"'+(b?' disabled aria-busy="true"':'')+'>'+MS+'<span>'+(b?'로그인하는 중이에요':'학교 계정으로 로그인')+'</span></button>';
-  var kakao='';
-  if(KAKAO&&!DEMO){
-    /* 카카오톡 안의 브라우저는 로그인 창이 잘 안 떠요. 기본 브라우저로 넘겨요. */
-    var url=location.href.split('#')[0]+'#me';
-    kakao='<p class="me-tip">카카오톡 안에서는 로그인 창이 잘 안 열려요. 브라우저로 열어 주세요.</p>'+
-      '<a class="me-login me-login--kakao" href="kakaotalk://web/openExternal?url='+encodeURIComponent(url)+'">브라우저로 열기</a>';
-    main=main.replace('class="me-login"','class="me-alt"');
-  }
-  return shell(WHEN+
-    '<h2 class="me-h" id="meTitle">4타임에 내가 할 일</h2>'+
-    '<p class="me-p">학교 계정으로 로그인하면 내 활동과 장소가 나와요. 한 번 로그인하면 이 기기에서는 다음부터 자동으로 들어가요.</p>'+
-    '<div class="me-actions">'+kakao+main+'</div>'+
-    '<p class="me-err" role="alert">'+esc(S.err)+'</p>'+
-    '<p class="me-note">@'+esc(SCHOOL)+' 계정만 돼요. 내 배정은 나만 볼 수 있어요.</p>');
-}
 function waitHTML(){
   return shell(WHEN+
     '<h2 class="me-h" id="meTitle">내 배정을 찾고 있어요</h2>'+
@@ -221,7 +175,7 @@ function resultHTML(r){
   }
   if(r.pending) return shell(WHEN+
     '<h2 class="me-h" id="meTitle">배정표가 아직 안 올라왔어요</h2>'+
-    '<p class="me-p">올라오면 여기에 바로 나와요. 로그인은 이 기기에 그대로 남아 있어요.</p>'+footHTML());
+    '<p class="me-p">올라오면 여기에 바로 나와요.</p>'+footHTML());
   if(r.missing) return shell(WHEN+
     '<h2 class="me-h" id="meTitle">배정 명단에 내 계정이 없어요</h2>'+
     '<p class="me-p">학생회에 물어봐 주세요. 다른 학교 계정으로 들어왔다면 로그아웃하고 다시 로그인해 주세요.</p>'+footHTML());
@@ -235,9 +189,9 @@ function current(){
   if(!B) return shell(WHEN+'<h2 class="me-h" id="meTitle">내 4타임을 준비하고 있어요</h2><p class="me-p">곧 열려요.</p>');
   if(!S.known){
     if(cache&&cache.act) return resultHTML({act:cache.act});   /* 자동 로그인: 기억해 둔 배정을 바로 보여 줘요 */
-    return cache?waitHTML():loginHTML();
+    return waitHTML();
   }
-  if(!S.email) return loginHTML();
+  if(!S.email) return S.fail?resultHTML({error:'net'}):waitHTML();
   return S.res?resultHTML(S.res):waitHTML();
 }
 var lastView='';
@@ -245,50 +199,26 @@ function render(){
   if(!dlg.open) return;
   var html=current();
   if(html===lastView) return;
-  var focusLogin=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('[data-me="login"]');
   lastView=html;
   dlg.innerHTML=html;
   var h=dlg.querySelector('#meTitle');
-  var go=focusLogin&&dlg.querySelector('[data-me="login"]');
-  if(go) go.focus();
-  else if(h){h.setAttribute('tabindex','-1');h.focus()}            /* 제목을 먼저 읽어 줘요 */
+  if(h){h.setAttribute('tabindex','-1');h.focus()}            /* 제목을 먼저 읽어 줘요 */
 }
 
-function signInErr(e){
-  var c=(e&&e.code)||'';
-  if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'||c==='auth/user-cancelled') return '';
-  if(c==='auth/popup-blocked') return '로그인 창이 막혔어요. 버튼을 한 번 더 눌러 주세요.';
-  if(c==='auth/network-request-failed') return '인터넷 연결을 확인해 주세요.';
-  if(c==='auth/operation-not-allowed'||c==='auth/invalid-credential'||c==='auth/unauthorized-domain'||c==='auth/configuration-not-found')
-    return '학교 로그인을 아직 준비하고 있어요. 열리면 다시 해 주세요.';
-  if(c==='auth/operation-not-supported-in-this-environment'||c==='auth/web-storage-unsupported')
-    return '이 브라우저에서는 로그인이 안 돼요. 사파리나 크롬으로 열어 주세요.';
-  return '로그인하지 못했어요. 잠시 뒤 다시 해 주세요.';
-}
-function signIn(){
-  if(S.busy) return;
-  S.busy=true;S.err='';render();
-  B.signIn(cache&&cache.email).then(function(){
-    if(!watching) start();      /* 결과는 watch 가 받아서 그려요 */
-  },function(e){
-    S.busy=false;S.err=signInErr(e);render();
-  });
-}
 function signOut(){
   cache=null;writeCache(null);
-  S.email='';S.res=null;S.err='';
-  setBtn(null);render();
+  S.email='';S.res=null;
+  setBtn(null);close();
   B.signOut().catch(function(){});
 }
 
 function open(){
+  if(document.documentElement.classList.contains('gated')) return;   /* 아직 로그인 전이에요. 로그인하면 열려요 */
   if(!dlg.open){
     if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
   }
   lastView='';
-  if(!S.busy) S.err='';         /* 지난번 오류 문구는 지워요 */
   start();
-  if(B&&B.load) B.load().catch(function(){});   /* 로그인 버튼을 누르기 전에 미리 불러 둬요 */
   render();
 }
 function close(){
@@ -304,17 +234,18 @@ dlg.addEventListener('click',function(e){
   var t=e.target.closest('[data-me]');if(!t) return;
   var k=t.getAttribute('data-me');
   if(k==='close') close();
-  else if(k==='login') signIn();
   else if(k==='out') signOut();
   else if(k==='retry'){S.res=null;render();if(watching) refresh();else start()}
 });
 
 btn.addEventListener('click',open);
-window.addEventListener('hashchange',function(){if(location.hash==='#me') open()});
+function byHash(){if(location.hash==='#me') open()}
+window.addEventListener('hashchange',byHash);
+document.addEventListener('cny:in',byHash);          /* 로그인을 마쳤을 때 (gate.js) */
 
-/* 처음: 이 기기에서 로그인한 적이 있으면 바로 확인해서 버튼에 내 활동을 보여 줘요 (자동 로그인) */
+/* 처음: 사이트에 들어올 때 로그인한 계정으로 바로 확인해서 버튼에 내 활동을 보여 줘요 */
 if(cache&&cache.act) setBtn(cache.act);
-if(cache||DEMO) start();
+start();
 btn.hidden=false;
-if(location.hash==='#me') open();
+byHash();
 })();

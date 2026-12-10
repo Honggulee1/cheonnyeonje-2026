@@ -22,9 +22,14 @@ function face(p,i){
   var t=teams(p)[i]||{};
   if(!t.h) return t;
   var o=state&&state.open&&state.open[p+'-'+i];
-  return o||{title:'???',who:'공연이 끝나면 이름이 나와요',secret:true};
+  return o||{title:'???',secret:true};      /* 힌트가 될 만한 건 아무것도 안 보여 줘요 */
 }
-function name(p,i){var t=face(p,i);return t.title||t.who||''}
+function name(p,i){return LIVE.two(face(p,i))[0]}
+/* "곧 시작"과 첫 팀의 "다음"은 시작 1시간 전부터만 보여요. 며칠 전에 연습하고 처음으로 되돌려도 뜨지 않아요 */
+function early(s){
+  var t0=(window.SITE_START||{})[s.part],t=window.SITE_NOW?window.SITE_NOW():Date.now();
+  return s.idx<0&&!!t0&&t<t0-3600e3;
+}
 function mine(p,i){return (window.CNY_MINE||[]).some(function(m){return m.p===p&&m.i===i})}
 
 /* ---------- 순서표 ---------- */
@@ -44,6 +49,7 @@ notice.parentNode.insertBefore(strip,notice.nextSibling);
 function renderStrip(){
   var s=state;
   if(!s||!teams(s.part).length){strip.hidden=true;return}
+  if(early(s)){strip.hidden=true;return}
   var n=teams(s.part).length,p=s.part,left,right='';
   if(s.idx<0) left='<span class="lv-pill soon">곧 시작</span><span class="lv-cur">'+p+'부 공연이 곧 시작돼요</span>';
   else if(s.idx>=n) left='<span class="lv-pill end">끝</span><span class="lv-cur">'+p+'부 공연이 끝났어요</span>';
@@ -67,23 +73,24 @@ function decorate(){
   var p=selPart(),L=teams(p),cards=slist.querySelectorAll('.scard'),s=state;
   if(!L.length) return;                           /* 순서표가 없을 때의 빈 카드 */
   for(var i=0;i<cards.length;i++){
-    var c=cards[i],t=face(p,i),now=!!s&&s.part===p&&i===s.idx,next=!!s&&s.part===p&&i===s.idx+1,done=LIVE.isDone(s,p,i,L.length),me=mine(p,i);
+    var c=cards[i],t=face(p,i),d=LIVE.two(t),now=!!s&&s.part===p&&i===s.idx,next=!!s&&s.part===p&&i===s.idx+1&&!early(s),done=LIVE.isDone(s,p,i,L.length),me=mine(p,i);
     c.classList.toggle('lv-now',now);c.classList.toggle('lv-next',next);c.classList.toggle('lv-done',done);
     c.classList.toggle('lv-mine',me);c.classList.toggle('lv-secret',!!t.secret);
     var tag=now?'<span class="lv-tag now">지금</span>':next?'<span class="lv-tag next">다음</span>':'';
     if(me) tag+='<span class="lv-tag mine">내 팀</span>';
-    var tt=c.querySelector('.s-title'),w=c.querySelector('.s-who'),g=c.querySelector('.s-genre'),h=tag+esc(t.title||'');
+    var tt=c.querySelector('.s-title'),w=c.querySelector('.s-who'),g=c.querySelector('.s-genre'),h=tag+esc(d[0]);
     if(tt&&tt.innerHTML!==h) tt.innerHTML=h;
-    if(w&&w.textContent!==(t.who||'')) w.textContent=t.who||'';
-    var gt=done?'끝':t.genre||'';                  /* 끝난 팀은 색만이 아니라 글자로도 알려요 */
+    if(w&&w.textContent!==d[1]) w.textContent=d[1];
+    var left=!done&&window.CNY_LEFT?window.CNY_LEFT(p,i):'';   /* 공연자에게만 와요: 이 팀까지 몇 분 남았는지 (perf.js) */
+    var gt=done?'끝':left||t.genre||'';            /* 끝난 팀은 색만이 아니라 글자로도 알려요 */
     if(gt&&!g){g=document.createElement('span');g.className='s-genre';c.appendChild(g)}
-    if(g){if(gt){if(g.textContent!==gt) g.textContent=gt}else g.remove()}
-    c.setAttribute('aria-label',(i+1)+'번 '+(t.secret?'아직 공개하지 않은 공연':name(p,i))+(now?', 지금 공연 중':next?', 다음 차례':done?', 끝남':'')+(me?', 내 팀':''));
+    if(g){if(gt){if(g.textContent!==gt) g.textContent=gt;g.classList.toggle('s-left',!!left)}else g.remove()}
+    c.setAttribute('aria-label',(i+1)+'번 '+d[0]+(d[1]?', '+d[1]:'')+(now?', 지금 공연 중':next?', 다음 차례':done?', 끝남':'')+(me?', 내 팀':'')+(left?', '+left:''));
   }
 }
 function paint(){decorate();renderStrip()}
 new MutationObserver(function(ms){if(ms.some(function(m){return m.target===slist})) paint()}).observe(slist,{childList:true});
-document.addEventListener('cny:mine',paint);       /* 공연자로 로그인하면 내 팀을 표시해요 (perf.js) */
+document.addEventListener('cny:mine',paint);       /* 공연자에게는 내 팀과 남은 시간을 표시해요 (perf.js) */
 
 /* ---------- 받기: 공연 순서 화면이 보일 때만 연결해요 ---------- */
 document.addEventListener('click',function(e){if(e.isTrusted&&e.target.closest('#vShow .seg button')) userPicked=true},true);
