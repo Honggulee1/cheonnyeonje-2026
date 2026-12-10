@@ -27,7 +27,6 @@ a{color:inherit}
 .center{text-align:center}
 .sec{padding:76px 0;scroll-margin-top:var(--hh)}
 @media(min-width:960px){.sec{padding:110px 0}}
-
 /* ---------- 헤더 ---------- */
 .hdr{position:sticky;top:0;z-index:50;background:#fff;padding-top:env(safe-area-inset-top);transition:background .3s}
 .hdr-in{max-width:1280px;margin:0 auto;height:56px;padding:0 16px 0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -36,8 +35,9 @@ a{color:inherit}
 .logo-s{font-size:11px;line-height:1.3;font-weight:700;color:var(--ink2)}
 .live{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px;border-radius:16px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:700;white-space:nowrap;max-width:58vw;overflow:hidden}
 .live span{overflow:hidden;text-overflow:ellipsis}
-.live i{flex:none;width:7px;height:7px;border-radius:50%;background:#7CF0B5;animation:ping 2s infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(124,240,181,.65)}70%{box-shadow:0 0 0 8px rgba(124,240,181,0)}100%{box-shadow:0 0 0 0 rgba(124,240,181,0)}}
+.live i{flex:none;width:7px;height:7px;border-radius:50%;background:#7CF0B5;position:relative}
+.live i::after{content:'';position:absolute;inset:0;border-radius:50%;background:inherit;animation:ping 2s infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.6}70%,100%{transform:scale(3.2);opacity:0}}
 .nav{background:#F7F5FF;box-shadow:inset 0 1px 0 var(--line),0 1px 0 var(--line)}
 .nav-in{max-width:1280px;margin:0 auto;display:flex;height:46px;padding:0 4px}
 .tab{flex:1;background:none;border:0;color:var(--ink2);font-size:14.5px;font-weight:700;cursor:pointer;position:relative;letter-spacing:-.01em}
@@ -47,9 +47,7 @@ a{color:inherit}
 .nav-tabs{display:flex;flex:1;min-width:0}
 .nav-note{display:none}
 @media(min-width:960px){.nav-tabs{flex:0 0 auto}.tab{flex:0 0 auto;padding:0 30px}.tab[aria-selected="true"]::after{left:22px;right:22px}.nav-note{display:flex;align-items:center;margin-left:auto;padding-right:16px;font-size:12.5px;color:var(--ink3)}}
-body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
-@keyframes pingv{0%{box-shadow:0 0 0 0 rgba(124,92,255,.6)}70%{box-shadow:0 0 0 8px rgba(124,92,255,0)}100%{box-shadow:0 0 0 0 rgba(124,92,255,0)}}
-
+body.mode-show .live i{background:#7C5CFF}
 /* ---------- 지도 영역 ---------- */
 .mapsec{background:var(--snow)}
 .mapwrap{position:relative;display:flex;height:calc(100vh - var(--hh) - 50px);height:calc(100svh - var(--hh) - 50px);min-height:460px;max-height:900px;background:var(--snow)}
@@ -69,16 +67,15 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 }
 .peek{display:flex;align-items:center;justify-content:center;gap:6px;height:50px;font-size:13px;font-weight:700;color:var(--ink2);text-decoration:none;background:#fff;border-top:1px solid var(--line)}
 @media(min-width:960px){.peek{height:40px}}
-
 .stage{position:absolute;inset:0;overflow:hidden;perspective:2000px;background:var(--snow);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .stage.dragging{cursor:grabbing}
+.stage.cov .world{visibility:hidden}
 .world{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;transform-origin:0 0}
 .ground{position:absolute;left:-500px;top:-500px;width:2000px;height:1450px}
 .ground svg{display:block;width:100%;height:100%}
 .mfog{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(214,222,245,.96),rgba(237,241,251,0) 34%);opacity:0}
 .tree{position:absolute;width:0;height:0;transform-style:preserve-3d;pointer-events:none}
 .tree i{position:absolute;bottom:0;background:var(--tree) center bottom/contain no-repeat;transform-origin:50% 100%;transform:rotateX(calc(var(--tilt,0deg) * -1))}
-
 .bld{position:absolute;transform-style:preserve-3d;transform-origin:50% 50%;cursor:pointer}
 .face{position:absolute;left:0;top:0;transform-origin:0 0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .6s cubic-bezier(.3,.7,.2,1),height .6s cubic-bezier(.3,.7,.2,1)}
 .f-top{width:100%;height:100%;transform:translateZ(var(--h));transform-style:preserve-3d;background:#D8DCEC}
@@ -93,21 +90,17 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .unit{position:absolute;background:#C3C9DF;box-shadow:1.6px -1.6px 0 #A3AACA}
 .dome{position:absolute;width:0;height:0;transform-style:preserve-3d;pointer-events:none}
 .dome i{position:absolute;left:-14px;bottom:0;width:28px;height:22px;background:var(--dome) center bottom/contain no-repeat;transform-origin:50% 100%;transform:rotateX(calc(var(--tilt,0deg) * -1))}
-
 .pin,.badge{position:absolute;width:0;height:0;padding:0;border:0;background:none;transform-style:preserve-3d;cursor:pointer}
 .bb{position:absolute;left:-70px;bottom:0;width:140px;display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%;transform:translateZ(1px) rotateZ(var(--unrot,0deg)) rotateX(calc(var(--tilt,0deg) * -1)) scale(var(--iz,1));pointer-events:none}
 .pin-name{pointer-events:auto;max-width:98px;padding:4px 8px;margin-bottom:4px;border-radius:9px;background:#fff;box-shadow:0 3px 10px rgba(20,26,58,.2);font-size:11px;font-weight:700;line-height:1.3;text-align:center;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;opacity:0;transition:opacity .25s}
 .lod-n .pin-name,.pin.hl .pin-name{opacity:1}
-.pin-num{pointer-events:auto;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-family:var(--ff);font-weight:700;font-size:12.5px;border:2px solid #fff;box-shadow:0 3px 9px rgba(20,26,58,.32)}
 .pin-stem{width:2px;height:9px;background:var(--c);border-radius:1px}
-.pin.hl .pin-num{animation:hl .9s ease-in-out 4}
 @keyframes hl{50%{transform:scale(1.35);box-shadow:0 0 0 8px rgba(124,92,255,.25)}}
 .badge-in{pointer-events:auto;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:13px;background:#fff;font-size:12.5px;font-weight:800;white-space:nowrap;box-shadow:0 4px 14px rgba(20,26,58,.18)}
 .badge-in i{width:9px;height:9px;border-radius:50%;background:var(--c)}
 .badge-in b{font-family:var(--ff);color:var(--c);font-size:13px}
-
 .ui{position:absolute;z-index:5}
-.glass{background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 8px 28px rgba(20,26,58,.14);border:1px solid rgba(255,255,255,.7)}
+.glass{background:rgba(255,255,255,.95);box-shadow:0 8px 28px rgba(20,26,58,.14);border:1px solid rgba(255,255,255,.7)}
 .mtitle{left:12px;top:12px;max-width:min(272px,calc(100% - 86px));padding:12px 14px 13px;border-radius:16px;transition:padding .3s}
 .mtitle h2{margin:4px 0 0;font-size:17px;font-weight:900;letter-spacing:-.02em}
 .mtitle p{margin:6px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink2)}
@@ -139,10 +132,12 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .mtoast{left:50%;top:14px;transform:translateX(-50%);padding:10px 16px;border-radius:20px;background:rgba(20,26,58,.9);color:#fff;font-size:13px;font-weight:700;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;animation:tin .35s ease}
 @keyframes tin{from{opacity:0;transform:translate(-50%,-8px)}}
 @media(max-width:420px){.legend{gap:8px;padding:8px 10px;font-size:11px}}
-
 /* ---------- 예지관 3D 창 (yj3d/) ---------- */
 #yj3d{position:fixed;inset:0;z-index:1000;background:#EEF1F8;opacity:0;transition:opacity .32s ease}
 #yj3d.on{opacity:1}
+/* 모형이 화면을 다 덮으면 아래 화면은 그리지 않아요 */
+.in3d>:not(#yj3d){visibility:hidden}
+.in3d>:not(#yj3d) *{animation-play-state:paused!important}
 #yj3d iframe{display:block;width:100%;height:100%;border:0}
 @media (prefers-reduced-motion:reduce){#yj3d{transition:none}}
 /* ---------- 로드뷰 ---------- */
@@ -157,6 +152,8 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .wall{background:linear-gradient(to bottom,#F2EEE3 0,#F2EEE3 94.5%,#232327 94.5%,#232327 100%)}
 .wall::before,.wall::after{content:'';position:absolute;top:0;bottom:0;width:8px;background:linear-gradient(to bottom,#E4DFD1 94.5%,#232327 94.5%)}
 .wall::before{left:0}.wall::after{right:0}
+.wall.nb::before,.wall.na::after{display:none}
+.wall.nb,.wall.na{overflow:hidden}
 .wband{position:absolute;top:12px;height:44px;box-sizing:border-box;border:5px solid #E6E0CC;background:linear-gradient(160deg,rgba(255,255,255,.16) 0 34%,transparent 34%),repeating-linear-gradient(90deg,#E6E0CC 0 5px,transparent 5px 150px),linear-gradient(#5E6872,#3E464E)}
 .door{position:absolute;top:78px;width:92px;height:192px;box-sizing:border-box;border:6px solid #DCD2B0;border-bottom:0;background:linear-gradient(90deg,#E4DABA,#EEE6CB 55%,#E4DABA);box-shadow:inset 0 0 0 1px rgba(120,105,70,.18)}
 .door.wc{background:linear-gradient(90deg,#D9D6CD,#E5E2DA)}
@@ -164,7 +161,6 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .dg{position:absolute;left:22px;right:22px;top:30px;height:58px;box-sizing:border-box;border:3px solid #D3C9A6;background:linear-gradient(160deg,#7C858D 0,#4A525A 60%,#3B4249)}
 .door::after{content:'';position:absolute;right:8px;top:104px;width:6px;height:22px;border-radius:2px;background:linear-gradient(#C9C6BD,#9D9A92)}
 .door::before{content:'';position:absolute;right:9px;top:72px;width:6px;height:14px;border-radius:1px;background:#2C2E33}
-.dnum{position:absolute;left:50%;top:84px;transform:translateX(-50%);width:32px;height:32px;border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center;font:700 14px var(--ff);font-style:normal}
 .plate{position:absolute;top:54px;transform:translateX(-50%);padding:2px 8px;background:#fff;border:1px solid #C1C8E2;border-radius:2px;font-size:11.5px;font-weight:700;color:#2B3260;white-space:nowrap;font-style:normal;line-height:1.4}
 .plate.b{background:var(--c);border-color:var(--c);color:#fff;font-size:13px}
 .garl{position:absolute;top:66px;width:150px;height:14px;background:var(--flags) repeat-x;background-size:30px 14px}
@@ -181,15 +177,12 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .bn-no img{display:block;width:100%;height:100%;object-fit:cover}
 .bn-no .ph0{display:none}
 .bn-t{font-weight:900;font-size:16px;line-height:1.3;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.sign{width:104px;height:46px;border-radius:6px;background:#fff;border:2px solid var(--c);display:flex;align-items:center;gap:6px;padding:0 7px;box-sizing:border-box;box-shadow:0 4px 10px rgba(0,0,0,.18)}
-.sign b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:700 11px var(--ff)}
-.sign span{font-size:10px;font-weight:800;line-height:1.25;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sv-roof{position:absolute;inset:-30px;transition:opacity .22s,transform .35s}
 .sv-roof svg{display:block;width:100%;height:100%}
 .sv-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 55%,rgba(10,12,40,.42) 100%)}
 .sv-back{left:12px;top:12px;height:42px;padding:0 15px 0 11px;border-radius:21px;border:0;font-weight:800;font-size:13.5px;cursor:pointer;display:flex;align-items:center;gap:5px;color:var(--ink)}
 .sv-mini{right:12px;top:12px;padding:7px;border-radius:12px;line-height:0}
-.sv-loc{left:12px;bottom:12px;max-width:calc(100% - 130px);padding:8px 12px;border-radius:12px;background:rgba(10,12,40,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:12.5px;font-weight:700;line-height:1.35}
+.sv-loc{left:12px;bottom:12px;max-width:calc(100% - 130px);padding:8px 12px;border-radius:12px;background:rgba(10,12,40,.76);color:#fff;font-size:12.5px;font-weight:700;line-height:1.35}
 .sv-loc small{display:block;font-family:var(--ff);font-size:10px;letter-spacing:.14em;color:rgba(255,255,255,.6);font-weight:700}
 .sv-hint{left:50%;top:58%;transform:translate(-50%,-50%);width:max-content;max-width:min(86vw,440px);padding:9px 16px;border-radius:20px;background:rgba(10,12,40,.62);color:#fff;font-size:13px;font-weight:700;line-height:1.45;text-align:center;text-wrap:balance;pointer-events:none;transition:opacity .5s}
 .sv-hint.off{opacity:0}
@@ -218,8 +211,6 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .svc:disabled{opacity:.38;cursor:default}
 @media(max-width:959px){.sv-loc{display:none}}
 .sv-mini svg{cursor:pointer}
-.pd-fl{margin-top:14px}
-
 /* ---------- 패널 ---------- */
 .pl{display:flex;flex-direction:column;height:100%;min-height:0}
 .pl-h{padding:20px 20px 14px;border-bottom:1px solid var(--line)}
@@ -238,43 +229,16 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .pl-t b{display:block;font-size:14px;font-weight:800;line-height:1.35}
 .pl-t span{font-size:12px;color:var(--ink3)}
 .pl-empty{padding:30px 10px;text-align:center;color:var(--ink3);font-size:13.5px}
-.pd{padding:20px 20px 30px}
-.pd-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.pd-no{min-width:36px;height:26px;padding:0 9px;border-radius:13px;color:#fff;display:inline-grid;place-items:center;font:700 13px var(--ff)}
-.pd-loc{font-size:12.5px;color:var(--ink2);font-weight:700}
-.pd-name{margin:12px 0 0;font-size:22px;font-weight:900;line-height:1.32;letter-spacing:-.03em}
-.pd-club{margin-top:6px;font-size:14px;color:var(--ink2);font-weight:700}
-.pd-ph{margin-top:16px;aspect-ratio:16/10;border-radius:14px;background:var(--soft);display:grid;place-items:center;overflow:hidden}
-.pd-ph img{width:100%;height:100%;object-fit:cover}
 .ph-e{display:flex;flex-direction:column;align-items:center;gap:7px;color:#98A0BF;font-size:12px;font-weight:700}
-.pd-dl{margin:16px 0 0;border-top:1px solid var(--line)}
-.pd-dl div{display:grid;grid-template-columns:78px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px}
-.pd-dl dt{color:var(--ink3);font-weight:700}
-.pd-dl dd{margin:0;font-weight:600;line-height:1.5}
-.pd-desc{margin:16px 0 0;font-size:14px;line-height:1.75;color:var(--ink2)}
-.pd-desc.tbd{color:var(--ink3)}
-.pd-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
-.pd-nav button{min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:700;text-align:left;cursor:pointer;color:var(--ink2);line-height:1.35}
-.pd-nav button:last-child{text-align:right}
-.pd-nav button:hover{border-color:#C9CEE3}
-.pd-nav small{display:block;font-size:11px;color:var(--ink3)}
 .pd-back{margin-top:10px;width:100%;height:50px;border-radius:12px;border:0;background:var(--ink);color:#fff;font-weight:800;font-size:14px;cursor:pointer}
-
 /* ---------- 건물별 카드 ---------- */
-.gcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:32px;align-items:start}
 .gcard:nth-child(even){margin-top:38px}
-@media(min-width:900px){.gcards{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.gcard:nth-child(even){margin-top:60px}}
+@media(min-width:900px){.gcard:nth-child(even){margin-top:60px}}
 .gcard{position:relative;display:flex;flex-direction:column;min-height:240px;padding:18px 16px 16px;border-radius:20px;border:1px solid rgba(255,255,255,.06);background:#0D1030;color:#fff;text-align:left;cursor:pointer;transition:transform .25s,box-shadow .25s}
 .gcard:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(13,16,48,.28)}
 .gcard h3{margin:0;font-size:18px;font-weight:900;letter-spacing:-.02em}
 .gcard p{margin:6px 0 0;font-size:12.5px;color:rgba(255,255,255,.64);line-height:1.5}
-.gc-art{flex:1;display:grid;place-items:center;padding:14px 0}
-.gc-art svg{width:100%;max-width:150px;height:auto}
-.gc-more{font-size:12.5px;font-weight:700;color:rgba(255,255,255,.82)}
-.gc-best{position:absolute;top:-1px;right:-1px;padding:5px 11px;border-radius:0 20px 0 12px;background:var(--vio);font-size:11px;font-weight:800}
-
 /* ---------- 전체 부스 ---------- */
-.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:26px 0 28px}
 .chip{height:38px;padding:0 17px;border-radius:19px;border:1px solid var(--line);background:#fff;font-size:13.5px;font-weight:700;color:var(--ink2);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .bgrid{margin-top:30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}
@@ -284,11 +248,9 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .ph{position:relative;aspect-ratio:4/3;border-radius:6px;background:#EEF1F7;display:grid;place-items:center;overflow:hidden;transition:transform .3s}
 .bcard:hover .ph{transform:translateY(-3px)}
 .ph img{width:100%;height:100%;object-fit:cover}
-.ph-no{position:absolute;left:8px;top:8px;min-width:30px;height:24px;padding:0 8px;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;font:700 12px var(--ff)}
 .bc-loc{margin-top:12px;font-size:11.5px;color:var(--ink3);font-weight:500}
 .bc-name{margin-top:5px;font-size:15px;font-weight:800;line-height:1.38;letter-spacing:-.02em}
 .bc-club{margin-top:4px;font-size:12.5px;color:var(--ink2)}
-
 /* ---------- 일정(어두운 섹션) ---------- */
 .dark{position:relative;overflow:hidden;background:var(--night);color:#fff}
 .orb{position:absolute;border-radius:50%;pointer-events:none}
@@ -299,9 +261,6 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .dark .sp{color:rgba(255,255,255,.65)}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);margin-top:30px;border:1px solid rgba(255,255,255,.13);border-radius:18px;background:rgba(255,255,255,.04)}
 @media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
-.stat{padding:20px 10px;text-align:center}
-.stat b{display:block;font-family:var(--ff);font-size:clamp(30px,7vw,42px);font-weight:700;line-height:1.1}
-.stat span{font-size:12.5px;color:rgba(255,255,255,.62)}
 .tl{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:10px}
 @media(min-width:900px){.tl{grid-template-columns:1fr 1fr;gap:12px 16px}}
 .tli{display:grid;grid-template-columns:auto 1fr;gap:3px 16px;align-items:center;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
@@ -311,28 +270,10 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .tl-s{font-size:12.5px;color:rgba(255,255,255,.62);line-height:1.5}
 .now-tag{padding:2px 8px;border-radius:9px;background:#fff;color:#4B3BB8;font-size:11px;font-weight:900}
 .tl-note{margin:16px 0 0;font-size:12.5px;color:rgba(255,255,255,.55);line-height:1.6}
-
 /* ---------- 공연 히어로 ---------- */
 .hero{position:relative;overflow:hidden;min-height:calc(100vh - var(--hh));min-height:calc(100svh - var(--hh));display:flex;align-items:center;padding:64px 0 48px;background:var(--night);color:#fff}
-.h-o1{width:760px;height:760px;left:50%;top:44%;margin:-380px 0 0 -380px;background:radial-gradient(circle,rgba(124,92,255,.62) 0,rgba(98,64,230,.32) 36%,rgba(80,50,200,0) 68%);animation:breathe 7s ease-in-out infinite}
-.h-o2{width:420px;height:420px;right:-120px;top:-80px;background:radial-gradient(circle,rgba(255,126,182,.34),rgba(255,126,182,0) 66%)}
-.h-o3{width:380px;height:380px;left:-140px;bottom:-120px;background:radial-gradient(circle,rgba(91,123,255,.36),rgba(91,123,255,0) 66%)}
-@keyframes breathe{50%{transform:scale(1.08)}}
-.h-in{position:relative;z-index:2;width:100%;text-align:center}
-.h-eye{font-size:13.5px;color:rgba(255,255,255,.72);font-weight:500}
-.h1{margin:14px 0 0;font-size:clamp(32px,8.4vw,60px);line-height:1.22;letter-spacing:-.04em}
-.h1 .l{display:block;font-weight:300}
-.h1 b{display:block;font-weight:900}
-.h-sub{margin:16px 0 0;font-size:14.5px;color:rgba(255,255,255,.72)}
-.cta{display:inline-flex;align-items:center;gap:8px;margin-top:28px;height:50px;padding:0 26px;border-radius:25px;border:0;background:var(--vio);color:#fff;font-weight:800;font-size:15px;text-decoration:none;cursor:pointer;box-shadow:0 10px 30px rgba(124,92,255,.5)}
-.hstats{margin:46px auto 0;max-width:840px;display:grid;grid-template-columns:repeat(2,1fr);border:1px solid rgba(255,255,255,.14);border-radius:18px;background:rgba(10,12,40,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-@media(min-width:760px){.hstats{grid-template-columns:repeat(4,1fr)}}
-.ctag{position:absolute;z-index:1;display:inline-flex;align-items:flex-start;font-size:12px;font-weight:700;color:#fff;animation:fl 7s ease-in-out infinite;pointer-events:none}
-.ctag span{margin:13px 0 0 -2px;padding:4px 10px;border-radius:6px;background:rgba(124,92,255,.5);border:1px solid rgba(170,150,255,.6)}
-.ctag.pk span{background:rgba(255,126,182,.42);border-color:rgba(255,160,200,.6)}
-@keyframes fl{50%{transform:translateY(-10px)}}
-@media(max-width:759px){.ctag.c3,.ctag.c4{display:none}.ctag{top:7%!important}}
 
+@keyframes fl{50%{transform:translateY(-10px)}}
 /* ---------- 공연 순서 ---------- */
 .seg{display:inline-flex;padding:4px;border-radius:14px;background:var(--soft);margin-top:24px}
 .seg button{height:42px;padding:0 18px;border:0;border-radius:11px;background:none;font-weight:800;font-size:14px;color:var(--ink2);cursor:pointer}
@@ -348,10 +289,9 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .s-who{font-size:12.5px;color:rgba(255,255,255,.6)}
 .sk{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,rgba(255,255,255,.08),rgba(255,255,255,.16),rgba(255,255,255,.08));background-size:200% 100%;animation:sh 1.6s linear infinite}
 @keyframes sh{to{background-position:-200% 0}}
-
 /* ---------- 푸터 · 토스트 ---------- */
 .foot{position:relative;background:var(--night);color:#fff;overflow:hidden}
-.foot-img{position:relative;height:170px;background:url(campus.jpg) 72% 60%/cover no-repeat}
+.foot-img{position:relative;height:170px;background:url(campus.webp) 72% 60%/cover no-repeat}
 .foot-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,var(--night),rgba(7,11,34,0) 45%,rgba(7,11,34,.15))}
 @media(min-width:960px){.foot-img{height:260px}}
 .foot-in{padding:30px 20px calc(46px + env(safe-area-inset-bottom));text-align:center}
@@ -364,58 +304,36 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .gtoast button{flex:none;height:38px;padding:0 14px;border-radius:12px;border:0;background:var(--vio);color:#fff;font-weight:800;cursor:pointer}
 .gtoast .gx{background:rgba(255,255,255,.12);padding:0 12px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
 /* ---------- 모션: 청|춘 필 오프닝 · 눈 · 스크롤 등장 ---------- */
 :root{--ease-x:cubic-bezier(.16,1,.3,1);--ease-r:cubic-bezier(.25,.1,.25,1)}
 @keyframes blurRise{from{opacity:0;transform:translateY(var(--rise,24px));filter:blur(var(--blur,10px))}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes fadeDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
-@keyframes unhide{to{opacity:1}}
+
+
 .snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-.hero .h-in{z-index:2}
-.js .hero.pre .h-in{opacity:0;animation:unhide 0s 2.6s forwards}
 .cw{--fs:min(19vh,11.5vw);margin:20px 0 0;display:flex;align-items:center;justify-content:center;gap:.06em;font:400 var(--fs)/.8 'Nanum Brush Script',cursive;color:#fff}
-.cw-a,.cw-b{display:block;padding-top:.08em;text-shadow:0 0 .4em rgba(124,92,255,.55)}
-.pill{position:relative;display:block;flex:none;width:2.05em;height:.74em;border-radius:999px;overflow:hidden;background:#2A2F66;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 .15em .5em rgba(124,92,255,.35)}
-.pill-img{position:absolute;inset:0;background:url(campus.jpg) 50% 62%/cover no-repeat;animation:pan 26s ease-in-out infinite alternate}
 @keyframes pan{from{background-position:18% 62%}to{background-position:82% 62%}}
-.pill::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,34,0) 55%,rgba(7,11,34,.32));pointer-events:none}
-.pill-line{position:absolute;inset:0;z-index:2;background:#CFC8FF;opacity:0}
-.h-lead{margin:26px 0 0;font-size:clamp(21px,5.6vw,34px);line-height:1.32;letter-spacing:-.04em;font-weight:300}
-.h-lead b{display:block;font-weight:900}
-.hstats .stat b{font-variant-numeric:tabular-nums}
-.stat b{font-variant-numeric:tabular-nums}
 /* 재생: 가는 선 → 틈 → 원 → 넓은 필 (2.1초) */
-.hero.play .pill{animation:pillW 2.1s linear both,pillClip 2.1s linear both}
-.hero.play .pill-img{animation:pan 26s ease-in-out infinite alternate,settle 2.6s var(--ease-x) both}
-@keyframes settle{from{transform:scale(1.18)}to{transform:none}}
-.hero.play .pill-line{animation:pline 2.1s linear both}
+
 .hero.play .cw{animation:gapW 2.1s linear both}
-.hero.play .cw-a,.hero.play .cw-b{animation:blurRise .9s var(--ease-x) both;--rise:0px;--blur:14px}
-.hero.play .cw-b{animation-delay:.08s}
-.hero.play .h-eye{animation:fadeDown .8s var(--ease-x) .15s both}
-.hero.play .h-lead{animation:blurRise 1.1s var(--ease-x) 1.2s both}
-.hero.play .h-sub{animation:blurRise 1s var(--ease-x) 1.4s both;--blur:6px}
-.hero.play .cta{animation:blurRise 1s var(--ease-x) 1.55s both;--blur:4px;--rise:18px}
-.hero.play .hstats{animation:blurRise 1s var(--ease-x) 1.7s both;--blur:0px;--rise:20px}
-@keyframes pillW{0%{width:.012em}14%{width:.012em;animation-timing-function:cubic-bezier(.5,0,.3,1)}30%{width:.16em;animation-timing-function:cubic-bezier(.45,0,.3,1)}58%{width:.74em;animation-timing-function:cubic-bezier(.4,0,.2,1)}100%{width:2.05em}}
-@keyframes pillClip{0%{clip-path:inset(50% 0 round 999px);animation-timing-function:cubic-bezier(.3,0,.2,1)}14%,100%{clip-path:inset(0 0 round 999px)}}
-@keyframes pline{0%,14%{opacity:1}30%,100%{opacity:0}}
+
+
+
 @keyframes gapW{0%,14%{gap:.02em}58%{gap:.045em}100%{gap:.06em}}
 @media(max-width:720px){
   .hero{align-items:flex-start;padding:26px 0 34px}
   .cw{--fs:min(24vw,11.5vh);flex-direction:column;gap:.1em;margin-top:16px}
-  .pill{--ph:calc(min(100vw - 40px,420px) / 1.85);width:min(calc(100vw - 40px),420px);height:var(--ph)}
-  .hero.play .pill{animation:pillH 2.1s linear both,pillClipX 2.1s linear both}
+  
+  
   .hero.play .cw{animation:gapH 2.1s linear both}
-  .h-lead{margin-top:22px}
-  .cta{margin-top:22px}
-  .hstats{grid-template-columns:repeat(4,1fr);margin-top:26px}
-  .hstats .stat{padding:14px 2px}
-  .hstats .stat b{font-size:20px}
-  .hstats .stat span{font-size:11px}
+  
+  
+  
+  
+  
+  
 }
-@keyframes pillH{0%{height:1.5px}14%{height:1.5px;animation-timing-function:cubic-bezier(.5,0,.3,1)}30%{height:calc(var(--ph) * .1);animation-timing-function:cubic-bezier(.45,0,.3,1)}58%{height:calc(var(--ph) * .55);animation-timing-function:cubic-bezier(.4,0,.2,1)}100%{height:var(--ph)}}
-@keyframes pillClipX{0%{clip-path:inset(0 50% round 999px);animation-timing-function:cubic-bezier(.3,0,.2,1)}14%,100%{clip-path:inset(0 0 round 999px)}}
+
+
 @keyframes gapH{0%,14%{gap:.03em}58%{gap:.07em}100%{gap:.1em}}
 /* 스크롤 등장 (화면에 들어올 때 한 번) */
 .js [data-rv]{opacity:0;transform:translate3d(0,var(--y,26px),0) scale(var(--s,1));transition:opacity var(--dur,.75s) var(--ease-r) var(--d,0s),transform var(--dur,.75s) var(--ease-x) var(--d,0s),filter var(--dur,.75s) var(--ease-r) var(--d,0s)}
@@ -426,8 +344,7 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 #setsec{padding-top:40px}
 @media(min-width:960px){#setsec{padding-top:64px}}
 .js .mtitle{animation:blurRise .9s var(--ease-x) .45s both;--rise:12px;--blur:8px}
-@media (prefers-reduced-motion:reduce){.js [data-rv]{opacity:1!important;transform:none!important;filter:none!important}.js .hero.pre .h-in{opacity:1}}
-
+@media (prefers-reduced-motion:reduce){.js [data-rv]{opacity:1!important;transform:none!important;filter:none!important}}
 /* ---------- 공연 순서: 한 화면에 1~8번 ---------- */
 #setsec{padding:16px 0 36px}
 @media(min-width:960px){#setsec{padding:56px 0 80px}}
@@ -446,7 +363,6 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .s-genre{padding:3px 8px;font-size:11px;border-radius:var(--ax-r-inner)}
 .scard .sk{height:10px}
 .set-foot{margin:12px 0 0;font-size:12px;color:var(--ink3)}
-
 /* =====================================================================
    Astryx 디자인 시스템 (meta/astryx) 토큰과 컴포넌트 규칙을 옮겨 적용.
    반경·그림자·간격·모션 시간은 Astryx neutral 테마 값 그대로, 색은 천년제 테마.
@@ -482,8 +398,6 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .svc{border-radius:var(--ax-r-container)}
 .sv-back{border-radius:var(--ax-r-full)}
 .pd-back{border-radius:var(--ax-r-element)}
-.pd-nav button{border-radius:var(--ax-r-element);border-color:var(--ax-border)}
-.pd-nav button:hover{background:var(--ax-muted)}
 .foot-btn{border-radius:var(--ax-r-full)}
 /* TextInput */
 .srch{border-radius:var(--ax-r-element);background:var(--ax-surface);border:1px solid var(--ax-border-em);transition:box-shadow var(--ax-dur-fast) var(--ax-ease),border-color var(--ax-dur-fast)}
@@ -494,58 +408,49 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 /* 목록 카드 · 사진 */
 .ph{border-radius:var(--ax-r-container);box-shadow:var(--ax-shadow-low);transition:transform var(--ax-dur-med) var(--ax-ease),box-shadow var(--ax-dur-med) var(--ax-ease)}
 .bcard:hover .ph{box-shadow:var(--ax-shadow-high)}
-.pd-ph{border-radius:var(--ax-r-container)}
 .tli{border-radius:var(--ax-r-container)}
 .mtoast{border-radius:var(--ax-r-full)}
 .sv-loc,.sv-hint{border-radius:var(--ax-r-element)}
 .sv-hint{border-radius:var(--ax-r-full)}
 /* 로드뷰 360° */
-.svb{position:absolute;left:0;top:0;transform-style:preserve-3d;transform:rotateY(180deg)}
+.svfr,.svb{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.svb{transform:rotateY(180deg)}
+.sv-tags{position:absolute;inset:0;pointer-events:none}
+.tg{position:absolute;left:0;top:0;transform-origin:0 0;visibility:hidden;opacity:0;transition:opacity .16s,visibility .16s;pointer-events:auto}
+.tg.on2{visibility:visible;opacity:1}
+.tg.poi:not(.on).on2{opacity:.95}
 .sv-roof{inset:0;overflow:hidden}
 .roof-track{position:absolute;left:0;top:0;height:100%;display:flex;will-change:transform}
 .roof-track svg{display:block;height:100%;width:auto;flex:none}
-.sv-compass{position:absolute;right:12px;bottom:12px;z-index:3;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(10,12,40,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);pointer-events:none}
+.sv-compass{position:absolute;right:12px;bottom:12px;z-index:3;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(10,12,40,.76);pointer-events:none}
 .sv-compass svg{transition:none}
 .osm-attr{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);z-index:4;font-size:9.5px;color:#8C94B5;white-space:nowrap;pointer-events:auto}
 .osm-attr a{color:inherit}
 .street-on .osm-attr{display:none}
-
 /* ---------- v3: 지도 강의실 이름 · 층 지도 · 연결 표지판 ---------- */
 .pin-dot{pointer-events:auto;width:14px;height:14px;border-radius:50%;background:var(--c);border:2.5px solid #fff;box-shadow:0 2px 6px rgba(20,26,58,.35)}
 .pin-room{pointer-events:auto;padding:4px 10px;border-radius:var(--ax-r-full);background:var(--c);color:#fff;font-size:12px;font-weight:800;white-space:nowrap;border:2px solid #fff;box-shadow:0 3px 9px rgba(20,26,58,.3)}
 .pin.hl .pin-dot,.pin.hl .pin-room{animation:hl .9s ease-in-out 4}
 .sv-mini{display:flex;flex-direction:column;padding:6px;line-height:normal;max-width:min(240px,calc(100% - 140px))}
-.mini-h{display:flex;align-items:center;gap:5px;width:100%;padding:0 2px;border:0;background:none;font-size:12px;font-weight:700;color:var(--ink2);cursor:pointer;text-align:left}
-.mini-h b{color:var(--ink);font-weight:900}
-.mini-h i{margin-left:auto;font-style:normal;font-size:10px;color:var(--ink3)}
 .mini-map{line-height:0}
 .mini-map svg{max-width:100%;height:auto;cursor:pointer}
 .mini-map .mb{cursor:pointer}
 .nav-halo{transform-box:fill-box;transform-origin:center;animation:navp 1.8s ease-out infinite}
 @keyframes navp{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.5);opacity:0}}
 @media(prefers-reduced-motion:reduce){.nav-halo{animation:none}}
-.mini-l{display:flex;flex-direction:column;gap:1px;min-height:0;overflow:auto;overscroll-behavior:contain}
-.mini-l button{display:flex;align-items:center;gap:7px;width:100%;min-height:26px;padding:3px 6px 3px 3px;border:0;border-radius:var(--ax-r-inner);background:none;font-size:12px;font-weight:700;color:var(--ink);text-align:left;cursor:pointer}
-.mini-l button:hover{background:var(--ax-hover)}
-.mini-l button.on{background:rgba(124,92,255,.12)}
-.mini-l i{flex:none;width:9px;height:9px;margin:0 3px 0 5px;border-radius:50%;background:var(--c)}
-.mini-l button.on i{background:var(--ink)}
-.mini-l span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lnk{display:flex;align-items:center;gap:8px;width:max-content;max-width:220px;padding:9px 14px 9px 9px;border-radius:var(--ax-r-full);background:#141A3A;color:#fff;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(10,12,40,.35)}
 .lnk-a{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#7CF0B5;color:#0B3B2A;font-size:16px;font-weight:900}
 .stup,.stdn{cursor:pointer}
 .rl{pointer-events:none}
-@media(max-width:600px){.sv-mini{max-width:184px;padding:5px;right:10px;top:10px}.mini-l{max-height:134px}.lnk{font-size:12.5px;padding:7px 12px 7px 7px}.lnk-a{width:24px;height:24px;font-size:14px}}
+@media(max-width:600px){.sv-mini{max-width:184px;padding:5px;right:10px;top:10px}.lnk{font-size:12.5px;padding:7px 12px 7px 7px}.lnk-a{width:24px;height:24px;font-size:14px}}
 .pl-tm{font-style:normal;font-weight:600;color:var(--ink2)}
-
 /* ---------- 부스 설명 카드: 그림 위에 글 ---------- */
-.pd-c{padding:12px}
 .pc{position:relative;margin:0;display:flex;flex-direction:column;justify-content:space-between;min-height:0;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#1C2142;color:#fff;isolation:isolate}
 .pc>img,.pc>.ph-e{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .pc>.ph-e{display:grid;place-content:center;color:rgba(255,255,255,.5)}
 .pc::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(8,10,30,.42) 0,rgba(8,10,30,0) 24%,rgba(8,10,30,0) 36%,rgba(8,10,30,.72) 64%,rgba(8,10,30,.9) 100%)}
 .pc-top{display:flex;flex-wrap:wrap;gap:5px;padding:10px 10px 0}
-.pc-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:rgba(10,12,40,.58);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:11.5px;font-weight:700;line-height:1.3}
+.pc-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:rgba(10,12,40,.72);font-size:11.5px;font-weight:700;line-height:1.3}
 .pc-chip i{width:7px;height:7px;border-radius:50%}
 .pc-bot{padding:0 14px 13px}
 .pc-club{display:block;font-size:12px;font-weight:700;color:rgba(255,255,255,.78)}
@@ -553,25 +458,33 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .pc-desc{margin:6px 0 0;font-size:12.5px;line-height:1.55;color:rgba(255,255,255,.92)}
 .pc-desc.tbd{color:rgba(255,255,255,.62)}
 @media(min-width:960px){.pc-name{font-size:22px}.pc-desc{font-size:13px}}
-
 /* ---------- 로드뷰: 학교 사진 참고 (크림색 벽·미닫이문·튀어나온 실명판·검은 띠 바닥) ---------- */
 .plate{background:#F8F5EC;border-color:#D6CFB8;color:#3A3528}
-.fsign{height:44px;box-sizing:border-box;padding:5px 7px 9px;background:var(--c);border:2px solid #E9E4D6;border-radius:2px;box-shadow:0 3px 8px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;text-align:center}
-.fsign::after{content:'';position:absolute;left:0;right:0;bottom:0;height:6px;background:#E9E4D6}
-.fsign b{font-size:10.5px;font-weight:800;line-height:1.2;color:#fff;letter-spacing:-.02em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
-.fsign.wc{height:34px}
-.fsign.wc b{font-size:10px}
+.fsign{box-sizing:border-box;border-radius:7px;background:var(--c);box-shadow:0 3px 10px rgba(0,0,0,.22)}
+.fsign::before{content:'';position:absolute;top:16px;bottom:16px;width:7px;background:#ECECE8;box-shadow:inset 0 0 0 1px #CFCFC9}
+.fsign.r::before{right:-6px}.fsign.l::before{left:-6px}
+.fs-p{position:absolute;top:5px;bottom:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#FBFBF9;border-radius:4px;font-style:normal}
+.fsign.l .fs-p{left:2px;right:7px;clip-path:polygon(0 0,82% 0,100% 100%,0 100%)}
+.fsign.r .fs-p{right:2px;left:7px;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}
+.fsign b{font-weight:800;line-height:1.1;color:#16171B;letter-spacing:-.03em;white-space:nowrap;margin-top:-8px}
+.fsign.l b{margin-right:15px}.fsign.r b{margin-left:15px}
+.fsign:not(.wc):not(.gs) .fs-p::after{content:'';position:absolute;left:10px;right:16px;bottom:24px;height:1.5px;background:#55575C;box-shadow:0 9px 0 -0.2px #B9BBBF}
+.fsign.r:not(.wc) .fs-p::after{left:16px;right:10px}
+.fsign.wc .fs-p{clip-path:none!important;top:7px;bottom:3px}
+.fsign.wc svg{height:50px;fill:var(--c)}
+.fsign.wc b{margin:4px 0 0;font-weight:700}
+.fsign.gs{background:#2F5540}
+.fsign.gs .fs-p{background:#2F5540;clip-path:none!important;left:0;right:0}
+.fsign.gs b{color:#DCEBD8;margin:0}
 .sjd{position:absolute;left:66px;right:66px;top:52px;bottom:15px;border:7px solid #E6E0CC;border-bottom:0;overflow:hidden;background:#C9CCD2}
 .sjd-in{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 196' preserveAspectRatio='none'%3E%3Cpath d='M0 0H160L104 62H56Z' fill='%23F4F3EE'/%3E%3Cpath d='M0 196H160L104 118H56Z' fill='%23CFCBC2'/%3E%3Cpath d='M0 0L56 62V118L0 196Z' fill='%23E6E1D3'/%3E%3Cpath d='M160 0L104 62V118L160 196Z' fill='%23EFEBDF'/%3E%3Cpath d='M56 62H104V118H56Z' fill='%23F7F6F1'/%3E%3Cpath d='M66 8H94L90 20H70ZM72 32H88L86 40H74Z' fill='%23FFFFFF'/%3E%3Cpath d='M14 44L34 60V142L14 168ZM146 44L126 60V142L146 168Z' fill='%23B98A5C'/%3E%3C/svg%3E") 0 0/100% 100%}
 .sjd-l,.sjd-r{position:absolute;top:0;bottom:0;width:22%;background:linear-gradient(90deg,#ECE6D0,#E0D8BC);box-shadow:0 0 0 1px rgba(120,105,70,.2)}
 .sjd-l{left:0;transform:skewY(6deg)}.sjd-r{right:0;transform:skewY(-6deg)}
-
 /* ---------- 예지관 2·3층 ↔ 우암관 1층 연결 다리 ---------- */
 .brg{pointer-events:none}
 .brg .f-s,.brg .f-n,.brg .f-e,.brg .f-w{background-color:#9CC6E4;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.85) 0 1.2px,transparent 1.2px 8px),linear-gradient(to bottom,#EEF2F8 0 2px,transparent 2px calc(50% - 1px),#EEF2F8 calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px))}
 .brg .f-top{background:#DCE3F0;box-shadow:inset 0 0 0 1.5px #5E95BE}
 .brg-leg{position:absolute;width:3px;height:16px;margin-left:-1.5px;background:#8E98BE;transform-origin:0 0;transform:rotateX(-90deg)}
-.tact{background:#F2C318;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 3px,transparent 3px 15px)}
 .mat{background:#3E7550;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 4px,transparent 4px 10px);box-shadow:inset 0 0 0 4px #2F5A3D}
 .endw.brick{background-color:#A4523D;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='28'%3E%3Crect width='60' height='28' fill='%23D6C8B8'/%3E%3Crect x='1' y='1' width='28' height='12' fill='%23A4523D'/%3E%3Crect x='31' y='1' width='28' height='12' fill='%23B0604A'/%3E%3Crect x='-14' y='15' width='28' height='12' fill='%239A4B38'/%3E%3Crect x='16' y='15' width='28' height='12' fill='%23AA5843'/%3E%3Crect x='46' y='15' width='28' height='12' fill='%239A4B38'/%3E%3C/svg%3E");background-size:60px 28px}
 .endw.brick::before,.endw.brick::after{display:none}
@@ -585,7 +498,6 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .brd-in::before{content:'';position:absolute;inset:0;background:#C6CBD1;clip-path:polygon(0 100%,100% 100%,62% 57%,38% 57%)}
 .brd-in::after{content:'';position:absolute;inset:0;background:#F2F3F5;clip-path:polygon(0 0,100% 0,62% 37%,38% 37%)}
 .brd::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(50% - 3px),var(--fr) calc(50% - 3px) calc(50% + 3px),transparent calc(50% + 3px)),linear-gradient(160deg,rgba(255,255,255,.34) 0 18%,transparent 18% 26%,rgba(255,255,255,.16) 26% 31%,transparent 31%)}
-
 /* 로드뷰 전체 화면 + 부스 설명 팝업 + 단순한 조작 */
 .mapwrap.street-on{position:fixed!important;inset:0!important;z-index:80!important;flex-direction:column!important;padding-top:env(safe-area-inset-top)}
 .sv-compass,.sv-loc{display:none!important}
@@ -601,12 +513,11 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .sv-sheet{left:50%;bottom:12px;transform:translateX(-50%);width:min(440px,calc(100% - 20px));z-index:6;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.5);animation:sheetIn .34s cubic-bezier(.16,1,.3,1)}
 .sv-sheet[hidden]{display:none}
 .sv-sheet .pc{border-radius:18px}
-.sv-x{position:absolute;right:10px;top:10px;z-index:3;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:0;background:rgba(10,12,40,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;cursor:pointer}
+.sv-x{position:absolute;right:10px;top:10px;z-index:3;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:0;background:rgba(10,12,40,.74);color:#fff;cursor:pointer}
 .sv-x:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .sv-x+.pc .pc-top{padding-right:56px}
 @keyframes sheetIn{from{opacity:0;transform:translate(-50%,24px)}to{opacity:1;transform:translate(-50%,0)}}
 @media(prefers-reduced-motion:reduce){.sv-sheet{animation:none}}
-
 /* 하루 일정: 밝은 바탕, 큰 시작 시간, 세로 타임라인. 휴대폰에서는 전체 일정이 한 화면에 들어가게 줄여요 */
 .sec.sched{background:linear-gradient(180deg,#fff 0%,#F8F5FF 100%);color:var(--ink)}
 .sched .o1{background:radial-gradient(circle,rgba(124,92,255,.10),rgba(124,92,255,0) 66%)}
@@ -670,7 +581,6 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .tsel button[aria-pressed="true"]{background:#FFE3EF;color:#C2306E}
 @media(min-width:420px){.tsel button{padding:0 11px}}
 .vsw button:focus-visible,.tsel button:focus-visible,.mt-go:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
-
 .metro{position:relative;display:flex;flex-direction:column;background:#fff}
 .mt-box{position:relative;flex:1;display:flex;align-items:center}
 .mt-scroll{width:100%;overflow:hidden;padding:16px 0 8px}
@@ -696,7 +606,6 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 @media(prefers-reduced-motion:reduce){.mt-sheet{animation:none}}
 /* 고른 타임에 열지 않는 부스는 지도에서 빼요 */
 .pin.toff{display:none}
-
 /* ---------- 예지관 3층 로드뷰: 보내 준 사진 기준 (상아색 벽, 검은 걸레받이와 액자 레일, 테라조 바닥, 점박이 천장) ---------- */
 .y3 .wall{background:linear-gradient(to bottom,transparent 0 21px,#1E1F23 21px 26px,transparent 26px 94.4%,#202125 94.4%),repeating-linear-gradient(90deg,transparent 0 123px,rgba(176,166,136,.32) 123px 124px),#EFEBDC}
 .y3 .wall::before,.y3 .wall::after{background:linear-gradient(to bottom,#E2DDCC 94.4%,#202125 94.4%)}
@@ -704,14 +613,6 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .y3 .ceil{background-color:#F5F4F0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='320'%3E%3Crect x='128' y='50' width='44' height='200' fill='%23DCDFE2'/%3E%3Crect x='131' y='53' width='38' height='194' fill='%23F7FAFF'/%3E%3Crect x='131' y='53' width='38' height='194' fill='none' stroke='%23FFFFFF' stroke-width='2'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='200'%3E%3Cpath d='M.5 0V200M50.5 0V200M0 .5H50M0 100.5H50M50 50.5H100M50 150.5H100' stroke='%23B7B3A8' stroke-width='1' fill='none'/%3E%3Cg fill='%238E8A81' fill-opacity='.55'%3E%3Ccircle cx='5' cy='5' r='1.1'/%3E%3Ccircle cx='45' cy='96' r='1.1'/%3E%3Ccircle cx='55' cy='55' r='1.1'/%3E%3Ccircle cx='95' cy='146' r='1.1'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M10.6 44.1L10.5 43.2L11.4 44.2' stroke='%2377716A' stroke-opacity='0.55' stroke-width='0.67' stroke-linecap='round' fill='none'/%3E%3Cpath d='M0.2 23.7L-1.2 24.7L-2.0 23.8L-3.5 25.4' stroke='%234E4A45' stroke-opacity='0.60' stroke-width='0.57' stroke-linecap='round' fill='none'/%3E%3Cpath d='M21.1 31.8L21.5 33.2' stroke='%235F5A53' stroke-opacity='0.41' stroke-width='0.96' stroke-linecap='round' fill='none'/%3E%3Cpath d='M8.0 59.4L6.9 60.1L6.6 59.0L7.1 58.9' stroke='%2377716A' stroke-opacity='0.38' stroke-width='0.65' stroke-linecap='round' fill='none'/%3E%3Cpath d='M43.1 51.4L41.9 51.3' stroke='%234E4A45' stroke-opacity='0.43' stroke-width='1.01' stroke-linecap='round' fill='none'/%3E%3Cpath d='M56.8 26.2L58.3 26.2L57.7 26.2' stroke='%238A847B' stroke-opacity='0.36' stroke-width='0.60' stroke-linecap='round' fill='none'/%3E%3Cpath d='M46.0 63.5L44.4 62.2L44.7 62.2L44.9 61.7' stroke='%235F5A53' stroke-opacity='0.42' stroke-width='0.64' stroke-linecap='round' fill='none'/%3E%3Cpath d='M22.3 59.3L23.1 60.7L22.3 59.6' stroke='%2377716A' stroke-opacity='0.66' stroke-width='0.74' stroke-linecap='round' fill='none'/%3E%3Cpath d='M43.7 43.3L43.4 44.8L44.9 45.1' stroke='%238A847B' stroke-opacity='0.55' stroke-width='0.74' stroke-linecap='round' fill='none'/%3E%3Cpath d='M15.8 56.1L16.0 55.9L15.7 56.7' stroke='%235F5A53' stroke-opacity='0.68' stroke-width='0.58' stroke-linecap='round' fill='none'/%3E%3Cpath d='M16.5 18.6L15.7 18.2L16.9 18.7L15.8 17.6' stroke='%234E4A45' stroke-opacity='0.37' stroke-width='0.62' stroke-linecap='round' fill='none'/%3E%3Cpath d='M41.6 58.3L40.1 57.4L41.2 58.4L42.4 58.7' stroke='%234E4A45' stroke-opacity='0.54' stroke-width='1.00' stroke-linecap='round' fill='none'/%3E%3Cpath d='M30.5 8.9L29.4 9.6L29.0 8.4' stroke='%235F5A53' stroke-opacity='0.46' stroke-width='0.71' stroke-linecap='round' fill='none'/%3E%3Cpath d='M16.0 61.2L15.2 60.9L16.7 62.2L15.5 60.9' stroke='%235F5A53' stroke-opacity='0.42' stroke-width='0.87' stroke-linecap='round' fill='none'/%3E%3Cpath d='M50.3 4.6L50.8 3.4' stroke='%238A847B' stroke-opacity='0.51' stroke-width='0.99' stroke-linecap='round' fill='none'/%3E%3Cpath d='M39.8 11.6L38.8 12.4L39.6 12.7L39.6 13.5' stroke='%235F5A53' stroke-opacity='0.67' stroke-width='0.55' stroke-linecap='round' fill='none'/%3E%3Cpath d='M29.7 4.1L30.8 3.2L32.3 3.5' stroke='%235F5A53' stroke-opacity='0.45' stroke-width='0.63' stroke-linecap='round' fill='none'/%3E%3Cpath d='M46.5 63.4L47.9 62.1L48.2 62.1L49.0 63.6' stroke='%238A847B' stroke-opacity='0.47' stroke-width='0.86' stroke-linecap='round' fill='none'/%3E%3Cpath d='M48.5 12.1L50.0 11.7L49.4 13.2' stroke='%235F5A53' stroke-opacity='0.70' stroke-width='0.88' stroke-linecap='round' fill='none'/%3E%3Cpath d='M40.1 51.7L40.1 53.1L40.7 53.8L40.6 53.8' stroke='%234E4A45' stroke-opacity='0.38' stroke-width='0.56' stroke-linecap='round' fill='none'/%3E%3Cpath d='M42.3 2.7L43.0 3.7L43.7 3.6' stroke='%2377716A' stroke-opacity='0.51' stroke-width='0.71' stroke-linecap='round' fill='none'/%3E%3Cpath d='M14.6 58.5L13.1 57.5' stroke='%238A847B' stroke-opacity='0.64' stroke-width='1.00' stroke-linecap='round' fill='none'/%3E%3Cpath d='M49.9 40.1L49.1 41.4L48.7 41.8' stroke='%235F5A53' stroke-opacity='0.41' stroke-width='0.65' stroke-linecap='round' fill='none'/%3E%3Cpath d='M56.0 45.9L56.2 44.5' stroke='%238A847B' stroke-opacity='0.60' stroke-width='0.74' stroke-linecap='round' fill='none'/%3E%3Cpath d='M47.6 62.9L48.2 62.0L47.7 62.4' stroke='%2377716A' stroke-opacity='0.45' stroke-width='1.03' stroke-linecap='round' fill='none'/%3E%3Cpath d='M20.6 16.3L21.9 16.3L21.1 16.9' stroke='%234E4A45' stroke-opacity='0.41' stroke-width='0.75' stroke-linecap='round' fill='none'/%3E%3Cpath d='M25.7 29.5L26.3 30.0L26.6 28.7' stroke='%2377716A' stroke-opacity='0.36' stroke-width='0.96' stroke-linecap='round' fill='none'/%3E%3Cpath d='M59.8 45.1L58.5 45.4' stroke='%234E4A45' stroke-opacity='0.59' stroke-width='0.90' stroke-linecap='round' fill='none'/%3E%3Cpath d='M15.4 0.5L14.1 -0.1L13.9 1.1' stroke='%238A847B' stroke-opacity='0.42' stroke-width='0.84' stroke-linecap='round' fill='none'/%3E%3Cpath d='M58.4 27.7L57.8 27.4' stroke='%2377716A' stroke-opacity='0.44' stroke-width='0.95' stroke-linecap='round' fill='none'/%3E%3Cpath d='M54.0 59.2L54.5 57.8' stroke='%234E4A45' stroke-opacity='0.71' stroke-width='0.92' stroke-linecap='round' fill='none'/%3E%3Cpath d='M48.6 12.1L48.6 12.1' stroke='%234E4A45' stroke-opacity='0.54' stroke-width='0.95' stroke-linecap='round' fill='none'/%3E%3Cpath d='M21.6 17.3L21.0 17.7L19.4 18.7' stroke='%235F5A53' stroke-opacity='0.42' stroke-width='0.60' stroke-linecap='round' fill='none'/%3E%3Cpath d='M53.0 23.1L51.6 21.6L51.6 22.1' stroke='%234E4A45' stroke-opacity='0.41' stroke-width='0.60' stroke-linecap='round' fill='none'/%3E%3Cpath d='M59.6 34.5L58.6 33.5L60.1 33.2L59.5 32.3' stroke='%235F5A53' stroke-opacity='0.64' stroke-width='0.85' stroke-linecap='round' fill='none'/%3E%3Cpath d='M40.5 41.1L41.2 41.1' stroke='%2377716A' stroke-opacity='0.70' stroke-width='0.77' stroke-linecap='round' fill='none'/%3E%3Cpath d='M1.2 17.9L0.3 18.8' stroke='%235F5A53' stroke-opacity='0.74' stroke-width='0.75' stroke-linecap='round' fill='none'/%3E%3Cpath d='M60.3 60.0L58.7 59.5L59.1 59.8' stroke='%234E4A45' stroke-opacity='0.61' stroke-width='0.63' stroke-linecap='round' fill='none'/%3E%3Cpath d='M59.6 34.3L58.6 35.9L58.8 36.8L59.6 38.0' stroke='%238A847B' stroke-opacity='0.71' stroke-width='0.67' stroke-linecap='round' fill='none'/%3E%3Cpath d='M38.4 22.5L38.6 24.1L39.9 25.6' stroke='%235F5A53' stroke-opacity='0.74' stroke-width='0.92' stroke-linecap='round' fill='none'/%3E%3Cpath d='M47.5 13.6L48.7 13.7L47.5 12.8' stroke='%234E4A45' stroke-opacity='0.60' stroke-width='0.78' stroke-linecap='round' fill='none'/%3E%3Cpath d='M31.7 12.2L30.9 12.0L30.5 12.0' stroke='%238A847B' stroke-opacity='0.37' stroke-width='0.98' stroke-linecap='round' fill='none'/%3E%3Cpath d='M13.2 50.5L13.4 51.5L14.2 52.2' stroke='%2377716A' stroke-opacity='0.50' stroke-width='0.75' stroke-linecap='round' fill='none'/%3E%3Cpath d='M0.2 42.5L0.5 44.1L-0.5 43.2' stroke='%234E4A45' stroke-opacity='0.62' stroke-width='0.56' stroke-linecap='round' fill='none'/%3E%3Cpath d='M58.6 8.5L58.5 8.1L58.9 8.4' stroke='%235F5A53' stroke-opacity='0.70' stroke-width='0.93' stroke-linecap='round' fill='none'/%3E%3Cpath d='M24.0 16.0L24.9 17.4L24.0 18.5L25.2 17.2' stroke='%238A847B' stroke-opacity='0.45' stroke-width='0.61' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='48.1' cy='59.9' r='0.34' fill='%236E6961' fill-opacity='0.54'/%3E%3Ccircle cx='41.3' cy='32.9' r='0.35' fill='%236E6961' fill-opacity='0.58'/%3E%3Ccircle cx='31.7' cy='2.1' r='0.62' fill='%236E6961' fill-opacity='0.63'/%3E%3Ccircle cx='33.4' cy='0.6' r='0.59' fill='%236E6961' fill-opacity='0.44'/%3E%3Ccircle cx='16.8' cy='52.8' r='0.32' fill='%236E6961' fill-opacity='0.58'/%3E%3Ccircle cx='38.5' cy='32.7' r='0.65' fill='%236E6961' fill-opacity='0.42'/%3E%3Ccircle cx='45.1' cy='31.2' r='0.49' fill='%236E6961' fill-opacity='0.51'/%3E%3Ccircle cx='27.7' cy='1.4' r='0.63' fill='%236E6961' fill-opacity='0.39'/%3E%3Ccircle cx='25.7' cy='28.4' r='0.53' fill='%236E6961' fill-opacity='0.57'/%3E%3Ccircle cx='37.5' cy='28.1' r='0.38' fill='%236E6961' fill-opacity='0.61'/%3E%3Ccircle cx='57.4' cy='54.0' r='0.57' fill='%236E6961' fill-opacity='0.62'/%3E%3Ccircle cx='47.9' cy='22.1' r='0.35' fill='%236E6961' fill-opacity='0.35'/%3E%3Ccircle cx='17.4' cy='44.3' r='0.40' fill='%236E6961' fill-opacity='0.64'/%3E%3Ccircle cx='29.2' cy='12.9' r='0.30' fill='%236E6961' fill-opacity='0.40'/%3E%3C/svg%3E");background-size:300px 320px,100px 200px,64px 64px;background-position:0 0,25px 0,0 0;background-repeat:repeat-y,repeat,repeat}
 .y3 .brd{--fr:#B9BFC6}
 .y3 .garl{top:27px}
-.y3 .fsign{background:#fff;border:1px solid #D6D6D6;border-radius:1px;box-shadow:0 2px 6px rgba(0,0,0,.2);padding:4px 8px 11px}
-.y3 .fsign.r{padding-left:15px}.y3 .fsign.l{padding-right:15px}
-.y3 .fsign b{color:#1D1E23}
-.y3 .fsign::before{content:'';position:absolute;top:-1px;bottom:-1px;width:11px;background:#9B1D2F}
-.y3 .fsign.r::before{left:-1px;clip-path:polygon(0 0,100% 0,100% 64%,0 100%)}
-.y3 .fsign.l::before{right:-1px;clip-path:polygon(0 0,100% 0,100% 100%,0 64%)}
-.y3 .fsign::after{left:16px;right:16px;bottom:5px;height:2px;background:#C3C3C3}
-.y3 .fsign.r::after{left:22px;right:10px}.y3 .fsign.l::after{left:10px;right:22px}
 /* 문 */
 .d3{position:absolute;display:block;box-sizing:border-box;font-style:normal}
 .d3.b3{box-shadow:0 0 0 3px rgba(255,255,255,.8),0 0 0 6px var(--c),0 0 28px var(--c)}
@@ -787,7 +688,6 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .dc.scl .sd::after{content:'';position:absolute;left:8px;top:52%;width:20px;height:5px;border-radius:3px;background:linear-gradient(#E0E3E6,#9DA2A8)}
 .dc.scl .sp{left:150px;top:80px;width:44px;height:66px;background:linear-gradient(#fff,#fff) 6px 6px/32px 3px no-repeat,linear-gradient(#E8C547,#E8C547) 6px 12px/20px 3px no-repeat,linear-gradient(#5A6E9A,#2D3B62) 6px 20px/32px 30px no-repeat,repeating-linear-gradient(#fff 0 2px,transparent 2px 4px) 6px 54px/32px 8px no-repeat,#1E2A4A;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .dc.scl .sp.b{left:204px;top:92px;width:40px;height:54px;background:linear-gradient(#C8352E,#C8352E) 5px 5px/30px 6px no-repeat,repeating-linear-gradient(#9AA0A8 0 2px,transparent 2px 5px) 5px 16px/30px 32px no-repeat,#FBFBF8}
-
 /* ---------- 예지관 4층 · 3층 체육관 로비 · 바깥 다리: 12월 9일에 찍은 사진 기준 ---------- */
 /* 4층 벽은 아래쪽 절반이 조금 더 짙은 두 톤 칠이에요 */
 .y4 .wall{background:linear-gradient(to bottom,transparent 0 21px,#1E1F23 21px 26px,transparent 26px 57%,rgba(150,140,112,.5) 57% calc(57% + 1px),#E6E1D1 calc(57% + 1px) 94.4%,#202125 94.4%),#F1EDE2}
@@ -819,9 +719,7 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 /* 벽 구간 마감 */
 .znc{position:absolute;top:0;height:270px;display:block;overflow:hidden}
 .zn{position:absolute;top:0;height:270px;display:block}
-.zn.wdz{background:linear-gradient(to bottom,#7B4526 0 5px,transparent 5px 50px,#7B4526 50px 57px,transparent 57px 94.4%,#22150F 94.4%),repeating-linear-gradient(90deg,#8C512E 0 3px,transparent 3px 66px),linear-gradient(to bottom,#D9E3E8 0 57px,transparent 57px),repeating-linear-gradient(90deg,#B5693A 0 132px,#BC7142 132px 264px)}
 .zn.stu{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='270' preserveAspectRatio='none'%3E %3Cpath d='M0 0 L560 0 L560 30 L0 30Z' fill='%23E7E6E0'/%3E %3Cpath d='M0 30 L560 30 L560 34 L0 34Z' fill='%23CFCDC6'/%3E %3Cpath d='M612 173 L40 26 L0 26 L0 173Z' fill='%23F2F1EC'/%3E %3Cpath d='M612 173 L40 26' stroke='%23D9D7D0' stroke-width='5'/%3E %3Cpath d='M622 156 L40 8' stroke='%23B4BAC0' stroke-width='4' fill='none'/%3E %3Cpath d='M622 156 L40 8' stroke='%23EEF1F3' stroke-width='1.2' fill='none'/%3E %3Cline x1='110' y1='25.8' x2='110' y2='46.0' stroke='%23B4BAC0' stroke-width='3'/%3E%3Cline x1='238' y1='58.4' x2='238' y2='78.9' stroke='%23B4BAC0' stroke-width='3'/%3E%3Cline x1='366' y1='90.9' x2='366' y2='111.8' stroke='%23B4BAC0' stroke-width='3'/%3E%3Cline x1='494' y1='123.5' x2='494' y2='144.7' stroke='%23B4BAC0' stroke-width='3'/%3E %3Crect x='596' y='0' width='58' height='270' fill='%23F3F2EE'/%3E %3Crect x='596' y='0' width='10' height='270' fill='%23DDDCD6'/%3E %3Crect x='644' y='0' width='10' height='270' fill='%23E6E5DF'/%3E %3Cpath d='M560 0 L700 0 L700 42 L600 42Z' fill='%23ECEBE5'/%3E %3C/svg%3E") 0 0/100% 100% no-repeat}
-
 /* ---------- 벽이 뚫린 곳 안쪽: 계단실과 신발장 방 ---------- */
 .opw{background:linear-gradient(to top,#202125 0 8px,transparent 8px),#EAE6DA}
 .opw.wd{background:linear-gradient(to bottom,#7B4526 0 5px,transparent 5px 50px,#7B4526 50px 57px,transparent 57px 94.4%,#22150F 94.4%),repeating-linear-gradient(90deg,#8C512E 0 3px,transparent 3px 66px),linear-gradient(to bottom,#D9E3E8 0 57px,transparent 57px),repeating-linear-gradient(90deg,#B5693A 0 132px,#BC7142 132px 264px)}
@@ -848,9 +746,6 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .y3 .wall.dkf::before,.y3 .wall.dkf::after{background:linear-gradient(to bottom,#2F2621 94.4%,#202125 94.4%)}
 .dc.pnl{top:66px;width:300px;height:110px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='110' viewBox='0 0 300 110'%3E%3Crect x='2' y='2' width='66' height='104' fill='%23F3F4F4'/%3E%3Crect x='7' y='7' width='56' height='94' fill='%238FB2DE'/%3E%3Crect x='14' y='16' width='40' height='6' fill='%23fff' opacity='.8'/%3E%3Crect x='78' y='2' width='66' height='104' fill='%23F3F4F4'/%3E%3Crect x='83' y='7' width='56' height='94' fill='%233E3A4A'/%3E%3Crect x='90' y='16' width='40' height='6' fill='%23fff' opacity='.8'/%3E%3Crect x='154' y='2' width='66' height='104' fill='%23F3F4F4'/%3E%3Crect x='159' y='7' width='56' height='94' fill='%238794C9'/%3E%3Crect x='166' y='16' width='40' height='6' fill='%23fff' opacity='.8'/%3E%3Crect x='230' y='2' width='66' height='104' fill='%23F3F4F4'/%3E%3Crect x='235' y='7' width='56' height='94' fill='%235C4038'/%3E%3Crect x='242' y='16' width='40' height='6' fill='%23fff' opacity='.8'/%3E%3C/svg%3E") 0 0/100% 100%}
 .wgd{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='270' viewBox='0 0 300 270' preserveAspectRatio='none'%3E%3Crect width='300' height='270' fill='%23E9E7D8'/%3E%3Crect y='40' width='300' height='140' fill='%238A7355'/%3E%3Cellipse cx='285' cy='118' rx='24' ry='12' fill='%235E6E46'/%3E%3Cellipse cx='56' cy='118' rx='19' ry='19' fill='%235E6E46'/%3E%3Cellipse cx='225' cy='81' rx='30' ry='13' fill='%2393785A'/%3E%3Cellipse cx='181' cy='69' rx='28' ry='17' fill='%236E6A45'/%3E%3Cellipse cx='229' cy='162' rx='18' ry='21' fill='%235E6E46'/%3E%3Cellipse cx='275' cy='104' rx='21' ry='22' fill='%2393785A'/%3E%3Cellipse cx='177' cy='113' rx='27' ry='20' fill='%236E6A45'/%3E%3Cellipse cx='57' cy='129' rx='38' ry='15' fill='%2393785A'/%3E%3Cellipse cx='297' cy='161' rx='25' ry='15' fill='%236E6A45'/%3E%3Cellipse cx='39' cy='83' rx='26' ry='21' fill='%2386604C'/%3E%3Cellipse cx='186' cy='95' rx='43' ry='10' fill='%236E6A45'/%3E%3Cellipse cx='110' cy='86' rx='21' ry='11' fill='%236E6A45'/%3E%3Cellipse cx='79' cy='141' rx='25' ry='17' fill='%236E6A45'/%3E%3Cellipse cx='172' cy='101' rx='18' ry='10' fill='%2386604C'/%3E%3Cellipse cx='200' cy='74' rx='28' ry='18' fill='%2393785A'/%3E%3Cellipse cx='195' cy='69' rx='43' ry='13' fill='%2393785A'/%3E%3Cellipse cx='13' cy='140' rx='33' ry='10' fill='%237F6A4E'/%3E%3Cellipse cx='248' cy='112' rx='30' ry='22' fill='%237F6A4E'/%3E%3Cellipse cx='271' cy='123' rx='44' ry='13' fill='%2386604C'/%3E%3Cellipse cx='51' cy='138' rx='20' ry='13' fill='%2393785A'/%3E%3Cellipse cx='247' cy='122' rx='35' ry='17' fill='%2386604C'/%3E%3Cellipse cx='93' cy='161' rx='19' ry='14' fill='%236E6A45'/%3E%3Cellipse cx='223' cy='146' rx='44' ry='12' fill='%2393785A'/%3E%3Cellipse cx='50' cy='62' rx='39' ry='13' fill='%2393785A'/%3E%3Cellipse cx='241' cy='153' rx='35' ry='12' fill='%2386604C'/%3E%3Cellipse cx='297' cy='141' rx='33' ry='15' fill='%236E6A45'/%3E%3Cellipse cx='256' cy='170' rx='37' ry='10' fill='%2386604C'/%3E%3Cellipse cx='188' cy='98' rx='33' ry='12' fill='%237F6A4E'/%3E%3Cellipse cx='91' cy='80' rx='36' ry='22' fill='%2393785A'/%3E%3Cellipse cx='231' cy='154' rx='32' ry='15' fill='%2393785A'/%3E%3Crect y='176' width='300' height='10' fill='%23C9CFD3'/%3E%3Crect y='186' width='300' height='70' fill='%23A79A8B'/%3E%3Cg fill='%237B5A41'%3E%3Crect width='300' height='9'/%3E%3Crect y='62' width='300' height='11'/%3E%3Crect width='9' height='262'/%3E%3Crect x='291' width='9' height='262'/%3E%3Crect x='54' width='8' height='262'/%3E%3Crect x='238' width='8' height='262'/%3E%3C/g%3E%3Cpath d='M62 73h22v183h-22zM130 73h40v183h-40zM216 73h22v183h-22z' fill='%23E6EAEC'/%3E%3Cpath d='M150 73v183' stroke='%239AA1A6' stroke-width='3'/%3E%3Cg fill='none' stroke='%2333373B' stroke-width='5'%3E%3Cpath d='M139 136q-12 22 0 44M161 136q12 22 0 44'/%3E%3C/g%3E%3Crect x='178' y='118' width='26' height='34' fill='%23D9A66A'/%3E%3Crect y='256' width='300' height='14' fill='%23202125'/%3E%3C/svg%3E") 0 0/100% 100%}
-.y3 .fsign.gs{background:#2F5540;border-color:#24432F;padding:6px 8px}
-.y3 .fsign.gs b{color:#DCEBD8}
-.y3 .fsign.gs::before,.y3 .fsign.gs::after{display:none}
 /* ---- 예지관 2층 동쪽: 자습실 안과 그 앞 복도 (12월 10일 사진) ---- */
 .d3.wg{top:40px;width:118px;height:230px;border:4px solid #B9BFC4;border-bottom:0;background:linear-gradient(160deg,rgba(255,255,255,.5) 0 22%,transparent 22% 34%,rgba(255,255,255,.28) 34% 38%,transparent 38%),linear-gradient(to bottom,#BFD6E4 0 36%,#E9F2F3 36%)}
 .d3.wg .lf{position:absolute;right:9px;top:34%;width:6px;height:92px;border-radius:3px;background:#2A2623}
@@ -877,9 +772,9 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .rwin{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='116' height='116'%3E %3Ccircle cx='58' cy='58' r='55' fill='%23EEF2F4'/%3E%3Ccircle cx='58' cy='58' r='51' fill='%23C9D8E2'/%3E %3Cpath d='M10 70 Q58 52 106 70 L106 90 Q58 118 10 90Z' fill='%23A9B7A0' opacity='.7'/%3E %3Cline x1='58' y1='58' x2='108.0' y2='58.0' stroke='%2323272B' stroke-width='3.2'/%3E%3Cline x1='58' y1='58' x2='93.4' y2='93.4' stroke='%2323272B' stroke-width='3.2'/%3E%3Cline x1='58' y1='58' x2='58.0' y2='108.0' stroke='%2323272B' stroke-width='3.2'/%3E%3Cline x1='58' y1='58' x2='22.6' y2='93.4' stroke='%2323272B' stroke-width='3.2'/%3E%3Cline x1='58' y1='58' x2='8.0' y2='58.0' stroke='%2323272B' stroke-width='3.2'/%3E%3Cline x1='58' y1='58' x2='22.6' y2='22.6' stroke='%2323272B' stroke-width='3.2'/%3E%3Cline x1='58' y1='58' x2='58.0' y2='8.0' stroke='%2323272B' stroke-width='3.2'/%3E%3Cline x1='58' y1='58' x2='93.4' y2='22.6' stroke='%2323272B' stroke-width='3.2'/%3E%3Ccircle cx='58' cy='58' r='15' fill='none' stroke='%2323272B' stroke-width='3.2'/%3E %3Ccircle cx='58' cy='58' r='51' fill='none' stroke='%2323272B' stroke-width='6'/%3E%3C/svg%3E") 50% 50%/contain no-repeat}
 /* 계단: 챌판은 조금 짙게, 디딤판은 앞 코에 검은 미끄럼 막이와 양 끝 노란 띠 */
 .stR{background:linear-gradient(#BDB9B0,#CFCBC2)}
-.stT{background:linear-gradient(to bottom,#E3B52C 0 7px,transparent 7px calc(100% - 7px),#E3B52C calc(100% - 7px)),radial-gradient(circle,rgba(70,66,60,.35) 0 1px,transparent 1.5px) 0 0/7px 7px,#D9D6CE}
-.stT.nl{background:linear-gradient(90deg,#3B3F45 0 4px,#8F7461 4px 6px,transparent 6px),linear-gradient(to bottom,#E3B52C 0 7px,transparent 7px calc(100% - 7px),#E3B52C calc(100% - 7px)),radial-gradient(circle,rgba(70,66,60,.35) 0 1px,transparent 1.5px) 0 0/7px 7px,#D9D6CE}
-.stT.nr{background:linear-gradient(270deg,#3B3F45 0 4px,#8F7461 4px 6px,transparent 6px),linear-gradient(to bottom,#E3B52C 0 7px,transparent 7px calc(100% - 7px),#E3B52C calc(100% - 7px)),radial-gradient(circle,rgba(70,66,60,.35) 0 1px,transparent 1.5px) 0 0/7px 7px,#D9D6CE}
+.stT{background:linear-gradient(to bottom,#E3B52C 0 7px,transparent 7px calc(100% - 7px),#E3B52C calc(100% - 7px)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cg fill='%2346423C' fill-opacity='.35'%3E%3Ccircle cx='3.5' cy='3.5' r='1.2'/%3E%3Ccircle cx='3.5' cy='10.5' r='1.2'/%3E%3Ccircle cx='3.5' cy='17.5' r='1.2'/%3E%3Ccircle cx='3.5' cy='24.5' r='1.2'/%3E%3Ccircle cx='10.5' cy='3.5' r='1.2'/%3E%3Ccircle cx='10.5' cy='10.5' r='1.2'/%3E%3Ccircle cx='10.5' cy='17.5' r='1.2'/%3E%3Ccircle cx='10.5' cy='24.5' r='1.2'/%3E%3Ccircle cx='17.5' cy='3.5' r='1.2'/%3E%3Ccircle cx='17.5' cy='10.5' r='1.2'/%3E%3Ccircle cx='17.5' cy='17.5' r='1.2'/%3E%3Ccircle cx='17.5' cy='24.5' r='1.2'/%3E%3Ccircle cx='24.5' cy='3.5' r='1.2'/%3E%3Ccircle cx='24.5' cy='10.5' r='1.2'/%3E%3Ccircle cx='24.5' cy='17.5' r='1.2'/%3E%3Ccircle cx='24.5' cy='24.5' r='1.2'/%3E%3C/g%3E%3C/svg%3E") 0 0/28px 28px,#D9D6CE}
+.stT.nl{background:linear-gradient(90deg,#3B3F45 0 4px,#8F7461 4px 6px,transparent 6px),linear-gradient(to bottom,#E3B52C 0 7px,transparent 7px calc(100% - 7px),#E3B52C calc(100% - 7px)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cg fill='%2346423C' fill-opacity='.35'%3E%3Ccircle cx='3.5' cy='3.5' r='1.2'/%3E%3Ccircle cx='3.5' cy='10.5' r='1.2'/%3E%3Ccircle cx='3.5' cy='17.5' r='1.2'/%3E%3Ccircle cx='3.5' cy='24.5' r='1.2'/%3E%3Ccircle cx='10.5' cy='3.5' r='1.2'/%3E%3Ccircle cx='10.5' cy='10.5' r='1.2'/%3E%3Ccircle cx='10.5' cy='17.5' r='1.2'/%3E%3Ccircle cx='10.5' cy='24.5' r='1.2'/%3E%3Ccircle cx='17.5' cy='3.5' r='1.2'/%3E%3Ccircle cx='17.5' cy='10.5' r='1.2'/%3E%3Ccircle cx='17.5' cy='17.5' r='1.2'/%3E%3Ccircle cx='17.5' cy='24.5' r='1.2'/%3E%3Ccircle cx='24.5' cy='3.5' r='1.2'/%3E%3Ccircle cx='24.5' cy='10.5' r='1.2'/%3E%3Ccircle cx='24.5' cy='17.5' r='1.2'/%3E%3Ccircle cx='24.5' cy='24.5' r='1.2'/%3E%3C/g%3E%3C/svg%3E") 0 0/28px 28px,#D9D6CE}
+.stT.nr{background:linear-gradient(270deg,#3B3F45 0 4px,#8F7461 4px 6px,transparent 6px),linear-gradient(to bottom,#E3B52C 0 7px,transparent 7px calc(100% - 7px),#E3B52C calc(100% - 7px)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cg fill='%2346423C' fill-opacity='.35'%3E%3Ccircle cx='3.5' cy='3.5' r='1.2'/%3E%3Ccircle cx='3.5' cy='10.5' r='1.2'/%3E%3Ccircle cx='3.5' cy='17.5' r='1.2'/%3E%3Ccircle cx='3.5' cy='24.5' r='1.2'/%3E%3Ccircle cx='10.5' cy='3.5' r='1.2'/%3E%3Ccircle cx='10.5' cy='10.5' r='1.2'/%3E%3Ccircle cx='10.5' cy='17.5' r='1.2'/%3E%3Ccircle cx='10.5' cy='24.5' r='1.2'/%3E%3Ccircle cx='17.5' cy='3.5' r='1.2'/%3E%3Ccircle cx='17.5' cy='10.5' r='1.2'/%3E%3Ccircle cx='17.5' cy='17.5' r='1.2'/%3E%3Ccircle cx='17.5' cy='24.5' r='1.2'/%3E%3Ccircle cx='24.5' cy='3.5' r='1.2'/%3E%3Ccircle cx='24.5' cy='10.5' r='1.2'/%3E%3Ccircle cx='24.5' cy='17.5' r='1.2'/%3E%3Ccircle cx='24.5' cy='24.5' r='1.2'/%3E%3C/g%3E%3C/svg%3E") 0 0/28px 28px,#D9D6CE}
 .stS{background:linear-gradient(#E6E2D6,#D8D4C8)}
 .sof{background:linear-gradient(90deg,#D2CEC3,#E2DED3 40%,#D6D2C7)}
 /* 스테인리스 난간: 세로 살과 갈색 손잡이 */
@@ -920,7 +815,6 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .flr.br{background-color:#C6BFBB;background-image:linear-gradient(90deg,transparent 29%,#22764A 29% 71%,transparent 71%),linear-gradient(90deg,rgba(0,0,0,.06),rgba(255,255,255,.22) 50%,rgba(0,0,0,.06)),repeating-linear-gradient(0deg,rgba(110,104,100,.55) 0 1.2px,transparent 1.2px 30px),repeating-linear-gradient(90deg,rgba(110,104,100,.55) 0 1.2px,transparent 1.2px 30px),repeating-conic-gradient(#CDBFBC 0 25%,#B8B5B3 0 50%);background-size:auto,auto,auto,auto,60px 60px;background-position:0 0;background-repeat:no-repeat,no-repeat,repeat,repeat,repeat}
 .ceil.br{background:radial-gradient(ellipse 60% 30% at 30% 30%,rgba(255,255,255,.65),transparent 70%),radial-gradient(ellipse 50% 24% at 70% 70%,rgba(255,255,255,.5),transparent 70%),linear-gradient(#D7DDE2,#E6EAED)}
 .bre.yj{--fr:#B7BDC4;--bar:#DCE0E4;--gl:linear-gradient(#EFEBE1 0 64%,#D8D3C8 64%)}
-
 /* ---------- 전체 색감: 하루 일정처럼 흰 바탕에서 연보라로 번지고, 강조는 보라→분홍 ---------- */
 #listsec{background:linear-gradient(180deg,#fff 0%,#F8F5FF 100%)}
 #listsec .ph{background:#EFEBFA}
@@ -1012,7 +906,7 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
         </div>
 
         <div class="street" id="street" hidden>
-          <div class="sv-scene" id="svScene"><div class="sv-world" id="svWorld"></div></div>
+          <div class="sv-scene" id="svScene"><div class="sv-world" id="svWorld"></div><div class="sv-tags" id="svTags"></div></div>
           <div class="sv-roof" id="svRoof" hidden></div>
           <div class="sv-vig"></div>
           <button class="ui glass sv-back" id="svBack"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4 6 9l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>위성 지도</button>
@@ -1081,15 +975,11 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 var $=function(s,r){return (r||document).querySelector(s)};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+/* 카드처럼 작은 자리에는 줄인 그림(img/s/)을 써요 */
+function small(p){return String(p).replace(/^img\/(booth-\d+\.webp)$/,'img/s/$1')}
 function p2(n){return String(n).padStart(2,'0')}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 var REDUCED=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
-/* 예지관 부스를 눌렀을 때 여는 로드뷰.
-   false : 지금 로드뷰(시안 1, 바닥을 누르면 그 자리로 걸어가요).
-   true  : 3D로 걷기(yj3d/walk.html, 시안 2). 주소 끝 ?rv=css 는 true일 때도 시안 1을 보여 줘요.
-   층별로 펼친 건물 모형(yj3d/model.html, 시안 3)은 이 값과 상관없이 지도의 버튼으로 열려요. */
-var RV3D_ON=false;
-var RV3D=RV3D_ON&&!/[?&]rv=css(&|$)/.test(location.search);
 function isDesk(){return window.matchMedia('(min-width:960px)').matches}
 
 /* =====================================================================
@@ -1302,7 +1192,6 @@ var PFL={yj1:{R:Y1R,info:y1Info,DECO:Y1DECO,ZN:Y1ZN,BEAM:[],endE:Y1END,endW:Y1WE
   yj4:{R:Y4R,info:y4Info,DECO:Y4DECO,ZN:Y4ZN,BEAM:[.5245],endE:Y4END,endR:{'동아리실':Y4END+CLUBPL},y4:1},
   yj2:{R:Y2R,info:y2Info,DECO:Y2DECO,ZN:Y2ZN,BEAM:[.5275],GATE:{a:.808,n:'자습실'}}};
 function pfOf(b,f){return PFL[b+String(f)]||null}
-function isY3(b,f){return !!pfOf(b,f)}
 /* 바깥 다리 (12월 9일 사진): 예지관 3층 서쪽 유리문 → 초록 바닥 다리. 문 앞 오른쪽(남쪽)에 4층 서쪽 문으로 올라가는 바깥 계단이 있어요 */
 var BRZN=[['S',.04,.36,'stu']];
 var BRSTAIR=14;
@@ -1336,6 +1225,46 @@ function shortLoc(bo){
 /* =====================================================================
    4. 스프라이트(나무, 천문대 돔, 깃발)
    ===================================================================== */
+/* 반복 무늬는 SVG라서 면마다 새로 그리면 무거워요. 한가할 때 그림으로 한 번 구워 두고 같이 써요.
+   못 구우면(옛 브라우저) SVG 그대로 보여요. */
+var BAKE=['.ceil','.y3 .flr','.y3 .ceil','.y3 .wall.wcz','.y3','.endw.brick','.gnt','.pls','.sdc','.stT','.stT.nl','.stT.nr'];
+function bakeOne(u){
+  return new Promise(function(ok){
+    var im=new Image();im.onerror=function(){ok('')};
+    im.onload=function(){
+      try{
+        var w=im.naturalWidth,h=im.naturalHeight,k=w*h>120000?2:3,c=document.createElement('canvas');if(!w||!h) return ok('');
+        c.width=w*k;c.height=h*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+        c.toBlob(function(b){
+          if(!b) return ok('');
+          var t=new Image(),o=URL.createObjectURL(b);t.onload=function(){ok(o)};t.onerror=function(){ok('')};t.src=o;
+        },'image/png');
+      }catch(e){ok('')}
+    };
+    im.src=u;
+  });
+}
+function bakePatterns(){
+  var RX=/url\("(data:image\/svg\+xml[^"]*)"\)/g;
+  $$('style').forEach(function(el){
+    var rs;try{rs=el.sheet.cssRules}catch(e){return}
+    [].forEach.call(rs,function(r){
+      if(!r.selectorText||BAKE.indexOf(r.selectorText)<0) return;
+      [['background-image',r.style.backgroundImage],['--wood',r.style.getPropertyValue('--wood')]].forEach(function(p){
+        var us=[],m;RX.lastIndex=0;while(p[1]&&(m=RX.exec(p[1]))) us.push(m[1]);
+        if(!us.length) return;
+        Promise.all(us.map(bakeOne)).then(function(os){
+          if(os.some(function(o){return !o})) return;
+          var n=0;r.style.setProperty(p[0],p[1].replace(RX,function(){return 'url("'+os[n++]+'")'}));
+        });
+      });
+    });
+  });
+}
+(function(){
+  function later(){(window.requestIdleCallback||function(f){setTimeout(f,600)})(bakePatterns,{timeout:4000})}
+  if(document.readyState==='complete') later();else window.addEventListener('load',later);
+})();
 function svgUrl(s){return 'url("data:image/svg+xml,'+encodeURIComponent(s)+'")'}
 var TREE_SVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 30"><rect x="9.8" y="22" width="2.4" height="8" fill="#5A4A60"/><path d="M11 1 L18 12 H14.6 L20.5 22.5 H1.5 L7.4 12 H4 Z" fill="#2F5A8C"/><path d="M11 1 L14 6.6 C12.6 5.7 10.3 7.2 8.2 6.1 Z M4.3 12 H17.7 L19 14.2 C15 12.7 9.4 15.8 3.2 14.2 Z M1.6 22.5 H20.4 L19.4 20.9 C14.2 19.7 8 22.8 2.6 20.9 Z" fill="#FFFFFF"/></svg>';
 var DOME_SVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 22"><rect x="3" y="13" width="22" height="9" fill="#C5CBE3"/><path d="M3 13.5 A11 11 0 0 1 25 13.5 Z" fill="#F5F7FE" stroke="#8C95BD" stroke-width=".8"/><path d="M12.4 2.6 H15.6 V13.5 H12.4 Z" fill="#59639A"/></svg>';
@@ -1459,14 +1388,13 @@ function measure(){
 }
 var PICK=58;
 function home(){return {x:(BOUNDS.x0+BOUNDS.x1)/2+PICK/2/fitZ,y:(BOUNDS.y0+BOUNDS.y1)/2,z:fitZ}}
-function frame(x0,x1,y0,y1,zmin,zmax){
-  var z=Math.min((W-PICK-40)/(x1-x0),(H-170)/(y1-y0));
-  z=clampZ(Math.min(Math.max(z,zmin||0),zmax||MAXZ));
-  return {x:(x0+x1)/2+PICK/2/z,y:(y0+y1)/2+8,z:z};
-}
+var applyZ=0;
 function apply(){
   var t=tiltFor(cam.z);
   world.style.transform='translate3d('+(W/2)+'px,'+(H/2)+'px,0) rotateX('+t.toFixed(2)+'deg) scale3d('+cam.z+','+cam.z+','+cam.z+') translate3d('+(-cam.x)+'px,'+(-cam.y)+'px,0)';
+  /* 끌기만 할 때는 여기서 끝나요. 아래 값은 지도 안 모든 글자에 영향을 줘서 확대가 바뀔 때만 고쳐요 */
+  if(cam.z===applyZ) return;
+  applyZ=cam.z;
   world.style.setProperty('--tilt',t.toFixed(2)+'deg');
   var ps=clamp(cam.z/1.3,.62,1);
   world.style.setProperty('--iz',(ps/cam.z).toFixed(4));
@@ -1637,9 +1565,9 @@ world.addEventListener('click',function(e){
    6. 로드뷰 — 복도를 STEP 간격의 '지점'으로 나눠서 화살표로 한 지점씩 걸어가요.
       실제 학교 사진이 생기면 이 지점마다 사진을 붙여서 바꿀 수 있어요.
    ===================================================================== */
-var svCompass=null,street=$('#street'),svScene=$('#svScene'),svWorld=$('#svWorld'),svRoof=$('#svRoof'),svMini=$('#svMini'),svLoc=$('#svLoc'),svHint=$('#svHint'),svFloors=$('#svFloors');
+var svCompass=null,street=$('#street'),svScene=$('#svScene'),svWorld=$('#svWorld'),svTags=$('#svTags'),svRoof=$('#svRoof'),svMini=$('#svMini'),svLoc=$('#svLoc'),svHint=$('#svHint'),svFloors=$('#svFloors');
 var mapwrap=$('#mapwrap'),panel=$('#panel');svCompass=$('#svCompass');
-var U=20,CW=300,CH=270,MAXD=120,STEP=22,NEAR=0,EDGE=8,YAWMAX=25,FOG='62,62,70',FOG_DEF=FOG;
+var U=20,CW=300,CH=270,MAXD=120,STEP=22,NEAR=-.05,EDGE=8,YAWMAX=25,FOG='62,62,70',FOG_DEF=FOG;
 function normYaw(y){y=((y+180)%360+360)%360-180;return y}
 var CG={yj:{axis:'x',L:460,w:460,d:104,cross:.515},yh:{axis:'y',L:248,w:118,d:248,cross:.5},wa:{axis:'x',L:216,w:216,d:60,cross:.5},br:{axis:'x',L:110,w:110,d:30,cross:.5}};
 var SVF={yj:['R','4','3','2','1'],yh:['R','4','3','2','1'],wa:[],br:[]};
@@ -1727,54 +1655,62 @@ function corridorAt(v){
   rooms.forEach(function(r){if(sideOf(g,r)!=='A') return;var s=toS(spanOf(g,r));if(s[0]>Sc+1&&s[0]<Se){Se=s[0];endRoom=r}});
   if(Se-Sc>MAXD){Se=Sc+MAXD;fog=true;endRoom=null}
   function list(side){
-    var lo=Sc+NEAR,out=[],cur=lo;
-    rooms.filter(function(r){return sideOf(g,r)===side}).map(function(r){var s=toS(spanOf(g,r)),y=PF&&PF.info(r);return {r:r,s0:s[0],s1:s[1],p:y&&y.p!=null?y.p:null,dir:dir}})
+    var lo=Sc+NEAR,out=[],cur=lo,wS=dir>0?0:-g.L;
+    rooms.filter(function(r){return sideOf(g,r)===side}).map(function(r){var s=toS(spanOf(g,r)),y=PF&&PF.info(r);if(s[1]<=lo+.3) wS=Math.max(wS,s[1]);return {r:r,s0:s[0],s1:s[1],p:y&&y.p!=null?y.p:null,dir:dir}})
       .filter(function(o){return o.s1>lo+.3&&o.s0<Se-.3}).sort(function(p,q){return p.s0-q.s0})
-      .forEach(function(o){var c0=Math.max(o.s0,cur),c1=Math.min(o.s1,Se);if(c1-c0<.4) return;if(c0>cur+.4) out.push({wall:1,c0:cur,c1:c0});o.c0=c0;o.c1=c1;out.push(o);cur=c1});
-    if(Se>cur+.4) out.push({wall:1,c0:cur,c1:Se});
+      .forEach(function(o){var c0=Math.max(o.s0,cur),c1=Math.min(o.s1,Se);if(c1-c0<.4) return;if(c0>cur+.4) out.push({wall:1,s0:cur===lo?wS:cur,c0:cur,c1:c0});o.c0=c0;o.c1=c1;out.push(o);cur=c1});
+    if(Se>cur+.4) out.push({wall:1,s0:cur===lo?wS:cur,c0:cur,c1:Se});
     return out;
   }
   return {g:g,dir:dir,Sc:Sc,Se:Se,endRoom:endRoom,fog:fog,right:list(sd[0]),left:list(sd[1])};
 }
 function doorRaw(o){return o.p==null?(o.s0+o.s1)/2:o.dir>0?o.s0+(o.s1-o.s0)*o.p:o.s1-(o.s1-o.s0)*o.p}
-function doorS(o){var ds=doorRaw(o);if(ds<o.c0+2.6||ds>o.c1-2.6) ds=(o.c0+o.c1)/2;return ds}
+function doorS(o){var ds=doorRaw(o);if((o.c0<=o.s0+.02&&ds<o.c0+2.6)||ds>o.c1-2.6) ds=(o.c0+o.c1)/2;return ds}
 function boothsAhead(v){
   var C=corridorAt(v),out=[];
   [C.right,C.left].forEach(function(arr){arr.forEach(function(o){if(!o.wall&&o.r.b) out.push({id:o.r.b,d:(o.s0+o.s1)/2-C.Sc})})});
   return out.sort(function(p,q){return p.d-q.d});
 }
-function canMove(v,s){
-  if(!v||v.f==='R') return false;
-  if(linkAhead(v,s)) return true;
-  if(bridgeAhead(v,s)) return true;
-  var seg=snapA(v.b,v.f,v.a).seg,na=clamp(v.a+v.dir*STEP*s,seg[0],seg[1]);
-  return Math.abs(na-v.a)>=2;
-}
-function streetHTML(v){
-  return corridorHTML(v,false)+'<div class="svb">'+corridorHTML({b:v.b,f:v.f,a:v.a,dir:-v.dir,focus:v.focus},true)+'</div>';
-}
-function dir0(v){return v.dir}
+/* 앞쪽 풍경만 먼저 그려요. 등 뒤 풍경은 돌아보거나 뒷걸음칠 때 붙여요(applyStreet). 안 보이는 면까지 들고 있으면 휴대폰 메모리가 모자라 화면이 꺼져요 */
+function streetHTML(v){return '<div class="svfr">'+corridorHTML(v)+'</div>'}
+function backHTML(v){return corridorHTML({b:v.b,f:v.f,a:v.a,dir:-v.dir,focus:v.focus})}
 /* 실명판 색: 보내 준 사진(정보과학강의실 자주색, 화학강의실 남색)을 참고한 예시 */
 function deptC(n){if(/정보|지구/.test(n)) return '#6B2A35';if(/화학|물리/.test(n)) return '#22328C';if(/생물/.test(n)) return '#2B6248';if(/외국어/.test(n)) return '#4B3A86';if(/공강|자습|토의|세미나/.test(n)) return '#7A4A1E';return '#3E4350'}
 /* 화질: 긴 벽·바닥·천장을 작은 조각으로 나눠 그려요.
    브라우저는 원근으로 커 보이는 큰 면을 낮은 해상도로 그리기 때문에, 조각마다 따로 그려야 눈앞 가까운 곳까지 선명해요. */
 var CK=176;
-function chunkHTML(cls,w,h,tf,inner,ax,st){
-  var L=ax==='x'?w:h;st=st?';'+st:'';
-  if(L<=CK*1.3) return '<div class="p '+cls+'" style="width:'+w+'px;height:'+h+'px;transform:'+tf+st+'">'+inner+'</div>';
+/* 멀리 있는 면은 화면에 작게 보이니까 1/k 크기로 그린 뒤 k배로 늘려요. 보기에는 같고 메모리와 그리는 시간은 1/(k*k)이에요 */
+function lodK(d){if((window.devicePixelRatio||1)>=2) d*=1.8;return d<sv.P*1.9?1:d<sv.P*4.7?2:3}
+function px1(n){return +n.toFixed(2)}
+function plane(cls,w,h,tf,inner,st,d){
+  var k=lodK(d),tm=/\bst(up|dn)\b/.exec(cls);st=st?';'+st:'';
+  if(k===1) return '<div class="p '+cls+'" style="width:'+px1(w)+'px;height:'+px1(h)+'px;transform:'+tf+st+'">'+inner+'</div>';
+  return '<div class="p'+(tm?' '+tm[0]:'')+'" style="width:'+px1(w/k)+'px;height:'+px1(h/k)+'px;transform:'+tf+' scale('+k+')"><div class="'+cls+'" style="position:absolute;left:0;top:0;width:'+px1(w)+'px;height:'+px1(h)+'px;transform:scale('+(1/k).toFixed(5)+');transform-origin:0 0'+st+'">'+inner+'</div></div>';
+}
+/* skip(o0,o1): 다른 면에 덮여 안 보이는 구간이면 true */
+function chunkHTML(cls,w,h,tf,inner,ax,st,skip){
+  var L=ax==='x'?w:h,m=/translate3d\([^,]+,[^,]+,(-?[\d.]+)px\)/.exec(tf),z0=m?-m[1]:0,to=/rotateY\(-90deg\)|rotateX\(90deg\)/.test(tf);
+  function near(a,b){return to?z0-b:z0+a}
+  if(L<=CK*1.3) return skip&&skip(0,L)?'':plane(cls,w,h,tf,inner,st,near(0,L));
   /* 계단(stup·stdn)은 조각마다 눌러야 하니 바깥 조각에도 같은 표시를 달아요 */
-  var out='',n=Math.ceil(L/CK),tm=/\bst(up|dn)\b/.exec(cls),tap=tm?' '+tm[0]:'';
-  for(var i=0;i<n;i++){
-    var o=i*CK,sz=Math.min(CK+1,L-o);
-    out+='<div class="p pk'+tap+'" style="width:'+(ax==='x'?sz:w)+'px;height:'+(ax==='x'?h:sz)+'px;transform:'+tf+' translate('+(ax==='x'?o:0)+'px,'+(ax==='x'?0:o)+'px)">'+
-      '<div class="'+cls+'" style="position:absolute;left:'+(ax==='x'?-o:0)+'px;top:'+(ax==='x'?0:-o)+'px;width:'+w+'px;height:'+h+'px'+st+'">'+inner+'</div></div>';
+  var out='',tm=/\bst(up|dn)\b/.exec(cls),tap=tm?' '+tm[0]:'',o=0;st=st?';'+st:'';
+  while(o<L-.01){
+    var ck=near(o,Math.min(L,o+CK*2))>sv.P*4.7?CK*2:CK,sz=L-o<=ck*1.3?L-o:ck+1,k=lodK(near(o,o+sz));
+    if(!(skip&&skip(o,o+sz))){
+      var pw=ax==='x'?sz:w,ph=ax==='x'?h:sz;
+      out+='<div class="p pk'+tap+'" style="width:'+px1(pw/k)+'px;height:'+px1(ph/k)+'px;transform:'+tf+' translate('+(ax==='x'?o:0)+'px,'+(ax==='x'?0:o)+'px)'+(k>1?' scale('+k+')':'')+'">'+
+        '<div class="'+cls+'" style="position:absolute;left:'+px1(ax==='x'?-o/k:0)+'px;top:'+px1(ax==='x'?0:-o/k)+'px;width:'+px1(w)+'px;height:'+px1(h)+'px'+(k>1?';transform:scale('+(1/k).toFixed(5)+');transform-origin:0 0':'')+st+'">'+inner+'</div></div>';
+    }
+    o+=sz===L-o?sz:ck;
   }
   return out;
 }
-function corridorHTML(v,isBack){
+function corridorHTML(v){
   var C=corridorAt(v),Sc=C.Sc,h='',signs=[],isBr=v.b==='br',PF=pfOf(v.b,v.f),y3=!!PF,sdz=sidesFor(C.g,C.dir),ZN0=y3?PF.ZN:null,g1=v.b==='yj'&&String(v.f)==='1';
   var FOG=isBr?'214,226,238':FOG_DEF,fogA=isBr?function(d){return fogA_DEF(d)*.5}:fogA_DEF;
   if(y3&&PF.GATE&&!C.fog&&C.dir>0&&C.Se>=C.g.L-.01) fogA=function(d){return fogA_DEF(d)*.3};
+  /* 반대쪽을 볼 때는 바닥과 천장 그림을 180도 돌려서 앞쪽 그림과 이어지게 해요 */
+  var turn=C.dir<0?';transform:rotate(180deg)':'';
   function z(s){return -(s-Sc)*U}
   function dpx(s){return (s-Sc)*U}
   function wallHTML(o,isR){
@@ -1783,23 +1719,25 @@ function corridorHTML(v,isBack){
     var aN=fogA(dpx(o.c0)).toFixed(3),aF=fogA(dpx(o.c1)).toFixed(3);
     var fg=isR?'linear-gradient(90deg,rgba('+FOG+','+aF+'),rgba('+FOG+','+aN+'))':'linear-gradient(90deg,rgba('+FOG+','+aN+'),rgba('+FOG+','+aF+'))';
     var inner='',skip=null;
-    var dr=o.wall?0:doorRaw(o),cut=!o.wall&&(o.s0<o.c0-.01||o.s1>o.c1+.01)&&(dr<o.c0+2.6||dr>o.c1-2.6);
+    /* nc: 카메라 자리에서 잘린 벽. 잘린 쪽에 걸친 문과 게시물은 앞쪽·뒤쪽 그림이 나눠 그려서, 옆을 봐도 반으로 잘리지 않아요 */
+    var dr=o.wall?0:doorRaw(o),cut=!o.wall&&o.s1>o.c1+.01&&dr>o.c1-2.6,nc=o.s0!=null&&o.c0>o.s0+.02;
+    function fits(x,hw){return x>(nc&&!isR?-hw:hw+2)&&x<(nc&&isR?len+hw:len-hw-2)}
     if(!o.wall&&!cut){
       var r=o.r,isT=!!r.b&&r.b===v.focus,ds=doorS(o),du=isR?(o.c1-ds)*U:(ds-o.c0)*U;
       var bb=r.b?BOOTH[r.b]:null,bc=bb?BLD[bb.b].c:'';
       var Y=y3?PF.info(r):null,dt=y3?(Y.d||'hg'):'',hw=y3?Y3W[dt]/2:46;
       if(!y3&&r.k!=='wc'&&len>130) inner+='<i class="wband" style="left:14px;width:'+(len-28)+'px"></i>';
-      if(len>=100&&du>hw+2&&du<len-hw-2&&dt!=='none'){
+      if((len>=100||nc)&&fits(du,hw)&&dt!=='none'){
         if(y3) inner+='<i class="d3 '+dt+(Y.dk?' dk':'')+(bb?' b3':'')+'" style="left:'+(du-hw)+'px'+(bb?';--c:'+bc:'')+'"><i class="lf"></i>'+(dt==='gl'||dt==='gd'?'<i class="lf r"></i>':'')+'</i>';
         else inner+='<i class="door'+(bb?' b':'')+(r.k==='wc'?' wc':'')+'" style="left:'+(du-46)+'px'+(bb?';--c:'+bc:'')+'"><b class="dg"></b>'+'</i>';
         if(r.n) signs.push({s:ds,isR:isR,n:(Y&&Y.sn)||(r.k==='wc'?'화장실':r.n),wc:r.k==='wc'&&!(Y&&Y.sn),b:bb,gs:Y&&Y.gs});
         if(bb) inner+='<i class="garl" style="left:'+(du-75)+'px"></i>';
-        if(isT){
+        if(isT&&du>hw&&du<len-hw){
           var pu=isR?du+hw+28:du-hw-114;
           if(isR&&pu+90>len-10) pu=du-hw-114;
           if(!isR&&pu<10) pu=du+hw+28;
           skip=[pu-8,pu+94];
-          inner+='<i class="poster" style="left:'+pu+'px">'+(bb.photo?'<img src="'+esc(bb.photo)+'" alt="">':'<span>부스 이미지<br>준비 중</span>')+'</i>';
+          inner+='<i class="poster" style="left:'+pu+'px">'+(bb.photo?'<img src="'+esc(small(bb.photo))+'" alt="" decoding="async">':'<span>부스 이미지<br>준비 중</span>')+'</i>';
         }
       }
     }
@@ -1808,8 +1746,8 @@ function corridorHTML(v,isBack){
       var Y2=PF.info(o.r);if(Y2.wl) wl=' '+Y2.wl;
       if(Y2.p2!=null){
         var d2=doorRaw({p:Y2.p2,dir:o.dir,s0:o.s0,s1:o.s1}),dt2=Y2.d,hw2=Y3W[dt2]/2,du2=isR?(o.c1-d2)*U:(d2-o.c0)*U;
-        if(du2>hw2+2&&du2<len-hw2-2) inner+='<i class="d3 '+dt2+(Y2.dk2?' dk':'')+'" style="left:'+(du2-hw2)+'px"><i class="lf"></i>'+(dt2==='gl'||dt2==='gd'?'<i class="lf r"></i>':'')+'</i>';
-        if(du2>hw2+2&&du2<len-hw2-2&&Y2.sn2) signs.push({s:d2,isR:isR,n:Y2.sn2,wc:false,b:null});
+        if(fits(du2,hw2)) inner+='<i class="d3 '+dt2+(Y2.dk2?' dk':'')+'" style="left:'+(du2-hw2)+'px"><i class="lf"></i>'+(dt2==='gl'||dt2==='gd'?'<i class="lf r"></i>':'')+'</i>';
+        if(fits(du2,hw2)&&Y2.sn2) signs.push({s:d2,isR:isR,n:Y2.sn2,wc:false,b:null});
       }
     }
     var ZNS=y3?PF.ZN:(isBr?BRZN:ZN0),holes=[];
@@ -1827,8 +1765,8 @@ function corridorHTML(v,isBack){
       });
       (y3?PF.DECO:[]).forEach(function(d){
         if(d[0]!==side) return;
-        var s=C.dir*d[1]*GL;if(s<o.c0||s>=o.c1) return;
-        var w=Y3DW[d[2]],x=(isR?(o.c1-s)*U:(s-o.c0)*U)-w/2;
+        var w=Y3DW[d[2]],s=C.dir*d[1]*GL;if(s<o.c0-(nc?w/2/U:0)||s>=o.c1) return;
+        var x=(isR?(o.c1-s)*U:(s-o.c0)*U)-w/2;
         if(skip&&d[2]!=='gwb'&&x<skip[1]&&x+w>skip[0]) return;
         var t='<i class="dc '+d[2]+'" style="left:'+x.toFixed(1)+'px">'+(Y3DCIN[d[2]]||'')+'</i>';
         if(d[2]==='gwb') under+=t; else inner+=t;
@@ -1845,7 +1783,9 @@ function corridorHTML(v,isBack){
       pp.push('0 '+CH+'px');
       hst='clip-path:polygon('+pp.join(',')+')';
     }
-    return chunkHTML('wall'+(isBr?' open':'')+wl,len,CH,tf,inner+'<i class="fogl" style="background:'+fg+'"></i>','x',hst);
+    var cN=nc,cF=o.s1!=null&&o.c1<o.s1-.02,sh=isR?(cF?o.s1-o.c1:0):(cN?o.c0-o.s0:0);
+    if(sh) hst+=(hst?';':'')+'background-position-x:'+(-sh*U).toFixed(1)+'px';
+    return chunkHTML('wall'+(isBr?' open':'')+wl+((isR?cF:cN)?' nb':'')+((isR?cN:cF)?' na':''),len,CH,tf,inner+'<i class="fogl" style="background:'+fg+'"></i>','x',hst);
   }
   C.right.forEach(function(o){h+=wallHTML(o,true)});
   C.left.forEach(function(o){h+=wallHTML(o,false)});
@@ -1858,12 +1798,14 @@ function corridorHTML(v,isBack){
     if(f1<Sc+1||f0>C.Se-.5) return '';
     /* 앞쪽 그림과 뒤쪽 그림(.svb)이 카메라 자리에서 빈틈없이 만나도록 눕거나 나란한 면은 Sc 까지 그려요 */
     var o=OPN[q[3]]||OVR[q[3]],D=o.D,F=CH/2,lo=Sc+NEAR,loS=Sc+.4,out='';
+    function tapOf(c){var m=/\bst(up|dn)\b/.exec(c);return m?' '+m[0]:''}
     function fa(s){return fogA(dpx(Math.max(s,lo)))}
     function fogG(dn,sA,sB){return '<i class="fogl" style="background:linear-gradient('+dn+',rgba('+FOG+','+fa(sA).toFixed(3)+'),rgba('+FOG+','+fa(sB).toFixed(3)+'))"></i>'}
     function fogF(s){return '<i class="fogl" style="background:rgba('+FOG+','+fa(s).toFixed(3)+')"></i>'}
     function poly(pts,W){return 'clip-path:polygon('+pts.map(function(p){return (isR?p[0]:W-p[0]).toFixed(1)+'px '+p[1].toFixed(1)+'px'}).join(',')+')'}
     /* 복도와 나란한 면(안쪽 벽, 챌판): 복도 쪽을 봐요 */
     function pX(cls,u,sa,sb,ya,yb,inn){
+      if(!inn&&(sa<lo-.01||sb>C.Se+.01)) return aX(cls,u,sa,sb,ya,yb);
       sa=Math.max(sa,lo);sb=Math.min(sb,C.Se);if(sb-sa<.1) return '';
       var w=(sb-sa)*U,tf=isR?'translate3d('+(CW/2+u)+'px,'+ya+'px,'+z(sb)+'px) rotateY(-90deg)':'translate3d('+(-CW/2-u)+'px,'+ya+'px,'+z(sa)+'px) rotateY(90deg)';
       return chunkHTML(cls,w,yb-ya,tf,(inn||'')+fogG('90deg',isR?sb:sa,isR?sa:sb),'x');
@@ -1872,10 +1814,11 @@ function corridorHTML(v,isBack){
     function pS(cls,s,ua,ub,ya,yb,st,inn){
       if(s<loS||s>C.Se) return '';
       var x=isR?CW/2+ua:-CW/2-ub;
-      return '<div class="p '+cls+'" style="width:'+(ub-ua)+'px;height:'+(yb-ya)+'px;transform:translate3d('+x+'px,'+ya+'px,'+z(s)+'px)'+(st?';'+st:'')+'">'+(inn||'')+fogF(s)+'</div>';
+      return plane(cls,ub-ua,yb-ya,'translate3d('+x+'px,'+ya+'px,'+z(s)+'px)',(inn||'')+fogF(s),st,dpx(s));
     }
     /* 누운 면: up 이면 위를 봐요(바닥, 디딤판), 아니면 아래를 봐요(천장) */
     function pY(cls,y,ua,ub,sa,sb,up,inn){
+      if(!inn&&(sa<lo-.01||sb>C.Se+.01)) return aY(cls,y,ua,ub,sa,sb,up,true);
       sa=Math.max(sa,lo);sb=Math.min(sb,C.Se);if(sb-sa<.1) return '';
       var x=isR?CW/2+ua:-CW/2-ub,L=(sb-sa)*U;
       var tf=up?'translate3d('+x+'px,'+y+'px,'+z(sb)+'px) rotateX(90deg)':'translate3d('+x+'px,'+y+'px,'+z(sa)+'px) rotateX(-90deg)';
@@ -1884,11 +1827,12 @@ function corridorHTML(v,isBack){
     /* 그림을 학교 안 자리에 고정해서 그려요: 카메라가 구간 안에 들어가 면이 잘려도 그림이 밀리거나 눌리지 않아요 */
     function aX(cls,u,sa,sb,ya,yb){
       var a=Math.max(sa,lo),b=Math.min(sb,C.Se);
-      return pX('zcl',u,sa,sb,ya,yb,'<i class="'+cls+'" style="position:absolute;top:0;bottom:0;left:'+(-(isR?sb-b:a-sa)*U).toFixed(1)+'px;width:'+((sb-sa)*U).toFixed(1)+'px"></i>');
+      return pX('zcl'+tapOf(cls),u,sa,sb,ya,yb,'<i class="'+cls+'" style="position:absolute;top:0;bottom:0;left:'+(-(isR?sb-b:a-sa)*U).toFixed(1)+'px;width:'+((sb-sa)*U).toFixed(1)+'px"></i>');
     }
-    function aY(cls,y,ua,ub,sa,sb,up){
+    /* asis: 디딤판처럼 보는 쪽에 맞춰 따로 그린 그림은 돌리지 않아요 */
+    function aY(cls,y,ua,ub,sa,sb,up,asis){
       var a=Math.max(sa,lo),b=Math.min(sb,C.Se);
-      return pY('zcl',y,ua,ub,sa,sb,up,'<i class="'+cls+'" style="position:absolute;left:0;right:0;top:'+(-(up?sb-b:a-sa)*U).toFixed(1)+'px;height:'+((sb-sa)*U).toFixed(1)+'px"></i>');
+      return pY('zcl'+tapOf(cls),y,ua,ub,sa,sb,up,'<i class="'+cls+'" style="position:absolute;left:0;right:0;top:'+(-(up?sb-b:a-sa)*U).toFixed(1)+'px;height:'+((sb-sa)*U).toFixed(1)+'px'+(asis?'':turn)+'"></i>');
     }
     /* 난간: 계단 코 선 (u1,y1)→(u2,y2) 위로 92px. 비쳐 보이니까 안개 대신 흐리게 */
     function rail(s,u1,y1,u2,y2){
@@ -1906,15 +1850,15 @@ function corridorHTML(v,isBack){
       return '<div class="p rl gt" style="width:'+w.toFixed(1)+'px;height:92px;opacity:'+(1-fa((sa+sb)/2)*.9).toFixed(3)+';transform:'+tf+'"><i class="hr"></i></div>';
     }
     /* 의자처럼 비치는 그림: 안개를 덮는 대신 흐리게 */
-    var pT=function(cls,s,ua,ub,ya,yb){if(s<loS||s>C.Se) return '';return '<div class="p '+cls+'" style="width:'+(ub-ua)+'px;height:'+(yb-ya)+'px;opacity:'+(1-fa(s)*.9).toFixed(3)+';transform:translate3d('+(isR?CW/2+ua:-CW/2-ub)+'px,'+ya+'px,'+z(s)+'px)"></div>'};
+    var pT=function(cls,s,ua,ub,ya,yb){if(s<loS||s>C.Se) return '';return plane(cls,ub-ua,yb-ya,'translate3d('+(isR?CW/2+ua:-CW/2-ub)+'px,'+ya+'px,'+z(s)+'px)','','opacity:'+(1-fa(s)*.9).toFixed(3),dpx(s))};
     if(o.LT) out+=pY('y3bm u',-F+o.LT,0,18,f0,f1,false);
     if(q[3]==='sth'){
       /* 계단실 (사진 41·42·46·50, 3층 동영상): 가운데 올라가는 계단 → 둥근 창 앞 계단참, 양옆 벽까지는 아래층으로 내려가는 계단.
          난간은 가운데 계단 양옆과 그 첫 기둥에서 옆 벽까지 막는 낮은 문뿐이에요.
          계단 하나 높이 15px, 너비 26px, 열 칸 = 반 층 */
       var mid=(f0+f1)/2,cA=mid-6.5,cB=mid+6.5,pA=f0,qB=f1,FR=80,N=10,T=26,H=15,RU=FR+N*T,Lh=F-N*H,Bt=F+N*H,CT=-F-150,UP=F-300;
-      out+=pY('flr',F,0,FR,f0,f1,true);
-      out+=pY('ceil',-F,0,FR,f0,f1,false)+pY('ceil hi',CT,FR,D,f0,f1,false);
+      out+=aY('flr',F,0,FR,f0,f1,true);
+      out+=aY('ceil',-F,0,FR,f0,f1,false)+aY('ceil hi',CT,FR,D,f0,f1,false);
       out+=pX('opw',D,f0,f1,CT,F)+(g1?'':pX('opw',D,pA,cA,F,Bt)+pX('opw',D,cB,qB,F,Bt));
       /* 둥근 창: 카메라가 창 앞에 서도 그림이 줄지 않게, 잘린 만큼 배경 자리를 옮겨요 */
       (function(SA,SB){var sa=Math.max(SA,lo),sb=Math.min(SB,C.Se);if(sb-sa<.1) return;
@@ -1933,7 +1877,7 @@ function corridorHTML(v,isBack){
       out+=pS('stS stup',cA,FR,D,Lh,BB,poly(pts,D-FR));
       [[pA,cA],[cB,qB]].forEach(function(pp){
         /* 1층은 아래층이 없어서 옆은 그냥 바닥이에요 */
-        if(g1) out+=pY('flr',F,FR,D,pp[0],pp[1],true);
+        if(g1) out+=aY('flr',F,FR,D,pp[0],pp[1],true);
         else{for(var j=0;j<N;j++) out+=pY('stT stdn'+(isR?' nr':' nl'),F+(j+1)*H,FR+j*T,FR+(j+1)*T,pp[0],pp[1],true);
         out+=pY('flr stdn',Bt,RU,D,pp[0],pp[1],true)}
         /* 위층으로 이어지는 옆 계단 밑면: 계단참(뒤)에서 복도 쪽 위로 비스듬히 */
@@ -1960,7 +1904,7 @@ function corridorHTML(v,isBack){
       var A0=q[1]*GL,A1=q[2]*GL;
       function rng(a,b){var p=C.dir*(A0+(A1-A0)*a),r=C.dir*(A0+(A1-A0)*b);return [Math.min(p,r),Math.max(p,r)]}
       var wS=rng(0,.5),eS=rng(.5,1),rU=D-44;
-      out+=pY('flr',F,0,D,f0,f1,true)+pY('ceil',-F,0,D,f0,f1,false);
+      out+=aY('flr',F,0,D,f0,f1,true)+aY('ceil',-F,0,D,f0,f1,false);
       out+=pX('opw wd',D,wS[0],wS[1],-F,F)+pX('opw win',D,eS[0],eS[1],-F,F);
       out+=pS('opw wd jb'+(isR?'':' l'),f1,0,D,-F,F);
       var rk=rng(.1,.34),bc=rng(.36,.435);
@@ -2033,8 +1977,13 @@ function corridorHTML(v,isBack){
     }
   }
   var s0=Sc+NEAR,L=Math.max(0,(C.Se-s0)*U),fN=fogA(dpx(s0)).toFixed(3),fF=fogA(dpx(C.Se)).toFixed(3);
-  h+=chunkHTML('flr'+(isBr?' br':''),CW,L,'translate3d('+(-CW/2)+'px,'+(CH/2)+'px,'+z(C.Se)+'px) rotateX(90deg)','<i class="fogl" style="background:linear-gradient(to bottom,rgba('+FOG+','+fF+'),rgba('+FOG+','+fN+'))"></i>','y');
-  h+=chunkHTML('ceil'+(isBr?' br':''),CW,L,'translate3d('+(-CW/2)+'px,'+(-CH/2)+'px,'+z(s0)+'px) rotateX(-90deg)','<i class="fogl" style="background:linear-gradient(to bottom,rgba('+FOG+','+fN+'),rgba('+FOG+','+fF+'))"></i>','y');
+  var cov=(ZN0||[]).filter(function(q){return q[3]==='sdy'||q[3]==='cor'}).map(function(q){var a=C.dir*q[1]*C.g.L,b=C.dir*q[2]*C.g.L;return [Math.min(a,b),Math.max(a,b)]});
+  function hid(a,b){return cov.some(function(q){return a>=q[0]-.01&&b<=q[1]+.01})}
+  /* 바닥과 천장 그림은 복도 처음부터 끝까지 한 장이고, 보이는 조각만 잘라 써요 */
+  var g0=(C.dir>0?0:-C.g.L)-20,g1s=g0+C.g.L+40;
+  function longI(cls,off){return '<i class="'+cls+(isBr?' br':'')+'" style="position:absolute;left:0;right:0;top:'+(-off*U).toFixed(1)+'px;height:'+((g1s-g0)*U).toFixed(1)+'px'+turn+'"></i>'}
+  h+=chunkHTML('zcl',CW,L,'translate3d('+(-CW/2)+'px,'+(CH/2)+'px,'+z(C.Se)+'px) rotateX(90deg)',longI('flr',g1s-C.Se)+'<i class="fogl" style="background:linear-gradient(to bottom,rgba('+FOG+','+fF+'),rgba('+FOG+','+fN+'))"></i>','y','',function(a,b){return hid(C.Se-b/U,C.Se-a/U)});
+  h+=chunkHTML('zcl',CW,L,'translate3d('+(-CW/2)+'px,'+(-CH/2)+'px,'+z(s0)+'px) rotateX(-90deg)',longI('ceil',s0-g0)+'<i class="fogl" style="background:linear-gradient(to bottom,rgba('+FOG+','+fN+'),rgba('+FOG+','+fF+'))"></i>','y','',function(a,b){return hid(s0+a/U,s0+b/U)});
   if(isBr){
     var BL=CG.br.L;
     [[BL-3.4,BL-.6,'mat']].forEach(function(q){
@@ -2045,9 +1994,10 @@ function corridorHTML(v,isBack){
     });
   }
   signs.forEach(function(g){
+    if(/화장실$/.test(g.n)) g.wc=true;
     var ss=g.s+2.6;if(dpx(ss)<36) return;
-    var W=g.wc?54:74,x=g.isR?CW/2-W:-CW/2;
-    h+='<div class="p fsign'+(g.wc?' wc':'')+(g.gs?' gs':'')+(g.isR?' r':' l')+'" style="--c:'+(g.wc?'#4B505C':deptC(g.n))+';width:'+W+'px;transform:translate3d('+x+'px,'+(-CH/2+56)+'px,'+z(ss)+'px)"><b>'+esc(g.n)+'</b><i class="fogl" style="background:rgba('+FOG+','+fogA(dpx(ss)).toFixed(3)+')"></i></div>';
+    var wo=/여자/.test(g.n),W=g.wc?96:128,H=g.wc?104:92,x=g.isR?CW/2-W/4-1.5:-CW/2+1.5,n=String(g.n),fs=g.wc?15:24,k=Math.min(1,(g.wc?80:98)/(n.replace(/[0-9 ]/g,'').length*fs*.95+n.replace(/[^0-9 ]/g,'').length*fs*.55));
+    h+='<div class="p fsign'+(g.wc?' wc':'')+(g.gs?' gs':'')+(g.isR?' r':' l')+'" style="--c:'+(g.wc?(wo?'#A51E36':'#1F4FA3'):y3?'#8E1B2E':deptC(n))+';width:'+W+'px;height:'+H+'px;transform:translate3d('+x+'px,'+(-CH/2+32)+'px,'+z(ss)+'px) scale(.25)"><i class="fs-p">'+(g.wc?'<svg viewBox="0 0 24 48" aria-hidden="true"><circle cx="12" cy="5" r="4.6"/>'+(wo?'<path d="M12 11c4 0 5.4 2 6.2 5l3.2 11-3 1-3.2-9.500 4 15H15.600V47H12.700V33.500H11.300V47H8.400V33.500H4.800l4-15L5.600 28l-3-1L5.800 16C6.600 13 8 11 12 11z"/>':'<path d="M7 11h10c2.600 0 4 1.600 4 4v14h-3V17h-.8v30h-4.200V30h-2v17H6.800V17H6v12H3V15c0-2.400 1.400-4 4-4z"/>')+'</svg>':'')+'<b style="font-size:'+fs+'px;transform:scaleX('+k.toFixed(3)+')">'+esc(n)+'</b></i><i class="fogl" style="background:rgba('+FOG+','+fogA(dpx(ss)).toFixed(3)+')"></i></div>';
   });
   var ein='',endCls='';
   if(C.endRoom&&y3&&PF.endR&&PF.endR[C.endRoom.n]) ein=PF.endR[C.endRoom.n];
@@ -2058,21 +2008,32 @@ function corridorHTML(v,isBack){
   else if(!C.fog&&C.Se<=.01&&((v.b==='yj'&&(brF(v.f)||String(v.f)==='4'))||v.b==='wa')) ein=(y3?'<i class="exs" style="left:126px;top:10px"></i>':'')+'<i class="brd'+(v.b==='wa'?' wa':'')+(String(v.f)==='4'?' up':'')+'"><i class="brd-in"></i></i>';
   else if(!C.fog&&isBr){var toWa=C.dir>0;ein=(toWa?'<i class="plate" style="left:'+(CW/2)+'px;top:24px">우암관</i>':'<i class="exs" style="left:126px;top:28px"></i>')+'<i class="bre '+(toWa?'wa':'yj')+'"></i>';endCls=' brick'}
   else if(!C.fog) ein='<i class="ewin"></i>';
-  h+='<div class="p wall endw'+endCls+'" style="width:'+CW+'px;height:'+CH+'px;transform:translate3d('+(-CW/2)+'px,'+(-CH/2)+'px,'+z(C.Se)+'px)">'+ein+'<i class="fogl" style="background:rgba('+FOG+','+(C.fog?.86:fogA(dpx(C.Se))).toFixed(3)+')"></i></div>';
+  h+=plane('wall endw'+endCls,CW,CH,'translate3d('+(-CW/2)+'px,'+(-CH/2)+'px,'+z(C.Se)+'px)',ein+'<i class="fogl" style="background:rgba('+FOG+','+(C.fog?.86:fogA(dpx(C.Se))).toFixed(3)+')"></i>','',dpx(C.Se));
+  return h;
+}
+/* 부스 이름 상자와 길 안내 상자. 3D 공간에 세우면 돌아볼 때 벽에 잘리고 비뚤어져서, 자리만 계산해 화면 위에 반듯하게 띄워요(placeTags).
+   X, Y, Z: 카메라에서 본 자리(px, 앞이 -Z), an: 상자의 어느 쪽을 자리에 맞출지(0 왼쪽, .5 가운데, 1 오른쪽), mn·mx: 크기 범위 */
+function tagList(v){
+  var T=[];[1,-1].forEach(function(m){tagSide({b:v.b,f:v.f,a:v.a,dir:v.dir*m,focus:v.focus},m,T)});return T;
+}
+function tagSide(v,m,T){
+  var C=corridorAt(v),Sc=C.Sc,isBr=v.b==='br';
+  function dpx(s){return (s-Sc)*U}
+  function put(cls,at,html,X,Y,d,an,mn,mx,c){T.push({pr:/ on/.test(cls)?0:cls==='lnk'?1:2,cls:cls,at:at,html:html,X:X*m,Y:Y,Z:-d*m,an:an,mn:mn,mx:mx,c:c})}
   [[C.right,true],[C.left,false]].forEach(function(pr){
     pr[0].forEach(function(o){
       if(o.wall||!o.r.b) return;
       var ds=doorS(o);if(dpx((o.s0+o.s1)/2)<Math.max(150,sv.P*.8)) return;
-      var sb=BOOTH[o.r.b],on=sb.id===v.focus,x=pr[1]?CW/2-14:-CW/2+14;
-      h+='<div class="p poi'+(on?' on':'')+(pr[1]?' r':' l')+'" data-poi="'+sb.id+'" style="--c:'+BLD[sb.b].c+';transform:translate3d('+x+'px,'+(-CH/2+(on?34:96))+'px,'+(z(ds)+26)+'px) rotateY(calc(var(--yaw,0deg) * -1'+(isBack?' - 180deg':'')+'))'+(pr[1]?' translateX(-100%)':'')+'"><span class="bn-no">'+thumb(sb)+'</span><span class="bn-t">'+esc(sb.name)+'</span><i class="poi-stem"></i></div>';
+      var sb=BOOTH[o.r.b],on=sb.id===v.focus;
+      put('poi'+(on?' on':'')+(pr[1]?' r':' l'),'data-poi="'+sb.id+'"','<span class="bn-no">'+thumb(sb)+'</span><span class="bn-t">'+esc(sb.name)+'</span><i class="poi-stem"></i>',pr[1]?CW/2-14:-CW/2+14,-CH/2+(on?34:96),dpx(ds)-26,pr[1]?1:0,on?.62:.42,on?1.15:1,BLD[sb.b].c);
     });
   });
-  /* 복도 끝 이어짐 표지판: 가까우면 아래쪽에 화면 크기 그대로, 멀면 한 걸음 앞에 떠 있음 (휴대폰 미니맵에 안 가리게) */
+  function link(to,ic,txt,X,Y,d,an){put('lnk','data-link="'+to+'"','<span class="lnk-a">'+ic+'</span><span class="lnk-t">'+esc(txt)+'</span>',X,Y,d,an,.8,1,'')}
+  /* 복도 끝 이어짐 표지판: 가까우면 끝에, 멀면 한 걸음 앞에 떠 있어요 */
   function endSign(to,txt){
-    var bd=C.Se-Sc;
-    if(C.fog||(bd>70&&!isBr)) return;
-    var near=bd<14,bS=near?C.Se:Math.min(C.Se,Sc+22),k=near?clamp(dpx(bS)/sv.P,.3,1):1;
-    h+='<div class="p lnk c" data-link="'+to+'" style="transform:translate3d(0px,'+(near?40:24)+'px,'+(z(bS)+(bS===C.Se?6:0))+'px) rotateY(calc(var(--yaw,0deg) * -1'+(isBack?' - 180deg':'')+')) translateX(-'+(50*k).toFixed(1)+'%) scale('+k.toFixed(3)+')"><span class="lnk-a">↑</span><span class="lnk-t">'+esc(txt)+'</span></div>';
+    var bd=C.Se-Sc;if(C.fog||(bd>70&&!isBr)) return;
+    var near=bd<14,bS=near?C.Se:Math.min(C.Se,Sc+22);
+    link(to,'↑',txt,0,near?40:24,Math.max(60,dpx(bS)-6),.5);
   }
   var atEnd=C.dir>0?C.Se>=C.g.L-.01:C.Se<=.01;
   if(atEnd&&v.b==='yj'&&linked(v.f)&&C.dir>0) endSign('yh','융합인재관으로 이어져요');
@@ -2081,23 +2042,45 @@ function corridorHTML(v,isBack){
   /* 다리: 예지관 문 앞 남쪽 바깥 계단은 4층 서쪽 문으로 올라가요 */
   if(isBr){
     var stS=C.dir*BRSTAIR,stR=C.dir>0;
-    if(stS>Sc-3&&stS<=C.Se&&stS-Sc<60){
-      var stA=Math.max(stS,Sc+10),stk=clamp(dpx(stA)/sv.P,.45,1);
-      h+='<div class="p lnk'+(stR?' r':' l')+'" data-link="yj4" style="transform:translate3d('+(stR?CW/2-14:-CW/2+14)+'px,-30px,'+(z(stA)+10)+'px) rotateY(calc(var(--yaw,0deg) * -1'+(isBack?' - 180deg':'')+'))'+(stR?' translateX(-'+(100*stk).toFixed(1)+'%)':'')+' scale('+stk.toFixed(3)+')"><span class="lnk-a">↗</span><span class="lnk-t">예지관 4층 바깥 계단</span></div>';
-    }
+    if(stS>Sc-3&&stS<=C.Se&&stS-Sc<60) link('yj4','↗','예지관 4층 바깥 계단',stR?CW/2-14:-CW/2+14,-30,dpx(Math.max(stS,Sc+10))-10,stR?1:0);
   }
   if(atEnd&&isBr) endSign(C.dir>0?'wa':'yjw',C.dir>0?'우암관 1층으로':'예지관 '+v.f+'층으로');
   if(linked(v.f)&&v.b==='yh'){
     var lkS=v.dir*junctionA(v.f),lkNear=Math.abs(lkS-Sc)<3;
     if(lkNear) lkS=Sc+12;
-    if(!(lkNear&&isBack)&&lkS>Sc&&lkS<=C.Se+.5){
-      var lkR=v.dir>0,lkx=lkR?CW/2-14:-CW/2+14,lky=-40,lkdz=20;
-      if(lkNear){lkx=lkR?100:-100;lky=60;lkdz=0}
-      var lkk=lkNear?clamp(dpx(lkS)/sv.P,.3,1):1;
-      h+='<div class="p lnk'+(lkR?' r':' l')+'" data-link="yj" style="transform:translate3d('+lkx+'px,'+lky+'px,'+(z(Math.min(lkS,C.Se))+lkdz)+'px) rotateY(calc(var(--yaw,0deg) * -1'+(isBack?' - 180deg':'')+'))'+(lkR?' translateX(-'+(100*lkk).toFixed(1)+'%)':'')+' scale('+lkk.toFixed(3)+')"><span class="lnk-a">←</span><span class="lnk-t">예지관으로 이어져요</span></div>';
+    if(!(lkNear&&m<0)&&lkS>Sc&&lkS<=C.Se+.5){
+      var lkR=v.dir>0;
+      link('yj','←','예지관으로 이어져요',lkNear?(lkR?100:-100):(lkR?CW/2-14:-CW/2+14),lkNear?60:-40,dpx(Math.min(lkS,C.Se))-(lkNear?0:20),lkR?1:0);
     }
   }
-  return h;
+}
+function buildTags(){
+  var v=sv.view,T=v&&v.f!=='R'?tagList(v):[];
+  svTags.innerHTML=T.map(function(t){return '<div class="tg '+t.cls+'" '+t.at+(t.c?' style="--c:'+t.c+'"':'')+'>'+t.html+'</div>'}).join('');
+  T.forEach(function(t,i){t.el=svTags.children[i];t.w=t.el.offsetWidth;t.h=t.el.offsetHeight;t.on=0});
+  sv.tags=T;sv.tagOff=sv.off||0;
+}
+/* 이름 상자 자리: 3D와 같은 계산으로 화면 자리를 구해요. 앞 부스 상자를 먼저 놓고, 겹치는 상자는 그 아래로 비켜나요. 그래도 많이 겹치면 숨겨요 */
+function placeTags(){
+  var T=sv.tags||[];if(!T.length) return;
+  var th=sv.yaw*Math.PI/180,c=Math.cos(th),n=Math.sin(th),g=(sv.glide||0)-(sv.tagOff||0),W2=sv.W/2,H2=sv.H/2,seen=[];
+  T.forEach(function(t){var zz=t.Z+g;t.d=t.X*n-zz*c;t.x=t.X*c+zz*n});
+  T.slice().sort(function(a,b){return a.pr-b.pr||a.d-b.d}).forEach(function(t,i){
+    var ok=t.d>60,k=0,x=0,y=0,r;
+    if(ok){
+      var sc=sv.P/t.d;k=clamp(sc,t.mn,t.mx);x=W2+t.x*sc;y=H2+t.Y*sc;r=[x-t.an*t.w*k,y,t.w*k,t.h*k];
+      seen.forEach(function(q){
+        var ox=Math.min(r[0]+r[2],q[0]+q[2])-Math.max(r[0],q[0]),dn=q[1]+q[3]+6-r[1];
+        if(ox>0&&dn>0&&dn<90&&r[1]+r[3]+6>q[1]) r[1]+=dn*Math.min(1,ox/24);
+      });
+      y=r[1];
+      ok=r[0]<sv.W+20&&r[0]+r[2]>-20&&!seen.some(function(q){
+        var ox=Math.min(r[0]+r[2],q[0]+q[2])-Math.max(r[0],q[0]),oy=Math.min(r[1]+r[3],q[1]+q[3])-Math.max(r[1],q[1]);
+        return ox>0&&oy>0&&ox*oy>r[2]*r[3]*.4});
+    }
+    if(ok){seen.push(r);t.el.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) scale('+k.toFixed(3)+') translateX('+(-100*t.an)+'%)';t.el.style.zIndex=99-i}
+    if(ok!==!!t.on){t.on=ok?1:0;t.el.classList.toggle('on2',ok)}
+  });
 }
 function roofSVG(bo){
   var stars='',rnd=rng(7),i;
@@ -2114,7 +2097,7 @@ function roofSVG(bo){
     '<g><rect x="72" y="168" width="70" height="54" fill="#C5CBE5"/><path d="M68 170 A39 39 0 0 1 146 170 Z" fill="url(#rdome)" stroke="#7E88B8"/><path d="M101 133 H113 V170 H101Z" fill="#4A5288"/></g>'+
     '<g><rect x="232" y="146" width="104" height="74" fill="#C5CBE5"/><path d="M226 150 A58 58 0 0 1 342 150 Z" fill="url(#rdome)" stroke="#7E88B8"/><path d="M276 94 H292 V150 H276Z" fill="#4A5288"/><rect x="264" y="182" width="40" height="38" fill="#5D669E"/></g>'+
     '<g transform="translate(200 78)"><rect x="-84" y="0" width="168" height="32" rx="8" fill="#fff" stroke="'+BLD.yj.c+'" stroke-width="2"/><circle cx="-66" cy="16" r="11" fill="'+BLD.yj.c+'"/><path d="M-66 9.6l1.9 3.9 4.3.6-3.1 3 .7 4.2-3.8-2-3.8 2 .7-4.2-3.1-3 4.3-.6z" fill="#fff"/><text x="10" y="21" text-anchor="middle" font-family="Pretendard Variable,Pretendard,sans-serif" font-weight="900" font-size="12.5" fill="#141A3A">'+esc(bo.name)+'</text><path d="M84 32 V54" stroke="'+BLD.yj.c+'" stroke-width="2"/><circle cx="84" cy="56" r="3" fill="'+BLD.yj.c+'"/></g>'+
-    '<rect x="176" y="232" width="48" height="62" fill="#fff"/>'+(bo.photo?'<image href="'+esc(bo.photo)+'" x="179" y="235" width="42" height="56" preserveAspectRatio="xMidYMid slice"/>':'<rect x="179" y="235" width="42" height="56" fill="#F1F3FB"/>')+
+    '<rect x="176" y="232" width="48" height="62" fill="#fff"/>'+(bo.photo?'<image href="'+esc(small(bo.photo))+'" x="179" y="235" width="42" height="56" preserveAspectRatio="xMidYMid slice"/>':'<rect x="179" y="235" width="42" height="56" fill="#F1F3FB"/>')+
     '<g class="stdn" transform="translate(1000 0)"><rect x="-70" y="120" width="140" height="106" fill="#B4BBDA"/><rect x="-80" y="110" width="160" height="14" fill="#9AA2C9"/><rect x="-26" y="150" width="52" height="76" fill="#4A5288"/><circle cx="16" cy="190" r="3" fill="#E9ECF8"/><rect x="-20" y="132" width="40" height="12" rx="2" fill="#7CF0B5"/><text x="0" y="141.5" text-anchor="middle" font-family="Pretendard Variable,Pretendard,sans-serif" font-weight="900" font-size="8" fill="#0B3B2A">4층 가는 계단</text></g>'+
     '<g transform="translate(1400 196)"><rect x="-90" y="-24" width="180" height="24" fill="#5D669E"/><g fill="#7E88B8">'+(function(){var t='';for(var q=-84;q<84;q+=12) t+='<rect x="'+q+'" y="-22" width="9" height="20"/>';return t})()+'</g></g>'+
     '</svg>';
@@ -2171,15 +2154,19 @@ function miniSVG(v){
   if(g2.axis==='x'){f=[v.dir,0];rr=[0,v.dir]}else{f=[0,v.dir];rr=[-v.dir,0]}
   return s+(v.f==='R'?'':miniCone(+X(wp.x),+Y(wp.y),f,rr))+'</svg>';
 }
-function miniCone(cx,cy,f,rr){
-  /* 내비게이션 화살표: 지금 위치에서 보고 있는 방향을 가리켜요 */
+/* 내비게이션 화살표: 지금 위치에서 보고 있는 방향을 가리켜요 */
+function coneD(cx,cy,f,rr){
   var yaw=sv.yaw*Math.PI/180,d=[f[0]*Math.cos(yaw)+rr[0]*Math.sin(yaw),f[1]*Math.cos(yaw)+rr[1]*Math.sin(yaw)],n=[-d[1],d[0]];
   function P(a,b){return (cx+d[0]*a+n[0]*b).toFixed(1)+' '+(cy+d[1]*a+n[1]*b).toFixed(1)}
+  return 'M'+P(15,0)+' L'+P(-8,11)+' L'+P(-3,0)+' L'+P(-8,-11)+'Z';
+}
+function miniCone(cx,cy,f,rr){
+  sv.cone=[cx,cy,f,rr];
   return '<circle class="nav-halo" cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="16" fill="rgba(124,92,255,.22)"/>'+
-    '<path d="M'+P(15,0)+' L'+P(-8,11)+' L'+P(-3,0)+' L'+P(-8,-11)+'Z" fill="#7C5CFF" stroke="#fff" stroke-width="2" stroke-linejoin="round" style="filter:drop-shadow(0 1px 2px rgba(20,26,58,.45))"/>';
+    '<path class="mini-ar" d="'+coneD(cx,cy,f,rr)+'" fill="#7C5CFF" stroke="#fff" stroke-width="2" stroke-linejoin="round" style="filter:drop-shadow(0 1px 2px rgba(20,26,58,.45))"/>';
 }
 function miniPanel(v){
-  return '<div class="mini-map">'+miniSVG(v)+'</div>';
+  var h='<div class="mini-map">'+miniSVG(v)+'</div>';sv.miniAt=miniPlace();sv.miniOf=miniKey();return h;
 }
 function locText(v){
   if(v.f==='R') return '예지관 옥상 · 천문대';
@@ -2189,26 +2176,53 @@ function locText(v){
   return t;
 }
 var miniRaf=0;
+/* 걷거나 둘러볼 때마다 불려요 */
 function applyStreet(){
-  svWorld.style.transform='translateZ('+sv.P+'px) rotateY('+sv.yaw.toFixed(2)+'deg)'+(sv.glide?' translateZ('+sv.glide.toFixed(1)+'px)':'');
-  svWorld.style.setProperty('--yaw',sv.yaw.toFixed(2)+'deg');
+  var yw=sv.yaw.toFixed(2)+'deg';
+  svWorld.style.transform='translateZ('+sv.P+'px) rotateY('+yw+')'+(sv.glide?' translateZ('+sv.glide.toFixed(1)+'px)':'');
+  if(sv.view&&sv.view.f!=='R'){
+    /* 등 뒤 풍경은 보이기 직전에 붙이고, 안 보이는 쪽은 꺼 둬요 */
+    var ay=Math.abs(normYaw(sv.yaw)),gl=sv.glide||0,nb=ay>sv.bkY||gl<-4,nf=ay<180-sv.bkY||gl>4;
+    if(nb&&!sv.back&&sv.base&&svWorld.firstChild){sv.back=document.createElement('div');sv.back.className='svb';sv.back.innerHTML=backHTML(sv.base);svWorld.appendChild(sv.back);sv.nb=true}
+    if(sv.back&&sv.nb!==nb){sv.nb=nb;sv.back.style.display=nb?'':'none'}
+    if(sv.nf!==nf&&svWorld.firstChild){sv.nf=nf;svWorld.firstChild.style.display=nf?'':'none'}
+    placeTags();
+  }
   if(sv.view&&sv.view.f==='R'){var tr=svRoof.firstChild,rw=sv.roofW||0;if(tr&&rw) tr.style.transform='translateX('+(svRoof.clientWidth/2-rw-rw*200/1600-rw*sv.yaw/360).toFixed(1)+'px)'}
   if(svCompass) svCompass.firstChild.style.transform='rotate('+(-sv.yaw).toFixed(1)+'deg)';
-  if(!miniRaf) miniRaf=requestAnimationFrame(function(){miniRaf=0;var mm=svMini.querySelector('.mini-map');if(state.sv&&sv.view&&mm) mm.innerHTML=miniSVG(sv.view)});
+  if(!miniRaf&&sv.miniOf!==miniKey()) miniRaf=requestAnimationFrame(miniUpd);
+}
+function miniPlace(){var v=sv.view;return v?[v.b,v.f,v.a,v.dir,v.focus].join():''}
+function miniKey(){return miniPlace()+'/'+sv.yaw.toFixed(1)}
+function miniUpd(){
+  miniRaf=0;var mm=svMini.querySelector('.mini-map');if(!state.sv||!sv.view||!mm) return;
+  var ar=mm.querySelector('.mini-ar');
+  if(ar&&sv.cone&&sv.miniAt===miniPlace()) ar.setAttribute('d',coneD.apply(null,sv.cone));
+  else mm.innerHTML=miniSVG(sv.view);
+  sv.miniAt=miniPlace();sv.miniOf=miniKey();
 }
 function measureStreet(){
   var r=svScene.getBoundingClientRect();
   sv.P=clamp((r.width||400)*.62,230,640);
   svScene.style.perspective=sv.P+'px';
+  sv.W=r.width||400;sv.H=r.height||600;sv.bkY=Math.max(12,84-Math.atan(sv.W/2/sv.P)*180/Math.PI);
   var dpx=clamp(sv.P*1.05,240,680);sv.dist=dpx/U;
   sv.yawFocus=Math.min(YAWMAX,Math.atan((CW/2)/dpx)*180/Math.PI);
   if(svRoof&&!svRoof.hidden) sv.roofW=(svRoof.clientHeight||300)*1600/300;
 }
-function renderStreet(){
+/* only: 이름표와 작은 지도는 그대로 두고 복도 그림만 다시 그려요 */
+function renderStreet(only){
   var v=sv.view;
+  clearTimeout(settleT);sv.off=sv.glide=0;
   measureStreet();
   if(v.f==='R'){svScene.hidden=true;svRoof.hidden=false;var rs=roofSVG(BOOTH[1]);svRoof.innerHTML='<div class="roof-track">'+rs+rs+rs+'</div>';sv.roofW=(svRoof.clientHeight||300)*1600/300}
   else{svRoof.hidden=true;svScene.hidden=false;var PF=pfOf(v.b,v.f);svScene.classList.toggle('y3',!!PF);svScene.classList.toggle('y4',!!(PF&&PF.y4));svWorld.innerHTML=streetHTML(v)}
+  sv.back=null;sv.nb=false;sv.nf=true;sv.tagOff=0;sv.base={b:v.b,f:v.f,a:v.a,dir:v.dir,focus:v.focus};
+  if(!only) streetInfo();
+  applyStreet();
+}
+function streetInfo(){
+  var v=sv.view;buildTags();
   svLoc.innerHTML='<small>ROAD VIEW</small>'+esc(locText(v));
   $('#svBack').lastChild.nodeValue=backTo(v)[0];
   svMini.innerHTML=miniPanel(v);
@@ -2223,11 +2237,9 @@ function renderStreet(){
     stairHint(v.f==='R'?'계단 문을 누르면 '+YJTOP+'층으로 내려가요':fN<=1?'계단을 누르면 2층으로 올라가요':'가운데 계단을 누르면 '+upT+' 올라가고, 옆 계단을 누르면 '+dnT+' 내려가요');
   }
   sv.stOn=stOn;sv.stF=String(v.f);
-  applyStreet();
 }
 function go(nv,kind){
   if(sv.busy) return;
-  if(RV3D&&nv.b==='yj'){exitStreet(true);open3D('walk.html?f='+(nv.f==='R'?5:nv.f),0);return}
   if(nv.focus==null&&nv.f!=='R'){var ah=boothsAhead(nv).filter(function(x){return x.d>4&&x.d<62});nv.focus=ah.length?ah[0].id:null}
   sv.busy=true;hideHint();
   street.classList.add('walk-'+kind);
@@ -2254,19 +2266,32 @@ function walk(s){
   if(Math.abs(na-v.a)<2){street.classList.remove('bump');void street.offsetWidth;street.classList.add('bump');return}
   glideTo(na);
 }
-/* 시안 2처럼 걷기: 화면을 갈아 끼우지 않고 그 자리까지 미끄러지듯 걸어간 뒤 그 지점으로 다시 그려요 */
+/* 걷기: 화면을 갈아 끼우지 않고 그 자리까지 미끄러지듯 걸어가요.
+   복도를 다시 그리는 일은 무거워서, 걸음을 멈춘 뒤(settle)에 해요. 그래야 계속 걸을 때 끊기지 않아요.
+   sv.off 는 마지막으로 그린 자리에서 걸어온 거리(px)예요. 너무 멀어지면 걷기 전에 먼저 다시 그려요. */
+var settleT=0,AHEAD=68;
+function settle(){
+  clearTimeout(settleT);
+  settleT=setTimeout(function(){
+    if(!state.sv||!sv.off) return;
+    if(sv.busy||sv.drag||turnRaf) settle();else renderStreet(true);
+  },Math.abs(sv.off)>40*U||sv.base.focus!==sv.view.focus?160:700);
+}
 function glideTo(na){
   var v=sv.view;if(!v||sv.busy) return;
   var s=(na-v.a)*v.dir;
   if(Math.abs(s)<2){street.classList.remove('bump');void street.offsetWidth;street.classList.add('bump');return}
+  clearTimeout(settleT);
+  if(sv.off&&Math.abs(sv.off/U+s)>AHEAD) renderStreet(true);
   sv.busy=true;hideHint();
-  var D=REDUCED?0:clamp(Math.abs(s)/70*1000,350,1500),t0=performance.now();
+  var D=REDUCED?0:clamp(Math.abs(s)/70*1000,350,1500),t0=performance.now(),o0=sv.off||0;
   (function step(t){
-    var k=D?Math.min(1,(t-t0)/D):1,e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
-    sv.glide=s*U*e;applyStreet();
+    var k=D?clamp((t-t0)/D,0,1):1,e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    sv.glide=o0+s*U*e;applyStreet();
     if(k<1){requestAnimationFrame(step);return}
     var nv={b:v.b,f:v.f,a:na,dir:v.dir,focus:null},ah=boothsAhead(nv).filter(function(x){return x.d>4&&x.d<62});nv.focus=ah.length?ah[0].id:null;
-    sv.glide=0;sv.view=nv;sv.sheet=0;renderStreet();renderSidePanel();sv.busy=false;
+    sv.off=sv.glide;sv.view=nv;sv.sheet=0;streetInfo();applyStreet();renderSidePanel();sv.busy=false;
+    if(Math.abs(sv.off)>AHEAD*U) renderStreet(true);else settle();
   })(t0);
 }
 /* 계단을 누르면 층을 옮겨요. 3D 면은 누른 자리를 잘 못 잡아서, 바닥 걷기처럼 화면 자리로 계산해요.
@@ -2374,7 +2399,7 @@ function lockScroll(on){document.documentElement.style.overflow=on?'hidden':''}
 /* 예지관 3D 창: yj3d/ 페이지를 화면 가득 띄우고, 닫으면 보던 부스를 지도나 노선도에서 다시 짚어 줘요.
    휴대폰 뒤로 가기로도 닫혀요. */
 var rv3={el:null,id:0};
-var M3V=6;
+var M3V=7;
 function open3D(page,id){
   if(rv3.el) return;
   rv3.id=id||0;
@@ -2384,9 +2409,11 @@ function open3D(page,id){
   w.appendChild(f);document.body.appendChild(w);rv3.el=w;lockScroll(true);
   try{history.pushState({yj3d:1},'')}catch(e){}
   requestAnimationFrame(function(){requestAnimationFrame(function(){w.classList.add('on');f.focus()})});
+  rv3.t=setTimeout(function(){if(rv3.el===w) document.body.classList.add('in3d')},REDUCED?0:420);
 }
 function hide3D(){
   var w=rv3.el,id=rv3.id;if(!w) return;
+  clearTimeout(rv3.t);document.body.classList.remove('in3d');
   rv3.el=null;w.classList.remove('on');lockScroll(false);
   setTimeout(function(){w.remove()},REDUCED?0:320);
   if(state.back==='metro'){state.back=null;var hm=home();cam.x=hm.x;cam.y=hm.y;cam.z=hm.z;apply();setView('metro');if(id) mtFlash(id)}
@@ -2412,13 +2439,13 @@ function openBooth(id,opt){
   }
 }
 function enterStreet(id){
-  if(RV3D&&BOOTH[id]&&BOOTH[id].b==='yj'){open3D('walk.html?b='+id,id);return}
   if(state.sv){focusBooth(id);return}
   state.sv=true;
   mapwrap.classList.add('street-on');street.hidden=false;lockScroll(true);
   measureStreet();
   sv.view=viewForBooth(BOOTH[id]);sv.sheet=0;sv.yaw=sv.view.f==='R'?0:sv.yawFocus;sv.roofX=0;
   renderStreet();renderSidePanel();
+  setTimeout(function(){if(state.sv) stage.classList.add('cov')},900); /* 로드뷰에 가려진 지도는 그리지 않아요 */
   requestAnimationFrame(function(){requestAnimationFrame(function(){street.classList.add('on')})});
   showHint();
 }
@@ -2436,7 +2463,7 @@ function exitStreet(silent){
   var v=sv.view,toM=!silent&&v&&state.back!=='metro'&&(v.b==='yj'||v.b==='yh');state.sv=false;closeSheet();
   /* 예지관·융합인재관에서 나오면 걷던 층의 모형으로 돌아가요(모형이 로드뷰 위로 먼저 떠서 지도가 비치지 않아요) */
   if(toM){openFloor(v.f,v.b,v.focus||0)}
-  street.classList.remove('on');lockScroll(false);
+  stage.classList.remove('cov');street.classList.remove('on');lockScroll(false);
   setTimeout(function(){
     street.hidden=true;mapwrap.classList.remove('street-on');
     if(measure()){clampCam();apply()}
@@ -2471,13 +2498,18 @@ document.addEventListener('keydown',function(e){
    7. 지도 위 사진 말풍선 · 오른쪽 패널(PC) · 로드뷰 설명
    ===================================================================== */
 function thumb(bo){
-  if(bo.photo) return '<img src="'+esc(bo.photo)+'" alt="" loading="lazy">';
+  if(bo.photo) return '<img src="'+esc(small(bo.photo))+'" alt="" loading="lazy" decoding="async">';
   return '<span class="ph0"><svg width="18" height="18" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="7" width="24" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="15.5" r="4.6" fill="none" stroke="currentColor" stroke-width="2"/></svg>사진 준비 중</span>';
 }
 
 var PGROUPS=[['옥상 천문대',[1]],['4층',[2,3,4,5]],['예지관 3층',[6,7,8]],['융합인재관 3층',[17,18,19]],['2층',[9,10,11,12,13,14,20,21,22]],['1층',[15,16,23]],['우암관 1층',[24]]];
+/* 목록 카드: 휴대폰은 줄인 그림, 화소가 촘촘한 큰 화면은 원래 그림을 골라 받아요 */
+function cardBox(bo){
+  var t=bo.photo&&small(bo.photo);if(!t||t===bo.photo) return photoBox(bo);
+  return '<img src="'+esc(t)+'" srcset="'+esc(t)+' 480w, '+esc(bo.photo)+' 960w" sizes="(min-width:960px) 272px, 170px" alt="'+esc(bo.name)+' 부스 이미지" loading="lazy" decoding="async">';
+}
 function photoBox(bo){
-  if(bo.photo) return '<img src="'+esc(bo.photo)+'" alt="'+esc(bo.name)+' 부스 이미지" loading="lazy">';
+  if(bo.photo) return '<img src="'+esc(bo.photo)+'" alt="'+esc(bo.name)+' 부스 이미지" loading="lazy" decoding="async">';
   return '<span class="ph-e"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="7" width="24" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="15" cy="15.5" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 7l2-3h6l2 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>활동 사진 준비 중</span>';
 }
 function renderList(){
@@ -2525,29 +2557,6 @@ function boothTap(id){
   var nv=viewForBooth(BOOTH[id]);nv.sheet=id;go(nv,'booth');
 }
 $('#svSheet').addEventListener('click',function(e){if(e.target.closest('[data-sx]')) closeSheet()});
-function renderDetail(bo){
-  var B=BLD[bo.b];
-  panel.innerHTML='<div class="pd pd-c"><figure class="pc" style="--c:'+B.c+'">'+photoBox(bo)+
-    '<div class="pc-top"><span class="pc-chip"><i style="background:'+B.c+'"></i>'+esc(floorLabel(bo))+'</span><span class="pc-chip">'+esc(timeLong(bo)||'운영 타임 곧 공개')+'</span></div>'+
-    '<figcaption class="pc-bot"><span class="pc-club">'+esc(bo.club)+'</span><h3 class="pc-name">'+esc(bo.name)+'</h3>'+
-    '<p class="pc-desc'+(bo.desc?'':' tbd')+'">'+esc(bo.desc||'부스 소개가 곧 올라와요.')+'</p></figcaption></figure></div>';
-  panel.scrollTop=0;
-}
-function renderFloorPanel(v){
-  if(v&&v.b==='br'){
-    panel.innerHTML='<div class="pd"><div class="pd-top"><span class="pd-no" style="background:#4F8DB5">다리</span><span class="pd-loc">'+esc(locText(v))+'</span></div>'+
-      '<h3 class="pd-name">예지관 ↔ 우암관 연결 다리</h3><p class="pd-desc">예지관 3층 서쪽 끝 유리문으로 나가면 초록 바닥 다리를 건너 우암관 1층으로 가요. 문 앞 바깥 계단으로 올라가면 예지관 4층이에요. 우암관 1층에는 이 부스가 있어요.</p>'+
-      '<div class="pd-fl">'+rowHTML(BOOTH[24],'data-go')+'</div>'+
-      '<button class="pd-back">'+backTo(sv.view)[1]+' 돌아가기</button></div>';
-    panel.scrollTop=0;return;
-  }
-  var list=boothsOn(v);
-  panel.innerHTML='<div class="pd"><div class="pd-top"><span class="pd-no" style="background:'+(v?BLD[v.b].c:'#888')+'">'+(v?esc(v.f==='R'?'옥상':v.f+'F'):'')+'</span><span class="pd-loc">'+(v?esc(locText(v)):'')+'</span></div>'+
-    '<h3 class="pd-name">이 층의 부스</h3><p class="pd-desc">바닥 화살표나 아래 버튼으로 걸어가 보세요. 부스 앞에 가면 설명이 바로 떠요.</p>'+
-    '<div class="pd-fl">'+(list.length?list.map(function(b){return rowHTML(b,'data-go')}).join(''):'<div class="pl-empty">이 층에는 부스가 없어요</div>')+'</div>'+
-    '<button class="pd-back">'+backTo(sv.view)[1]+' 돌아가기</button></div>';
-  panel.scrollTop=0;
-}
 
 /* =====================================================================
    7-1. 노선도: 같은 높이의 줄이 같은 층 복도, 역이 부스, 계단과 통로가 갈아타는 곳
@@ -2667,11 +2676,21 @@ function mtFlash(id){
   requestAnimationFrame(function(){mtReveal(false)});
   clearTimeout(MT.ftT);MT.ftT=setTimeout(function(){if($('#mtSheet').hidden){MT.sel=0;mtDraw()}},2600);
 }
+/* 층별 모형이 바로 열리게 필요한 파일을 한가할 때 미리 받아요(데이터 절약 모드에서는 안 받아요) */
+var warmed=false;
+function warm3D(){
+  if(warmed||(navigator.connection&&navigator.connection.saveData)) return;warmed=true;
+  setTimeout(function(){
+    var T='https://cdn.jsdelivr.net/npm/three@0.160.0/';
+    [T+'build/three.module.min.js',T+'examples/jsm/controls/OrbitControls.js',T+'examples/jsm/utils/BufferGeometryUtils.js'].forEach(function(u){
+      var l=document.createElement('link');l.rel='prefetch';l.as='script';l.crossOrigin='anonymous';l.href=u;document.head.appendChild(l)});
+  },1200);
+}
 function setView(v,sync){
   state.view=v;
   $$('[data-view]').forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.view===v))});
   $('#metro').hidden=v!=='metro';mapwrap.hidden=v!=='map';
-  if(v==='map'){mtClose();if(!sync) initMap()}
+  if(v==='map'){mtClose();if(!sync) initMap();warm3D()}
   else{hideFcard();requestAnimationFrame(mtSize)}
 }
 function showMapNow(){
@@ -2712,12 +2731,6 @@ window.addEventListener('resize',function(){if(state.mode==='booth'&&state.view=
 /* =====================================================================
    8. 아래 섹션들
    ===================================================================== */
-function gcardArt(k){
-  if(k==='yj') return '<svg viewBox="0 0 160 110" aria-hidden="true"><defs><linearGradient id="ga1" x1="0" x2="1"><stop stop-color="#5B7BFF"/><stop offset="1" stop-color="#8F6BFF"/></linearGradient></defs><rect x="18" y="80" width="124" height="20" rx="6" fill="url(#ga1)"/><rect x="18" y="56" width="124" height="20" rx="6" fill="url(#ga1)" opacity=".78"/><rect x="18" y="32" width="124" height="20" rx="6" fill="url(#ga1)" opacity=".56"/><rect x="18" y="8" width="124" height="20" rx="6" fill="none" stroke="#8F6BFF" stroke-width="1.6"/></svg>';
-  if(k==='yh') return '<svg viewBox="0 0 160 110" aria-hidden="true"><defs><linearGradient id="ga2" x1="0" x2="1"><stop stop-color="#FF7EB6"/><stop offset="1" stop-color="#9B6BFF"/></linearGradient></defs><circle cx="60" cy="56" r="38" fill="url(#ga2)"/><circle cx="100" cy="56" r="38" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.6"/><circle cx="80" cy="56" r="14" fill="#fff" opacity=".18"/></svg>';
-  if(k==='wa') return '<svg viewBox="0 0 160 110" aria-hidden="true"><defs><linearGradient id="ga3" x1="0" x2="1"><stop stop-color="#FFC25E"/><stop offset="1" stop-color="#FF7EB6"/></linearGradient></defs><path d="M30 96 L72 20 L114 96 Z" fill="url(#ga3)"/><rect x="88" y="44" width="44" height="52" rx="6" fill="none" stroke="#FFC25E" stroke-width="1.6"/></svg>';
-  return '<svg viewBox="0 0 160 110" aria-hidden="true"><defs><linearGradient id="ga4" x1="0" x2="1"><stop stop-color="#7C5CFF"/><stop offset="1" stop-color="#5BB6FF"/></linearGradient></defs><path d="M40 92 A40 40 0 0 1 120 92 Z" fill="url(#ga4)"/><rect x="74" y="44" width="12" height="48" fill="#0D1030" opacity=".55"/><circle cx="28" cy="22" r="2" fill="#fff"/><circle cx="126" cy="18" r="2.6" fill="#fff"/><circle cx="140" cy="44" r="1.6" fill="#fff"/><circle cx="52" cy="36" r="1.4" fill="#fff"/><path d="M118 30 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#FFE59A"/></svg>';
-}
 function buildSections(){
   fillGrid('all');
   $('#bgrid').addEventListener('click',function(e){
@@ -2728,7 +2741,7 @@ function buildSections(){
 function fillGrid(flt){
   $('#bgrid').innerHTML=BOOTHS.filter(function(b){return flt==='all'||b.b===flt}).map(function(b){
     var c=BLD[b.b].c;
-    return '<button class="bcard" data-open="'+b.id+'"><div class="ph" style="--c:'+c+'">'+photoBox(b)+'</div><div class="bc-loc">'+esc(shortLoc(b))+'</div><div class="bc-name">'+esc(b.name)+'</div><div class="bc-club">'+esc(b.club)+'</div></button>';
+    return '<button class="bcard" data-open="'+b.id+'"><div class="ph" style="--c:'+c+'">'+cardBox(b)+'</div><div class="bc-loc">'+esc(shortLoc(b))+'</div><div class="bc-name">'+esc(b.name)+'</div><div class="bc-club">'+esc(b.club)+'</div></button>';
   }).join('');
   rv($('#bgrid'),'.bcard',70,8,'');
 }

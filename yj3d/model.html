@@ -95,8 +95,10 @@ button{font:inherit;color:inherit}
   .bub{width:104px;padding:3px 3px 6px;border-radius:12px}.bub-ph{border-radius:9px}.bub-r{font-size:10px}.bub-t{font-size:11px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* 휴대폰을 가로로 눕힌 낮은 화면 */
+@media (max-height:480px){#legend,#ttl{display:none!important}}
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
 <div id="app"></div>
@@ -111,10 +113,10 @@ button{font:inherit;color:inherit}
 <div id="card" class="ui" role="dialog" aria-label="부스 설명">
   <div class="ph"><img alt=""><button class="x" aria-label="닫기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141A3A" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="bd"><div class="where"></div><h2></h2><div class="club"></div><p></p></div>
-  <a class="go" href="walk.html">이 앞에서 3D로 걷기</a>
+  <a class="go" href="../index.html">이 부스 로드뷰 보기</a>
 </div>
 <div id="veil"><div><i></i>모형을 만드는 중이에요</div></div>
-<script src="data.js?v=4"></script>
+<script src="data.js?v=5"></script>
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -133,8 +135,8 @@ const XW=X(.012),XE=X(.988),GAP=8.6,WH=1.0;
 const HX=f=>48.4+f*23.6,HZ=f=>-26.3+f*49.6,LINK={1:1,2:1},PZ=1.55,CX=13.5;
 
 const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
-R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight);R.outputColorSpace=THREE.SRGBColorSpace;
-R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;$('#app').appendChild(R.domElement);
+let PR=Math.min(devicePixelRatio,2);R.setPixelRatio(PR);R.setSize(innerWidth,innerHeight);R.outputColorSpace=THREE.SRGBColorSpace;
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;$('#app').appendChild(R.domElement);
 const scene=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(30,innerWidth/innerHeight,1,2000);
 const ctl=new OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.minDistance=28;ctl.maxDistance=480;ctl.maxPolarAngle=Math.PI*.48;ctl.autoRotate=!REDUCED;ctl.autoRotateSpeed=.5;
@@ -268,7 +270,7 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 PINS.forEach(P=>{const where=P.n===5?'옥상 천문대':P.bo.room,pick=()=>{if(st.focus!==P.n)focus(P.n,0,st.b);else if(st.b&&st.b!==P.bo.b){st.b='';freshCards()}showCard(P.bo)};
  const b=document.createElement('button');b.className='pin hid'+(P.r?' r':'');b.innerHTML='<i></i>';b.tabIndex=-1;b.setAttribute('aria-hidden','true');b.addEventListener('click',pick);pinsEl.appendChild(b);P.el=b;
  const c=document.createElement('button');c.className='bub';P.col=P.r?'#7C5CE0':P.h?'#E0568A':'#3D5BD9';b.style.setProperty('--c',P.col);c.style.setProperty('--c',P.col);
- c.innerHTML=`<span class="bub-ph"><img src="../${esc(P.bo.photo)}" alt="" loading="lazy" decoding="async"></span><span class="bub-r">${esc(where)}</span><span class="bub-t">${esc(P.bo.name)}</span>`;
+ c.innerHTML=`<span class="bub-ph"><img src="../${esc(P.bo.photo.replace(/^img\/(booth-)/,'img/s/$1'))}" alt="" loading="lazy" decoding="async"></span><span class="bub-r">${esc(where)}</span><span class="bub-t">${esc(P.bo.name)}</span>`;
  c.setAttribute('aria-label',`${P.bo.name}, ${whereOf(P.bo)}`);c.addEventListener('click',pick);pinsEl.appendChild(c);P.card=c});
 const TAGS=[1,2,3,4,5].map(n=>{const b=document.createElement('button');b.className='ftag hid';b.textContent=n===5?'옥상':n+'층';b.addEventListener('click',()=>focus(n));pinsEl.appendChild(b);return{n,el:b}});
 const stag=document.createElement('div');stag.className='stag hid';stag.textContent='가운데 계단, 옥상까지 이어져요';pinsEl.appendChild(stag);
@@ -287,7 +289,7 @@ function freshCards(){PINS.forEach(P=>P.prev=null)}
 /* 2층에서는 자습실을 지나 융합인재관으로 가는 길도 카드로 가리지 않아요 */
 const WAY=[...Array(9)].map((_,i)=>new THREE.Vector3(X(.82)+(HX(.45)-X(.82))*i/8,.1,0));
 function layoutCards(items){
- const N=innerWidth<620;pinsEl.classList.toggle('many',N&&items.length>7);
+ const N=innerWidth<620;pinsEl.classList.toggle('many',N&&items.length>7||innerHeight<480&&items.length>3);
  const W=innerWidth,Hh=innerHeight,c0=items[0]&&items[0].P.card,bw=c0?c0.offsetWidth||132:132,bh=c0?c0.offsetHeight||118:118,obst=[];let lines='';
  ['#back','#times','#floors','#mode','#legend','#ttl'].forEach(q=>{const e=$(q);if(e){const r=e.getBoundingClientRect();if(r.width)obst.push(r)}});
  const cd=$('#card');if(cd.classList.contains('on'))obst.push(cd.getBoundingClientRect());
@@ -318,7 +320,7 @@ function layoutCards(items){
  plines.innerHTML=lines}
 
 /* ---------- 카드 ---------- */
-function showCard(bo){PINS.forEach(P=>P.card.classList.toggle('sel',P.bo.id===bo.id));const c=$('#card');c.dataset.id=bo.id;c.querySelector('.go').dataset.booth=bo.id;c.querySelector('img').src='../'+bo.photo;c.querySelector('.where').textContent=whereOf(bo);c.querySelector('.where').style.color=bo.b==='yh'?'#C2306E':'';c.querySelector('h2').textContent=bo.name;c.querySelector('.club').textContent=bo.club;c.querySelector('p').textContent=bo.desc||'부스 설명이 곧 올라와요.';c.querySelector('.go').href=bo.b==='yh'?'../index.html':'walk.html?b='+bo.id;c.classList.add('on')}
+function showCard(bo){PINS.forEach(P=>P.card.classList.toggle('sel',P.bo.id===bo.id));const c=$('#card');c.dataset.id=bo.id;c.querySelector('.go').dataset.booth=bo.id;c.querySelector('img').src='../'+bo.photo;c.querySelector('.where').textContent=whereOf(bo);c.querySelector('.where').style.color=bo.b==='yh'?'#C2306E':'';c.querySelector('h2').textContent=bo.name;c.querySelector('.club').textContent=bo.club;c.querySelector('p').textContent=bo.desc||'부스 설명이 곧 올라와요.';c.classList.add('on')}
 function hideCard(){$('#card').classList.remove('on');PINS.forEach(P=>P.card.classList.remove('sel'))}
 $('#card .x').addEventListener('click',hideCard);
 
@@ -351,16 +353,28 @@ $('#veil').classList.add('off');setTimeout(()=>$('#veil').remove(),800);setTimeo
 /* 사이트에서 층을 눌러 열었으면 날아오는 장면 없이 바로 그 층이에요 */
 if(F0){focus(F0,true,B0);{const P=PINS.find(P=>P.bo.id===+q.get('id'));if(P)P.card.classList.add('sel')}for(let n=1;n<=5;n++){FLR[n].op=FLR[n].to;setOpacity(n,FLR[n].op)}$('#hint').style.display='none'}
 
-const clock=new THREE.Clock(),ease=t=>1-Math.pow(1-t,3);
-function frame(){const dt=Math.min(clock.getDelta(),.05);
- if(Math.abs(st.gap-st.gapTo)>.005){st.gap+=(st.gapTo-st.gap)*(1-Math.exp(-dt*(REDUCED?60:3.2)));layout()}
- for(let n=1;n<=5;n++){const F=FLR[n];if(Math.abs(F.op-F.to)>.003){F.op+=(F.to-F.op)*(1-Math.exp(-dt*7));setOpacity(n,F.op)}}
- if(st.tw){const T=st.tw;T.t+=dt/T.dur;const k=ease(Math.min(1,T.t));cam.position.lerpVectors(T.p0,T.p1,k);ctl.target.lerpVectors(T.t0,T.t1,k);if(T.t>=1){st.tw=null;freshCards()}}
- ctl.update();R.render(scene,cam);pins();requestAnimationFrame(frame)}
+/* 움직임이 있을 때만 그려요. 가만히 보고 있으면 그리기를 쉬어서 휴대폰이 덜 뜨거워지고 덜 느려져요.
+   wake: 이 시각까지는 계속 그려요. shade: 이 시각까지는 그림자도 새로 그려요(그림자는 층이 움직이거나 바뀔 때만). */
+let wake=performance.now()+4000,shade=wake,slow=0;
+const stir=(ms,sh)=>{const t=performance.now()+ms;wake=Math.max(wake,t);if(sh)shade=Math.max(shade,t)};
+['pointerdown','pointermove','pointerup','wheel'].forEach(k=>addEventListener(k,()=>stir(700),{capture:true,passive:true}));
+['click','keydown','resize','message','visibilitychange','pageshow'].forEach(k=>addEventListener(k,()=>stir(1200,true),true));
+const clock=new THREE.Clock(),ease=t=>1-Math.pow(1-t,3);let drew=false;
+function frame(){requestAnimationFrame(frame);const raw=clock.getDelta(),dt=Math.min(raw,.05),now=performance.now();let act=false;
+ if(Math.abs(st.gap-st.gapTo)>.005){st.gap+=(st.gapTo-st.gap)*(1-Math.exp(-dt*(REDUCED?60:3.2)));layout();act=true}
+ for(let n=1;n<=5;n++){const F=FLR[n];if(Math.abs(F.op-F.to)>.003){F.op+=(F.to-F.op)*(1-Math.exp(-dt*7));setOpacity(n,F.op);act=true}}
+ if(act)stir(300,true);
+ if(st.tw){const T=st.tw;T.t+=dt/T.dur;const k=ease(Math.min(1,T.t));cam.position.lerpVectors(T.p0,T.p1,k);ctl.target.lerpVectors(T.t0,T.t1,k);if(T.t>=1){st.tw=null;freshCards()}stir(500)}
+ if(ctl.update())stir(500);
+ if(now>wake){drew=false;return}
+ /* 느린 기기에서는 화질을 한 단계 낮춰 부드럽게 움직여요 */
+ if(drew&&raw<.25){slow=raw>.03?slow+1:Math.max(0,slow-1);if(slow>24&&PR>1){PR=Math.max(1,PR-.5);R.setPixelRatio(PR);slow=0}}
+ if(now<shade)R.shadowMap.needsUpdate=true;
+ R.render(scene,cam);pins();drew=true}
 addEventListener('resize',()=>{freshCards();cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)});
 frame();
 </script>
 <script>/* 사이트 안에서 열렸을 때: 뒤로 버튼은 3D 창을 닫고, 다른 링크는 기록을 쌓지 않고 바꿔요 */
-(function(){if(window.parent===window)return;document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;e.preventDefault();if(a.id==='back')parent.postMessage({yj3d:'close'},location.origin);else if(a.dataset.booth)parent.postMessage({yj3d:'booth',id:+a.dataset.booth},location.origin);else location.replace(a.href)});var g=document.querySelector('#card .go');if(g)g.textContent='이 부스 로드뷰 보기'})();</script>
+(function(){if(window.parent===window)return;document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;e.preventDefault();if(a.id==='back')parent.postMessage({yj3d:'close'},location.origin);else if(a.dataset.booth)parent.postMessage({yj3d:'booth',id:+a.dataset.booth},location.origin);else location.replace(a.href)});})();</script>
 </body>
 </html>
