@@ -78,7 +78,7 @@ function decorate(){
     c.classList.toggle('lv-secret',!!t.secret);
     var tag=now?'<span class="lv-tag now">지금</span>':next?'<span class="lv-tag next">다음</span>':'';
     var sg=songs(t),tt=c.querySelector('.s-title'),w=c.querySelector('.s-who'),g=c.querySelector('.s-genre'),
-        h=tag+(sg.length?'<button type="button" class="s-play" data-mv="'+p+'-'+i+'" aria-label="'+esc(d[0])+' 뮤직비디오 듣기"></button>':'')+esc(d[0]);
+        h=tag+(sg.length?'<button type="button" class="s-play" data-mv="'+p+'-'+i+'" aria-label="'+esc(d[0])+' 뮤직비디오 듣기"></button>':'')+'<span class="s-tx">'+esc(d[0])+'</span>';
     if(tt&&tt.innerHTML!==h) tt.innerHTML=h;
     if(w&&w.textContent!==d[1]) w.textContent=d[1];
     var gt=done?'끝':t.genre||'';                  /* 끝난 팀은 색만이 아니라 글자로도 알려요 */
