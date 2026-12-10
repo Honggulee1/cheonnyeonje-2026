@@ -343,7 +343,9 @@ body.mode-show .live i{background:#7C5CFF}
 .set-h .seg button{height:36px;padding:0 13px;font-size:13.5px}
 #setsec .notice{margin:10px 0 0;max-width:none;padding:8px 12px;font-size:12.5px}
 .slist{list-style:none;padding:0;margin:10px 0 0;gap:6px;--rowh:clamp(44px,calc((100svh - var(--hh) - 272px) / 8),68px)}
-@media(min-width:860px){.slist{gap:8px 12px;--rowh:64px}}
+@media(min-width:860px){.slist{gap:8px 12px;--rowh:64px}
+  /* 두 줄일 때도 왼쪽 줄을 위에서 아래로 다 읽고 오른쪽 줄로 넘어가요 (줄 수는 fitList 가 --rows 로 정해요) */
+  .slist{grid-auto-flow:column;grid-template-rows:repeat(var(--rows,8),auto)}}
 .scard{grid-template-columns:30px minmax(0,1fr) auto;gap:0 12px;height:var(--rowh);padding:0 14px;border-radius:var(--ax-r-container)}
 .s-no{grid-row:auto;font-size:20px;-webkit-text-stroke:1px rgba(255,255,255,.8)}
 .s-main{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px}
@@ -1092,9 +1094,10 @@ var FH=16;
 var BLD={
   yj:{id:'yj',name:'예지관',c:'#3D5BD9',t:'#DCE4FF',x:380,y:408,w:460,d:104,fl:4,rot:0},
   yh:{id:'yh',name:'융합인재관',c:'#E0568A',t:'#FFE0EC',x:852,y:330,w:118,d:248,fl:5,rot:0},
-  wa:{id:'wa',name:'우암관',c:'#D98A12',t:'#FFF0D6',x:162,y:122,w:272,d:52,fl:4,rot:-25}
+  wa:{id:'wa',name:'우암관',c:'#D98A12',t:'#FFF0D6',x:162,y:122,w:272,d:52,fl:4,rot:-25,e:19}
 };
-var WING={id:'wa2',bid:'wa',name:'우암관',c:'#D98A12',x:-6,y:258,w:215,d:52,fl:4,rot:-47};
+var WING={id:'wa2',bid:'wa',name:'우암관',c:'#D98A12',x:-6,y:258,w:215,d:52,fl:4,rot:-47,e:19};
+/* e: 땅 높이. 우암관은 예지관 2층 높이(19)의 언덕 위에 있어요 (map-tools/campus-spec.js 의 hillE) */
 /* 예지관 2·3층 ↔ 우암관 1층 연결 다리 (위성 사진 기준, 예지관 서쪽 면에서 북서쪽 광장으로) */
 var BRG={x0:381,y0:445,x1:274,y1:343};
 function brPt(t){return {x:BRG.x0+(BRG.x1-BRG.x0)*t,y:BRG.y0+(BRG.y1-BRG.y0)*t}}
@@ -1295,11 +1298,11 @@ var stage=$('#stage'),world=$('#world'),fcard=$('#fcard'),mtoast=$('#mtoast');
 $('#street').style.setProperty('--flags',svgUrl(FLAG_SVG));
 
 /* 그림의 크기(지도 안에서 쓰는 단위)와, 지도 좌표(x 동쪽, y 남쪽, z 높이)를 그림 위의 점으로 옮기는 값. campus.html 이 화면에 적어 줘요 */
-var IMG={w:1600,h:1600,v:1,u:[0.000753808,0.0003045582,0,-0.00809166],t:[-0.0001957662,0.0004845385,-0.0006228004,0.3473182]};
+var IMG={w:1600,h:1600,v:2,u:[0.000753808,0.0003045582,0,-0.00809166],t:[-0.0001957662,0.0004845385,-0.0006228004,0.3473182]};
 function mapPt(p,z){z=z||0;return {x:(IMG.u[0]*p.x+IMG.u[1]*p.y+IMG.u[2]*z+IMG.u[3])*IMG.w,y:(IMG.t[0]*p.x+IMG.t[1]*p.y+IMG.t[2]*z+IMG.t[3])*IMG.h}}
-function roofZ(B){return B?B.fl*FH+7:40}
+function roofZ(B){return B?(B.e||0)+B.fl*FH+7:40}
 /* 건물 상자의 여덟 꼭짓점이 그림에서 찍히는 자리 */
-function boxPts(B){var o=[];[[0,0],[1,0],[1,1],[0,1]].forEach(function(c){o.push(mapPt(planPt(B,c[0],c[1]),0),mapPt(planPt(B,c[0],c[1]),roofZ(B)))});return o}
+function boxPts(B){var o=[];[[0,0],[1,0],[1,1],[0,1]].forEach(function(c){o.push(mapPt(planPt(B,c[0],c[1]),B.e||0),mapPt(planPt(B,c[0],c[1]),roofZ(B)))});return o}
 var BOUNDS=(function(){
   var xs=[],ys=[];[BLD.yj,BLD.yh,BLD.wa,WING].forEach(function(B){boxPts(B).forEach(function(q){xs.push(q.x);ys.push(q.y)})});
   return {x0:Math.min.apply(0,xs)-20,x1:Math.max.apply(0,xs)+20,y0:Math.min.apply(0,ys)-56,y1:Math.max.apply(0,ys)+150};   /* 아래로는 앞마당 천막까지 */
@@ -1345,7 +1348,7 @@ function hitHTML(B,bid){
 var cmap=null,cimg=null,MARKS=[];
 function buildWorld(){
   var L=[[badgeHTML(BLD.yj,countOf('yj')),BLD.yj,.42,.5],[badgeHTML(BLD.yh,countOf('yh')),BLD.yh,.5,.5],[badgeHTML(BLD.wa,countOf('wa')),BLD.wa,.78,.5],
-         [pinHTML(1),BLD.yj,.7,.61,13],[pinHTML(24),BLD.wa,.36,.5]];
+         [pinHTML(1),BLD.yj,.18,.52,13],[pinHTML(24),WING,.9,.6]];   /* 천문대는 예지관 서쪽 돔, 우공강4는 우암관 입구 계단 왼쪽 */
   world.innerHTML='<div class="cmap" id="cmap"><img class="cmap-img" id="cimg" width="'+IMG.w+'" height="'+IMG.h+'" alt="" decoding="async" draggable="false">'+
     hitHTML(WING,'wa')+hitHTML(BLD.wa,'wa')+hitHTML(BLD.yj,'yj')+hitHTML(BLD.yh,'yh')+'</div><div class="marks">'+L.map(function(m){return m[0]}).join('')+'</div>';
   cmap=$('#cmap');cimg=$('#cimg');cmap.style.width=IMG.w+'px';cmap.style.height=IMG.h+'px';
@@ -1416,8 +1419,8 @@ function miniTitle(){$('#mtitle').classList.add('mini')}
 
 /* 부스가 있는 자리(지도 좌표). 로드뷰 안의 작은 지도도 같이 써요 */
 function boothPos(bo){
-  if(bo.f==='R') return planPt(BLD.yj,.7,.61);
-  if(bo.b==='wa') return planPt(BLD.wa,.36,.5);
+  if(bo.f==='R') return planPt(BLD.yj,.18,.52);            /* 옥상 천문대 돔: 예지관 서쪽 (사진과 도면 기준) */
+  if(bo.b==='wa') return planPt(WING,.9,.6);
   var r=roomOf(bo);
   return planPt(BLD[bo.b],(r.r[0]+r.r[1])/2,(r.r[2]+r.r[3])/2);
 }
@@ -2770,8 +2773,9 @@ function renderSetlist(){
 var svhProbe=document.createElement('i');svhProbe.id='svhProbe';document.body.appendChild(svhProbe);
 function fitList(){
   var el=$('#slist'),n=el.children.length,cl=el.classList;
-  if(!n||!el.offsetParent) return;                       /* 감춰져 있을 때는 잴 수 없어요 */
-  if(window.matchMedia('(min-width:860px)').matches){cl.remove('fit','tight','c2');el.style.removeProperty('--rowh');return}
+  if(!n) return;
+  if(window.matchMedia('(min-width:860px)').matches){cl.remove('fit','tight','c2');el.style.removeProperty('--rowh');el.style.setProperty('--rows',Math.ceil(n/2));return}
+  if(!el.offsetParent) return;                           /* 감춰져 있을 때는 잴 수 없어요 */
   var top=el.getBoundingClientRect().top+window.scrollY,vh=svhProbe.offsetHeight||window.innerHeight,avail=vh-top-12;
   function per(rows,g){return (avail-(rows-1)*g)/rows}
   var g=n>9?4:6,rows=n,h=per(n,g),c2=false;

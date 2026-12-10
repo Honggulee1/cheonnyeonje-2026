@@ -22,6 +22,7 @@ body{margin:0;background:#EDF1FB;font:14px/1.5 system-ui,sans-serif;color:#141A3
 <canvas id="c"></canvas>
 <div id="ui"><b id="st">그리는 중이에요</b><br><button id="dl" hidden>PNG 로 저장</button><pre id="pj"></pre></div>
 <script src="campus-data.js"></script>
+<script src="campus-spec.js"></script>
 <script type="module">
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
@@ -31,15 +32,8 @@ const OUT_W=+q.get('w')||1600,SPP=+q.get('spp')||48,AZ=(q.has('az')?+q.get('az')
 /* 그림에 담는 범위: 가운데(지도 좌표)와 가로 절반 길이 */
 const CX=+q.get('cx')||470,CY=+q.get('cy')||505,HW=+q.get('hw')||615,ASPECT=+q.get('asp')||1,OUT_H=Math.round(OUT_W*ASPECT);
 const BG=new THREE.Color('#EDF1FB');
-/* index.html 과 같은 값이에요. 건물 자리를 바꾸면 양쪽을 같이 고쳐요 */
-const FH=16;
-const BLD={
-  yj:{x:380,y:408,w:460,d:104,fl:4,rot:0},
-  yh:{x:852,y:330,w:118,d:248,fl:5,rot:0},
-  wa:{x:162,y:122,w:272,d:52,fl:4,rot:-25},
-  wa2:{x:-6,y:258,w:215,d:52,fl:4,rot:-47}
-};
-const BRG={x0:381,y0:445,x1:274,y1:343};
+/* 건물 자리와 모양은 campus-spec.js 에 글로 적어 둬요. 자리(x,y,w,d,rot,fl)는 index.html 의 BLD 와 같아야 해요 */
+const FH=16,SP=window.SPEC,BLD=SP.blds,BRG=SP.bridge,GATE=SP.gate;
 
 /* ---------- 같은 씨앗이면 늘 같은 그림 ---------- */
 function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -68,6 +62,9 @@ const M={
   lit:new THREE.MeshStandardMaterial({color:'#FFE2A8',emissive:'#FFC766',emissiveIntensity:2.3,roughness:.6}),
   litP:new THREE.MeshStandardMaterial({color:'#FFD9E6',emissive:'#FFA9C8',emissiveIntensity:1.2,roughness:.6}),
   frame:S('#FFFFFF'),
+  brick:S('#8E4A3B'),brick2:S('#7E4335'),cream:S('#EEE4CF'),beige:S('#E2D5BE'),panel:S('#D8DBE3'),
+  green:S('#4E9A76',{roughness:.75}),terra:S('#A8523E'),slate:S('#5C6884'),brown:S('#7B4B36'),
+  sand:S('#D9C7A2',{map:null}),
   wYJ:S('#EADBC2'),wYH:S('#D9DDEC'),wWA:S('#D9A985'),wN:S('#C6CCE2'),wN2:S('#BCC3DC'),
   h1:S('#EAD3B4'),h2:S('#EBBFC9'),h3:S('#BCD0EC'),h4:S('#DDB392'),h5:S('#C5DCC6'),roofR:S('#C9796B'),roofB:S('#6F84B8'),
   base:S('#9AA0B8'),metal:S('#C8CEDD',{roughness:.5,metalness:.4}),dark:S('#3B4160'),
@@ -94,12 +91,13 @@ function at(x,z,ry){return new THREE.Matrix4().makeTranslation(x,0,z).multiply(n
    o: wall 벽 재료, accent 지붕선 색, bay 창 한 칸 너비, lit 불 켜진 창 비율 */
 function tower(T,w,d,fl,o){
   const base=3,H=fl*FH+base,pw=o.pw||2.4,inset=1.5,bay=o.bay||11.5;
-  box(o.glass||'glass',T,-w/2+inset,w/2-inset,0,H,-d/2+inset,d/2-inset);
+  box(o.glass||'glassD',T,-w/2+inset,w/2-inset,0,H,-d/2+inset,d/2-inset);
   box('base',T,-w/2-.4,w/2+.4,0,base,-d/2-.4,d/2+.4);
   for(let f=0;f<=fl;f++){
     const y0=f?base+f*FH-4:base,y1=f<fl?base+f*FH+4.5:H;
     box(o.wall,T,-w/2,w/2,y0,y1,-d/2,d/2);
     /* 창턱에 쌓인 눈 */
+    if(o.band&&o.band!==o.wall&&f) box(o.band,T,-w/2-.3,w/2+.3,base+f*FH-1,base+f*FH+.9,-d/2-.3,d/2+.3);
     if(f<fl) for(const s of[-1,1]){box('snowB',T,-w/2-.9,w/2+.9,y1,y1+.55,s*d/2-.9*(s<0?1:-0),s*d/2+.9*(s>0?1:-0));box('snowB',T,s*w/2-.9*(s<0?1:-0),s*w/2+.9*(s>0?1:-0),y1,y1+.55,-d/2,d/2)}
   }
   /* 기둥과 창 */
@@ -117,22 +115,22 @@ function tower(T,w,d,fl,o){
   });
   /* 지붕: 난간, 쌓인 눈, 건물 색 띠 */
   const p=2.2;
-  box('snowB',T,-w/2+p,w/2-p,H,H+1.3,-d/2+p,d/2-p);
+  box(o.roof||'snowB',T,-w/2+p,w/2-p,H,H+1.3,-d/2+p,d/2-p);
   for(const s of[-1,1]){box(o.wall,T,-w/2,w/2,H,H+3.2,s>0?d/2-p:-d/2,s>0?d/2:-d/2+p);box(o.wall,T,s>0?w/2-p:-w/2,s>0?w/2:-w/2+p,H,H+3.2,-d/2,d/2)}
-  const cap=o.accent||'snowB';
+  const cap=o.band||o.accent||'snowB';
   for(const s of[-1,1]){const za=s>0?d/2-p:-d/2-.45,zb=s>0?d/2+.45:-d/2+p,xa=s>0?w/2-p:-w/2-.45,xb=s>0?w/2+.45:-w/2+p;
     box(cap,T,-w/2-.45,w/2+.45,H+3.2,H+3.9,za,zb);box(cap,T,xa,xb,H+3.2,H+3.9,-d/2,d/2);
     box('snowB',T,-w/2+.4,w/2-.4,H+3.9,H+4.5,za+.75,zb-.75);box('snowB',T,xa+.75,xb-.75,H+3.9,H+4.5,-d/2+.4,d/2-.4)}
-  if(o.accent) for(const s of[-1,1]){box(o.accent,T,-w/2-.45,w/2+.45,H-2.2,H+3.2,s*d/2+(s>0?0:-.45),s*d/2+(s>0?.45:0));box(o.accent,T,s*w/2+(s>0?0:-.45),s*w/2+(s>0?.45:0),H-2.2,H+3.2,-d/2-.45,d/2+.45)}
+  if(o.band) for(const s of[-1,1]){box(o.band,T,-w/2-.45,w/2+.45,H-2.2,H+3.2,s*d/2+(s>0?0:-.45),s*d/2+(s>0?.45:0));box(o.band,T,s*w/2+(s>0?0:-.45),s*w/2+(s>0?.45:0),H-2.2,H+3.2,-d/2-.45,d/2+.45)}
   return H;
 }
 /* 옥상 기계실 같은 상자: 위에 눈이 얹혀 있어요 */
 function unit(T,x0,x1,z0,z1,y,h,k){box(k||'metal',T,x0,x1,y,y+h,z0,z1);box('snowB',T,x0-.5,x1+.5,y+h,y+h+.9,z0-.5,z1+.5)}
 function dome(T,x,z,y,r){
-  const c=new THREE.CylinderGeometry(r,r,r*.85,40);c.translate(x,y+r*.42,z);geo('wYJ',T,c);
+  const c=new THREE.CylinderGeometry(r,r,r*.85,40);c.translate(x,y+r*.42,z);geo('cream',T,c);
   const s=new THREE.SphereGeometry(r*1.03,40,18,0,Math.PI*2,0,Math.PI/2);s.translate(x,y+r*.85,z);geo('dome',T,s);
   const sl=new THREE.SphereGeometry(r*1.05,6,14,Math.PI/2-.14,.28,0,Math.PI/2*.92);sl.translate(x,y+r*.85,z);geo('dark',T,sl);
-  const ring=new THREE.TorusGeometry(r*1.03,.5,6,40);ring.rotateX(Math.PI/2);ring.translate(x,y+r*.85,z);geo('cYJ',T,ring);
+  const ring=new THREE.TorusGeometry(r*1.03,.5,6,40);ring.rotateX(Math.PI/2);ring.translate(x,y+r*.85,z);geo('metal',T,ring);
 }
 
 /* ---------- 땅 ---------- */
@@ -153,11 +151,15 @@ function nearLine(L,x,y,m){for(let i=1;i<L.length;i++)if(segDist(x,y,L[i-1],L[i]
 const FREE=[];                         /* 이미 무언가 놓인 자리 [x,y,반지름] */
 function clear(x,y,r){
   if(Object.values(BLD).some(B=>inRot(B,x,y,r+6)))return false;
+  /* 언덕: 비탈 위와 마당, 계단 길에는 놓지 않아요. 언덕 위 평평한 곳은 괜찮아요 */
+  if(nearLine(HILL.concat([HILL[0]]),x,y,r+16))return false;
+  if(Math.hypot(x-GATE.plaza.x,y-GATE.plaza.y)<GATE.plaza.r+r+8)return false;
+  if(segDist(x,y,[GATE.hub.x,GATE.hub.y],[GATE.plaza.x,GATE.plaza.y])<r+24)return false;
   if(D.blds.some(P=>inPoly(P,x,y)||nearLine(P.concat([P[0]]),x,y,r+4)))return false;
   if(D.roads.some(R=>nearLine(R[1],x,y,R[0]/2+r+5)))return false;
   if(D.foot.some(L=>nearLine(L,x,y,r+6))||D.wall.some(L=>nearLine(L,x,y,r+9)))return false;
   if(segDist(x,y,[BRG.x0,BRG.y0],[BRG.x1,BRG.y1])<r+14)return false;
-  const P=D.pitch;if(x>P[0]-r-6&&x<P[2]+r+6&&y>P[1]-r-6&&y<P[3]+r+6)return false;
+  const P=D.pitch;if(x>P[0]-r-6&&x<P[2]+r+6&&y>P[1]-r-36&&y<P[3]+r+6)return false;
   return !FREE.some(f=>Math.hypot(f[0]-x,f[1]-y)<f[2]+r);
 }
 
@@ -172,25 +174,31 @@ function ground(){
   /* 성곽: 돌담 위에 여장과 눈 */
   D.wall.forEach(L=>{ribbon('stone',L,9,0,13);ribbon('stoneD',L,10,0,3);along(L,9,(x,z,a)=>{const T=at(x,z,-a);box('stone',T,-2.6,2.6,13,16.5,-4.5,-2.3);box('snowB',T,-2.9,2.9,16.5,17.2,-4.8,-2)},4);ribbon('snowB',L,6,13,.6)});
 }
+/* 운동장: 잔디가 아니라 모래 운동장이에요. 북쪽(예지관 쪽)에 돌 스탠드와 초록 차양, 가운데에 계단 */
 function pitch(){
-  const [x0,y0,x1,y1]=D.pitch,T=null;
-  const g=new THREE.BoxGeometry(x1-x0,.5,y1-y0);g.translate((x0+x1)/2,.6,(y0+y1)/2);const uv=g.attributes.uv,p=g.attributes.position;for(let i=0;i<p.count;i++)uv.setXY(i,(p.getX(i)-x0)/(x1-x0)*5,0);add('turf',g);
-  /* 가장자리에 밀어 둔 눈 */
-  box('snowB',T,x0-9,x1+9,.35,1.5,y0-9,y0-1);box('snowB',T,x0-9,x1+9,.35,1.5,y1+1,y1+9);box('snowB',T,x0-9,x0-1,.35,1.5,y0-1,y1+1);box('snowB',T,x1+1,x1+9,.35,1.5,y0-1,y1+1);
-  const ly=.86,lw=1.5,cx=(x0+x1)/2,cy=(y0+y1)/2;
-  box('line',T,x0+6,x1-6,ly,ly+.06,y0+6,y0+6+lw);box('line',T,x0+6,x1-6,ly,ly+.06,y1-6-lw,y1-6);box('line',T,x0+6,x0+6+lw,ly,ly+.06,y0+6,y1-6);box('line',T,x1-6-lw,x1-6,ly,ly+.06,y0+6,y1-6);
-  box('line',T,cx-lw/2,cx+lw/2,ly,ly+.06,y0+6,y1-6);
-  const ring=new THREE.RingGeometry(27,28.5,64);ring.rotateX(-Math.PI/2);ring.translate(cx,ly+.04,cy);add('line',ring);
-  for(const s of[-1,1]){const gx=s<0?x0+6:x1-6;
-    /* 벌칙 구역과 골대 */
-    box('line',T,gx,gx+s*-0+ (s<0?46:-46),ly,ly+.06,cy-52,cy-52+lw);box('line',T,gx,gx+(s<0?46:-46),ly,ly+.06,cy+52-lw,cy+52);box('line',T,gx+(s<0?46:-46)-lw/2,gx+(s<0?46:-46)+lw/2,ly,ly+.06,cy-52,cy+52);
-    for(const z of[cy-14,cy+14])box('frame',T,gx-.6,gx+.6,.8,10,z-.6,z+.6);box('frame',T,gx-.6,gx+.6,9.4,10.6,cy-14.6,cy+14.6);
-    box('frame',T,gx+(s<0?-7:0),gx+(s<0?0:7),9.6,10.2,cy-14.4,cy-13.8);box('frame',T,gx+(s<0?-7:0),gx+(s<0?0:7),9.6,10.2,cy+13.8,cy+14.4);}
+  const [x0,y0,x1,y1]=D.pitch,T=null,F=SP.field,st=F.stand;
+  const g=new THREE.BoxGeometry(x1-x0,.5,y1-y0);g.translate((x0+x1)/2,.45,(y0+y1)/2);fixUV(g);add('sand',g);
+  /* 가장자리에 밀어 둔 눈과 모래 위 옅은 눈 자국 */
+  box('snowB',T,x0-6,x1+6,.35,1.4,y1+1,y1+7);box('snowB',T,x0-6,x0-1,.35,1.4,y0,y1+1);box('snowB',T,x1+1,x1+6,.35,1.4,y0,y1+1);
+  for(let i=0;i<14;i++){const cx=x0+20+rnd()*(x1-x0-40),cz=y0+20+rnd()*(y1-y0-40),r=4+rnd()*9,c=new THREE.CylinderGeometry(r,r,.12,16);c.scale(1,1,.6);c.translate(cx,.76,cz);add('snowB',c)}
+  /* 골대 둘 (동쪽·서쪽 끝) */
+  const cy=(y0+y1)/2;
+  for(const gx of[x0+5,x1-5]){for(const z of[cy-12,cy+12])box('frame',T,gx-.5,gx+.5,.7,9,z-.5,z+.5);box('frame',T,gx-.5,gx+.5,8.6,9.6,cy-12.5,cy+12.5);
+    const back=gx<(x0+x1)/2?-6:6;box('frame',T,Math.min(gx,gx+back),Math.max(gx,gx+back),8.8,9.3,cy-12.3,cy-11.8);box('frame',T,Math.min(gx,gx+back),Math.max(gx,gx+back),8.8,9.3,cy+11.8,cy+12.3)}
+  /* 스탠드: 운동장 쪽으로 내려오는 돌계단. 가운데는 오르내리는 계단 */
+  const sy1=y0,sy0=y0-st.depth,n=st.rows,rh=1.7;
+  for(let r=0;r<n;r++){const za=sy0+r*st.depth/n,top=(n-r)*rh;
+    for(const [xa,xb] of[[x0,st.gap[0]],[st.gap[1],x1]]){box('stone',T,xa,xb,0,top,za,za+st.depth/n);box('snowB',T,xa+.5,xb-.5,top,top+.3,za+st.depth/n-1.6,za+st.depth/n-.3)}}
+  for(let i=0;i<10;i++){const za=sy0+i*st.depth/10,top=(10-i)*rh*n/10;box('stoneD',T,st.gap[0],st.gap[1],0,top,za,za+st.depth/10)}
+  /* 초록 차양: 스탠드 위쪽 줄을 덮어요 */
+  for(const [xa,xb] of[[x0+18,st.gap[0]-10],[st.gap[1]+10,x1-18]]){
+    for(let x=xa;x<=xb+.1;x+=(xb-xa)/Math.max(1,Math.round((xb-xa)/26)))for(const z of[sy0+3,sy0+st.depth*.62]){const c=new THREE.CylinderGeometry(.5,.5,15,8);c.translate(x,7.5,z);add('dark',c)}
+    const rf=new THREE.BoxGeometry(xb-xa+6,1,st.depth*.78);rf.rotateX(-.12);rf.translate((xa+xb)/2,15.4,sy0+st.depth*.33);add(F.shade,rf);
+    const sn=new THREE.BoxGeometry(xb-xa+5,.5,st.depth*.7);sn.rotateX(-.12);sn.translate((xa+xb)/2,16.1,sy0+st.depth*.33);add('snowB',sn)}
 }
-
 /* ---------- 나무, 사람, 축제 소품 ---------- */
 function tree(x,z,s){
-  const T=at(x,z,rnd()*6),k=rnd()<.5?'pine':'pine2',h=s*1.5;
+  const T=at(x,z,rnd()*6),k=rnd()<.5?'pine':'pine2',h=s*1.5;if(inPoly(HILL,x,z))T.premultiply(new THREE.Matrix4().makeTranslation(0,E,0));
   const tr=new THREE.CylinderGeometry(s*.07,s*.09,h*.3,7);tr.translate(0,h*.15,0);geo('trunk',T,tr);
   for(let i=0;i<3;i++){const r=s*(.5-i*.12),ch=h*.42,y=h*(.2+i*.24);
     const c=new THREE.ConeGeometry(r,ch,9);c.translate(0,y+ch/2,0);geo(k,T,c);
@@ -237,77 +245,133 @@ function house(x,z,ry,w,d,h,k,rk){
   for(let i=0;i<Math.floor(w/7);i++){const wx=-w/2+3.5+i*7;box(rnd()<.4?'lit':'glassD',T,wx-1.5,wx+1.5,h*.42,h*.78,d/2-.1,d/2+.2)}
 }
 
-/* ---------- 학교 건물 ---------- */
-function yeji(){
-  const B=BLD.yj,T=frame(B),w=B.w,d=B.d,H=tower(T,w,d,B.fl,{wall:'wYJ',accent:'cYJ',bay:11.5,lit:.13});
-  /* 가운데 계단실은 뒤쪽으로 지붕 위까지 올라와요 */
-  const s0=(.537-.5)*w,s1=(.607-.5)*w;
-  box('wYJ',T,s0-1,s1+1,H,H+15,-d/2+2,-8);box('cYJ',T,s0-1.3,s1+1.3,H+12.4,H+14.2,-d/2+1.7,-7.7);box('snowB',T,s0-2,s1+2,H+15,H+16,-d/2+1,-7);
-  box('glassD',T,s0+4,s1-4,H+3,H+11,-8.2,-7.8);
-  /* 천문대 돔 둘 */
-  dome(T,(.70-.5)*w,11,H+1.3,13);dome(T,(.36-.5)*w,-21,H+1.3,9.5);
-  unit(T,-200,-170,-30,-8,H+1.3,6);unit(T,-150,-128,10,30,H+1.3,5);unit(T,150,196,-34,4,H+1.3,7);unit(T,60,78,18,34,H+1.3,4.5);unit(T,-60,-30,14,30,H+1.3,5);
-  for(let i=0;i<6;i++){const x=-110+i*9;box('metal',T,x,x+5,H+1.3,H+3.4,-38,-30)}
-  /* 남쪽 가운데 로비: 유리 현관, 파란 처마, 계단 */
-  const lx=(s0+s1)/2;
-  box('lit',T,lx-19,lx+19,3,15,d/2-1.2,d/2+.7);for(let i=-2;i<=2;i++)box('frame',T,lx+i*9.5-.4,lx+i*9.5+.4,3,15,d/2+.5,d/2+1.1);
-  box('cYJ',T,lx-25,lx+25,15.5,18.4,d/2,d/2+15);box('snowB',T,lx-25.6,lx+25.6,18.4,19.4,d/2,d/2+15.6);
-  for(const sx of[-22,22]){const c=new THREE.CylinderGeometry(1.1,1.1,15.5,12);c.translate(lx+sx,7.75,d/2+12.5);geo('frame',T,c)}
-  for(let i=0;i<3;i++)box('stone',T,lx-28+i*1.5,lx+28-i*1.5,0,3-i,d/2+15+i*3,d/2+18+i*3);
-  /* 융합인재관으로 이어지는 1·2층 통로 */
-  box('glass',T,w/2,w/2+13,3,3+2*FH,.515*d-d/2-9,.515*d-d/2+9);box('wYJ',T,w/2,w/2+13,3+2*FH-1,3+2*FH+1.6,.515*d-d/2-10,.515*d-d/2+10);box('snowB',T,w/2,w/2+13,3+2*FH+1.6,3+2*FH+2.4,.515*d-d/2-10.4,.515*d-d/2+10.4);box('wYJ',T,w/2,w/2+13,3+FH-1.5,3+FH+1.5,.515*d-d/2-9.3,.515*d-d/2+9.3);box('base',T,w/2,w/2+13,0,3,.515*d-d/2-9.4,.515*d-d/2+9.4);
+/* ---------- 학교 건물: campus-spec.js 의 설명서를 읽어서 지어요 ---------- */
+const E=SP.hillE;
+const elev=B=>B.e==='hill'?E:(B.e||0);
+/* 건물 자리(높이 포함). 가운데가 원점이고 긴 쪽이 x, 남쪽 면이 +z 예요 */
+function frameE(B){return new THREE.Matrix4().makeTranslation(0,elev(B),0).multiply(frame(B))}
+/* 면 위의 한 점: 이 점에서 바깥쪽이 +z, 면을 따라가는 쪽이 x 예요 */
+function faceT(T,B,side,a){
+  const w=B.w,d=B.d;
+  const m={S:[-w/2+a*w,d/2,0],N:[w/2-a*w,-d/2,Math.PI],E:[w/2,-d/2+a*d,Math.PI/2],W:[-w/2,d/2-a*d,-Math.PI/2]}[side];
+  return T.clone().multiply(at(m[0],m[1],m[2]));
+}
+function roofXZ(B,a,z){return [-B.w/2+a*B.w,-B.d/2+z*B.d]}
+function prism(k,T,w,h,depth,y,z0){ /* 박공 세모: 너비 w, 높이 h, 두께 depth */
+  const s=new THREE.Shape();s.moveTo(-w/2,0);s.lineTo(0,h);s.lineTo(w/2,0);s.closePath();
+  const g=new THREE.ExtrudeGeometry(s,{depth,bevelEnabled:false});g.translate(0,y,z0);geo(k,T,g);
+}
+const PART={
+  gable(B,T,H,p){const F=faceT(T,B,p.side,p.at),w=p.w,o=p.out,top=H+p.rise;
+    box(B.wall,F,-w/2,w/2,0,top,-4,o);box(B.band,F,-w/2-.6,w/2+.6,top-1.2,top+.4,-4.6,o+.6);
+    prism(B.wall,F,w+1.6,13,o+4.8,top+.4,-4.6);prism('slate',F,w+3,13.6,o+2,top+1.6,-3.6);
+    for(let f=1;f<B.fl;f++)box(B.band,F,-w/2-.5,w/2+.5,3+f*FH-1,3+f*FH+.8,o-.2,o+.5);
+    if(p.arch){box('lit',F,-w*.17,w*.17,19,top-6,o,o+.35);const a=new THREE.CylinderGeometry(w*.17,w*.17,.35,20,1,false,0,Math.PI);a.rotateX(Math.PI/2);a.rotateZ(Math.PI/2);a.translate(0,top-6,o+.18);geo('lit',F,a);
+      for(let i=-1;i<=1;i++)box('frame',F,i*w*.085-.3,i*w*.085+.3,19,top-6,o+.3,o+.7)}},
+  canopy(B,T,H,p){const F=faceT(T,B,p.side,p.at),y=p.y||15;
+    if(p.curved){const c=new THREE.CylinderGeometry(p.out,p.out,p.w,24,1,false,0,Math.PI);c.rotateZ(Math.PI/2);c.scale(1,.42,1);c.translate(0,y,0);geo(p.c,F,c);box('snowB',F,-p.w/2,p.w/2,y+p.out*.42-.6,y+p.out*.42+.4,-p.out*.35,p.out*.35)}
+    else{box(p.c,F,-p.w/2,p.w/2,y,y+2.4,0,p.out);box('snowB',F,-p.w/2-.5,p.w/2+.5,y+2.4,y+3.2,0,p.out+.5)}
+    for(const sx of[-1,1]){const c=new THREE.CylinderGeometry(.9,.9,y,10);c.translate(sx*(p.w/2-2.5),y/2,p.out-2.5);geo('frame',F,c)}
+    box('lit',F,-p.w*.32,p.w*.32,3,y-.5,-.2,.6)},
+  steps(B,T,H,p){const F=faceT(T,B,p.side,p.at),n=p.n||3,st=p.out/n;for(let i=0;i<n;i++)box('stone',F,-p.w/2+i*1.5,p.w/2-i*1.5,0,3-i*(3/n),p.out-(n-i)*st+st*0,p.out+ (i===0?st:0) - i*st)},
+  door(B,T,H,p){const F=faceT(T,B,p.side,p.at),y=3+(p.fl||0)*FH;box('lit',F,-p.w/2,p.w/2,y,y+(p.h||11),-.3,.7);box('frame',F,-p.w/2-.8,p.w/2+.8,y+(p.h||11),y+(p.h||11)+1.2,-.3,1)},
+  dome(B,T,H,p){const [x,z]=roofXZ(B,p.at,p.z);dome(T,x,z,H+1.3,p.r)},
+  tank(B,T,H,p){const [x,z]=roofXZ(B,p.at,p.z),c=new THREE.CylinderGeometry(p.r,p.r,p.h,18);c.translate(x,H+1.3+p.h/2,z);geo('dome',T,c);const s=new THREE.CylinderGeometry(p.r+.4,p.r+.4,.8,18);s.translate(x,H+1.3+p.h+.4,z);geo('snowB',T,s)},
+  pent(B,T,H,p){const [x0,z0]=roofXZ(B,p.at[0],p.z[0]),[x1,z1]=roofXZ(B,p.at[1],p.z[1]);
+    box(B.wall,T,x0,x1,H,H+p.h,z0,z1);
+    if(p.roof){const R=T.clone().multiply(at((x0+x1)/2,(z0+z1)/2,Math.PI/2));prism(p.roof,R,(z1-z0)+3,8,(x1-x0)+3,H+p.h,-(x1-x0)/2-1.5)}
+    else{box(B.band,T,x0-.5,x1+.5,H+p.h,H+p.h+1.2,z0-.5,z1+.5);box('snowB',T,x0,x1,H+p.h+1.2,H+p.h+2,z0,z1)}},
+  unit(B,T,H,p){const [x0,z0]=roofXZ(B,p.at[0],p.z[0]),[x1,z1]=roofXZ(B,p.at[1],p.z[1]);unit(T,x0,x1,z0,z1,H+1.3,p.h)},
+  link(B,T,H,p){const F=faceT(T,B,p.side,p.at),top=3+p.fl*FH;
+    box('glassD',F,-p.w/2+1,p.w/2-1,3,top,0,p.out);box(B.wall,F,-p.w/2,p.w/2,top-1,top+2,0,p.out);box('snowB',F,-p.w/2-.4,p.w/2+.4,top+2,top+2.8,0,p.out);
+    for(let f=1;f<p.fl;f++)box(B.band,F,-p.w/2-.3,p.w/2+.3,3+f*FH-1,3+f*FH+1,0,p.out);box('base',F,-p.w/2,p.w/2,0,3,0,p.out)}
+};
+function building(B){
+  const T=frameE(B),H=tower(T,B.w,B.d,B.fl,{wall:B.wall,band:B.band,glass:B.glass,roof:B.roof,bay:B.bay,lit:B.lit});
+  if(elev(B))box('base',T,-B.w/2-1,B.w/2+1,-elev(B),0,-B.d/2-1,B.d/2+1);
+  (B.parts||[]).forEach(p=>{if(!PART[p.k])throw new Error('모르는 부품: '+p.k);PART[p.k](B,T,H,p)});
   return H;
 }
-function yunghap(){
-  const B=BLD.yh,T=frame(B),w=B.w,d=B.d,H=tower(T,w,d,B.fl,{wall:'wYH',accent:'cYH',bay:10.4,lit:.14,pink:.3,pw:1.9});
-  unit(T,-34,-4,-100,-78,H+1.3,6);unit(T,10,40,60,84,H+1.3,6);unit(T,-40,-22,20,50,H+1.3,4.5);
-  /* 옥상 계단실과 남쪽 현관 */
-  box('wYH',T,6,40,H,H+13,-40,-8);box('cYH',T,5.7,40.3,H+10.6,H+12.2,-40.3,-7.7);box('snowB',T,5,41,H+13,H+14,-41,-7);
-  box('litP',T,-16,16,3,14,d/2-1.2,d/2+.7);box('cYH',T,-22,22,14.5,17,d/2,d/2+11);box('snowB',T,-22.6,22.6,17,18,d/2,d/2+11.6);
-  for(const sx of[-19,19]){const c=new THREE.CylinderGeometry(1,1,14.5,12);c.translate(sx,7.25,d/2+9);geo('frame',T,c)}
-  return H;
+/* 우암관이 선 언덕: 두 날개와 둥근 마당을 감싸는 둔덕. 가장자리는 비스듬한 비탈이에요 */
+function hillPoly(){
+  const pts=[];
+  for(const k of['wa','wa2']){const B=BLD[k],T=frame(B);for(const [sx,sz] of[[-1,-1],[1,-1],[1,1],[-1,1]]){const v=new THREE.Vector3(sx*(B.w/2+16),0,sz*(B.d/2+16)).applyMatrix4(T);pts.push([v.x,v.z])}}
+  const P=GATE.plaza;for(let i=0;i<24;i++){const a=i/24*6.2832;pts.push([P.x+Math.cos(a)*(P.r+12),P.y+Math.sin(a)*(P.r+12)])}
+  pts.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
+  const lo=[],up=[];for(const p of pts){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}
+  for(const p of pts.slice().reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}
+  return lo.slice(0,-1).concat(up.slice(0,-1));
 }
-function wuam(){
-  for(const k of['wa','wa2']){const B=BLD[k],T=frame(B),H=tower(T,B.w,B.d,B.fl,{wall:'wWA',accent:'cWA',bay:12.2,lit:.12,glass:'glassD'});
-    unit(T,-B.w/2+20,-B.w/2+44,-12,6,H+1.3,5);unit(T,B.w/2-70,B.w/2-52,-14,12,H+1.3,6);
-    if(k==='wa'){box('lit',T,-B.w*.14-13,-B.w*.14+13,3,14,B.d/2-1.2,B.d/2+.7);box('cWA',T,-B.w*.14-18,-B.w*.14+18,14.5,17,B.d/2,B.d/2+10);box('snowB',T,-B.w*.14-18.6,-B.w*.14+18.6,17,18,B.d/2,B.d/2+10.6)}}
-  /* 두 날개가 만나는 모서리 */
-  const c=new THREE.CylinderGeometry(30,30,4*FH+6.6,24);c.translate(175,(4*FH+6.6)/2,208);add('wWA',c);const cs=new THREE.CylinderGeometry(30.6,30.6,.9,24);cs.translate(175,4*FH+7,208);add('snowB',cs);
-  const cg=new THREE.CylinderGeometry(30.4,30.4,8,24);for(let f=0;f<4;f++){const g=cg.clone();g.translate(175,3+f*FH+8.5,208);add('glass',g)}
+const HILL=hillPoly();
+function hill(){
+  const s=14,g=new THREE.ExtrudeGeometry(shape(HILL),{depth:.01,bevelEnabled:true,bevelThickness:E/2,bevelSize:s,bevelOffset:-s,bevelSegments:1});
+  /* 가운데를 E/2 만큼 올리면 위 면이 E, 아래 면이 0 이에요. 위로 갈수록 좁아지는 비탈이 생겨요 */
+  g.rotateX(-Math.PI/2);g.translate(0,E/2,0);fixUV(g);add('snow',g);
+  /* 다리가 닿는 둥근 마당: 돌 바닥과 가장자리 난간 */
+  const P=GATE.plaza,c=new THREE.CylinderGeometry(P.r,P.r,.6,40);c.translate(P.x,E+.3,P.y);add('paveIn',c);
+  along(Array.from({length:41},(_,i)=>{const a=-1.2+i/40*4.4;return [P.x+Math.cos(a)*P.r,P.y+Math.sin(a)*P.r]}),5,(x,z)=>{const p=new THREE.CylinderGeometry(.35,.35,5,6);p.translate(x,E+2.5,z);add('dark',p)});
 }
+/* 우암관 모서리 탑과 입구: 마당에서 바로 2층으로 오르는 큰 계단, 계단 아래(뒤)가 1층 입구 */
+function wuamGate(){
+  const Hb=GATE.hub,P=GATE.plaza,S=GATE.stair,y0=E,hh=4*FH+3;
+  const hexg=new THREE.CylinderGeometry(Hb.r,Hb.r,hh,6);hexg.translate(Hb.x,y0+hh/2,Hb.y);add('brick',hexg);
+  for(let f=0;f<4;f++){const g=new THREE.CylinderGeometry(Hb.r+.35,Hb.r+.35,7,6);g.translate(Hb.x,y0+3+f*FH+8.5,Hb.y);add('glassD',g);const b=new THREE.CylinderGeometry(Hb.r+.5,Hb.r+.5,1.6,6);b.translate(Hb.x,y0+3+f*FH,Hb.y);add('cream',b)}
+  const cap=new THREE.CylinderGeometry(Hb.r+.8,Hb.r+.8,1.6,6);cap.translate(Hb.x,y0+hh+.8,Hb.y);add('cream',cap);const sn=new THREE.CylinderGeometry(Hb.r-.6,Hb.r-.6,1,6);sn.translate(Hb.x,y0+hh+1.8,Hb.y);add('snowB',sn);
+  /* 계단: 모서리 탑에서 마당 쪽으로 내려와요 */
+  const ang=Math.atan2(P.y-Hb.y,P.x-Hb.x),ux=Math.cos(ang),uz=Math.sin(ang);
+  /* 계단 맨 위: 모서리에서 마당 쪽으로 가다가 건물 벽을 벗어나는 곳 */
+  let t0=0;while(['wa','wa2'].some(k=>inRot(BLD[k],Hb.x+ux*t0,Hb.y+uz*t0,0))||Math.hypot(ux*t0,uz*t0)<Hb.r)t0+=1;
+  const sx=Hb.x+ux*t0,sz=Hb.y+uz*t0,T=at(sx,sz,-ang).multiply(new THREE.Matrix4().makeRotationY(Math.PI/2));
+  /* T: +z 가 마당 쪽(계단을 내려가는 쪽), x 가 계단 폭 방향 */
+  const n=S.steps,run=S.run,rise=S.rise;
+  for(let i=0;i<n;i++){const zz=run-(i+1)*run/n,yt=y0+rise*(i+1)/n;box('stone',T,-S.w/2,S.w/2,yt-1.2,yt,zz,zz+run/n+.4);box('snowB',T,-S.w/2+.3,S.w/2-.3,yt,yt+.25,zz+.6,zz+run/n-.2)}
+  box('cream',T,-S.w/2,S.w/2,y0+rise-1.5,y0+rise,-6,1);
+  /* 계단 아래에서 마당까지 이어지는 길 */
+  const toP=Math.hypot(P.x-sx,P.y-sz)-P.r+4;if(toP>run)box('paveIn',T,-S.w/2-2,S.w/2+2,y0,y0+.5,run,toP);                                   /* 2층 현관 앞 바닥 */
+  for(const s of[-1,1]){box('brick',T,s*S.w/2-1.6*(s>0?0:1),s*S.w/2+1.6*(s>0?1:0),y0,y0+rise+4,-4,run*.25);  /* 계단 옆 벽 */
+    const rail=new THREE.BoxGeometry(1,1,Math.hypot(run,rise));rail.rotateX(Math.atan2(rise,run));rail.translate(s*(S.w/2+.8),y0+rise/2+4,run/2);geo('dark',T,rail)}
+  box('lit',T,-S.w*.3,S.w*.3,y0+rise,y0+rise+12,-1.4,-.2);                             /* 2층 현관 유리문 */
+  box('lit',T,-S.w*.22,S.w*.22,y0,y0+rise-3,-1.6,-.4);                                 /* 계단 아래 1층 입구 */
+  /* 계단을 보고 섰을 때 왼쪽: 우암공통강의실4. 불 켜진 큰 창 */
+  const L=T.clone().multiply(at(S.w/2+14,6,0));box('lit',L,-8,8,y0+4,y0+13,-1,0);box('frame',L,-.3,.3,y0+4,y0+13,-.2,.4);
+}
+/* 다리: 지붕 없이 난간만 있는 평평한 다리. 예지관 2층 문에서 우암관 앞 마당까지 끊기지 않고 이어져요 */
 function bridge(){
-  const dx=BRG.x1-BRG.x0,dz=BRG.y1-BRG.y0,L=Math.hypot(dx,dz)+6,T=at((BRG.x0+BRG.x1)/2,(BRG.y0+BRG.y1)/2,-Math.atan2(dz,dx)),y0=3+FH,y1=3+3*FH,hw=8;
-  box('glass',T,-L/2,L/2,y0,y1,-hw+.8,hw-.8);
-  for(const y of[y0-1.2,y0+FH-1.2,y1-1.2])box('wWA',T,-L/2,L/2,y,y+3.4,-hw,hw);
-  box('cWA',T,-L/2,L/2,y1+2.2,y1+4,-hw-.3,hw+.3);box('snowB',T,-L/2,L/2,y1+4,y1+5,-hw-.6,hw+.6);
-  for(let x=-L/2;x<=L/2+.1;x+=L/12)box('wWA',T,x-.7,x+.7,y0,y1,-hw-.2,hw+.2);
-  for(const t of[.1,.4,.7,.94]){const x=-L/2+t*L;for(const z of[-5,5]){const c=new THREE.CylinderGeometry(1.5,1.7,y0-1,10);c.translate(x,(y0-1)/2,z);geo('base',T,c)}box('base',T,x-2.2,x+2.2,y0-3.4,y0-1.2,-7,7)}
-  /* 우암관 쪽 끝은 언덕 위 마당에 닿아요 */
-  box('stone',T,L/2-4,L/2+16,0,y0-1.2,-12,12);box('snowB',T,L/2-4,L/2+16.6,y0-1.2,y0-.4,-12.6,12.6);
-  for(let i=0;i<8;i++)box('stone',T,L/2+16+i*3,L/2+19+i*3,0,y0-1.2-(i+1)*2,-9,9);
+  const P=GATE.plaza,dx=BRG.x1-BRG.x0,dz=BRG.y1-BRG.y0,len0=Math.hypot(dx,dz),ux=dx/len0,uz=dz/len0;
+  /* 마당 안쪽까지 조금 들어가게 끝을 늘려요 */
+  const x1=BRG.x1+ux*10,z1=BRG.y1+uz*10,L=Math.hypot(x1-BRG.x0,z1-BRG.y0)+2,hw=BRG.w/2,y=E;
+  const T=at((BRG.x0+x1)/2,(BRG.y0+z1)/2,-Math.atan2(uz,ux));
+  box('cream',T,-L/2,L/2,y-3,y,-hw,hw);box('paveIn',T,-L/2,L/2,y,y+.4,-hw+1,hw-1);box('snowB',T,-L/2,L/2,y+.4,y+.7,-hw+1,-hw+2.4);box('snowB',T,-L/2,L/2,y+.4,y+.7,hw-2.4,hw-1);
+  for(const s of[-1,1]){box('brick',T,-L/2,L/2,y,y+1.6,s*hw-(s>0?1:0),s*hw+(s<0?1:0));
+    box('dark',T,-L/2,L/2,y+5.4,y+6,s*(hw-.5)-.3,s*(hw-.5)+.3);box('snowB',T,-L/2,L/2,y+6,y+6.4,s*(hw-.5)-.35,s*(hw-.5)+.35);
+    for(let x=-L/2;x<=L/2+.1;x+=4)box('dark',T,x-.2,x+.2,y+1.6,y+5.4,s*(hw-.5)-.2,s*(hw-.5)+.2)}
+  /* 다리 아래 기둥 */
+  for(const t of[.22,.5,.78]){const x=-L/2+t*L;const c=new THREE.CylinderGeometry(1.8,2,y-3,12);c.translate(x,(y-3)/2,0);geo('cream',T,c)}
 }
-/* 지도에만 있는 옆 건물: 모양대로 올리고 창을 줄지어 붙여요 */
-function plain(P,fl,k){
-  const H=fl*FH+3,g=new THREE.ExtrudeGeometry(shape(P),{depth:H+2.5,bevelEnabled:false});g.rotateX(-Math.PI/2);add(k,g);
+/* 지도에만 모양이 있는 건물: 모양대로 올리고 창을 줄지어 붙여요. o.roof 가 있으면 기와 경사 지붕 */
+function plain(P,fl,k,o){
+  o=o||{};const H=fl*FH+3,g=new THREE.ExtrudeGeometry(shape(P),{depth:H+(o.roof?.5:2.5),bevelEnabled:false});g.rotateX(-Math.PI/2);add(k,g);
   let cx=0,cy=0;P.forEach(p=>{cx+=p[0];cy+=p[1]});cx/=P.length;cy/=P.length;
-  const top=P.map(p=>[cx+(p[0]-cx)*.972,cy+(p[1]-cy)*.955]),tg=new THREE.ExtrudeGeometry(shape(top),{depth:1,bevelEnabled:false});tg.rotateX(-Math.PI/2);tg.translate(0,H+2.5,0);add('snowB',tg);
+  if(o.roof){const s=o.roofIn||20,rg=new THREE.ExtrudeGeometry(shape(P),{depth:.01,bevelEnabled:true,bevelThickness:9,bevelSize:s,bevelOffset:-s+2.5,bevelSegments:1});rg.rotateX(-Math.PI/2);rg.translate(0,H+9,0);add(o.roof,rg);
+  }
+  else{const top=P.map(p=>[cx+(p[0]-cx)*.972,cy+(p[1]-cy)*.955]),tg=new THREE.ExtrudeGeometry(shape(top),{depth:1,bevelEnabled:false});tg.rotateX(-Math.PI/2);tg.translate(0,H+2.5,0);add('snowB',tg)}
   const bg=new THREE.ExtrudeGeometry(shape(P.map(p=>[cx+(p[0]-cx)*1.004,cy+(p[1]-cy)*1.006])),{depth:3,bevelEnabled:false});bg.rotateX(-Math.PI/2);add('base',bg);
   let area=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];area+=a[0]*b[1]-b[0]*a[1]}
   for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],len=Math.hypot(b[0]-a[0],b[1]-a[1]);if(len<16)continue;
-    /* 벽의 바깥쪽이 +z 가 되게 돌려요 */
     const ang=Math.atan2(b[1]-a[1],b[0]-a[0]),T=at((a[0]+b[0])/2,(a[1]+b[1])/2,-ang+(area>0?Math.PI:0)),n=Math.max(1,Math.floor(len/12)),bw=len/n;
     for(let f=0;f<fl;f++){const y0=3+f*FH+4.5,y1=3+(f+1)*FH-4;
+      if(o.band&&f)box(o.band,T,-len/2,len/2,3+f*FH-1,3+f*FH+.8,-.2,.5);
       box('snowB',T,-len/2,len/2,y0-.6,y0,0,.9);
-      for(let j=0;j<n;j++){const x0=-len/2+j*bw+1.6,x1=x0+bw-3.2;box(rnd()<.1?'lit':'glassD',T,x0,x1,y0,y1,-.4,.25)}}}
+      for(let j=0;j<n;j++){const x0=-len/2+j*bw+1.6,x1=x0+bw-3.2;box(rnd()<.1?'lit':'glassD',T,x0,x1,y0,y1,-.4,.25)}}
+    if(o.band)box(o.band,T,-len/2,len/2,H-1.5,H+.5,-.2,.6)}
   return H;
 }
 
 /* ---------- 그림에 들어갈 것 놓기 ---------- */
-ground();pitch();
-const HYJ=yeji(),HYH=yunghap();wuam();bridge();
-plain(D.blds[3],4,'wN');plain(D.blds[2],3,'wN2');plain(D.blds[0],3,'wN2');plain(D.blds[1],3,'wN');plain(D.blds[4],3,'wN2');
-/* 옆 건물 옥상 */
-unit(null,560,600,215,250,4*FH+5.5,6);unit(null,700,760,230,262,4*FH+5.5,5);unit(null,810,850,750,800,3*FH+5.5,5);
+ground();pitch();hill();
+const HYJ=building(BLD.yj);building(BLD.yh);building(BLD.wa);building(BLD.wa2);building(BLD.ar);wuamGate();bridge();
+/* 지도에서 모양을 가져온 건물 (국민생활관은 설명서에 없어서 그리지 않아요) */
+SP.osm.forEach(o=>plain(D.blds[o.i],o.fl,o.wall,{band:o.band,roof:o.roof}));
 
 /* 예지관 앞마당 부스 천막 두 줄과 사람들 */
 const TC=['t1','t2','t3','t4','t5'];
@@ -315,9 +379,9 @@ for(let i=0;i<7;i++){const x=436+i*30+(i>3?26:0);tent(x,560,TC[i%5],0);tent(x+4,
 crowd(540,582,46,95);crowd(720,584,30,60);crowd(612,540,14,26);crowd(905,610,12,22);crowd(330,360,10,24);crowd(480,640,10,40);
 /* 운동장에서 눈싸움하는 사람들 */
 crowd(520,790,9,40);crowd(640,800,8,36);
-snowman(566,532);snowman(668,533);snowman(300,470);snowman(472,760);FREE.push([566,532,6],[668,533,6],[300,470,6]);
+snowman(566,532);snowman(668,533);snowman(300,470);FREE.push([566,532,6],[668,533,6],[300,470,6]);
 /* 가로등과 깃발 줄 */
-const LP=[];[[420,535],[520,535],[720,535],[820,535],[420,632],[520,632],[620,632],[720,632],[820,632]].forEach(p=>{LP.push(lamp(p[0],p[1]));FREE.push([p[0],p[1],4])});
+const LP=[];[[420,535],[520,535],[720,535],[820,535],[420,622],[520,622],[620,622],[720,622],[820,622]].forEach(p=>{LP.push(lamp(p[0],p[1]));FREE.push([p[0],p[1],4])});
 [[0,1],[2,3],[4,5],[5,6],[6,7],[7,8],[0,4],[3,8]].forEach(([a,b])=>bunting(LP[a],LP[b],2.2));
 bunting([585,HYJ+3,514],[520,18,535],5);bunting([640,HYJ+3,514],[720,18,535],5);
 bunting([852,48,560],[820,18,535],3);bunting([852,48,585],[820,18,632],3);
@@ -330,6 +394,8 @@ for(let y=340;y<575;y+=13)bush(977,y,3.2+rnd());
 D.greens.forEach(P=>{const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
   const n=Math.min(170,Math.round((x1-x0)*(y1-y0)/1500));let k=0,guard=0;
   while(k<n&&guard<n*40){guard++;const x=x0+rnd()*(x1-x0),y=y0+rnd()*(y1-y0),s=17+rnd()*15;if(inPoly(P,x,y)&&clear(x,y,s*.3)){tree(x,y,s);FREE.push([x,y,s*.34]);k++}}});
+/* 우암관 언덕 위 숲 */
+{const xs=HILL.map(p=>p[0]),ys=HILL.map(p=>p[1]);let k=0,g=0;while(k<38&&g<4000){g++;const x=Math.min(...xs)+rnd()*(Math.max(...xs)-Math.min(...xs)),y=Math.min(...ys)+rnd()*(Math.max(...ys)-Math.min(...ys)),sz=16+rnd()*12;if(inPoly(HILL,x,y)&&clear(x,y,sz*.3)){tree(x,y,sz);FREE.push([x,y,sz*.34]);k++}}}
 /* 마당과 운동장 둘레에 듬성듬성 */
 [[398,560],[398,610],[850,620],[900,640],[960,640],[760,690],[760,740],[760,800],[760,860],[392,700],[392,760],[392,830],[392,890],[470,940],[560,942],[650,944],[930,700],[930,880],[320,560],[300,620],[640,372],[700,376],[560,368],[480,372],[990,440],[1000,250],[940,290]].forEach(p=>{const s=20+rnd()*10;if(clear(p[0],p[1],4)){tree(p[0],p[1],s);FREE.push([p[0],p[1],s*.34])}});
 /* 학교 밖 동네: 길가에 작은 집들 */
