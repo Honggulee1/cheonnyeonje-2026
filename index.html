@@ -41,8 +41,12 @@ a{color:inherit}
 .live span{overflow:hidden;text-overflow:ellipsis}
 /* 지금·다음 카드 (4타임도 하루 흐름 속 한 칸) */
 .nowc{background:#fff;border-bottom:1px solid var(--line)}
-.four-sec{padding-top:20px}
-.f4-when{margin:6px 0 16px;font-size:13.5px;font-weight:700;color:var(--ink3)}
+.sched.day .tl{grid-template-columns:1fr!important;grid-template-rows:none!important;grid-auto-flow:row!important}
+.sched.day{padding-top:28px}
+.sched .tli.f4open{grid-template-columns:150px 1fr}
+.day-four{grid-column:1/-1;margin:14px 0 4px}
+.sched.day .tli.cs::before{top:0}.sched.day .tli.ce::before{bottom:0}.sched.day .tli:first-child::before{top:50%}.sched.day .tli:last-child::before{bottom:50%}
+.sched .tli.f4open::after{top:36px}
 .four-me{position:relative;max-width:560px;padding:22px 20px;border-radius:20px;background:#fff;border:1px solid #ECE8F7;box-shadow:0 6px 24px rgba(76,52,170,.08)}
 .four-me .me-when{display:none}
 .four-go{display:block;width:100%;max-width:560px;min-height:48px;margin:12px 0 0;border:0;border-radius:14px;background:#F2A623;color:#2B1A00;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
@@ -949,7 +953,7 @@ body.mode-show .live i{background:#7C5CFF}
       <div class="nav-tabs" role="tablist">
         <button class="tab" role="tab" data-mode="booth" aria-selected="true">부스 지도</button>
         <button class="tab" role="tab" data-mode="show" id="showTab" aria-selected="false">공연</button>
-        <button class="tab" role="tab" data-mode="four" id="fourTab" aria-selected="false">4타임</button>
+        <button class="tab" role="tab" data-mode="day" id="dayTab" aria-selected="false">하루 일정</button>
       </div>
       <button class="me-btn" id="meBtn" type="button" hidden>내 4타임</button>
       <span class="nav-note">12월 29일 15:40부터는 공연 순서가 먼저 열려요</span>
@@ -1061,17 +1065,15 @@ body.mode-show .live i{background:#7C5CFF}
   <footer class="foot" id="footS"></footer>
 </main>
 
-<!-- =============== 4타임 보기: 내 배정(me.js 가 #me4In 에 그려요)과 활동 다섯 곳 =============== -->
-<main id="vFour" hidden>
-  <section class="sec four-sec">
-    <div class="wrap">
-      <h2 class="sh">4타임</h2>
-      <p class="f4-when">12월 29일 (화) 14:15 – 15:30 · 배정된 활동 한 곳에 가요</p>
-      <div class="four-me" id="me4In"></div>
-      <button type="button" class="four-go" data-four-go>지도에서 4타임 장소 보기</button>
-      <div class="four-all" id="fourAll"></div>
-    </div>
-  </section>
+<!-- =============== 하루 일정 보기 (4타임 시안 A): 하루 일정 타임라인의 4타임 줄이 내 4타임 카드로 펼쳐져요 =============== -->
+<main id="vDay" hidden>
+  <section class="sec dark sched day" id="schedD"></section>
+  <!-- 시작할 때 일정의 4타임 줄 안으로 옮겨요. #me4In 은 me.js 가 그려요 -->
+  <div class="day-four" id="dayFour">
+    <div class="four-me" id="me4In"></div>
+    <button type="button" class="four-go" data-four-go>지도에서 4타임 장소 보기</button>
+    <div class="four-all" id="fourAll"></div>
+  </div>
 </main>
 
 <!-- 공연 탭: 순서와 진행 표시(live.js), 공연자의 내 차례와 진행 담당 화면(perf.js, stage.js) -->
@@ -2832,7 +2834,7 @@ function slotInfo(s){
     return m?{t:'4타임 · '+m.a.name,sub:m.a.place||'장소는 정해지면 알려 드려요',four:1}:{t:'4타임',sub:'5개 활동 중 배정된 곳',four:1}}
   return {t:s.t,sub:s.sub||'',four:0};
 }
-/* 예전 "지금·다음" 배너는 지도를 가려서 없앴어요(#nowc 는 늘 숨김). 4타임은 따로 탭이 있고, 4타임 20분 전부터 처음 화면이 돼요.
+/* 예전 "지금·다음" 배너는 지도를 가려서 없앴어요(#nowc 는 늘 숨김). 4타임은 "하루 일정" 탭의 4타임 줄에 펼쳐지고, 4타임 20분 전부터 그 탭이 처음 화면이 돼요.
    여기서는 하루 일정의 4타임 줄과 4타임 탭의 활동 목록만 내 활동에 맞춰요 */
 function renderNow(){
   var el=$('#nowc'),m=myFour();if(el) el.hidden=true;
@@ -2845,7 +2847,7 @@ function renderNow(){
     h+='<div class="f4-row'+(me?' mine':'')+'"><b>'+(me?'★ ':'')+esc(a.name)+'</b><span>'+esc(a.place||'장소는 정해지면 알려 드려요')+(me?' · 내 활동':'')+'</span></div>'});
   if(box.innerHTML!==h) box.innerHTML=h;
 }
-/* 4타임 20분 전부터 끝날 때까지: 처음 들어오면 4타임 탭이 먼저 열려요 */
+/* 4타임 20분 전부터 끝날 때까지: 처음 들어오면 하루 일정 탭(4타임 줄)이 먼저 열려요 */
 function fourWin(now){var s=SLOTS.filter(function(x){return x.t==='4타임'})[0];return !!s&&now>=s.s-20*6e4&&now<s.e}
 document.addEventListener('click',function(e){
   if(e.target.closest('[data-me4]')){if(window.ME4) ME4.open();return}
@@ -2955,9 +2957,10 @@ function setMode(m,first){
   if(m!=='booth') mtClose();
   document.body.classList.toggle('mode-show',m==='show');
   document.body.classList.toggle('mode-booth',m==='booth');
-  $('#vBooth').hidden=m!=='booth';$('#vShow').hidden=m!=='show';$('#vFour').hidden=m!=='four';
-  document.body.classList.toggle('mode-four',m==='four');
-  if(m==='four'&&window.ME4&&ME4.paint) ME4.paint();
+  $('#vBooth').hidden=m!=='booth';$('#vShow').hidden=m!=='show';$('#vDay').hidden=m!=='day';
+  document.body.classList.toggle('mode-day',m==='day');
+  if(m==='day'&&window.ME4&&ME4.paint) ME4.paint();
+  if(m==='day'&&fourWin(nowMs())) setTimeout(function(){var d=$('#dayFour'),nv=document.querySelector('.nav');if(d) window.scrollTo(0,d.parentNode.getBoundingClientRect().top+window.scrollY-(nv?Math.max(0,nv.getBoundingClientRect().bottom):0)-8)},60);   /* 4타임 무렵에는 4타임 줄부터 보여 줘요 */
   $$('.tab').forEach(function(t){t.setAttribute('aria-selected',String(t.dataset.mode===m))});
   if(!first) window.scrollTo(0,0);
   if(m==='booth') initMap();
@@ -2979,7 +2982,7 @@ function initMap(){
 }
 $$('.tab').forEach(function(t){t.addEventListener('click',function(){setMode(t.dataset.mode)})});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-go-mode]');if(b){setMode(b.dataset.goMode)}});
-$('#logo').addEventListener('click',function(){var n=nowMs();setMode(fourWin(n)?'four':n>=CUTOFF?'show':'booth')});
+$('#logo').addEventListener('click',function(){var n=nowMs();setMode(fourWin(n)?'day':n>=CUTOFF?'show':'booth')});
 
 var cutoffShown=false;
 function tick(){
@@ -2989,8 +2992,8 @@ function tick(){
   if(!ttUser) setTT(at);
   $('#liveT').textContent=liveText(now);
   renderNow();
-  /* 사이트를 켜 둔 채 4타임 20분 전이 되면 한 번 4타임 탭으로 넘겨요(로드뷰를 보는 중이면 그대로 둬요) */
-  if(typeof fourShown!=='undefined'&&!fourShown&&fourWin(now)&&!state.sv){fourShown=true;if(state.mode!=='four') setMode('four')}
+  /* 사이트를 켜 둔 채 4타임 20분 전이 되면 한 번 하루 일정 탭으로 넘겨요(로드뷰를 보는 중이면 그대로 둬요) */
+  if(typeof fourShown!=='undefined'&&!fourShown&&fourWin(now)&&!state.sv){fourShown=true;if(state.mode!=='day') setMode('day')}
   $$('.tli').forEach(function(li){var s=SLOTS[+li.dataset.i],on=now>=s.s&&now<s.e;li.classList.toggle('now',on);var tg=li.querySelector('.now-tag');if(on&&!tg) li.querySelector('.tl-t').insertAdjacentHTML('beforeend','<span class="now-tag">NOW</span>');if(!on&&tg) tg.remove()});
   if(!cutoffShown&&state.mode==='booth'&&now>=CUTOFF&&now<T(21,0)&&startedBefore){
     cutoffShown=true;
@@ -3092,16 +3095,18 @@ function motionInit(){
 buildWorld();
 buildSections();
 mtDraw();
-$('#schedB').innerHTML=schedHTML();$('#schedS').innerHTML=schedHTML();
+$('#schedB').innerHTML=schedHTML();$('#schedS').innerHTML=schedHTML();$('#schedD').innerHTML=schedHTML();
+/* 하루 일정 탭: 4타임 줄 안에 내 4타임 카드를 펼쳐요 */
+$$('#schedD .tli').forEach(function(li){if(SLOTS[+li.dataset.i].t==='4타임'){li.classList.add('f4open');li.appendChild($('#dayFour'))}});
 $('#footB').innerHTML=footHTML('show');$('#footS').innerHTML=footHTML('booth');
 renderSetlist();
 motionInit();
 var hash=(location.hash||'').replace('#','');
 /* 주소 끝의 #booth, #show, #perf(공연자) 로 바로 열 수 있어요 */
-var HASH={booth:'booth',show:'show',perf:'show',four:'four'};   /* #perf: 진행 권한을 요청하는 주소. 공연 탭이 열리고 요청 버튼이 보여요 */
+var HASH={booth:'booth',show:'show',perf:'show',day:'day',four:'day'};   /* #perf: 진행 권한을 요청하는 주소. 공연 탭이 열리고 요청 버튼이 보여요 */
 if(hash==='perf') window.CNY_ASK=1;
 var fourShown=fourWin(nowMs());
-var initial=HASH[hash]||(fourShown?'four':nowMs()>=CUTOFF?'show':'booth');
+var initial=HASH[hash]||(fourShown?'day':nowMs()>=CUTOFF?'show':'booth');
 setMode(initial,true);
 window.addEventListener('hashchange',function(){var h=(location.hash||'').replace('#','');if(h==='perf') window.CNY_ASK=1;if(HASH[h]) setMode(HASH[h])});
 tick();setInterval(tick,20000);
