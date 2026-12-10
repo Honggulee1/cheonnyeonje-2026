@@ -60,7 +60,7 @@ python -c "from PIL import Image;import glob,os;[Image.open(f).convert('RGB').re
 3. PNG를 webp 두 장으로 바꿔요:
 
 ```
-python -c "from PIL import Image;im=Image.open('campus.png').convert('RGB');im.save('img/campus-3200.webp','WEBP',quality=82,method=6);im.resize((1600,1600),Image.LANCZOS).save('img/campus-1600.webp','WEBP',quality=84,method=6)"
+python -c "from PIL import Image;im=Image.open('campus.png').convert('RGB');im.save('img/campus-3200.webp','WEBP',quality=74,method=6);im.resize((1600,1600),Image.LANCZOS).save('img/campus-1600.webp','WEBP',quality=78,method=6)"
 ```
 
 4. `index.html`의 `IMG.v`를 1 올려서 캐시에 남은 예전 그림 대신 새것을 받게 해요.
