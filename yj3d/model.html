@@ -379,7 +379,7 @@ function frame(){requestAnimationFrame(frame);const raw=clock.getDelta(),dt=Math
  if(Math.abs(st.gap-st.gapTo)>.005){st.gap+=(st.gapTo-st.gap)*(1-Math.exp(-dt*(REDUCED?60:3.2)));layout();act=true}
  for(let n=1;n<=5;n++){const F=FLR[n];if(Math.abs(F.op-F.to)>.003){F.op+=(F.to-F.op)*(1-Math.exp(-dt*7));setOpacity(n,F.op);act=true}}
  if(act)stir(300,true);
- if(st.tw){const T=st.tw;T.t+=dt/T.dur;const k=ease(Math.min(1,T.t));cam.position.lerpVectors(T.p0,T.p1,k);ctl.target.lerpVectors(T.t0,T.t1,k);if(T.t>=1)st.tw=nullstir(500)}
+ if(st.tw){const T=st.tw;T.t+=dt/T.dur;const k=ease(Math.min(1,T.t));cam.position.lerpVectors(T.p0,T.p1,k);ctl.target.lerpVectors(T.t0,T.t1,k);if(T.t>=1)st.tw=null;stir(500)}
  if(ctl.update())stir(500);
  if(now>wake){drew=false;return}
  /* 느린 기기에서는 화질을 한 단계 낮춰 부드럽게 움직여요 */

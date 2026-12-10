@@ -1,0 +1,12 @@
+/* 로그인 화면 (gate.js). 뒤의 사이트를 통째로 가려요 */
+#gate{display:none}
+.gated #gate{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;overflow:auto;padding:24px 20px;background:linear-gradient(180deg,#FFFFFF 0%,#F6F3FF 55%,#FFEFF7 100%)}
+.gated,.gated body{overflow:hidden}
+.gate-in{width:100%;max-width:360px;text-align:center;animation:gateIn .5s cubic-bezier(.2,.8,.2,1) both}
+.gate-b{margin:0;font-family:'Nanum Brush Script',cursive;font-size:104px;line-height:1;color:var(--ink)}
+.gate-t{margin:10px 0 0;font-size:20px;font-weight:800;line-height:1.4;color:var(--ink)}
+.gate-p{margin:14px 0 0;font-size:15px;line-height:1.6;color:var(--ink2);word-break:keep-all}
+.gate-in .me-actions{margin-top:26px}
+.gate-in .me-tip{text-align:left;word-break:keep-all}
+@keyframes gateIn{from{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){.gate-in{animation:none}}

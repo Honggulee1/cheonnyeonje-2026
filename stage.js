@@ -19,7 +19,7 @@ function why(e){return e&&/permission/i.test(e.code||e.message||'')?'이 계정�
 function teams(p){return list&&list[p]||[]}
 function team(p,i){var t=teams(p)[i];if(!t) return null;return t.h?(names&&names[p+'-'+i]||{title:'이름이 없는 공연'}):t}
 function secret(p,i){var t=teams(p)[i];return !!(t&&t.h)}
-function name(p,i){var t=team(p,i);return t?(t.title||t.who||''):''}
+function name(p,i){return LIVE.two(team(p,i))[0]}
 function canEdit(){return role==='owner'||role==='admin'}
 /* 보고 있는 부의 지금 순서: -1 시작 전, 팀 수 이상이면 끝 */
 function curOf(p){
@@ -57,7 +57,7 @@ function runHTML(){
   function tag(i){return secret(p,i)?' <em class="sg-q">???</em>':''}
   if(c>=0&&c<n){
     var t=team(p,c);
-    h+='<section class="sg-now sg-on"><p class="sg-lbl">지금 공연 중</p><p class="sg-no">'+p+'부 '+(c+1)+'번째</p><h2>'+esc(t.title||t.who)+'</h2>'+(t.title&&t.who?'<p class="sg-who">'+esc(t.who)+'</p>':'')+
+    h+='<section class="sg-now sg-on"><p class="sg-lbl">지금 공연 중</p><p class="sg-no">'+p+'부 '+(c+1)+'번째</p><h2>'+esc(LIVE.two(t)[0])+'</h2>'+(LIVE.two(t)[1]?'<p class="sg-who">'+esc(LIVE.two(t)[1])+'</p>':'')+
       (secret(p,c)?'<p class="sg-qn">다른 사람에게는 ???로 보여요. 끝났다고 누르면 이름이 공개돼요.</p>':'')+'</section>';
     h+='<p class="sg-next">'+(c+1<n?'다음 차례: <b>'+(c+2)+'번 '+esc(name(p,c+1))+'</b>'+tag(c+1):'마지막 팀이에요')+'</p>';
   }else if(c<0) h+='<section class="sg-now"><p class="sg-lbl sg-off">시작 전</p><h2>'+p+'부가 아직 시작 전이에요</h2><p class="sg-who">첫 팀: '+esc(name(p,0))+tag(0)+'</p></section>';
@@ -68,7 +68,7 @@ function runHTML(){
     (canEdit()?'<button class="sg-btn2" id="sg-reset" type="button"'+(!state||state.part===1&&state.idx<0||busy?' disabled':'')+'>연습 끝, 처음으로</button>':'')+'</div>';
   h+='<h3>순서 고치기</h3><p class="sg-hint">잘못 눌렀다면, 지금 실제로 공연 중인 팀을 눌러 주세요.</p><ol class="sg-list">'+L.map(function(_,i){
     var t=team(p,i),cls=i===c?'sg-on':(i<c?'sg-done':''),st=i===c?'<span class="sg-st">지금</span>':i<c?'<span class="sg-st">끝</span>':'';
-    return '<li class="'+cls+'"><button type="button" data-i="'+i+'"><span class="sg-n">'+(i+1)+'</span><span class="sg-t"><b>'+esc(t.title||t.who)+tag(i)+'</b>'+(t.title&&t.who?'<span>'+esc(t.who)+'</span>':'')+'</span>'+st+'</button></li>';
+    return '<li class="'+cls+'"><button type="button" data-i="'+i+'"><span class="sg-n">'+(i+1)+'</span><span class="sg-t"><b>'+esc(LIVE.two(t)[0])+tag(i)+'</b>'+(LIVE.two(t)[1]?'<span>'+esc(LIVE.two(t)[1])+'</span>':'')+'</span>'+st+'</button></li>';
   }).join('')+'</ol>';
   return h;
 }
@@ -172,7 +172,7 @@ function gapSec(){return Math.round((gapVal==null?(times?times.gap/60:0):gapVal)
 function listHTML(){
   var has=teams(1).length+teams(2).length,h='<h3 class="sg-first">순서표 올리기</h3><p class="sg-hint">'+(has?'지금 1부 '+teams(1).length+'팀, 2부 '+teams(2).length+'팀이 올라가 있어요. 새로 올리면 통째로 바뀌어요.':'아직 올린 순서표가 없어요.')+' 엑셀에서 표를 제목 줄까지 복사해 붙여 넣거나, CSV 파일을 골라 주세요.</p>';
   h+='<div class="sg-tw"><table><thead><tr>'+SAMPLE[0].map(function(c){return '<th>'+c+'</th>'}).join('')+'</tr></thead><tbody>'+SAMPLE.slice(1).map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>';
-  h+='<ul class="sg-tips"><li>위에서 아래로 공연하는 순서예요. 곡이 여러 개면 같은 팀을 여러 줄로 써요.</li><li>비공개에 O를 쓰면 끝날 때까지 ???로 보여요.</li><li>예상 시간과 공연자 교번은 공개되지 않아요. 예상 시간은 공연자에게만 보여요.</li></ul>';
+  h+='<ul class="sg-tips"><li>위에서 아래로 공연하는 순서예요. 곡이 여러 개면 같은 팀을 여러 줄로 써요.</li><li>곡 이름이 위에, 동아리나 단체 이름(팀)이 아래에 보여요. 곡을 비우면 팀에 적은 이름이 위에 보여요.</li><li>비공개에 O를 쓰면 끝날 때까지 ???로 보여요.</li><li>예상 시간과 공연자 교번은 공개되지 않아요. 예상 시간은 공연자에게만 보여요.</li></ul>';
   h+='<textarea id="sg-paste" rows="5" spellcheck="false" placeholder="여기에 붙여 넣어 주세요" aria-label="순서표 붙여 넣기">'+esc(planText)+'</textarea>';
   h+='<div class="sg-row"><label class="sg-btn2 sg-file">CSV 파일 고르기<input type="file" id="sg-file" accept=".csv,.tsv,.txt,text/csv"></label><button class="sg-btn2" type="button" id="sg-blank">빈 표 받기</button></div>';
   if(planErr.length) h+='<ul class="sg-probs">'+planErr.slice(0,20).map(function(b){return '<li>'+esc(b)+'</li>'}).join('')+(planErr.length>20?'<li>그 밖에 '+(planErr.length-20)+'곳</li>':'')+'</ul>';
@@ -181,7 +181,9 @@ function listHTML(){
     h+='<label class="sg-gap">팀 사이 준비 시간 <input id="sg-gap" type="number" min="0" max="30" step="0.5" inputmode="decimal" value="'+gapSec()/60+'"> 분</label>';
     [1,2].forEach(function(p){if(!plan.teams[p].length) return;
       h+='<h3>'+p+'부, '+plan.teams[p].length+'팀</h3><p class="sg-hint" id="sg-sum'+p+'">'+sumText(p)+'</p><ol class="sg-pv">'+plan.teams[p].map(function(t,i){
-        return '<li><span class="sg-n">'+(i+1)+'</span><span class="sg-t"><b>'+esc(t.n)+(t.h?' <em class="sg-q">???</em>':'')+'</b><span>'+esc(t.s.map(function(x){return (x.n||'곡')+(x.t?' '+ms(x.t):'')}).join(', '))+'</span></span><span class="sg-pc">'+(t.e.length?t.e.length+'명':'<b>공연자 없음</b>')+'</span></li>';
+        var d=LIVE.two({title:t.n,who:t.s.filter(function(x){return x.n}).map(function(x){return x.n+(x.t?' '+ms(x.t):'')}).join(', ')});
+        if(!d[1]&&t.s[0]&&t.s[0].t&&!t.s[0].n) d[1]=ms(t.s[0].t);
+        return '<li><span class="sg-n">'+(i+1)+'</span><span class="sg-t"><b>'+esc(d[0])+(t.h?' <em class="sg-q">???</em>':'')+'</b>'+(d[1]?'<span>'+esc(d[1])+'</span>':'')+'</span><span class="sg-pc">'+(t.e.length?t.e.length+'명':'<b>공연자 없음</b>')+'</span></li>';
       }).join('')+'</ol>';
     });
     h+='<button class="sg-big" id="sg-send" type="button"'+(sending?' disabled':'')+'>'+(sending||'이 순서표 올리기<small>공연자 '+Object.keys(plan.perf).length+'명이 내 공연을 볼 수 있어요</small>')+'</button>';
