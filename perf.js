@@ -2,7 +2,7 @@
    - 공연 순서: 누가 봐도 똑같은 순서표예요. 목록은 live.js 가 그려요. 여기서는 아무것도 더하지 않아요.
    - 공연자(perf/<학교 이메일>): 내 차례까지 남은 시간을 크게, 그 아래에 내 공연을 모두 보여 줘요. 탭 글자 옆에도 내 차례까지.
      팀별 예상 시간(stage/times)과 지금 순서(show/state)로 계산해요. 예상 시간은 Firestore 규칙이 공연자와 진행 담당에게만 줘요.
-   - 진행 권한(admins/<학교 이메일>): "진행", "담당자", "순서 수정" 버튼. stage.js 를 그때 내려받아요.
+   - 진행 권한(admins/<학교 이메일>): "진행", "담당자" 버튼. stage.js 를 그때 내려받아요.
    - 주소 끝에 #perf 를 붙여 들어오면 진행 권한을 요청할 수 있어요. 미리 보기: ?live=demo#show */
 (function(){
 'use strict';
@@ -182,7 +182,7 @@ function go(k){
 var stageP=null,stageOn=false;
 function loadStage(){
   if(window.STAGE) return Promise.resolve();
-  if(!stageP) stageP=Promise.all([['link','stage.css?v=1'],['script','stage.js?v=5']].map(function(f){return new Promise(function(ok,no){
+  if(!stageP) stageP=Promise.all([['link','stage.css?v=1'],['script','stage.js?v=6']].map(function(f){return new Promise(function(ok,no){
     var e=document.createElement(f[0]);
     if(f[0]==='link'){e.rel='stylesheet';e.href=f[1]}else e.src=f[1];
     e.onload=ok;e.onerror=no;document.head.appendChild(e);
