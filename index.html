@@ -87,27 +87,12 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .f-n{width:var(--w);transform:translate3d(var(--w),0,var(--h)) rotateZ(180deg) rotateX(-90deg)}
 .f-e{width:var(--d);transform:translate3d(var(--w),var(--d),var(--h)) rotateZ(-90deg) rotateX(-90deg);background-color:#9FA7CC}
 .f-w{width:var(--d);transform:translate3d(0,0,var(--h)) rotateZ(90deg) rotateX(-90deg);background-color:#B8BFDD}
-.layer{position:absolute;inset:0;display:none;transform-style:preserve-3d}
-[data-floor="all"] .roof,#b-wa .roof,#b-wa2 .roof{display:block}
-[data-floor="4"] .plan[data-f="4"],[data-floor="3"] .plan[data-f="3"],[data-floor="2"] .plan[data-f="2"],[data-floor="1"] .plan[data-f="1"]{display:block}
+.layer{position:absolute;inset:0;transform-style:preserve-3d}
 .roof{background:linear-gradient(135deg,#E4E7F3,#CED3E7)}
 .roof-edge{position:absolute;inset:0;border:2px solid var(--c);opacity:.5;pointer-events:none}
 .unit{position:absolute;background:#C3C9DF;box-shadow:1.6px -1.6px 0 #A3AACA}
 .dome{position:absolute;width:0;height:0;transform-style:preserve-3d;pointer-events:none}
 .dome i{position:absolute;left:-14px;bottom:0;width:28px;height:22px;background:var(--dome) center bottom/contain no-repeat;transform-origin:50% 100%;transform:rotateX(calc(var(--tilt,0deg) * -1))}
-.plan{background:#F7F8FD;box-shadow:inset 0 0 0 1.8px var(--c)}
-.rm{position:absolute;display:flex;align-items:center;justify-content:center;background:#E3E7F3;border:1.1px solid #A2ABCE;border-radius:1px;transform-style:preserve-3d}
-.rm.wc{background:#EEF0F7}
-.rm.hall{background:transparent;border:1px dashed #B5BDDA}
-.rm.dorm{background:#E8EAF2}
-.rm.b{background:var(--t);border:1.6px solid var(--c)}
-.rm.b::after{content:'';position:absolute;inset:-1px;border:1.6px solid var(--c);animation:rmp 2.4s ease-out infinite;pointer-events:none}
-@keyframes rmp{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.22)}}
-.rm-l{flex:none;width:calc(var(--rw) * var(--z,1) * 1px);font-size:10.5px;line-height:1.2;font-weight:700;color:#59628A;text-align:center;padding:0 2px;opacity:0;transition:opacity .25s;transform:translateZ(.3px) scale(var(--lz,1));transform-origin:50% 50%;pointer-events:none}
-.rm-l.sm{font-size:9px;letter-spacing:-.03em}
-.lod-n .rm-l{opacity:1}
-.rm.b .rm-l{align-self:flex-end;margin-bottom:1px;transform-origin:50% 100%;color:var(--c);font-weight:800}
-.rm.hall .rm-l,.rm.dorm .rm-l{opacity:1;font-size:13px;color:#8A92B5}
 
 .pin,.badge{position:absolute;width:0;height:0;padding:0;border:0;background:none;transform-style:preserve-3d;cursor:pointer}
 .bb{position:absolute;left:-70px;bottom:0;width:140px;display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%;transform:translateZ(1px) rotateZ(var(--unrot,0deg)) rotateX(calc(var(--tilt,0deg) * -1)) scale(var(--iz,1));pointer-events:none}
@@ -131,7 +116,6 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .fp{width:46px;height:42px;border:0;border-radius:11px;background:none;font-family:var(--ff);font-weight:700;font-size:15px;color:var(--ink2);cursor:pointer}
 .fp.ko{font-family:var(--ff);font-size:12.5px}
 .fp:hover{background:rgba(20,26,58,.06)}
-.fp[aria-pressed="true"]{background:var(--ink);color:#fff}
 .fpick.pulse{animation:fpp 1s ease-in-out 3}
 @keyframes fpp{50%{box-shadow:0 0 0 6px rgba(124,92,255,.35),0 8px 28px rgba(20,26,58,.14)}}
 .zctl{right:10px;bottom:12px;display:flex;flex-direction:column;border-radius:14px;overflow:hidden}
@@ -147,8 +131,8 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .fc-h b{font-size:16px;font-weight:900}
 .fc-h span{font-size:12.5px;color:var(--ink3);font-weight:700}
 .fc-x{margin-left:auto;width:34px;height:34px;border:0;border-radius:50%;background:rgba(20,26,58,.06);cursor:pointer;font-size:14px}
-.fc-f,.fc-row{display:grid;grid-template-columns:52px 1fr;grid-template-rows:auto auto;column-gap:10px;width:100%;padding:9px 8px;border:0;border-radius:12px;background:none;text-align:left;cursor:pointer}
-.fc-f:hover,.fc-row:hover{background:rgba(20,26,58,.05)}
+.fc-row{display:grid;grid-template-columns:52px 1fr;grid-template-rows:auto auto;column-gap:10px;width:100%;padding:9px 8px;border:0;border-radius:12px;background:none;text-align:left;cursor:pointer}
+.fc-row:hover{background:rgba(20,26,58,.05)}
 .fc-n{grid-row:span 2;align-self:center;font-family:var(--ff);font-size:19px;font-weight:700}
 .fc-c{font-size:12.5px;font-weight:800;color:var(--c)}
 .fc-names{font-size:12px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -234,20 +218,6 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .svc:disabled{opacity:.38;cursor:default}
 @media(max-width:959px){.sv-loc{display:none}}
 .sv-mini svg{cursor:pointer}
-.bubbles{inset:0;pointer-events:none;z-index:4}
-.bub-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.bub{position:absolute;left:0;top:0;width:104px;padding:4px 4px 7px;border:0;border-radius:12px;background:#fff;box-shadow:0 8px 22px rgba(20,26,58,.24);pointer-events:auto;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:5px;animation:pop .38s cubic-bezier(.3,1.4,.5,1) both}
-.bub::after{content:'';position:absolute;left:var(--tx,50%);bottom:-5px;width:10px;height:10px;margin-left:-5px;background:#fff;transform:rotate(45deg);border-radius:2px}
-.bub.below::after{bottom:auto;top:-5px}
-.bub:hover{box-shadow:0 10px 26px rgba(20,26,58,.32),0 0 0 2px var(--c)}
-@keyframes pop{from{opacity:0;scale:.55}}
-.bub-ph{position:relative;display:block;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,var(--c),#8B6BFF)}
-.bub-ph img{display:block;width:100%;height:100%;object-fit:cover}
-.ph0{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:rgba(255,255,255,.92);font-size:9.5px;font-weight:700}
-.bub-t{font-size:11px;font-weight:800;line-height:1.3;color:var(--ink);padding:0 3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.bub-t b{font-family:var(--ff);color:var(--c);margin-right:4px}
-@media(min-width:960px){.bub{width:132px}.bub-t{font-size:12px}}
-.stage.has-bub .pin-name{display:none}
 .pd-fl{margin-top:14px}
 
 /* ---------- 패널 ---------- */
@@ -498,8 +468,6 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .glass{background:rgba(255,255,255,.92);border:1px solid var(--ax-border);box-shadow:var(--ax-shadow-med)}
 .mtitle,.fcard{border-radius:var(--ax-r-container)}
 .fpick,.zctl,.legend,.sv-mini,.sv-floors{border-radius:var(--ax-r-container)}
-.bub{border-radius:var(--ax-r-container);box-shadow:var(--ax-shadow-high)}
-.bub-ph{border-radius:var(--ax-r-inner)}
 .pin-name,.badge-in{border-radius:var(--ax-r-element);box-shadow:var(--ax-shadow-med)}
 /* SegmentedControl: 회색 트랙 + 흰색 선택 */
 .seg{padding:3px;border-radius:var(--ax-r-element);background:var(--ax-muted);border:1px solid var(--ax-border)}
@@ -507,9 +475,9 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .seg button:hover{background:var(--ax-hover)}
 .seg button[aria-pressed="true"]{background:var(--ax-surface);color:var(--ink);box-shadow:var(--ax-shadow-low)}
 /* Button (ghost / primary) */
-.fp,.svf,.zb,.fc-f,.fc-row,.pl-r{border-radius:var(--ax-r-element)}
-.fp:hover,.svf:hover,.zb:hover,.pl-r:hover,.fc-f:hover,.fc-row:hover{background:var(--ax-hover)}
-.fp[aria-pressed="true"],.svf[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:var(--ax-shadow-low)}
+.fp,.svf,.zb,.fc-row,.pl-r{border-radius:var(--ax-r-element)}
+.fp:hover,.svf:hover,.zb:hover,.pl-r:hover,.fc-row:hover{background:var(--ax-hover)}
+.svf[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:var(--ax-shadow-low)}
 .zb{border-radius:0}
 .svc{border-radius:var(--ax-r-container)}
 .sv-back{border-radius:var(--ax-r-full)}
@@ -546,8 +514,6 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .pin-dot{pointer-events:auto;width:14px;height:14px;border-radius:50%;background:var(--c);border:2.5px solid #fff;box-shadow:0 2px 6px rgba(20,26,58,.35)}
 .pin-room{pointer-events:auto;padding:4px 10px;border-radius:var(--ax-r-full);background:var(--c);color:#fff;font-size:12px;font-weight:800;white-space:nowrap;border:2px solid #fff;box-shadow:0 3px 9px rgba(20,26,58,.3)}
 .pin.hl .pin-dot,.pin.hl .pin-room{animation:hl .9s ease-in-out 4}
-.bub-r{display:block;padding:0 3px;font-size:10.5px;font-weight:800;color:var(--c);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bub-t{margin-top:-2px}
 .sv-mini{display:flex;flex-direction:column;padding:6px;line-height:normal;max-width:min(240px,calc(100% - 140px))}
 .mini-h{display:flex;align-items:center;gap:5px;width:100%;padding:0 2px;border:0;background:none;font-size:12px;font-weight:700;color:var(--ink2);cursor:pointer;text-align:left}
 .mini-h b{color:var(--ink);font-weight:900}
@@ -596,7 +562,7 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .fsign.wc{height:34px}
 .fsign.wc b{font-size:10px}
 .sjd{position:absolute;left:66px;right:66px;top:52px;bottom:15px;border:7px solid #E6E0CC;border-bottom:0;overflow:hidden;background:#C9CCD2}
-.sjd-in{position:absolute;inset:0;background:linear-gradient(90deg,transparent 18%,#2E7FA6 18% 25%,transparent 25% 38%,#2A78A0 38% 43%,transparent 43% 57%,#2A78A0 57% 62%,transparent 62% 75%,#2E7FA6 75% 82%,transparent 82%),linear-gradient(transparent 52%,#C99C63 52% 60%,#7A5B3A 60% 64%,transparent 64%),linear-gradient(#F6F7F5 0 8%,#E2E5E6 8% 54%,#8E949C 54%)}
+.sjd-in{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 196' preserveAspectRatio='none'%3E%3Cpath d='M0 0H160L104 62H56Z' fill='%23F4F3EE'/%3E%3Cpath d='M0 196H160L104 118H56Z' fill='%23CFCBC2'/%3E%3Cpath d='M0 0L56 62V118L0 196Z' fill='%23E6E1D3'/%3E%3Cpath d='M160 0L104 62V118L160 196Z' fill='%23EFEBDF'/%3E%3Cpath d='M56 62H104V118H56Z' fill='%23F7F6F1'/%3E%3Cpath d='M66 8H94L90 20H70ZM72 32H88L86 40H74Z' fill='%23FFFFFF'/%3E%3Cpath d='M14 44L34 60V142L14 168ZM146 44L126 60V142L146 168Z' fill='%23B98A5C'/%3E%3C/svg%3E") 0 0/100% 100%}
 .sjd-l,.sjd-r{position:absolute;top:0;bottom:0;width:22%;background:linear-gradient(90deg,#ECE6D0,#E0D8BC);box-shadow:0 0 0 1px rgba(120,105,70,.2)}
 .sjd-l{left:0;transform:skewY(6deg)}.sjd-r{right:0;transform:skewY(-6deg)}
 
@@ -605,7 +571,6 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .brg .f-s,.brg .f-n,.brg .f-e,.brg .f-w{background-color:#9CC6E4;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.85) 0 1.2px,transparent 1.2px 8px),linear-gradient(to bottom,#EEF2F8 0 2px,transparent 2px calc(50% - 1px),#EEF2F8 calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px))}
 .brg .f-top{background:#DCE3F0;box-shadow:inset 0 0 0 1.5px #5E95BE}
 .brg-leg{position:absolute;width:3px;height:16px;margin-left:-1.5px;background:#8E98BE;transform-origin:0 0;transform:rotateX(-90deg)}
-[data-floor="1"] .brg .face,[data-floor="4"] .brg .face,[data-floor="1"] .brg-leg,[data-floor="4"] .brg-leg{opacity:.3}
 .tact{background:#F2C318;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 3px,transparent 3px 15px)}
 .mat{background:#3E7550;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 4px,transparent 4px 10px);box-shadow:inset 0 0 0 4px #2F5A3D}
 .endw.brick{background-color:#A4523D;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='28'%3E%3Crect width='60' height='28' fill='%23D6C8B8'/%3E%3Crect x='1' y='1' width='28' height='12' fill='%23A4523D'/%3E%3Crect x='31' y='1' width='28' height='12' fill='%23B0604A'/%3E%3Crect x='-14' y='15' width='28' height='12' fill='%239A4B38'/%3E%3Crect x='16' y='15' width='28' height='12' fill='%23AA5843'/%3E%3Crect x='46' y='15' width='28' height='12' fill='%239A4B38'/%3E%3C/svg%3E");background-size:60px 28px}
@@ -731,9 +696,6 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 @media(prefers-reduced-motion:reduce){.mt-sheet{animation:none}}
 /* 고른 타임에 열지 않는 부스는 지도에서 빼요 */
 .pin.toff{display:none}
-.rm.b.toff{background:#E3E7F3;border:1.1px solid #A2ABCE}
-.rm.b.toff::after{display:none}
-.rm.b.toff .rm-l{align-self:center;margin:0;color:#59628A;font-weight:700}
 
 /* ---------- 예지관 3층 로드뷰: 보내 준 사진 기준 (상아색 벽, 검은 걸레받이와 액자 레일, 테라조 바닥, 점박이 천장) ---------- */
 .y3 .wall{background:linear-gradient(to bottom,transparent 0 21px,#1E1F23 21px 26px,transparent 26px 94.4%,#202125 94.4%),repeating-linear-gradient(90deg,transparent 0 123px,rgba(176,166,136,.32) 123px 124px),#EFEBDC}
@@ -832,7 +794,7 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .y4 .wall::before,.y4 .wall::after{background:linear-gradient(to bottom,#E3DED0 57%,#D6D0BF 57% 94.4%,#202125 94.4%)}
 /* 칸막이 방(세미나실): 연한 올리브색 판넬, 위쪽 작은 창과 큰 창 */
 .y3 .wall.ptn{background:repeating-linear-gradient(90deg,#C9C9B1 0 6px,transparent 6px 150px),linear-gradient(to bottom,#D9D9C2 0 22px,transparent 22px 48px,#D9D9C2 48px 56px,transparent 56px 150px,#D9D9C2 150px 158px,transparent 158px 94.4%,#1F2023 94.4%),linear-gradient(160deg,rgba(255,255,255,.2) 0 26%,transparent 26%) 0 56px/150px 94px repeat-x,linear-gradient(to bottom,transparent 0 22px,#5D6A66 22px 48px,transparent 48px 56px,#414C4E 56px 150px,transparent 150px),#E4E4CD}
-.y3 .wall.glz{background:repeating-linear-gradient(90deg,#B4BABF 0 6px,transparent 6px 118px),linear-gradient(to bottom,#C6CBCF 0 10px,transparent 10px 98px,#C6CBCF 98px 104px,transparent 104px 152px,#C6CBCF 152px 158px,transparent 158px 94.4%,#1F2023 94.4%),linear-gradient(to bottom,transparent 0 126px,rgba(176,150,112,.55) 126px 132px,transparent 132px),linear-gradient(to bottom,#D7E2E6 0 98px,#EEF2F3 98px 152px,#CBD6DA 152px 94.4%)}
+.y3 .wall.glz{background:repeating-linear-gradient(90deg,#A9AFB4 0 3px,#D2D6DA 3px 7px,transparent 7px 118px),linear-gradient(to bottom,#C6CBCF 0 8px,transparent 8px 66px,#B9BEC3 66px 72px,transparent 72px 144px,#B9BEC3 144px 151px,transparent 151px 94.4%,#1F2023 94.4%),repeating-linear-gradient(112deg,transparent 0 92px,rgba(255,255,255,.3) 92px 110px,transparent 110px 190px) 0 0/100% 144px no-repeat,linear-gradient(#FDFEFF,#FDFEFF) 60px 26px/64px 9px repeat-x,linear-gradient(to bottom,#E3E9EA 0 66px,transparent 66px),linear-gradient(to bottom,transparent 0 124px,#A98F6C 124px 129px,#8FA57A 129px 144px,transparent 144px),linear-gradient(to bottom,transparent 144px,#D5E8E0 144px,#C2D8CF),repeating-linear-gradient(90deg,#CFE7D6 0 128px,#83BCDF 128px 196px,#E2F0E4 196px 330px,#83BCDF 330px 372px)}
 .y3 .wall.glz::before,.y3 .wall.glz::after{background:linear-gradient(to bottom,#C6CBCF 94.4%,#1F2023 94.4%)}
 .dc.ybd{top:72px;width:150px;height:112px;border:6px solid #D9C7A4;box-shadow:0 1px 3px rgba(0,0,0,.2);background:linear-gradient(#22305A,#22305A) 14px 12px/44px 60px no-repeat,linear-gradient(#F7F7F2,#F7F7F2) 70px 16px/30px 40px no-repeat,linear-gradient(#E9EEF3,#E9EEF3) 108px 22px/24px 32px no-repeat,#EFE08A}
 .y3 .wall.ptn::before,.y3 .wall.ptn::after{background:linear-gradient(to bottom,#CFCFB7 94.4%,#1F2023 94.4%)}
@@ -866,6 +828,52 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
 .opw.wd.jb{background:linear-gradient(90deg,#F2F1EC 0 22px,#D9D8D2 22px 24px,transparent 24px),linear-gradient(to bottom,#7B4526 0 5px,transparent 5px 50px,#7B4526 50px 57px,transparent 57px 94.4%,#22150F 94.4%),linear-gradient(to bottom,#D9E3E8 0 57px,transparent 57px),repeating-linear-gradient(90deg,#B5693A 0 120px,#BC7142 120px 240px)}
 .opw.wd.jb.l{background:linear-gradient(270deg,#F2F1EC 0 22px,#D9D8D2 22px 24px,transparent 24px),linear-gradient(to bottom,#7B4526 0 5px,transparent 5px 50px,#7B4526 50px 57px,transparent 57px 94.4%,#22150F 94.4%),linear-gradient(to bottom,#D9E3E8 0 57px,transparent 57px),repeating-linear-gradient(90deg,#B5693A 0 120px,#BC7142 120px 240px)}
 .ceil.hi{filter:brightness(.93)}
+.zcl{overflow:hidden}
+/* ---- 예지관 1층: 로비와 역사관 (12월 10일 사진) ---- */
+.gnt{background:linear-gradient(90deg,transparent 26%,rgba(255,255,255,.28) 50%,transparent 74%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Crect width='300' height='300' fill='%2385898C'/%3E%3Crect x='1' y='1' width='148' height='73' fill='%23B0B3B4'/%3E%3Crect x='151' y='1' width='148' height='73' fill='%23A7AAAC'/%3E%3Crect x='301' y='1' width='148' height='73' fill='%23A7AAAC'/%3E%3Crect x='-74' y='76' width='148' height='73' fill='%23B0B3B4'/%3E%3Crect x='76' y='76' width='148' height='73' fill='%23A3A6A8'/%3E%3Crect x='226' y='76' width='148' height='73' fill='%23A3A6A8'/%3E%3Crect x='1' y='151' width='148' height='73' fill='%239DA0A2'/%3E%3Crect x='151' y='151' width='148' height='73' fill='%23B0B3B4'/%3E%3Crect x='301' y='151' width='148' height='73' fill='%23A7AAAC'/%3E%3Crect x='-74' y='226' width='148' height='73' fill='%239DA0A2'/%3E%3Crect x='76' y='226' width='148' height='73' fill='%23A3A6A8'/%3E%3Crect x='226' y='226' width='148' height='73' fill='%23A0A3A6'/%3E%3Cpath d='M176 167h3M5 194h3M182 232h3M155 14h2M192 71h4M144 133h2M206 290h4M108 158h2M60 187h2M114 296h3M296 185h4M234 135h3M259 171h3M87 82h3M290 94h4M52 38h2M104 70h4M162 225h3M209 261h2M269 85h4M255 193h2M187 36h4M198 187h3M253 156h4M27 85h3M118 180h4M158 56h2M127 194h4M257 286h2M154 30h4M145 164h4M154 51h2M261 220h2M228 235h3M76 33h2M41 222h4M76 193h2M111 125h4M128 151h3M194 176h4M156 293h4M185 199h4M69 244h3M279 150h4M143 34h4M33 282h4M168 114h3M225 282h4M228 143h2M21 192h3M271 58h4M3 70h3M230 233h4M263 175h2' stroke='%23C9CCCD' stroke-width='2'/%3E%3Cpath d='M157 242h4M58 65h3M40 122h4M100 16h3M13 43h3M122 193h2M86 11h4M54 78h4M175 52h4M129 190h3M117 208h4M136 289h2M1 19h2M16 34h4M220 29h4M72 5h3M257 123h3M197 82h2M275 133h3M64 74h2M185 13h2M231 84h2M9 274h2M187 19h4M152 172h4M136 1h4M280 253h3M134 80h2M264 99h3M98 153h2M291 74h3M18 25h2M14 85h4M100 168h4M258 66h4M122 5h4M211 30h2M35 132h3M120 254h4M50 274h2M196 11h2M179 157h2M169 286h3M66 235h4M277 37h3M54 240h4M17 208h4M211 91h3M97 188h4M101 136h4M105 257h2M251 280h3M284 125h3M44 157h4M54 178h2M254 128h4' stroke='%238C9093' stroke-width='2'/%3E%3Cpath d='M114 43h4M72 223h4M147 135h2M135 83h4M122 186h2M33 82h4M94 10h4M197 146h4M225 162h2M234 28h4M242 117h4M63 213h3M299 229h2M120 212h2M107 62h2M259 18h3M1 297h2M60 150h2M130 217h2M17 121h3M195 73h2M290 37h4M21 284h3M133 227h2M2 11h4M170 83h2M112 135h3M64 71h2M233 48h3M187 249h2M278 64h4M266 261h4M94 290h3M142 203h2M283 101h4M265 240h4M156 188h4M49 180h3M238 299h3M213 189h3M152 195h2M185 109h3M206 78h3M185 172h4M194 55h3M80 100h4M277 215h3M41 214h3M206 81h4M47 7h2M190 181h2M42 279h4M183 148h3M189 157h2M226 259h4M60 81h4M126 237h4M227 12h3M276 254h3M142 97h2M264 286h2M7 27h3M89 24h3M236 60h3M113 269h3M133 171h3M50 193h3M276 172h2M270 239h3' stroke='%23BCC0C1' stroke-width='2'/%3E%3Cpath d='M74 243h2M60 201h3M268 290h3M113 193h2M277 226h2M268 282h2M209 133h3M299 165h4M28 259h3M38 179h3M73 252h2M136 135h4M5 163h2M218 195h2M9 36h3M173 142h3M201 256h3M2 285h2M20 10h4M85 175h4M251 209h2M125 60h4M66 92h3M244 39h3M58 117h3M205 85h2M61 20h4M186 109h3M218 56h3M223 82h2M17 150h3M154 96h3M284 235h3M262 19h2M22 249h2M20 237h3M45 260h2M200 14h3M280 218h3M50 221h2M35 9h2M63 233h4M211 187h2M216 64h4M158 171h2M287 151h4M223 159h2M273 99h4M91 237h2M70 64h3M59 278h4' stroke='%237E8285' stroke-width='2'/%3E%3C/svg%3E") 0 0/300px 300px}
+.pls{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='640' viewBox='0 0 300 640' preserveAspectRatio='none'%3E%3Crect width='300' height='640' fill='%23E4E4E2'/%3E%3Crect x='46' y='62' width='208' height='476' fill='%23FFF6DC'/%3E%3Crect x='58' y='74' width='184' height='452' fill='%23D6D6D3'/%3E%3Crect x='62' y='78' width='176' height='444' fill='%23EDEDEA'/%3E%3Ccircle cx='100' cy='150' r='11' fill='%23FFFDF4'/%3E%3Ccircle cx='100' cy='150' r='14' fill='none' stroke='%23C9C9C6' stroke-width='2'/%3E%3Ccircle cx='200' cy='150' r='11' fill='%23FFFDF4'/%3E%3Ccircle cx='200' cy='150' r='14' fill='none' stroke='%23C9C9C6' stroke-width='2'/%3E%3Ccircle cx='100' cy='300' r='11' fill='%23FFFDF4'/%3E%3Ccircle cx='100' cy='300' r='14' fill='none' stroke='%23C9C9C6' stroke-width='2'/%3E%3Ccircle cx='200' cy='300' r='11' fill='%23FFFDF4'/%3E%3Ccircle cx='200' cy='300' r='14' fill='none' stroke='%23C9C9C6' stroke-width='2'/%3E%3Ccircle cx='100' cy='450' r='11' fill='%23FFFDF4'/%3E%3Ccircle cx='100' cy='450' r='14' fill='none' stroke='%23C9C9C6' stroke-width='2'/%3E%3Ccircle cx='200' cy='450' r='11' fill='%23FFFDF4'/%3E%3Ccircle cx='200' cy='450' r='14' fill='none' stroke='%23C9C9C6' stroke-width='2'/%3E%3Ccircle cx='150' cy='590' r='9' fill='%23FFFDF4'/%3E%3Ccircle cx='150' cy='22' r='7' fill='%2333363B'/%3E%3C/svg%3E") 0 0/300px 640px}
+.lbw{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='856' height='270' viewBox='0 0 856 270' preserveAspectRatio='none'%3E%3Crect width='856' height='270' fill='%23E6EEF2'/%3E%3Crect x='0' y='74' width='300' height='96' fill='%236FB08A'/%3E%3Crect x='300' y='100' width='556' height='70' fill='%23C9D2D4'/%3E%3Cg fill='%23EAF3EE'%3E%3Crect x='24' y='92' width='60' height='20'/%3E%3Crect x='110' y='92' width='60' height='20'/%3E%3Crect x='196' y='92' width='60' height='20'/%3E%3C/g%3E%3Cellipse cx='779' cy='177' rx='50' ry='29' fill='%234E6E45'/%3E%3Cellipse cx='639' cy='195' rx='61' ry='34' fill='%236B8556'/%3E%3Cellipse cx='131' cy='188' rx='53' ry='22' fill='%234E6E45'/%3E%3Cellipse cx='244' cy='198' rx='57' ry='30' fill='%235F7F4E'/%3E%3Cellipse cx='687' cy='185' rx='46' ry='28' fill='%237C5A4A'/%3E%3Cellipse cx='720' cy='200' rx='40' ry='18' fill='%237C5A4A'/%3E%3Cellipse cx='588' cy='169' rx='52' ry='34' fill='%238A6552'/%3E%3Cellipse cx='715' cy='169' rx='52' ry='34' fill='%236B8556'/%3E%3Cellipse cx='256' cy='192' rx='60' ry='28' fill='%237C5A4A'/%3E%3Cellipse cx='313' cy='173' rx='54' ry='21' fill='%235F7F4E'/%3E%3Cellipse cx='585' cy='194' rx='67' ry='29' fill='%237C5A4A'/%3E%3Cellipse cx='159' cy='171' rx='63' ry='22' fill='%234E6E45'/%3E%3Cellipse cx='782' cy='171' rx='39' ry='35' fill='%234E6E45'/%3E%3Cellipse cx='424' cy='177' rx='53' ry='34' fill='%236B8556'/%3E%3Cellipse cx='52' cy='198' rx='55' ry='19' fill='%238A6552'/%3E%3Cellipse cx='208' cy='185' rx='55' ry='32' fill='%235F7F4E'/%3E%3Cellipse cx='710' cy='177' rx='40' ry='26' fill='%238A6552'/%3E%3Cellipse cx='179' cy='177' rx='57' ry='18' fill='%236B8556'/%3E%3Cellipse cx='179' cy='184' rx='60' ry='32' fill='%237C5A4A'/%3E%3Cellipse cx='145' cy='176' rx='69' ry='25' fill='%237C5A4A'/%3E%3Cellipse cx='412' cy='196' rx='34' ry='30' fill='%238A6552'/%3E%3Cellipse cx='395' cy='194' rx='48' ry='21' fill='%238A6552'/%3E%3Cellipse cx='613' cy='202' rx='55' ry='36' fill='%236B8556'/%3E%3Cellipse cx='103' cy='187' rx='52' ry='20' fill='%238A6552'/%3E%3Cellipse cx='368' cy='175' rx='45' ry='36' fill='%235F7F4E'/%3E%3Cellipse cx='84' cy='172' rx='40' ry='26' fill='%235F7F4E'/%3E%3Crect y='204' width='856' height='52' fill='%23B9BDBC'/%3E%3Crect x='0' y='0' width='9' height='262' fill='%236B5B4B'/%3E%3Crect x='122' y='0' width='9' height='262' fill='%236B5B4B'/%3E%3Crect x='244' y='0' width='9' height='262' fill='%236B5B4B'/%3E%3Crect x='366' y='0' width='9' height='262' fill='%236B5B4B'/%3E%3Crect x='480' y='0' width='9' height='262' fill='%236B5B4B'/%3E%3Crect x='604' y='0' width='9' height='262' fill='%236B5B4B'/%3E%3Crect x='726' y='0' width='9' height='262' fill='%236B5B4B'/%3E%3Crect x='847' y='0' width='9' height='262' fill='%236B5B4B'/%3E%3Crect y='60' width='856' height='9' fill='%236B5B4B'/%3E%3Crect x='423' y='69' width='8' height='190' fill='%236B5B4B'/%3E%3Crect x='410' y='130' width='6' height='64' rx='3' fill='%23D9DCDD'/%3E%3Crect x='438' y='130' width='6' height='64' rx='3' fill='%23D9DCDD'/%3E%3Crect y='254' width='856' height='16' fill='%23A3A7A9'/%3E%3C/svg%3E") 0 0/100% 100%}
+.nvp{background:linear-gradient(to bottom,transparent 94%,#A3A7A9 94%),linear-gradient(90deg,#C9CDD0 0 3px,transparent 3px calc(100% - 3px),#C9CDD0 calc(100% - 3px)),linear-gradient(112deg,transparent 0 34%,rgba(255,255,255,.13) 34% 52%,transparent 52%),#1D2F78}
+.nvp.sd{background:linear-gradient(to bottom,transparent 94%,#8F9395 94%),#16245F}
+.hsf{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='270' viewBox='0 0 640 270' preserveAspectRatio='none'%3E%3Crect width='640' height='270' fill='%231D2F78'/%3E%3Crect x='70' y='0' width='94' height='256' fill='%235D6E72'/%3E%3Cpath d='M70 0h94v150h-94z' fill='%238FA39A' opacity='.55'/%3E%3Crect x='70' y='150' width='94' height='62' fill='%23E9EEEC'/%3E%3Crect x='70' y='212' width='94' height='44' fill='%23A9B4B5'/%3E%3Crect x='164' y='0' width='186' height='256' fill='%235D6E72'/%3E%3Cpath d='M164 0h186v150h-186z' fill='%238FA39A' opacity='.55'/%3E%3Crect x='164' y='150' width='186' height='62' fill='%23E9EEEC'/%3E%3Crect x='164' y='212' width='186' height='44' fill='%23A9B4B5'/%3E%3Crect x='436' y='0' width='108' height='256' fill='%233C474C'/%3E%3Crect x='470' y='92' width='60' height='34' fill='%236FA8C9'/%3E%3Crect x='470' y='112' width='60' height='14' fill='%233A4652'/%3E%3Cg fill='none' stroke='%23E9F2F2' stroke-width='4' opacity='.85'%3E%3Cellipse cx='116' cy='130' rx='14' ry='46'/%3E%3Cellipse cx='116' cy='130' rx='14' ry='46' transform='rotate(62 116 130)'/%3E%3Cellipse cx='116' cy='130' rx='14' ry='46' transform='rotate(-62 116 130)'/%3E%3C/g%3E%3Cg fill='none' stroke='%23E9F2F2' stroke-width='4' opacity='.85'%3E%3Cellipse cx='212' cy='138' rx='14' ry='46'/%3E%3Cellipse cx='212' cy='138' rx='14' ry='46' transform='rotate(62 212 138)'/%3E%3Cellipse cx='212' cy='138' rx='14' ry='46' transform='rotate(-62 212 138)'/%3E%3C/g%3E%3Cg fill='none' stroke='%23E9F2F2' stroke-width='4' opacity='.85'%3E%3Cellipse cx='306' cy='138' rx='14' ry='46'/%3E%3Cellipse cx='306' cy='138' rx='14' ry='46' transform='rotate(62 306 138)'/%3E%3Cellipse cx='306' cy='138' rx='14' ry='46' transform='rotate(-62 306 138)'/%3E%3C/g%3E%3Cg fill='none' stroke='%23E9F2F2' stroke-width='4' opacity='.85'%3E%3Cellipse cx='488' cy='52' rx='14' ry='46'/%3E%3Cellipse cx='488' cy='52' rx='14' ry='46' transform='rotate(62 488 52)'/%3E%3Cellipse cx='488' cy='52' rx='14' ry='46' transform='rotate(-62 488 52)'/%3E%3C/g%3E%3Crect x='84' y='66' width='26' height='42' fill='%23F6DCE0'/%3E%3Cg fill='%23C2C7C9'%3E%3Crect x='66' y='0' width='7' height='262'/%3E%3Crect x='160' y='0' width='8' height='262'/%3E%3Crect x='254' y='52' width='6' height='210'/%3E%3Crect x='346' y='0' width='7' height='262'/%3E%3Crect x='432' y='0' width='6' height='262'/%3E%3Crect x='541' y='0' width='5' height='262'/%3E%3Crect x='164' y='48' width='184' height='6'/%3E%3C/g%3E%3Crect x='164' y='10' width='184' height='40' fill='%239CC45A'/%3E%3Crect y='254' width='640' height='16' fill='%23A3A7A9'/%3E%3Cpath d='M590 0v254' stroke='%2334489A' stroke-width='2'/%3E%3C/svg%3E") 0 0/100% 100%}
+.hsf b{position:absolute;font-weight:800;line-height:1.12;text-align:center;word-break:break-all;color:#D9C27A;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.hs1{left:362px;top:62px;width:24px;font-size:22px}
+.hs2{left:396px;top:34px;width:18px;font-size:17px}
+.hsf .hs3{left:164px;top:15px;width:184px;font-size:24px;letter-spacing:.14em;color:#26331A;text-shadow:none;white-space:nowrap}
+.kio{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='214' viewBox='0 0 60 214'%3E%3Cpath d='M24 2L38 4L46 196H34Z' fill='%23F4F5F5'/%3E%3Cpath d='M22 2L25 2L36 150L30 150Z' fill='%232A2D32'/%3E%3Cpath d='M4 200H56L60 212H0Z' fill='%23FAFAFA'/%3E%3Cpath d='M4 200H56L57 204H3Z' fill='%23DADCDD'/%3E%3C/svg%3E") 0 0/100% 100%}
+.tct{background:repeating-linear-gradient(90deg,#E0A93A 0 5px,#C88F25 5px 10px)}
+.zn.hst{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='782' height='270' viewBox='0 0 782 270' preserveAspectRatio='none'%3E%3Crect width='782' height='270' fill='%23DFDFDC'/%3E%3Crect x='96' y='0' width='111' height='256' fill='%2339464D'/%3E%3Crect x='96' y='8' width='111' height='124' fill='%2346545A'/%3E%3Cpath d='M116 8L158 8L130 132L88 132Z' fill='%23fff' opacity='.1'/%3E%3Ccircle cx='136' cy='42' r='4' fill='%23FFF8DE'/%3E%3Ccircle cx='174' cy='66' r='3' fill='%23FFF8DE'/%3E%3Crect x='96' y='132' width='111' height='122' fill='%23A9CCC6'/%3E%3Cpath d='M102 132L154 254M154 132L102 254' stroke='%2324363B' stroke-width='3.4'/%3E%3Cpath d='M154 132L206 254M206 132L154 254' stroke='%2324363B' stroke-width='3.4'/%3E%3Cpath d='M154 132V254M96 132H207' stroke='%2324363B' stroke-width='3'/%3E%3Crect x='96' y='0' width='7' height='262' fill='%23B8BDC0'/%3E%3Crect x='103' y='0' width='2' height='262' fill='%238B9195'/%3E%3Crect x='207' y='0' width='111' height='256' fill='%2339464D'/%3E%3Crect x='207' y='8' width='111' height='124' fill='%2346545A'/%3E%3Cpath d='M227 8L269 8L241 132L199 132Z' fill='%23fff' opacity='.1'/%3E%3Ccircle cx='247' cy='42' r='4' fill='%23FFF8DE'/%3E%3Ccircle cx='285' cy='66' r='3' fill='%23FFF8DE'/%3E%3Crect x='207' y='132' width='111' height='122' fill='%23A9CCC6'/%3E%3Cpath d='M213 132L265 254M265 132L213 254' stroke='%2324363B' stroke-width='3.4'/%3E%3Cpath d='M265 132L317 254M317 132L265 254' stroke='%2324363B' stroke-width='3.4'/%3E%3Cpath d='M265 132V254M207 132H318' stroke='%2324363B' stroke-width='3'/%3E%3Crect x='207' y='0' width='7' height='262' fill='%23B8BDC0'/%3E%3Crect x='214' y='0' width='2' height='262' fill='%238B9195'/%3E%3Crect x='318' y='0' width='111' height='256' fill='%2339464D'/%3E%3Crect x='318' y='8' width='111' height='124' fill='%2346545A'/%3E%3Cpath d='M338 8L380 8L352 132L310 132Z' fill='%23fff' opacity='.1'/%3E%3Ccircle cx='358' cy='42' r='4' fill='%23FFF8DE'/%3E%3Ccircle cx='396' cy='66' r='3' fill='%23FFF8DE'/%3E%3Crect x='318' y='132' width='111' height='122' fill='%23A9CCC6'/%3E%3Cpath d='M324 132L376 254M376 132L324 254' stroke='%2324363B' stroke-width='3.4'/%3E%3Cpath d='M376 132L428 254M428 132L376 254' stroke='%2324363B' stroke-width='3.4'/%3E%3Cpath d='M376 132V254M318 132H429' stroke='%2324363B' stroke-width='3'/%3E%3Crect x='318' y='0' width='7' height='262' fill='%23B8BDC0'/%3E%3Crect x='325' y='0' width='2' height='262' fill='%238B9195'/%3E%3Crect x='150' y='98' width='46' height='26' fill='%231F6FA8'/%3E%3Crect x='154' y='103' width='38' height='3' fill='%23CFE6F5'/%3E%3Crect x='154' y='110' width='30' height='3' fill='%23CFE6F5'/%3E%3Crect x='430' y='0' width='60' height='270' fill='%231D2F78'/%3E%3Crect x='712' y='0' width='70' height='270' fill='%231D2F78'/%3E%3Crect x='0' y='0' width='96' height='270' fill='%231D2F78'/%3E%3Crect x='504' y='62' width='45' height='88' fill='%23FBFCFD' stroke='%23B9BEC4' stroke-width='1.5'/%3E%3Crect x='509' y='68' width='35' height='6' fill='%234C7FB8'/%3E%3Crect x='509' y='80' width='15' height='26' fill='%23D9DEE4'/%3E%3Crect x='527' y='80' width='15' height='26' fill='%23B7C9D9'/%3E%3Crect x='509' y='112' width='15' height='26' fill='%23E3E6EA'/%3E%3Crect x='527' y='112' width='15' height='26' fill='%23C8D2C9'/%3E%3Crect x='555' y='62' width='45' height='88' fill='%23FBFCFD' stroke='%23B9BEC4' stroke-width='1.5'/%3E%3Crect x='560' y='68' width='35' height='6' fill='%236B7684'/%3E%3Crect x='560' y='80' width='15' height='26' fill='%23B7C9D9'/%3E%3Crect x='578' y='80' width='15' height='26' fill='%23E3E6EA'/%3E%3Crect x='560' y='112' width='15' height='26' fill='%23C8D2C9'/%3E%3Crect x='578' y='112' width='15' height='26' fill='%23D9DEE4'/%3E%3Crect x='606' y='62' width='45' height='88' fill='%23FBFCFD' stroke='%23B9BEC4' stroke-width='1.5'/%3E%3Crect x='611' y='68' width='35' height='6' fill='%235E93B8'/%3E%3Crect x='611' y='80' width='15' height='26' fill='%23E3E6EA'/%3E%3Crect x='629' y='80' width='15' height='26' fill='%23C8D2C9'/%3E%3Crect x='611' y='112' width='15' height='26' fill='%23D9DEE4'/%3E%3Crect x='629' y='112' width='15' height='26' fill='%23B7C9D9'/%3E%3Crect x='657' y='62' width='45' height='88' fill='%23FBFCFD' stroke='%23B9BEC4' stroke-width='1.5'/%3E%3Crect x='662' y='68' width='35' height='6' fill='%234F86A0'/%3E%3Crect x='662' y='80' width='15' height='26' fill='%23C8D2C9'/%3E%3Crect x='680' y='80' width='15' height='26' fill='%23D9DEE4'/%3E%3Crect x='662' y='112' width='15' height='26' fill='%23B7C9D9'/%3E%3Crect x='680' y='112' width='15' height='26' fill='%23E3E6EA'/%3E%3Cpath d='M530 18v10' stroke='%23B08A4E' stroke-width='2'/%3E%3Crect x='526' y='28' width='9' height='19' rx='3' fill='%23C49A5A' transform='rotate(16 530 37)'/%3E%3Cpath d='M592 18v10' stroke='%23B08A4E' stroke-width='2'/%3E%3Crect x='588' y='28' width='9' height='19' rx='3' fill='%23C49A5A' transform='rotate(16 592 37)'/%3E%3Cpath d='M654 18v10' stroke='%23B08A4E' stroke-width='2'/%3E%3Crect x='650' y='28' width='9' height='19' rx='3' fill='%23C49A5A' transform='rotate(16 654 37)'/%3E%3Crect y='254' width='782' height='16' fill='%23A3A7A9'/%3E%3C/svg%3E") 0 0/100% 100%}
+.zn.ggl{background:linear-gradient(90deg,#B8BDC0 0 6px,transparent 6px calc(50% - 3px),#B8BDC0 calc(50% - 3px) calc(50% + 3px),transparent calc(50% + 3px) calc(100% - 6px),#B8BDC0 calc(100% - 6px)),linear-gradient(to bottom,#B8BDC0 0 8px,transparent 8px 94%,#A3A7A9 94%),linear-gradient(112deg,transparent 0 30%,rgba(255,255,255,.28) 30% 46%,transparent 46%),linear-gradient(#7FA99A,#A9CDBF)}
+.y3 .wall.dkf{background:repeating-linear-gradient(90deg,#2F2621 0 9px,transparent 9px 120px),linear-gradient(to bottom,#2F2621 0 10px,transparent 10px 60px,#2F2621 60px 68px,transparent 68px 94.4%,#202125 94.4%),repeating-linear-gradient(112deg,transparent 0 90px,rgba(255,255,255,.2) 90px 112px,transparent 112px 190px),linear-gradient(to bottom,#C9D3D2 0 60px,#E7DFC9 60px 160px,#B9AE98 160px)}
+.y3 .wall.dkf::before,.y3 .wall.dkf::after{background:linear-gradient(to bottom,#2F2621 94.4%,#202125 94.4%)}
+.dc.pnl{top:66px;width:300px;height:110px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='110' viewBox='0 0 300 110'%3E%3Crect x='2' y='2' width='66' height='104' fill='%23F3F4F4'/%3E%3Crect x='7' y='7' width='56' height='94' fill='%238FB2DE'/%3E%3Crect x='14' y='16' width='40' height='6' fill='%23fff' opacity='.8'/%3E%3Crect x='78' y='2' width='66' height='104' fill='%23F3F4F4'/%3E%3Crect x='83' y='7' width='56' height='94' fill='%233E3A4A'/%3E%3Crect x='90' y='16' width='40' height='6' fill='%23fff' opacity='.8'/%3E%3Crect x='154' y='2' width='66' height='104' fill='%23F3F4F4'/%3E%3Crect x='159' y='7' width='56' height='94' fill='%238794C9'/%3E%3Crect x='166' y='16' width='40' height='6' fill='%23fff' opacity='.8'/%3E%3Crect x='230' y='2' width='66' height='104' fill='%23F3F4F4'/%3E%3Crect x='235' y='7' width='56' height='94' fill='%235C4038'/%3E%3Crect x='242' y='16' width='40' height='6' fill='%23fff' opacity='.8'/%3E%3C/svg%3E") 0 0/100% 100%}
+.wgd{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='270' viewBox='0 0 300 270' preserveAspectRatio='none'%3E%3Crect width='300' height='270' fill='%23E9E7D8'/%3E%3Crect y='40' width='300' height='140' fill='%238A7355'/%3E%3Cellipse cx='285' cy='118' rx='24' ry='12' fill='%235E6E46'/%3E%3Cellipse cx='56' cy='118' rx='19' ry='19' fill='%235E6E46'/%3E%3Cellipse cx='225' cy='81' rx='30' ry='13' fill='%2393785A'/%3E%3Cellipse cx='181' cy='69' rx='28' ry='17' fill='%236E6A45'/%3E%3Cellipse cx='229' cy='162' rx='18' ry='21' fill='%235E6E46'/%3E%3Cellipse cx='275' cy='104' rx='21' ry='22' fill='%2393785A'/%3E%3Cellipse cx='177' cy='113' rx='27' ry='20' fill='%236E6A45'/%3E%3Cellipse cx='57' cy='129' rx='38' ry='15' fill='%2393785A'/%3E%3Cellipse cx='297' cy='161' rx='25' ry='15' fill='%236E6A45'/%3E%3Cellipse cx='39' cy='83' rx='26' ry='21' fill='%2386604C'/%3E%3Cellipse cx='186' cy='95' rx='43' ry='10' fill='%236E6A45'/%3E%3Cellipse cx='110' cy='86' rx='21' ry='11' fill='%236E6A45'/%3E%3Cellipse cx='79' cy='141' rx='25' ry='17' fill='%236E6A45'/%3E%3Cellipse cx='172' cy='101' rx='18' ry='10' fill='%2386604C'/%3E%3Cellipse cx='200' cy='74' rx='28' ry='18' fill='%2393785A'/%3E%3Cellipse cx='195' cy='69' rx='43' ry='13' fill='%2393785A'/%3E%3Cellipse cx='13' cy='140' rx='33' ry='10' fill='%237F6A4E'/%3E%3Cellipse cx='248' cy='112' rx='30' ry='22' fill='%237F6A4E'/%3E%3Cellipse cx='271' cy='123' rx='44' ry='13' fill='%2386604C'/%3E%3Cellipse cx='51' cy='138' rx='20' ry='13' fill='%2393785A'/%3E%3Cellipse cx='247' cy='122' rx='35' ry='17' fill='%2386604C'/%3E%3Cellipse cx='93' cy='161' rx='19' ry='14' fill='%236E6A45'/%3E%3Cellipse cx='223' cy='146' rx='44' ry='12' fill='%2393785A'/%3E%3Cellipse cx='50' cy='62' rx='39' ry='13' fill='%2393785A'/%3E%3Cellipse cx='241' cy='153' rx='35' ry='12' fill='%2386604C'/%3E%3Cellipse cx='297' cy='141' rx='33' ry='15' fill='%236E6A45'/%3E%3Cellipse cx='256' cy='170' rx='37' ry='10' fill='%2386604C'/%3E%3Cellipse cx='188' cy='98' rx='33' ry='12' fill='%237F6A4E'/%3E%3Cellipse cx='91' cy='80' rx='36' ry='22' fill='%2393785A'/%3E%3Cellipse cx='231' cy='154' rx='32' ry='15' fill='%2393785A'/%3E%3Crect y='176' width='300' height='10' fill='%23C9CFD3'/%3E%3Crect y='186' width='300' height='70' fill='%23A79A8B'/%3E%3Cg fill='%237B5A41'%3E%3Crect width='300' height='9'/%3E%3Crect y='62' width='300' height='11'/%3E%3Crect width='9' height='262'/%3E%3Crect x='291' width='9' height='262'/%3E%3Crect x='54' width='8' height='262'/%3E%3Crect x='238' width='8' height='262'/%3E%3C/g%3E%3Cpath d='M62 73h22v183h-22zM130 73h40v183h-40zM216 73h22v183h-22z' fill='%23E6EAEC'/%3E%3Cpath d='M150 73v183' stroke='%239AA1A6' stroke-width='3'/%3E%3Cg fill='none' stroke='%2333373B' stroke-width='5'%3E%3Cpath d='M139 136q-12 22 0 44M161 136q12 22 0 44'/%3E%3C/g%3E%3Crect x='178' y='118' width='26' height='34' fill='%23D9A66A'/%3E%3Crect y='256' width='300' height='14' fill='%23202125'/%3E%3C/svg%3E") 0 0/100% 100%}
+.y3 .fsign.gs{background:#2F5540;border-color:#24432F;padding:6px 8px}
+.y3 .fsign.gs b{color:#DCEBD8}
+.y3 .fsign.gs::before,.y3 .fsign.gs::after{display:none}
+/* ---- 예지관 2층 동쪽: 자습실 안과 그 앞 복도 (12월 10일 사진) ---- */
+.d3.wg{top:40px;width:118px;height:230px;border:4px solid #B9BFC4;border-bottom:0;background:linear-gradient(160deg,rgba(255,255,255,.5) 0 22%,transparent 22% 34%,rgba(255,255,255,.28) 34% 38%,transparent 38%),linear-gradient(to bottom,#BFD6E4 0 36%,#E9F2F3 36%)}
+.d3.wg .lf{position:absolute;right:9px;top:34%;width:6px;height:92px;border-radius:3px;background:#2A2623}
+.d3.dg{top:24px;width:124px;height:246px;border:9px solid #2C2F33;border-bottom:0;background:linear-gradient(158deg,rgba(255,255,255,.22) 0 18%,transparent 18% 30%,rgba(255,255,255,.1) 30% 34%,transparent 34%),linear-gradient(to bottom,#5F7376 0 46%,#79999A 46%)}
+.d3.dg::before{content:'';position:absolute;left:52px;top:34px;width:34px;height:46px;background:repeating-linear-gradient(to bottom,#fff 0 5px,#C9CCD0 5px 6px)}
+.d3.dg .lf{position:absolute;left:10px;top:38%;width:7px;height:86px;border-radius:3px;background:linear-gradient(#C9CDD1 0 16%,#1E2023 16% 84%,#C9CDD1 84%)}
+.d3.cld{top:64px;width:92px;height:206px;box-sizing:border-box;border:5px solid #B9A48C;border-bottom:0;background:linear-gradient(#1C1D20,#1C1D20) 66px 90px/7px 22px no-repeat,linear-gradient(#1C1D20,#1C1D20) 59px 106px/12px 4px no-repeat,linear-gradient(#F4F6F8,#F4F6F8) 27px 56px/28px 20px no-repeat,linear-gradient(to bottom,#2E4449 0 30%,#5E8B90 34%,#78A3A6) 22px 22px/38px 148px no-repeat,#EFE9DC}
+.dc.nbd{top:44px;width:250px;height:150px;box-sizing:border-box;border:4px solid #6E6A64;background:repeating-linear-gradient(to bottom,transparent 0 5px,rgba(120,70,30,.35) 5px 6px) 30px 34px/30px 34px no-repeat,linear-gradient(#F2B57C,#F2B57C) 26px 26px/38px 62px no-repeat,linear-gradient(#FBF6EA,#FBF6EA) 72px 18px/20px 30px no-repeat,linear-gradient(#9FB6DE,#9FB6DE) 108px 36px/28px 12px no-repeat,linear-gradient(#EEF3FB,#EEF3FB) 108px 30px/28px 46px no-repeat,linear-gradient(#FBFBF8,#FBFBF8) 196px 46px/28px 20px no-repeat,#9CCBA4}
+.gtl{background:linear-gradient(#D5CBBD,#CFC4B4 88%,#B5A794 88%)}
+.gtj{background:linear-gradient(90deg,#C0B29F,#D8CEC0 50%,#B8AA97)}
+.sdf{background:linear-gradient(90deg,transparent 30%,rgba(255,255,255,.16) 50%,transparent 70%),repeating-linear-gradient(90deg,rgba(70,74,80,.35) 0 1px,transparent 1px 180px),#A4A7AB}
+.sdc{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%23D3D4D2' opacity='.75'%3E%3Cpath d='M6 14h26l-10 12h26l10-12h14v10H58L46 38H20L32 26H6ZM66 74h26l-10 12h26l10-12h-4v10h-10L92 98H66l12-12H66ZM6 74h26l-10 12h26v10H20l12-12H6ZM66 14h26l-10 12h26v10H78l12-12H66Z'/%3E%3Cpath d='M126 14h26l-10 12h26l10-12h14v10h-14l-12 14h-26l12-12h-26ZM186 74h26l-10 12h26v10h-28l12-12h-26ZM126 74h26l-10 12h26v10h-28l12-12h-26ZM186 14h26l-10 12h26v10h-28l12-12h-26Z'/%3E%3Cpath d='M6 134h26l-10 12h26l10-12h14v10H58l-12 14H20l12-12H6ZM66 194h26l-10 12h26v10H78l12-12H66ZM6 194h26l-10 12h26v10H20l12-12H6Z'/%3E%3C/g%3E%3Cg stroke='%23C3C5C3' stroke-width='1'%3E%3Cpath d='M0 .5H240M0 60.5H240M0 120.5H240M0 180.5H240M.5 0V240M60.5 0V240M120.5 0V240M180.5 0V240'/%3E%3C/g%3E%3Crect x='122' y='122' width='57' height='57' fill='%23FDFEFF'/%3E%3C/svg%3E") 0 0/240px 240px,#ECEDEA}
+.opw.sdw,.y3 .wall.sdw{background:linear-gradient(to bottom,#B98D5E 0 9px,transparent 9px 94.4%,#202125 94.4%),repeating-linear-gradient(90deg,transparent 0 118px,rgba(120,124,120,.4) 118px 120px),#E3E5DF}
+.opw.sdw.th::after{content:'';position:absolute;top:112px;width:54px;height:18px;background:repeating-linear-gradient(90deg,#3B4A47 0 14px,#F4F5F3 14px 18px)}
+.opw.sdw.tl.th::after{right:16px}.opw.sdw.tr.th::after{left:16px}
+.mag{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 186' preserveAspectRatio='none'%3E%3Crect width='180' height='186' fill='%23D9AE73'/%3E%3Crect x='5' y='6' width='81' height='170' fill='%234B4744'/%3E%3Crect x='94' y='6' width='81' height='170' fill='%234B4744'/%3E%3Crect x='10' y='10' width='22' height='25' fill='%232F6FB0'/%3E%3Crect x='13' y='14' width='14' height='3' fill='%23ffffff' opacity='.75'/%3E%3Crect x='36' y='10' width='22' height='25' fill='%23E6E2D6'/%3E%3Crect x='39' y='14' width='14' height='3' fill='%23ffffff' opacity='.75'/%3E%3Crect x='62' y='10' width='22' height='25' fill='%234AA3C7'/%3E%3Crect x='65' y='14' width='14' height='3' fill='%23ffffff' opacity='.75'/%3E%3Crect x='10' y='44' width='22' height='25' fill='%236A58A8'/%3E%3Crect x='13' y='48' width='14' height='3' fill='%23ffffff' opacity='.75'/%3E%3Crect x='36' y='44' width='22' height='25' fill='%23F0F0EC'/%3E%3Crect x='39' y='48' width='14' height='3' fill='%23ffffff' opacity='.75'/%3E%3Crect x='62' y='44' width='22' height='25' fill='%23E8B23A'/%3E%3Crect x='65' y='48' width='14' height='3' fill='%23ffffff' opacity='.75'/%3E%3Crect x='10' y='78' width='22' height='25' fill='%237FB36A'/%3E%3Crect x='13' y='82' width='14' height='3' fill='%23ffffff' opacity='.75'/%3E%3Crect x='36' y='78' width='22' height='25' fill='%23C8443E'/%3E%3Crect x='39' y='82' width='14' height='3' fill='%23ffffff' opacity='.75'/%3E%3Crect x='62' y='78' width='22' height='25' fill='%23D96F9A'/%3E%3Crect x='65' y='82' width='14' height='3' fill='%23ffffff' opacity='.75'/%3E%3Crect x='10' y='112' width='22' height='25' fill='%232F6FB0'/%3E%3Crect x='13' y='116' width='14' height='3' fill='%23ffffff' opacity='.75'/%3E%3Crect x='36' y='112' width='22' height='25' fill='%23E6E2D6'/%3E%3Crect x='39' y='116' width='14' height='3' fill='%23ffffff' opacity='.75'/%3E%3Crect x='62' y='112' width='22' height='25' fill='%234AA3C7'/%3E%3Crect x='65' y='116' width='14' height='3' fill='%23ffffff' opacity='.75'/%3E%3Crect x='10' y='146' width='22' height='25' fill='%236A58A8'/%3E%3Crect x='13' y='150' width='14' height='3' fill='%23ffffff' opacity='.75'/%3E%3Crect x='36' y='146' width='22' height='25' fill='%23F0F0EC'/%3E%3Crect x='39' y='150' width='14' height='3' fill='%23ffffff' opacity='.75'/%3E%3Crect x='62' y='146' width='22' height='25' fill='%23E8B23A'/%3E%3Crect x='65' y='150' width='14' height='3' fill='%23ffffff' opacity='.75'/%3E%3Crect x='100' y='10' width='22' height='25' fill='%23D96F9A'/%3E%3Crect x='103' y='14' width='14' height='3' fill='%23ffffff' opacity='.75'/%3E%3Crect x='126' y='10' width='22' height='25' fill='%23B5542F'/%3E%3Crect x='129' y='14' width='14' height='3' fill='%23ffffff' opacity='.75'/%3E%3Crect x='152' y='10' width='22' height='25' fill='%236A58A8'/%3E%3Crect x='155' y='14' width='14' height='3' fill='%23ffffff' opacity='.75'/%3E%3Crect x='100' y='44' width='22' height='25' fill='%234AA3C7'/%3E%3Crect x='103' y='48' width='14' height='3' fill='%23ffffff' opacity='.75'/%3E%3Crect x='126' y='44' width='22' height='25' fill='%233C8C6E'/%3E%3Crect x='129' y='48' width='14' height='3' fill='%23ffffff' opacity='.75'/%3E%3Crect x='152' y='44' width='22' height='25' fill='%237FB36A'/%3E%3Crect x='155' y='48' width='14' height='3' fill='%23ffffff' opacity='.75'/%3E%3Crect x='100' y='78' width='22' height='25' fill='%23E8B23A'/%3E%3Crect x='103' y='82' width='14' height='3' fill='%23ffffff' opacity='.75'/%3E%3Crect x='126' y='78' width='22' height='25' fill='%232B3A66'/%3E%3Crect x='129' y='82' width='14' height='3' fill='%23ffffff' opacity='.75'/%3E%3Crect x='152' y='78' width='22' height='25' fill='%232F6FB0'/%3E%3Crect x='155' y='82' width='14' height='3' fill='%23ffffff' opacity='.75'/%3E%3Crect x='100' y='112' width='22' height='25' fill='%23D96F9A'/%3E%3Crect x='103' y='116' width='14' height='3' fill='%23ffffff' opacity='.75'/%3E%3Crect x='126' y='112' width='22' height='25' fill='%23B5542F'/%3E%3Crect x='129' y='116' width='14' height='3' fill='%23ffffff' opacity='.75'/%3E%3Crect x='152' y='112' width='22' height='25' fill='%236A58A8'/%3E%3Crect x='155' y='116' width='14' height='3' fill='%23ffffff' opacity='.75'/%3E%3Crect x='100' y='146' width='22' height='25' fill='%234AA3C7'/%3E%3Crect x='103' y='150' width='14' height='3' fill='%23ffffff' opacity='.75'/%3E%3Crect x='126' y='146' width='22' height='25' fill='%233C8C6E'/%3E%3Crect x='129' y='150' width='14' height='3' fill='%23ffffff' opacity='.75'/%3E%3Crect x='152' y='146' width='22' height='25' fill='%237FB36A'/%3E%3Crect x='155' y='150' width='14' height='3' fill='%23ffffff' opacity='.75'/%3E%3Crect x='4' y='35' width='172' height='5' fill='%235A5550'/%3E%3Crect x='4' y='69' width='172' height='5' fill='%235A5550'/%3E%3Crect x='4' y='103' width='172' height='5' fill='%235A5550'/%3E%3Crect x='4' y='137' width='172' height='5' fill='%235A5550'/%3E%3Crect x='4' y='171' width='172' height='5' fill='%235A5550'/%3E%3C/svg%3E") 0 0/100% 100%}
+.cub{background:linear-gradient(90deg,#5C6066 0 8px,transparent 8px calc(100% - 8px),#5C6066 calc(100% - 8px)),linear-gradient(to bottom,#4A4E54 0 5px,transparent 5px calc(100% - 9px),#5C6066 calc(100% - 9px)),linear-gradient(115deg,transparent 0 30%,rgba(255,255,255,.14) 30% 38%,transparent 38%) 0 0/100% 68px no-repeat,repeating-linear-gradient(90deg,transparent 0 128px,#3F4348 128px 131px),linear-gradient(to bottom,#23272E 0 68px,#DAD9D3 68px 104px,#BDBCB6 104px 106px,#C9C4B4 106px)}
+.cvF{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='122'%3E%3Crect width='90' height='122' fill='%23777A7E'/%3E%3Crect width='90' height='50' fill='%23E0B67C'/%3E%3Crect y='0' width='90' height='4' fill='%23C99A5E'/%3E%3Crect y='46' width='90' height='7' fill='%23C2945A'/%3E%3Crect x='0' y='0' width='6' height='50' fill='%23CFA267'/%3E%3Crect x='6' y='4' width='4' height='42' fill='%23B98B52' opacity='.55'/%3E%3Crect x='86' y='4' width='4' height='46' fill='%23EBC793'/%3E%3Crect y='53' width='90' height='69' fill='%236A6D71'/%3E%3Crect x='0' y='53' width='6' height='69' fill='%23B9BDC1'/%3E%3C/svg%3E") 0 0/90px 122px}
+.cvB{background:linear-gradient(to bottom,#C99A5E 0 4px,transparent 4px 48px,#C2945A 48px 51px,transparent 51px),repeating-linear-gradient(90deg,transparent 0 88px,#B98B52 88px 90px),linear-gradient(#E2B982,#D6A96C)}
+.cvT{background:repeating-linear-gradient(90deg,#C99A5E 0 3px,transparent 3px 90px),#E7C08B}
+.cvE{box-sizing:border-box;overflow:hidden;background:linear-gradient(to bottom,transparent 0 48px,#C2945A 48px 52px,transparent 52px),linear-gradient(100deg,#E6BE88,#DBB076)}
+.cvE.fr{border-radius:0 22px 0 0;border-right:4px solid #C3C7CB}.cvE.fl{border-radius:22px 0 0 0;border-left:4px solid #C3C7CB}
+.cvC{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='92'%3E%3Cpath d='M28 49L20 91M64 49L72 91M34 49L40 88M58 49L52 88' stroke='%23C3C7CB' stroke-width='3.4' fill='none' stroke-linecap='round'/%3E%3Crect x='24' y='40' width='44' height='9' rx='4' fill='%231F2124'/%3E%3Crect x='24' y='2' width='44' height='34' rx='7' fill='%231F2124'/%3E%3Crect x='28' y='6' width='36' height='26' rx='5' fill='%239DB53A'/%3E%3Crect x='28' y='6' width='36' height='8' rx='4' fill='%23B4CB55'/%3E%3C/svg%3E") 0 0/90px 92px repeat-x}
 .rwin{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='116' height='116'%3E %3Ccircle cx='58' cy='58' r='55' fill='%23EEF2F4'/%3E%3Ccircle cx='58' cy='58' r='51' fill='%23C9D8E2'/%3E %3Cpath d='M10 70 Q58 52 106 70 L106 90 Q58 118 10 90Z' fill='%23A9B7A0' opacity='.7'/%3E %3Cline x1='58' y1='58' x2='108.0' y2='58.0' stroke='%2323272B' stroke-width='3.2'/%3E%3Cline x1='58' y1='58' x2='93.4' y2='93.4' stroke='%2323272B' stroke-width='3.2'/%3E%3Cline x1='58' y1='58' x2='58.0' y2='108.0' stroke='%2323272B' stroke-width='3.2'/%3E%3Cline x1='58' y1='58' x2='22.6' y2='93.4' stroke='%2323272B' stroke-width='3.2'/%3E%3Cline x1='58' y1='58' x2='8.0' y2='58.0' stroke='%2323272B' stroke-width='3.2'/%3E%3Cline x1='58' y1='58' x2='22.6' y2='22.6' stroke='%2323272B' stroke-width='3.2'/%3E%3Cline x1='58' y1='58' x2='58.0' y2='8.0' stroke='%2323272B' stroke-width='3.2'/%3E%3Cline x1='58' y1='58' x2='93.4' y2='22.6' stroke='%2323272B' stroke-width='3.2'/%3E%3Ccircle cx='58' cy='58' r='15' fill='none' stroke='%2323272B' stroke-width='3.2'/%3E %3Ccircle cx='58' cy='58' r='51' fill='none' stroke='%2323272B' stroke-width='6'/%3E%3C/svg%3E") 50% 50%/contain no-repeat}
 /* 계단: 챌판은 조금 짙게, 디딤판은 앞 코에 검은 미끄럼 막이와 양 끝 노란 띠 */
 .stR{background:linear-gradient(#BDB9B0,#CFCBC2)}
@@ -978,19 +986,19 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
     <div class="mapwrap" id="mapwrap" hidden>
       <div class="mapcol">
         <div class="stage" id="stage">
-          <div class="world" id="world" data-floor="all"></div>
+          <div class="world" id="world"></div>
           <div class="mfog" id="mfog"></div>
           <div class="ui glass mtitle" id="mtitle">
             
             <h2>청춘랜드 부스 지도</h2>
             <p>건물이나 강의실 이름을 누르면 부스와 로드뷰가 열려요.</p>
           </div>
-          <div class="ui glass fpick" id="fpick" role="group" aria-label="층 선택">
-            <button class="fp ko" data-f="all" aria-pressed="true">전체</button>
-            <button class="fp" data-f="4" aria-pressed="false">4F</button>
-            <button class="fp" data-f="3" aria-pressed="false">3F</button>
-            <button class="fp" data-f="2" aria-pressed="false">2F</button>
-            <button class="fp" data-f="1" aria-pressed="false">1F</button>
+          <div class="ui glass fpick" id="fpick" role="group" aria-label="층별 모형 열기">
+            <button class="fp ko" data-f="all">전체</button>
+            <button class="fp" data-f="4">4F</button>
+            <button class="fp" data-f="3">3F</button>
+            <button class="fp" data-f="2">2F</button>
+            <button class="fp" data-f="1">1F</button>
           </div>
           <div class="ui glass zctl">
             <button class="zb" id="zin" aria-label="확대"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v12M3 9h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -999,7 +1007,6 @@ body.mode-show .live i{background:#7C5CFF;animation-name:pingv}
           </div>
           <div class="ui glass legend" aria-hidden="true"><span><i style="background:var(--yj)"></i>예지관</span><span><i style="background:var(--yh)"></i>융합인재관</span><span><i style="background:var(--wa)"></i>우암관</span></div>
           <div class="osm-attr">지도 데이터 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자</div>
-          <div class="ui bubbles" id="bubbles"></div>
           <div class="ui glass fcard" id="fcard" hidden></div>
           <div class="ui mtoast" id="mtoast" hidden></div>
         </div>
@@ -1197,7 +1204,7 @@ var FLOORS={
        Q(.624,.664,.13,.42,'남자화장실',0,'wc'),Q(.666,.974,.07,.75,'체육관',0,'end')],
     2:[R(.032,.207,TR,'지구과학실험실1',9),R(.207,.273,TR,'준비실'),R(.273,.367,TR,'지구과학실험실2',10),R(.367,.470,TR,'3학년 공강실',11),R(.470,.526,TR,'화장실',0,'wc'),
        R(.038,.207,BR,'지구과학강의실1',12),R(.207,.273,BR,'지구과학연구실'),R(.273,.348,BR,'동아리실'),R(.348,.410,BR,'지구과학강의실2',13),R(.410,.451,BR,'3학년부'),R(.451,.489,BR,'3학년 상담실'),R(.489,.526,BR,'1학년부'),
-       Q(.573,.654,.55,.85,'1학년 공강실',14),Q(.714,.789,.10,.40,'화장실',0,'wc'),Q(.714,.789,.48,.78,'스트레스프리존'),Q(.808,.987,.10,.78,'자습실')],
+       Q(.545,.700,.55,.85,'1학년 공강실',14),Q(.714,.789,.10,.40,'화장실',0,'wc'),Q(.714,.789,.48,.78,'스트레스프리존'),Q(.808,.987,.10,.78,'자습실')],
     1:[R(.020,.162,TR,'풍동실'),R(.162,.238,TR,'창작실'),R(.238,.307,TR,'디자인구현실'),R(.307,.455,TR,'상상토의실',15),R(.455,.521,TR,'화장실',0,'wc'),
        R(.020,.238,BR,'융합과학실험실',16),R(.238,.307,BR,'발명연구실'),R(.307,.376,BR,'방송실'),R(.376,.436,BR,'영재원실'),R(.436,.521,BR,'역사관'),
        R(.614,.683,TR,'화장실',0,'wc'),R(.683,.772,TR,'문서고'),R(.772,.861,TR,'소회의실'),R(.861,.970,TR,'대회의실'),
@@ -1218,7 +1225,7 @@ var FLOORS={
 var Y3R={'물리첨단기자재실':{d:'gl',p:.5},'물리실험실2':{d:'gl',p:.3},'물리실험실3':{d:'gl',p:.72},'물리연구실2':{d:'sl',p:.55},'물리강의실2':{d:'sl',p:.78,p2:.2,dk2:1},
   '물리실험실1':{d:'gl',p:.67},'준비실':{d:'sl',p:.3,sn:'물리준비실'},'물리연구실1':{d:'sl',p:.45},'물리강의실1':{d:'hg',p:.84,p2:.12},'생활안전부':{d:'wd',p:.8,wl:'wdp'},'체육관':{d:'gd',p:.3,p2:.66}};
 /* wt 흰 칸막이 방 문, none 문 없음(4층 동아리실 쪽 벽: 문은 끝 벽에 하나) */
-var Y3W={gl:150,sl:176,hg:100,wc:120,wd:96,gd:150,wt:96,none:0};
+var Y3W={gl:150,sl:176,hg:100,wc:120,wd:96,gd:150,wt:96,wg:118,dg:124,none:0};
 /* 3층 여자화장실은 서쪽(생활안전부 맞은편) 한 곳뿐이고, 체육관 앞은 남자화장실 한 칸이에요.
    남자화장실 문은 소화전 바로 옆, 체육관 문과 모서리 하나를 사이에 두고 붙어 있어요(12월 9일 사진) */
 function y3Info(r){if(r.k==='wc') return r.r[0]<.5?{d:'wc',sn:'여자화장실',wl:'wcz'}:{d:'wc',p:.66,sn:'남자화장실',wl:'wcz'};return Y3R[r.n]||{}}
@@ -1232,7 +1239,7 @@ var Y3DECO=[['N',.170,'hyd'],['N',.1775,'ext'],['N',.214,'pst'],['N',.2255,'pst'
   ['S',.4412,'swb'],['S',.4447,'fdf'],['S',.4500,'fdl s'],['S',.4515,'ext'],['S',.4605,'lp'],['S',.5265,'col'],['S',.5502,'scl',[304,'성찰교실']],
   /* 동쪽 로비 (12월 9일 사진·동영상): 계단실 서쪽 분전함, 계단실 동쪽 쓰레기통·정수기·소화전, 그 옆 화장실, 끝 벽이 체육관 문 */
   ['N',.5280,'elp'],['N',.6125,'bins'],['N',.6205,'pur'],['N',.6300,'hyd'],['N',.6345,'ext']];
-var Y3DW={hyd:62,ext:16,pst:80,'pst w':96,wb:46,art:88,evac:50,bins:96,pur:36,peg:124,cal:58,gwb:331,swb:44,fdf:10,'fdl n':88,'fdl s':88,lp:60,col:44,scl:380,
+var Y3DW={hyd:62,ext:16,pst:80,'pst w':96,wb:46,art:88,evac:50,bins:96,pur:36,peg:124,cal:58,gwb:331,nbd:250,pnl:300,swb:44,fdf:10,'fdl n':88,'fdl s':88,lp:60,col:44,scl:380,
   prtA:72,prtB:92,prtC:150,prtD:74,gbd:230,shw:70,elp:150,rack:62,ybd:150};
 var Y3DCIN={hyd:'<b>소화전</b>',scl:'<i class="cw"></i><i class="sp"></i><i class="sp b"></i><i class="sd"></i>'};
 var Y3BEAM=.4447;
@@ -1241,7 +1248,9 @@ var Y3BEAM=.4447;
    계단실은 3·4층이 같은 자리(방화문 틀 바로 뒤)이고, 3층에서는 계단 맞은편이 신발장과 운동기구가 있는 트인 공간이에요(사진 50·51, 동영상) */
 var Y3ZN=[['N',.537,.607,'sth'],['S',.573,.664,'shoe']];
 /* 벽이 뚫린 곳: D 안쪽 깊이(px), LT 입구 위 보 높이(px) */
-var OPN={sth:{D:440,LT:30},shoe:{D:300,LT:44}};
+var OPN={sth:{D:440,LT:30},shoe:{D:300,LT:44},sdy:{D:640,LT:0},lby:{D:640,LT:0}};
+/* 벽에 구멍을 내지 않고 복도 쪽에 덧그리는 구간: cor 바닥과 천장, pil 튀어나온 기둥 */
+var OVR={cor:{D:0,LT:0},pil:{D:0,LT:0}};
 var Y3END='<i class="gymwin"></i><i class="tire"></i><i class="tire b"></i><i class="plant"></i>';
 
 /* 예지관 4층 로드뷰: 12월 9일에 찍은 사진 기준.
@@ -1257,26 +1266,41 @@ var Y4DECO=[['N',.0860,'pst'],['N',.0970,'pst'],['N',.1580,'prtA'],['N',.1780,'p
   ['S',.2450,'gbd'],['S',.2750,'pst'],['S',.3070,'pst'],['S',.3450,'gbd'],['S',.3920,'prtD'],['S',.4050,'pst'],['S',.4900,'evac'],
   ['S',.5245,'fdf'],['S',.5298,'fdl s'],['S',.6100,'ext']];
 var Y4ZN=[['N',.537,.607,'sth']];
-var Y4END='<i class="exs" style="left:126px;top:4px"></i><i class="d3 gd" style="left:75px"><i class="lf"></i><i class="lf r"></i></i><i class="dc ext" style="left:252px"></i>';
-/* 예지관 2층 로드뷰: 12월 9일 사진(3층에서 계단으로 내려와 서쪽 끝까지 걷고 동쪽 자습실까지).
-   계단실은 3·4층과 같은 자리·같은 모양이고, 맞은편은 유리 벽 1학년 공강실이에요.
-   복도 방은 밝은 나무 여닫이 문(작은 간유리 창), 실험실은 유리문이에요. 화장실은 사진에 없어서 남녀 표시 없이 둬요 */
+/* 4층 동쪽 끝(12월 10일 사진): 크림색 문 한 짝에 길고 좁은 청록 유리, 검은 도어록. 소화기는 문 왼쪽, 이름표는 오른쪽 */
+var Y4END='<i class="dc ext" style="left:62px"></i><i class="d3 cld" style="left:104px"></i>';
+/* 예지관 2층 로드뷰: 12월 9일·10일 사진(3층에서 계단으로 내려와 서쪽 끝까지, 동쪽은 자습실 안에서 나오며 찍은 사진).
+   동쪽은 자습실 문 → 초록 게시판 → 스트레스 프리존 → 유리 벽 1학년 공강실 → 방화문 → 교실 차례예요.
+   자습실은 복도 끝을 막는 방이 아니라 안이 다 보이는 통로라서, 문을 지나 가운데로 걸으면 융합인재관이 나와요.
+   복도 방은 밝은 나무 여닫이 문(작은 간유리 창), 실험실은 유리문이에요 */
 var Y2R={'지구과학실험실1':{d:'gl',p:.3},'준비실':{d:'hg',p:.45,sn:'지구과학준비실'},'지구과학실험실2':{d:'gl',p:.35},'3학년 공강실':{d:'sl',p:.75,p2:.2},
   '지구과학강의실1':{d:'sl',p:.82,p2:.14},'지구과학연구실':{d:'hg',p:.5},'동아리실':{d:'hg',p:.5},'지구과학강의실2':{d:'sl',p:.8,p2:.16},
-  '3학년부':{d:'hg',p:.5},'3학년 상담실':{d:'hg',p:.5},'1학년부':{d:'hg',p:.55},'1학년 공강실':{d:'gl',p:.62,wl:'glz'},'스트레스프리존':{d:'gl',p:.35}};
-function y2Info(r){if(r.k==='wc') return {d:'wc',wl:'wcz'};return Y2R[r.n]||{}}
+  '3학년부':{d:'hg',p:.5},'3학년 상담실':{d:'hg',p:.5},'1학년부':{d:'hg',p:.55},'1학년 공강실':{d:'wg',p:.15,p2:.66,wl:'glz'},'스트레스프리존':{d:'dg',p:.5,sn:'스트레스 프리존'},'자습실':{d:'none'}};
+/* 방화문 바로 옆 화장실은 여자화장실(분홍 표지판). 동쪽 화장실은 표지판이 사진에 없어서 남녀 표시 없이 둬요 */
+function y2Info(r){if(r.k==='wc') return r.r[0]<.5?{d:'wc',sn:'여자화장실',wl:'wcz'}:{d:'wc',wl:'wcz'};return Y2R[r.n]||{}}
 var Y2DECO=[['S',.060,'ybd'],['S',.098,'ybd'],['S',.140,'art'],['S',.175,'pst'],['N',.215,'hyd'],['N',.232,'art'],['S',.245,'pst'],['S',.300,'pst'],['S',.318,'art'],
   ['N',.300,'pst'],['N',.330,'art'],['S',.395,'pst'],['N',.400,'pst'],['N',.420,'art'],['S',.430,'art'],['N',.455,'bins'],['N',.4625,'pur'],
-  ['N',.5280,'elp'],['N',.6125,'bins'],['N',.6205,'pur']];
-var Y2ZN=[['N',.537,.607,'sth']];
-/* 1층: 로비 북쪽 같은 자리에 가운데 계단(올라가기만). 1층 복도는 기본 모양이라 계단실 구멍만 따로 내요 */
-var Y1ZN=[['N',.537,.607,'sth']];
+  ['N',.5275,'fdf'],['N',.5325,'fdl n'],['S',.5275,'fdf'],['S',.5325,'fdl s'],['S',.5400,'ext'],
+  ['N',.6125,'bins'],['N',.6205,'pur'],['S',.7775,'nbd'],['S',.8025,'fdl s'],['N',.8025,'fdl n']];
+var Y2ZN=[['N',.537,.607,'sth'],['N',.808,1,'sdy'],['S',.808,1,'sdy']];
+/* 예지관 1층 로드뷰: 12월 10일 사진(로비에서 서쪽을 보며 찍은 5장).
+   로비는 남쪽 현관 유리창까지 트여 있고(lby), 북쪽에 가운데 계단(올라가기만)이 있어요. 로비 서쪽이 역사관: 남색 기둥(pil)과
+   X무늬 유리, 포스터 벽(hst). 그 앞까지 회색 돌바닥과 움푹 들어간 조명 천장(cor)이고, 더 서쪽은 다른 층과 같은 복도예요.
+   동쪽 복도(행정실~보건실)는 사진이 없어서 다른 층과 같은 모양으로 뒀어요 */
+var Y1R={'상상토의실':{d:'hg',p:.5,wl:'dkf',gs:1},'디자인구현실':{d:'hg',p:.5,wl:'dkf',gs:1},'창작실':{d:'hg',p:.5,gs:1},'풍동실':{d:'hg',p:.6,gs:1},
+  '융합과학실험실':{d:'hg',p:.72},'발명연구실':{d:'hg',p:.6},'방송실':{d:'hg',p:.72},'영재원실':{d:'hg',p:.42,sn:'영재교육원'},'역사관':{d:'none'}};
+function y1Info(r){if(r.k==='wc') return r.r[0]<.5?{d:'wc',sn:'여자화장실',wl:'wcz'}:{d:'wc',wl:'wcz'};return Y1R[r.n]||{}}
+var Y1DECO=[['S',.215,'pnl'],['S',.385,'evac'],['S',.4115,'ext'],['N',.5285,'pur']];
+var Y1ZN=[['N',.537,.607,'sth'],['S',.521,.614,'lby'],['S',.436,.521,'hst'],['S',.4165,.436,'ggl'],['S',.43,.614,'cor'],
+  ['S',.5106,.521,'pil'],['S',.4677,.4743,'pil'],['S',.436,.4436,'pil']];
+/* 서쪽 끝: 갈색 틀 유리 현관. 밖은 나무를 심은 비탈 */
+var Y1END='<i class="sjd"><i class="sjd-in"></i><i class="sjd-l"></i><i class="sjd-r"></i></i><i class="plate" style="left:150px;top:22px">융합인재관</i>',Y1WEND='<i class="wgd"></i>';
 /* 사진으로 맞춘 층: R 방별 문, info 화장실까지 포함한 문 정보, DECO 벽에 붙은 것, ZN 벽 구간 마감, BEAM 방화문 틀 자리, endE 동쪽 끝 벽 */
 /* 끝 벽이 방일 때(endR): 3층은 체육관 양문 두 짝, 4층은 같은 자리 동아리실 흰 문 하나 */
 var GYMPL='<i class="plate" style="left:150px;top:30px">체육관</i>',CLUBPL='<i class="plate" style="left:150px;top:30px">동아리실</i>';
-var PFL={yj3:{R:Y3R,info:y3Info,DECO:Y3DECO,ZN:Y3ZN,BEAM:[Y3BEAM],endE:Y3END,endR:{'체육관':'<i class="d3 gd gd2" style="left:22px"><i class="lf"></i><i class="lf r"></i></i><i class="d3 gd gd2" style="left:166px"><i class="lf"></i><i class="lf r"></i></i>'+GYMPL}},
+var PFL={yj1:{R:Y1R,info:y1Info,DECO:Y1DECO,ZN:Y1ZN,BEAM:[],endE:Y1END,endW:Y1WEND},
+  yj3:{R:Y3R,info:y3Info,DECO:Y3DECO,ZN:Y3ZN,BEAM:[Y3BEAM],endE:Y3END,endR:{'체육관':'<i class="d3 gd gd2" style="left:22px"><i class="lf"></i><i class="lf r"></i></i><i class="d3 gd gd2" style="left:166px"><i class="lf"></i><i class="lf r"></i></i>'+GYMPL}},
   yj4:{R:Y4R,info:y4Info,DECO:Y4DECO,ZN:Y4ZN,BEAM:[.5245],endE:Y4END,endR:{'동아리실':Y4END+CLUBPL},y4:1},
-  yj2:{R:Y2R,info:y2Info,DECO:Y2DECO,ZN:Y2ZN,BEAM:[]}};
+  yj2:{R:Y2R,info:y2Info,DECO:Y2DECO,ZN:Y2ZN,BEAM:[.5275],GATE:{a:.808,n:'자습실'}}};
 function pfOf(b,f){return PFL[b+String(f)]||null}
 function isY3(b,f){return !!pfOf(b,f)}
 /* 바깥 다리 (12월 9일 사진): 예지관 3층 서쪽 유리문 → 초록 바닥 다리. 문 앞 오른쪽(남쪽)에 4층 서쪽 문으로 올라가는 바깥 계단이 있어요 */
@@ -1328,7 +1352,7 @@ $('#street').style.setProperty('--flags',svgUrl(FLAG_SVG));
 var BOUNDS={x0:0,x1:985,y0:60,y1:590};
 var W=0,H=0,fitZ=.4,LODN=1.45,MAXZ=3.3;
 var cam={x:(BOUNDS.x0+BOUNDS.x1)/2,y:(BOUNDS.y0+BOUNDS.y1)/2,z:.4};
-var state={floor:'all',sv:false,mode:'booth',view:'metro',t:0,back:null};
+var state={sv:false,mode:'booth',view:'metro',t:0,back:null};
 function runs(bo){return !state.t||!!(bo.t&&bo.t.indexOf(state.t)>=0)}
 var mapReady=false,introDone=false,hinted=false,saved=null;
 
@@ -1389,13 +1413,6 @@ function pinHTML(id,nx,ny,chip){
 function badgeHTML(B,nx,ny,count){
   return '<button class="badge" data-bld="'+B.id+'" style="left:'+(nx*100)+'%;top:'+(ny*100)+'%;--c:'+B.c+'" aria-label="'+B.name+' 층별 부스 보기"><span class="bb"><span class="badge-in"><i></i>'+B.name+' <b>'+count+'곳</b></span><span class="pin-stem"></span></span></button>';
 }
-function roomHTML(B,r){
-  var x0=r.r[0],x1=r.r[1],y0=r.r[2],y1=r.r[3],cls='rm'+(r.b?' b':'')+(r.k?' '+r.k:'');
-  var sm=(x1-x0)*B.w<30||(y1-y0)*B.d<20?' sm':'';
-  var h='<div class="'+cls+'"'+(r.b?' data-rb="'+r.b+'"':'')+' style="left:'+(x0*100)+'%;top:'+(y0*100)+'%;width:'+((x1-x0)*100)+'%;height:'+((y1-y0)*100)+'%;--rw:'+((x1-x0)*B.w).toFixed(1)+'"><span class="rm-l'+sm+'">'+esc(r.n)+'</span></div>';
-  if(r.b) h+=pinHTML(r.b,(x0+x1)/2,(y0+y1)/2);
-  return h;
-}
 function countOf(bid){return BOOTHS.filter(function(b){return b.b===bid&&runs(b)}).length}
 function bldHTML(B,isWing){
   var h0=B.fl*FH+3,id=isWing?'b-wa2':'b-'+B.id,bid=isWing?'wa':B.id,base=isWing?BLD.wa:B;
@@ -1413,11 +1430,6 @@ function bldHTML(B,isWing){
     }
   }
   top+='</div>';
-  if(!isWing&&FLOORS[B.id]){
-    Object.keys(FLOORS[B.id]).forEach(function(f){
-      top+='<div class="layer plan" data-f="'+f+'">'+FLOORS[B.id][f].map(function(r){return roomHTML(B,r)}).join('')+'</div>';
-    });
-  }
   top+='</div>';
   return '<div class="bld" id="'+id+'" data-bld="'+bid+'" style="left:'+B.x+'px;top:'+B.y+'px;width:'+B.w+'px;height:'+B.d+'px;--w:'+B.w+'px;--d:'+B.d+'px;--h:'+h0+'px;'+(B.rot?'transform:rotateZ('+B.rot+'deg);--unrot:'+(-B.rot)+'deg;':'')+'">'+
     '<div class="face f-s"></div><div class="face f-n"></div><div class="face f-e"></div><div class="face f-w"></div>'+top+'</div>';
@@ -1452,12 +1464,6 @@ function frame(x0,x1,y0,y1,zmin,zmax){
   z=clampZ(Math.min(Math.max(z,zmin||0),zmax||MAXZ));
   return {x:(x0+x1)/2+PICK/2/z,y:(y0+y1)/2+8,z:z};
 }
-function floorView(f){
-  var pts=BOOTHS.filter(function(b){return (b.b==='yj'||b.b==='yh'||(b.b==='wa'&&isDesk()))&&String(b.f)===f}).map(boothPos);
-  if(!pts.length) return home();
-  var xs=pts.map(function(p){return p.x}),ys=pts.map(function(p){return p.y});
-  return frame(Math.min.apply(0,xs)-45,Math.max.apply(0,xs)+45,Math.min.apply(0,ys)-60,Math.max.apply(0,ys)+50,fitZ*1.6,2.1);
-}
 function apply(){
   var t=tiltFor(cam.z);
   world.style.transform='translate3d('+(W/2)+'px,'+(H/2)+'px,0) rotateX('+t.toFixed(2)+'deg) scale3d('+cam.z+','+cam.z+','+cam.z+') translate3d('+(-cam.x)+'px,'+(-cam.y)+'px,0)';
@@ -1468,7 +1474,6 @@ function apply(){
   world.style.setProperty('--lz',(1/cam.z).toFixed(4));
   mfog.style.opacity=(t/50).toFixed(3);
   stage.classList.toggle('lod-n',cam.z>=LODN);
-  schedBub();
 }
 var flyRaf=0,flying=false;
 function stopFly(){cancelAnimationFrame(flyRaf);flying=false}
@@ -1486,8 +1491,8 @@ function fly(to,dur,done){
   flyRaf=requestAnimationFrame(step);
 }
 function afterZoom(){
-  if(state.floor==='all'&&!hinted&&cam.z>fitZ*2.3){
-    hinted=true;toast('오른쪽 층 버튼을 누르면 그 층 부스가 사진과 함께 떠요');
+  if(!hinted&&cam.z>fitZ*2.3){
+    hinted=true;toast('층 버튼이나 건물을 누르면 층별로 펼친 모형이 열려요');
     var fp=$('#fpick');fp.classList.remove('pulse');void fp.offsetWidth;fp.classList.add('pulse');
   }
 }
@@ -1495,16 +1500,6 @@ var toastT=0;
 function toast(msg){mtoast.textContent=msg;mtoast.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){mtoast.hidden=true},3200)}
 function miniTitle(){$('#mtitle').classList.add('mini')}
 
-function setFloor(f,opt){
-  opt=opt||{};
-  state.floor=f;world.dataset.floor=f;
-  $('#b-yj').style.setProperty('--h',(f==='all'?BLD.yj.fl*FH+3:(+f)*FH)+'px');
-  $('#b-yh').style.setProperty('--h',(f==='all'?BLD.yh.fl*FH+3:Math.min(+f,5)*FH)+'px');
-  var bgx=$('#b-br');if(bgx) bgx.style.setProperty('--h',(f==='2'?FH:2*FH)+'px');
-  $$('.fp').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.f===f))});
-  if(!opt.noFly) fly(f==='all'?home():floorView(f),650);
-  renderBubbles();
-}
 function boothPos(bo){
   if(bo.f==='R') return planPt(BLD.yj,.18,.44);
   if(bo.b==='wa') return planPt(BLD.wa,.36,.5);
@@ -1512,57 +1507,37 @@ function boothPos(bo){
   return planPt(BLD[bo.b],(r.r[0]+r.r[1])/2,(r.r[2]+r.r[3])/2);
 }
 function focusBuilding(id){
+  if(id!=='wa'){openFloor('all',id);return}
   var B=BLD[id],c={x:B.x+B.w/2,y:B.y+B.d/2},z;
-  if(id==='yj') z=Math.min(W/540,H/300);
-  else if(id==='yh') z=Math.min(W/250,H/400);
-  else z=Math.min(W/440,H/440);
+  z=Math.min(W/440,H/440);
   z=Math.min(Math.max(z,fitZ*1.3),2.3);
-  fly({x:c.x+PICK/2/z,y:c.y+(id==='yj'?12:0),z:z},650);
+  fly({x:c.x+PICK/2/z,y:c.y,z:z},650);
   showFcard(id);miniTitle();
 }
-var FGROUPS={yj:[['R','옥상'],['4','4F'],['3','3F'],['2','2F'],['1','1F']],yh:[['3','3F'],['2','2F'],['1','1F']]};
+/* 우암관은 1층 부스 한 곳뿐이라 층 모형 없이 카드로 보여 줘요 */
 function showFcard(id){
-  var B=BLD[id];
-  var h='<div class="fc-h"><i style="background:'+B.c+'"></i><b>'+B.name+'</b><span>'+(id==='wa'?(runs(BOOTH[24])?'1층 부스 1곳':'이 타임에는 부스가 없어요'):'층을 골라보세요')+'</span><button class="fc-x" data-close="1" aria-label="닫기">✕</button></div>';
-  if(id==='wa'){
-    var bo=BOOTH[24];
-    h+='<button class="fc-row" data-open="24" style="--c:'+B.c+'"><span class="fc-n">1F</span><span class="fc-c">우암공통강의실 로드뷰</span><span class="fc-names">'+esc(bo.name)+'</span></button>';
-  }else{
-    h+=FGROUPS[id].map(function(g){
-      var bs=BOOTHS.filter(function(b){return b.b===id&&String(b.f)===g[0]&&runs(b)});
-      return '<button class="fc-f" data-ff="'+g[0]+'" style="--c:'+B.c+'"><span class="fc-n">'+g[1]+'</span><span class="fc-c">부스 '+bs.length+'</span><span class="fc-names">'+(bs.length?bs.map(function(b){return esc(b.name)}).join(', '):'이 타임에는 없어요')+'</span></button>';
-    }).join('');
-  }
-  fcard.innerHTML=h;fcard.hidden=false;fcard.dataset.bld=id;
+  var B=BLD[id],bo=BOOTH[24];
+  fcard.innerHTML='<div class="fc-h"><i style="background:'+B.c+'"></i><b>'+B.name+'</b><span>'+(runs(bo)?'1층 부스 1곳':'이 타임에는 부스가 없어요')+'</span><button class="fc-x" data-close="1" aria-label="닫기">✕</button></div>'+
+    '<button class="fc-row" data-open="24" style="--c:'+B.c+'"><span class="fc-n">1F</span><span class="fc-c">우암공통강의실 로드뷰</span><span class="fc-names">'+esc(bo.name)+'</span></button>';
+  fcard.hidden=false;fcard.dataset.bld=id;
 }
 function hideFcard(){fcard.hidden=true}
 fcard.addEventListener('click',function(e){
   var t=e.target.closest('button');if(!t) return;
   if(t.dataset.close){hideFcard();return}
   if(t.dataset.open){openBooth(+t.dataset.open,{from:'map'});return}
-  if(t.dataset.yj3d){hideFcard();open3D('model.html',0);return}
-  var f=t.dataset.ff;
-  if(f&&fcard.dataset.bld==='yj'){hideFcard();open3D('model.html?f='+(f==='R'?5:f),0);return}
-  if(f){
-    hideFcard();
-    if(f==='R'){setFloor('all',{noFly:true});var p=boothPos(BOOTH[1]);fly({x:p.x,y:p.y,z:Math.max(cam.z,Math.min(2.4,fitZ*3))},650,function(){highlightPin(1)});}
-    else{
-      setFloor(f,{noFly:true});
-      var B=BLD[fcard.dataset.bld];
-      fly({x:B.x+B.w/2,y:B.y+B.d/2,z:Math.max(cam.z,fitZ*1.6)},500);
-    }
-  }
 });
-/* 층을 누르면 예지관 층별 모형이 그 층으로 바로 열려요. 전체는 지도를 처음처럼 모든 층으로 */
-$('#fpick').addEventListener('click',function(e){
-  var b=e.target.closest('.fp');if(!b) return;
+/* 지도는 건물 전체만 보여 주고, 층은 언제나 층별 모형에서 봐요. 층 버튼·건물·로드뷰에서 돌아오기가 모두 여기로 와요.
+   f 층(R 옥상, all 이면 모든 층), b 그 건물만 크게, id 사진 카드에 표시할 부스 */
+function openFloor(f,b,id){
   hideFcard();
-  if(b.dataset.f!=='all'){open3D('model.html?f='+b.dataset.f,0);return}
-  miniTitle();setFloor('all');
-});
+  var q=[];if(f&&f!=='all') q.push('f='+(f==='R'?5:f));if(b) q.push('b='+b);if(id) q.push('id='+id);
+  open3D('model.html'+(q.length?'?'+q.join('&'):''),0);
+}
+$('#fpick').addEventListener('click',function(e){var b=e.target.closest('.fp');if(b) openFloor(b.dataset.f)});
 $('#zin').addEventListener('click',function(){miniTitle();fly({x:cam.x,y:cam.y,z:cam.z*1.6},380)});
 $('#zout').addEventListener('click',function(){fly({x:cam.x,y:cam.y,z:cam.z/1.6},380)});
-$('#zreset').addEventListener('click',function(){hideFcard();setFloor('all',{noFly:true});fly(home(),700)});
+$('#zreset').addEventListener('click',function(){hideFcard();fly(home(),700)});
 
 function highlightPin(id){
   $$('.pin[data-booth="'+id+'"]').forEach(function(p){p.classList.remove('hl');void p.offsetWidth;p.classList.add('hl');setTimeout(function(){p.classList.remove('hl')},3800)});
@@ -1797,8 +1772,9 @@ function chunkHTML(cls,w,h,tf,inner,ax,st){
   return out;
 }
 function corridorHTML(v,isBack){
-  var C=corridorAt(v),Sc=C.Sc,h='',signs=[],isBr=v.b==='br',PF=pfOf(v.b,v.f),y3=!!PF,sdz=sidesFor(C.g,C.dir),ZN0=y3?PF.ZN:(v.b==='yj'&&String(v.f)==='1'?Y1ZN:null),g1=!y3&&!!ZN0;
+  var C=corridorAt(v),Sc=C.Sc,h='',signs=[],isBr=v.b==='br',PF=pfOf(v.b,v.f),y3=!!PF,sdz=sidesFor(C.g,C.dir),ZN0=y3?PF.ZN:null,g1=v.b==='yj'&&String(v.f)==='1';
   var FOG=isBr?'214,226,238':FOG_DEF,fogA=isBr?function(d){return fogA_DEF(d)*.5}:fogA_DEF;
+  if(y3&&PF.GATE&&!C.fog&&C.dir>0&&C.Se>=C.g.L-.01) fogA=function(d){return fogA_DEF(d)*.3};
   function z(s){return -(s-Sc)*U}
   function dpx(s){return (s-Sc)*U}
   function wallHTML(o,isR){
@@ -1816,7 +1792,7 @@ function corridorHTML(v,isBack){
       if(len>=100&&du>hw+2&&du<len-hw-2&&dt!=='none'){
         if(y3) inner+='<i class="d3 '+dt+(Y.dk?' dk':'')+(bb?' b3':'')+'" style="left:'+(du-hw)+'px'+(bb?';--c:'+bc:'')+'"><i class="lf"></i>'+(dt==='gl'||dt==='gd'?'<i class="lf r"></i>':'')+'</i>';
         else inner+='<i class="door'+(bb?' b':'')+(r.k==='wc'?' wc':'')+'" style="left:'+(du-46)+'px'+(bb?';--c:'+bc:'')+'"><b class="dg"></b>'+'</i>';
-        if(r.n) signs.push({s:ds,isR:isR,n:(Y&&Y.sn)||(r.k==='wc'?'화장실':r.n),wc:r.k==='wc'&&!(Y&&Y.sn),b:bb});
+        if(r.n) signs.push({s:ds,isR:isR,n:(Y&&Y.sn)||(r.k==='wc'?'화장실':r.n),wc:r.k==='wc'&&!(Y&&Y.sn),b:bb,gs:Y&&Y.gs});
         if(bb) inner+='<i class="garl" style="left:'+(du-75)+'px"></i>';
         if(isT){
           var pu=isR?du+hw+28:du-hw-114;
@@ -1842,7 +1818,7 @@ function corridorHTML(v,isBack){
       /* 구간 마감: 그림은 학교 안 자리에 고정하고, 지금 보이는 벽 조각 밖은 잘라요.
          뚫린 곳(OPN)은 벽에 구멍만 내요. 안쪽 공간은 opHTML 이 따로 세워요 */
       (ZNS||[]).forEach(function(q){
-        if(q[0]!==side) return;
+        if(q[0]!==side||OVR[q[3]]) return;
         var qa=C.dir*q[1]*GL,qb=C.dir*q[2]*GL,f0=Math.min(qa,qb),f1=Math.max(qa,qb),c0=Math.max(f0,o.c0),c1=Math.min(f1,o.c1);
         if(c1-c0<.2) return;
         var fx=isR?(o.c1-f1)*U:(f0-o.c0)*U,cx=isR?(o.c1-c1)*U:(c0-o.c0)*U;
@@ -1873,7 +1849,7 @@ function corridorHTML(v,isBack){
   }
   C.right.forEach(function(o){h+=wallHTML(o,true)});
   C.left.forEach(function(o){h+=wallHTML(o,false)});
-  if(ZN0) ZN0.forEach(function(q){if(OPN[q[3]]) h+=opHTML(q)});
+  if(ZN0) ZN0.forEach(function(q){if(OPN[q[3]]||OVR[q[3]]) h+=opHTML(q)});
   /* 벽이 뚫린 곳 안쪽 공간. u = 복도 벽에서 안쪽으로 들어간 깊이(px), s = 복도 방향 자리, y = 높이(아래가 +, 바닥 CH/2).
      면은 모두 카메라에서 보이는 쪽으로만 세워요(뒷면은 안 그려요) */
   function opHTML(q){
@@ -1881,7 +1857,7 @@ function corridorHTML(v,isBack){
     var GL=C.g.L,qa=C.dir*q[1]*GL,qb=C.dir*q[2]*GL,f0=Math.min(qa,qb),f1=Math.max(qa,qb);
     if(f1<Sc+1||f0>C.Se-.5) return '';
     /* 앞쪽 그림과 뒤쪽 그림(.svb)이 카메라 자리에서 빈틈없이 만나도록 눕거나 나란한 면은 Sc 까지 그려요 */
-    var o=OPN[q[3]],D=o.D,F=CH/2,lo=Sc+NEAR,loS=Sc+.4,out='';
+    var o=OPN[q[3]]||OVR[q[3]],D=o.D,F=CH/2,lo=Sc+NEAR,loS=Sc+.4,out='';
     function fa(s){return fogA(dpx(Math.max(s,lo)))}
     function fogG(dn,sA,sB){return '<i class="fogl" style="background:linear-gradient('+dn+',rgba('+FOG+','+fa(sA).toFixed(3)+'),rgba('+FOG+','+fa(sB).toFixed(3)+'))"></i>'}
     function fogF(s){return '<i class="fogl" style="background:rgba('+FOG+','+fa(s).toFixed(3)+')"></i>'}
@@ -1899,11 +1875,20 @@ function corridorHTML(v,isBack){
       return '<div class="p '+cls+'" style="width:'+(ub-ua)+'px;height:'+(yb-ya)+'px;transform:translate3d('+x+'px,'+ya+'px,'+z(s)+'px)'+(st?';'+st:'')+'">'+(inn||'')+fogF(s)+'</div>';
     }
     /* 누운 면: up 이면 위를 봐요(바닥, 디딤판), 아니면 아래를 봐요(천장) */
-    function pY(cls,y,ua,ub,sa,sb,up){
+    function pY(cls,y,ua,ub,sa,sb,up,inn){
       sa=Math.max(sa,lo);sb=Math.min(sb,C.Se);if(sb-sa<.1) return '';
       var x=isR?CW/2+ua:-CW/2-ub,L=(sb-sa)*U;
       var tf=up?'translate3d('+x+'px,'+y+'px,'+z(sb)+'px) rotateX(90deg)':'translate3d('+x+'px,'+y+'px,'+z(sa)+'px) rotateX(-90deg)';
-      return chunkHTML(cls,ub-ua,L,tf,up?fogG('to bottom',sb,sa):fogG('to bottom',sa,sb),'y');
+      return chunkHTML(cls,ub-ua,L,tf,(inn||'')+(up?fogG('to bottom',sb,sa):fogG('to bottom',sa,sb)),'y');
+    }
+    /* 그림을 학교 안 자리에 고정해서 그려요: 카메라가 구간 안에 들어가 면이 잘려도 그림이 밀리거나 눌리지 않아요 */
+    function aX(cls,u,sa,sb,ya,yb){
+      var a=Math.max(sa,lo),b=Math.min(sb,C.Se);
+      return pX('zcl',u,sa,sb,ya,yb,'<i class="'+cls+'" style="position:absolute;top:0;bottom:0;left:'+(-(isR?sb-b:a-sa)*U).toFixed(1)+'px;width:'+((sb-sa)*U).toFixed(1)+'px"></i>');
+    }
+    function aY(cls,y,ua,ub,sa,sb,up){
+      var a=Math.max(sa,lo),b=Math.min(sb,C.Se);
+      return pY('zcl',y,ua,ub,sa,sb,up,'<i class="'+cls+'" style="position:absolute;left:0;right:0;top:'+(-(up?sb-b:a-sa)*U).toFixed(1)+'px;height:'+((sb-sa)*U).toFixed(1)+'px"></i>');
     }
     /* 난간: 계단 코 선 (u1,y1)→(u2,y2) 위로 92px. 비쳐 보이니까 안개 대신 흐리게 */
     function rail(s,u1,y1,u2,y2){
@@ -1920,7 +1905,9 @@ function corridorHTML(v,isBack){
       var w=(sb-sa)*U,tf=isR?'translate3d('+(CW/2+u)+'px,'+(F-92)+'px,'+z(sb)+'px) rotateY(-90deg)':'translate3d('+(-CW/2-u)+'px,'+(F-92)+'px,'+z(sa)+'px) rotateY(90deg)';
       return '<div class="p rl gt" style="width:'+w.toFixed(1)+'px;height:92px;opacity:'+(1-fa((sa+sb)/2)*.9).toFixed(3)+';transform:'+tf+'"><i class="hr"></i></div>';
     }
-    out+=pY('y3bm u',-F+o.LT,0,18,f0,f1,false);
+    /* 의자처럼 비치는 그림: 안개를 덮는 대신 흐리게 */
+    var pT=function(cls,s,ua,ub,ya,yb){if(s<loS||s>C.Se) return '';return '<div class="p '+cls+'" style="width:'+(ub-ua)+'px;height:'+(yb-ya)+'px;opacity:'+(1-fa(s)*.9).toFixed(3)+';transform:translate3d('+(isR?CW/2+ua:-CW/2-ub)+'px,'+ya+'px,'+z(s)+'px)"></div>'};
+    if(o.LT) out+=pY('y3bm u',-F+o.LT,0,18,f0,f1,false);
     if(q[3]==='sth'){
       /* 계단실 (사진 41·42·46·50, 3층 동영상): 가운데 올라가는 계단 → 둥근 창 앞 계단참, 양옆 벽까지는 아래층으로 내려가는 계단.
          난간은 가운데 계단 양옆과 그 첫 기둥에서 옆 벽까지 막는 낮은 문뿐이에요.
@@ -1987,6 +1974,44 @@ function corridorHTML(v,isBack){
       out+=pX('tirb',D-86,t1[0],t1[1],F-152,F)+pX('tirb',D-100,t2[0],t2[1],F-152,F);
       out+=pY('tbt',F-74,D-136,D-44,tb[0],tb[1],true)+pX('tba',D-136,tb[0],tb[1],F-74,F-62)+pX('tbl',D-132,tb[0],tb[1],F-62,F);
       out+=pX('plantb',D-34,pl[0],pl[1],F-126,F);
+    } else if(q[3]==='cor'){
+      out+=aY('gnt',F-1,-CW,0,f0,f1,true)+aY('pls',-F+1,-CW,0,f0,f1,false);
+      /* 화장실 앞 점자 블록 */
+      var tc=C.dir*.4985*GL;out+=pY('tct',F-2,-CW+14,-CW+74,tc-1.5,tc+1.5,true);
+    } else if(q[3]==='pil'){
+      /* 벽에서 22px 튀어나온 남색 기둥: 복도 쪽 면과 다가가는 쪽 옆면 */
+      out+=pX('nvp',-22,f0,f1,-F,F)+pS('nvp sd',f0,-22,0,-F,F);
+    } else if(q[3]==='lby'){
+      /* 로비 남쪽: 현관 유리창까지 트인 넓은 곳. 서쪽을 보면 역사관 정면, 동쪽을 보면 행정실 옆벽이에요 */
+      var seW=C.dir<0;
+      out+=aY('gnt',F,0,D,f0,f1,true)+aY('pls',-F,0,D,f0,f1,false)+aX('lbw',D,f0,f1,-F,F);
+      out+=pS(seW?'hsf':'opw',f1,0,D,-F,F,'',seW?'<b class="hs1">역사관</b><b class="hs2">서울과학고등학교</b><b class="hs3">叡智義行</b>':'');
+      if(seW) out+=pT('kio',f1-2.4,116,176,F-214,F);
+    } else if(q[3]==='sdy'){
+      /* 자습실 (12월 10일 사진 11~16): 회색 장판 바닥, 무늬 천장, 통로 양옆으로 나무 칸막이 책상 줄과 연두색 의자.
+         책상 줄은 통로와 직각이고 앉는 쪽이 동쪽을 봐요. 복도 문 옆 남쪽에 잡지 책장과 검은 유리 칸막이 자리, 문 옆 벽에 온도 조절기 셋.
+         북쪽 절반은 사진에 없어서 같은 책상 줄로 채웠어요. 자리는 문에서 동쪽으로 잰 거리(한 칸 20cm) */
+      var W0=q[1]*GL,south=q[0]==='S',seeW=C.dir<0,frR=isR?seeW:!seeW,un=90,u0=38;
+      if(!south) D=o.D; else D=470;
+      var at=function(x0,x1){var p=C.dir*(W0+x0),r=C.dir*(W0+x1);return [Math.min(p,r),Math.max(p,r)]};
+      if(isR) out+=aY('sdf',F-1,-CW,0,f0,f1,true)+aY('sdc',-F+1,-CW,0,f0,f1,false);
+      out+=aY('sdf',F,0,D,f0,f1,true)+aY('sdc',-F,0,D,f0,f1,false);
+      out+=pX('opw win sdn',D,f0,f1,-F,F);
+      out+=pS('opw sdw'+(seeW?(isR?' tr':' tl')+(south?' th':''):''),f1,-2,D,-F,F);
+      if(south){
+        var mg=at(3,12),cb=at(1,14);
+        out+=aX('mag',26,mg[0],mg[1],F-186,F);
+        if(seeW) out+=pS('wdS',at(12,12)[0],26,60,F-186,F)+pS('cub',cb[0],74,D-30,F-164,F);
+        else out+=pS('wdS',mg[0],26,60,F-186,F);
+        out+=pX('cub s',74,cb[0],cb[1],F-164,F);
+      }
+      (south?[24,38,52,66]:[10,24,38,52,66]).forEach(function(r){
+        var n=Math.floor((D-u0-24)/un),u1=u0+n*un,b=at(r,r+3.7),ch=at(r+5.4,r+5.4)[0],bk=at(r,r)[0];
+        /* 서쪽을 보면 책상 안쪽과 의자가, 동쪽을 보면 책상 뒤판이 보여요 */
+        if(seeW) out+=pS('cvF',bk,u0,u1,F-122,F)+pY('cvT',F-74,u0,u1,b[0],b[1],true)+pT('cvC',ch,u0,u1,F-92,F);
+        else out+=pT('cvC bk',ch,u0,u1,F-92,F)+pS('cvB',bk,u0,u1,F-122,F);
+        out+=pX('cvE'+(frR?' fr':' fl'),u0,b[0],b[1],F-122,F);
+      });
     }
     return out;
   }
@@ -1998,6 +2023,15 @@ function corridorHTML(v,isBack){
       h+='<div class="p y3bm u" style="width:'+CW+'px;height:14px;transform:translate3d('+(-CW/2)+'px,'+(-CH/2+20)+'px,'+(z(bS)+7)+'px) rotateX(-90deg)">'+bF+'</div>';
     }
   });
+  /* 복도와 자습실 사이 문틀: 흰 철문 두 짝은 복도 벽에 붙여 열어 둬요. 복도 쪽에는 이름, 안쪽에는 비상구 표지가 보여요 */
+  if(y3&&PF.GATE){
+    var gS=C.dir*PF.GATE.a*C.g.L;
+    if(gS>Sc+.5&&gS<C.Se){
+      var gF='<i class="fogl" style="background:rgba('+FOG+','+fogA(dpx(gS)).toFixed(3)+')"></i>',gz=z(gS)+3;
+      h+='<div class="p gtl" style="width:'+CW+'px;height:62px;transform:translate3d('+(-CW/2)+'px,'+(-CH/2)+'px,'+gz+'px)">'+(C.dir>0?'<i class="plate" style="left:'+(CW/2)+'px;top:20px">'+esc(PF.GATE.n)+'</i>':'<i class="exs" style="left:'+(CW/2-24)+'px;top:12px"></i>')+gF+'</div>';
+      h+='<div class="p gtj" style="width:16px;height:'+(CH-62)+'px;transform:translate3d('+(-CW/2)+'px,'+(-CH/2+62)+'px,'+gz+'px)">'+gF+'</div><div class="p gtj" style="width:16px;height:'+(CH-62)+'px;transform:translate3d('+(CW/2-16)+'px,'+(-CH/2+62)+'px,'+gz+'px)">'+gF+'</div>';
+    }
+  }
   var s0=Sc+NEAR,L=Math.max(0,(C.Se-s0)*U),fN=fogA(dpx(s0)).toFixed(3),fF=fogA(dpx(C.Se)).toFixed(3);
   h+=chunkHTML('flr'+(isBr?' br':''),CW,L,'translate3d('+(-CW/2)+'px,'+(CH/2)+'px,'+z(C.Se)+'px) rotateX(90deg)','<i class="fogl" style="background:linear-gradient(to bottom,rgba('+FOG+','+fF+'),rgba('+FOG+','+fN+'))"></i>','y');
   h+=chunkHTML('ceil'+(isBr?' br':''),CW,L,'translate3d('+(-CW/2)+'px,'+(-CH/2)+'px,'+z(s0)+'px) rotateX(-90deg)','<i class="fogl" style="background:linear-gradient(to bottom,rgba('+FOG+','+fN+'),rgba('+FOG+','+fF+'))"></i>','y');
@@ -2013,13 +2047,14 @@ function corridorHTML(v,isBack){
   signs.forEach(function(g){
     var ss=g.s+2.6;if(dpx(ss)<36) return;
     var W=g.wc?54:74,x=g.isR?CW/2-W:-CW/2;
-    h+='<div class="p fsign'+(g.wc?' wc':'')+(g.isR?' r':' l')+'" style="--c:'+(g.wc?'#4B505C':deptC(g.n))+';width:'+W+'px;transform:translate3d('+x+'px,'+(-CH/2+56)+'px,'+z(ss)+'px)"><b>'+esc(g.n)+'</b><i class="fogl" style="background:rgba('+FOG+','+fogA(dpx(ss)).toFixed(3)+')"></i></div>';
+    h+='<div class="p fsign'+(g.wc?' wc':'')+(g.gs?' gs':'')+(g.isR?' r':' l')+'" style="--c:'+(g.wc?'#4B505C':deptC(g.n))+';width:'+W+'px;transform:translate3d('+x+'px,'+(-CH/2+56)+'px,'+z(ss)+'px)"><b>'+esc(g.n)+'</b><i class="fogl" style="background:rgba('+FOG+','+fogA(dpx(ss)).toFixed(3)+')"></i></div>';
   });
   var ein='',endCls='';
   if(C.endRoom&&y3&&PF.endR&&PF.endR[C.endRoom.n]) ein=PF.endR[C.endRoom.n];
   else if(C.endRoom){ein='<i class="door" style="left:'+(CW/2-46)+'px"><b class="dg"></b></i>'+(C.endRoom.n?'<i class="plate" style="left:'+(CW/2)+'px">'+esc(C.endRoom.n)+'</i>':'')}
-  else if(!C.fog&&v.b==='yj'&&String(v.f)==='2'&&C.dir>0&&C.Se>=C.g.L-.01) ein='<i class="sjd"><i class="sjd-in"></i><i class="sjd-l"></i><i class="sjd-r"></i></i><i class="plate" style="left:'+(CW/2)+'px;top:22px">자습실</i>';
+  else if(!C.fog&&v.b==='yj'&&String(v.f)==='2'&&C.dir>0&&C.Se>=C.g.L-.01) {ein='<i class="sjd"><i class="sjd-in"></i><i class="sjd-l"></i><i class="sjd-r"></i></i><i class="plate" style="left:'+(CW/2)+'px;top:22px">융합인재관</i>';endCls=' sdw'}
   else if(!C.fog&&y3&&PF.endE&&C.dir>0&&C.Se>=C.g.L-.01) ein=PF.endE;
+  else if(!C.fog&&y3&&PF.endW&&C.dir<0&&C.Se<=.01) ein=PF.endW;
   else if(!C.fog&&C.Se<=.01&&((v.b==='yj'&&(brF(v.f)||String(v.f)==='4'))||v.b==='wa')) ein=(y3?'<i class="exs" style="left:126px;top:10px"></i>':'')+'<i class="brd'+(v.b==='wa'?' wa':'')+(String(v.f)==='4'?' up':'')+'"><i class="brd-in"></i></i>';
   else if(!C.fog&&isBr){var toWa=C.dir>0;ein=(toWa?'<i class="plate" style="left:'+(CW/2)+'px;top:24px">우암관</i>':'<i class="exs" style="left:126px;top:28px"></i>')+'<i class="bre '+(toWa?'wa':'yj')+'"></i>';endCls=' brick'}
   else if(!C.fog) ein='<i class="ewin"></i>';
@@ -2175,6 +2210,7 @@ function renderStreet(){
   if(v.f==='R'){svScene.hidden=true;svRoof.hidden=false;var rs=roofSVG(BOOTH[1]);svRoof.innerHTML='<div class="roof-track">'+rs+rs+rs+'</div>';sv.roofW=(svRoof.clientHeight||300)*1600/300}
   else{svRoof.hidden=true;svScene.hidden=false;var PF=pfOf(v.b,v.f);svScene.classList.toggle('y3',!!PF);svScene.classList.toggle('y4',!!(PF&&PF.y4));svWorld.innerHTML=streetHTML(v)}
   svLoc.innerHTML='<small>ROAD VIEW</small>'+esc(locText(v));
+  $('#svBack').lastChild.nodeValue=backTo(v)[0];
   svMini.innerHTML=miniPanel(v);
   var fl=SVF[v.b]||[];
   svFloors.hidden=!fl.length;svFloors.classList.toggle('fold',!sv.floorOpen);
@@ -2237,7 +2273,7 @@ function glideTo(na){
    누른 곳이 계단실 입구 안쪽이면: 가운데 계단은 위층, 양옆 아래로 내려가는 계단은 아래층, 양옆 위쪽(위층 가는 옆 계단)은 위층 */
 function stairTap(e,dry){
   var v=sv.view;if(!v||v.f==='R'||v.b!=='yj'||sv.busy) return false;
-  var PF=pfOf(v.b,v.f),ZN=PF?PF.ZN:(String(v.f)==='1'?Y1ZN:null);if(!ZN) return false;
+  var PF=pfOf(v.b,v.f),ZN=PF?PF.ZN:null;if(!ZN) return false;
   var r=svScene.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
   var th=sv.yaw*Math.PI/180,lx=sv.P*Math.sin(th)+dx*Math.cos(th),fz=sv.P*Math.cos(th)-dx*Math.sin(th);
   var C=corridorAt(v),sdz=sidesFor(C.g,C.dir),GL=C.g.L,hit=null;
@@ -2338,13 +2374,13 @@ function lockScroll(on){document.documentElement.style.overflow=on?'hidden':''}
 /* 예지관 3D 창: yj3d/ 페이지를 화면 가득 띄우고, 닫으면 보던 부스를 지도나 노선도에서 다시 짚어 줘요.
    휴대폰 뒤로 가기로도 닫혀요. */
 var rv3={el:null,id:0};
-var M3V=5;
+var M3V=6;
 function open3D(page,id){
   if(rv3.el) return;
   rv3.id=id||0;
-  var w=document.createElement('div');w.id='yj3d';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','예지관 3D');
+  var w=document.createElement('div');w.id='yj3d';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','층별 부스 모형');
   /* 모형 파일을 고치면 M3V를 올려요. 예전 모형이 캐시에 남아 있어도 새것을 받아요 */
-  var f=document.createElement('iframe');f.src='yj3d/'+page+(page.indexOf('?')<0?'?':'&')+'v='+M3V;f.title='예지관 3D';f.setAttribute('allow','fullscreen');
+  var f=document.createElement('iframe');f.src='yj3d/'+page+(page.indexOf('?')<0?'?':'&')+'v='+M3V;f.title='층별 부스 모형';f.setAttribute('allow','fullscreen');
   w.appendChild(f);document.body.appendChild(w);rv3.el=w;lockScroll(true);
   try{history.pushState({yj3d:1},'')}catch(e){}
   requestAnimationFrame(function(){requestAnimationFrame(function(){w.classList.add('on');f.focus()})});
@@ -2353,7 +2389,7 @@ function hide3D(){
   var w=rv3.el,id=rv3.id;if(!w) return;
   rv3.el=null;w.classList.remove('on');lockScroll(false);
   setTimeout(function(){w.remove()},REDUCED?0:320);
-  if(state.back==='metro'){state.back=null;setFloor('all',{noFly:true});var hm=home();cam.x=hm.x;cam.y=hm.y;cam.z=hm.z;apply();setView('metro');if(id) mtFlash(id)}
+  if(state.back==='metro'){state.back=null;var hm=home();cam.x=hm.x;cam.y=hm.y;cam.z=hm.z;apply();setView('metro');if(id) mtFlash(id)}
   else if(id) highlightPin(id);
   if(rv3.after){var b=rv3.after;rv3.after=0;setTimeout(function(){openBooth(b,{from:'map'})},60)}
 }
@@ -2366,8 +2402,6 @@ function openBooth(id,opt){
   if(state.view!=='map'&&!state.sv){state.back='metro';showMapNow()}
   hideFcard();miniTitle();
   if(state.sv){focusBooth(id);return}
-  var fl=bo.f==='R'?'all':String(bo.f);
-  if(state.floor!==fl) setFloor(fl,{noFly:true});
   var pos=boothPos(bo);
   if(opt.from==='map'&&!REDUCED&&mapReady){
     fly({x:pos.x,y:pos.y,z:Math.max(cam.z*1.6,2.4)},620);
@@ -2380,8 +2414,7 @@ function openBooth(id,opt){
 function enterStreet(id){
   if(RV3D&&BOOTH[id]&&BOOTH[id].b==='yj'){open3D('walk.html?b='+id,id);return}
   if(state.sv){focusBooth(id);return}
-  state.sv=true;renderBubbles();
-  $('#svBack').lastChild.nodeValue=state.back==='metro'?'노선도':'위성 지도';
+  state.sv=true;
   mapwrap.classList.add('street-on');street.hidden=false;lockScroll(true);
   measureStreet();
   sv.view=viewForBooth(BOOTH[id]);sv.sheet=0;sv.yaw=sv.view.f==='R'?0:sv.yawFocus;sv.roofX=0;
@@ -2396,21 +2429,25 @@ function viewPlanePt(v){
   var g=CG[v.b];
   return g.axis==='x'?planPt(BLD[v.b],v.a/g.L,g.cross):planPt(BLD[v.b],g.cross,v.a/g.L);
 }
+/* 로드뷰에서 나가면 가는 곳 */
+function backTo(v){return state.back==='metro'?['노선도','노선도로']:v&&(v.b==='yj'||v.b==='yh')?['층별 모형','층별 모형으로']:['부스 지도','부스 지도로']}
 function exitStreet(silent){
   if(!state.sv) return;
-  var v=sv.view;state.sv=false;closeSheet();
+  var v=sv.view,toM=!silent&&v&&state.back!=='metro'&&(v.b==='yj'||v.b==='yh');state.sv=false;closeSheet();
+  /* 예지관·융합인재관에서 나오면 걷던 층의 모형으로 돌아가요(모형이 로드뷰 위로 먼저 떠서 지도가 비치지 않아요) */
+  if(toM){openFloor(v.f,v.b,v.focus||0)}
   street.classList.remove('on');lockScroll(false);
   setTimeout(function(){
     street.hidden=true;mapwrap.classList.remove('street-on');
     if(measure()){clampCam();apply()}
     renderList();
     if(state.back==='metro'){
-      state.back=null;setFloor('all',{noFly:true});var hm=home();cam.x=hm.x;cam.y=hm.y;cam.z=hm.z;apply();
+      state.back=null;var hm=home();cam.x=hm.x;cam.y=hm.y;cam.z=hm.z;apply();
       setView('metro');if(v&&v.focus) mtFlash(v.focus);return;
     }
-    if(silent||!v){renderBubbles();return}
-    var fl=v.f==='R'?'all':String(v.f),p=viewPlanePt(v);
-    setFloor(fl,{noFly:true});
+    if(silent||!v) return;
+    if(toM){var hh=home();cam.x=hh.x;cam.y=hh.y;cam.z=hh.z;apply();return}
+    var p=viewPlanePt(v);
     var z=clampZ(Math.min(Math.max(cam.z,fitZ*1.8,1.3),2.4));
     cam.x=p.x+PICK/2/z;cam.y=p.y;cam.z=clampZ(z*1.5);apply();
     fly({x:p.x+PICK/2/z,y:p.y,z:z},650,function(){if(v.focus) highlightPin(v.focus)});
@@ -2433,72 +2470,10 @@ document.addEventListener('keydown',function(e){
 /* =====================================================================
    7. 지도 위 사진 말풍선 · 오른쪽 패널(PC) · 로드뷰 설명
    ===================================================================== */
-var bubWrap=$('#bubbles'),bubOn=false,bubRaf=0,bubPrev={};
 function thumb(bo){
   if(bo.photo) return '<img src="'+esc(bo.photo)+'" alt="" loading="lazy">';
   return '<span class="ph0"><svg width="18" height="18" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="7" width="24" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="15.5" r="4.6" fill="none" stroke="currentColor" stroke-width="2"/></svg>사진 준비 중</span>';
 }
-function bubbleIds(f){
-  var ids=BOOTHS.filter(function(b){return String(b.f)===f&&runs(b)}).map(function(b){return b.id});
-  return ids;
-}
-function renderBubbles(){
-  bubOn=state.floor!=='all'&&!state.sv&&mapReady;
-  stage.classList.toggle('has-bub',bubOn);
-  if(!bubOn){bubWrap.innerHTML='';return}
-  bubWrap.innerHTML='<svg class="bub-lines" aria-hidden="true"></svg>'+bubbleIds(state.floor).map(function(id,i){
-    var bo=BOOTH[id];
-    return '<button class="bub" data-open="'+id+'" style="--c:'+BLD[bo.b].c+';animation-delay:'+(i*45)+'ms;visibility:hidden" aria-label="'+esc(roomName(bo))+' · '+esc(bo.name)+' 로드뷰로 보기"><span class="bub-ph">'+thumb(bo)+'</span><span class="bub-r">'+esc(roomName(bo))+'</span><span class="bub-t">'+esc(bo.name)+'</span></button>';
-  }).join('');
-  bubPrev={};
-  layoutBubbles();
-}
-function schedBub(){if(bubOn&&!bubRaf) bubRaf=requestAnimationFrame(function(){bubRaf=0;layoutBubbles()})}
-function project(px,py,pz){
-  var t=tiltFor(cam.z)*Math.PI/180,z=cam.z,x1=(px-cam.x)*z,y1=(py-cam.y)*z,z1=pz*z;
-  var y2=y1*Math.cos(t)-z1*Math.sin(t),z2=y1*Math.sin(t)+z1*Math.cos(t),f=2000/(2000-z2);
-  return {x:W/2+x1*f,y:H/2+y2*f};
-}
-function layoutBubbles(){
-  if(!bubOn) return;
-  var btns=$$('.bub',bubWrap);if(!btns.length) return;
-  var bw=btns[0].offsetWidth||104,bh=btns[0].offsetHeight||100,ps=clamp(cam.z/1.3,.62,1),R0=W-PICK-6,placed=[],lines='';
-  var sr=stage.getBoundingClientRect(),tr=$('#mtitle').getBoundingClientRect();
-  var obst=[{x:tr.left-sr.left-4,y:tr.top-sr.top-4,w:tr.width+8,h:tr.height+8}];
-  var items=btns.map(function(b){
-    var id=+b.dataset.open,bo=BOOTH[id],p=boothPos(bo),hgt=bo.b==='wa'?BLD.wa.fl*FH+3:(bo.b==='yh'?Math.min(+state.floor,5):+state.floor)*FH;
-    var s=project(p.x,p.y,hgt);return {b:b,id:id,ax:s.x,ay:s.y-34*ps,base:s.y};
-  }).sort(function(p,q){return p.ax-q.ax});
-  function hit(r){
-    if(r.x<6||r.x+bw>R0||r.y<6||r.y+bh>H-58) return true;
-    for(var i=0;i<placed.length;i++){var q=placed[i];if(r.x<q.x+bw+6&&r.x+bw+6>q.x&&r.y<q.y+bh+6&&r.y+bh+6>q.y) return true}
-    for(i=0;i<obst.length;i++){var o=obst[i];if(r.x<o.x+o.w&&r.x+bw>o.x&&r.y<o.y+o.h&&r.y+bh>o.y) return true}
-    return false;
-  }
-  var offs=[0,-.62,.62,-1.15,1.15];
-  items.forEach(function(it){
-    var pos=null,cand=null;
-    if(it.ax>-10&&it.ax<W+10&&it.ay>-10&&it.ay<H+10){
-      var cands=[];if(bubPrev[it.id]) cands.push(bubPrev[it.id]);
-      for(var k=0;k<5;k++) offs.forEach(function(o){cands.push({k:k,o:o,below:false})});
-      for(k=0;k<2;k++) offs.slice(0,3).forEach(function(o){cands.push({k:k,o:o,below:true})});
-      for(var i=0;i<cands.length;i++){
-        var c=cands[i],r={x:clamp(it.ax-bw/2+c.o*bw,6,R0-bw),y:c.below?it.base+14+c.k*(bh+12):it.ay-16-bh-c.k*(bh*.62+8)};
-        if(!hit(r)){pos=r;cand=c;break}
-      }
-    }
-    if(!pos){it.b.style.visibility='hidden';return}
-    bubPrev[it.id]=cand;placed.push(pos);
-    var below=cand.below,tx=clamp(it.ax,pos.x+16,pos.x+bw-16),ty=below?pos.y-5:pos.y+bh+5,col=BLD[BOOTH[it.id].b].c;
-    it.b.style.visibility='visible';it.b.classList.toggle('below',below);
-    it.b.style.transform='translate('+pos.x.toFixed(1)+'px,'+pos.y.toFixed(1)+'px)';
-    it.b.style.setProperty('--tx',(tx-pos.x).toFixed(1)+'px');
-    var ey=below?it.base:it.ay;
-    lines+='<path d="M'+tx.toFixed(1)+' '+ty.toFixed(1)+' L'+it.ax.toFixed(1)+' '+ey.toFixed(1)+'" stroke="'+col+'" stroke-width="1.6" stroke-dasharray="3 3" fill="none"/><circle cx="'+it.ax.toFixed(1)+'" cy="'+ey.toFixed(1)+'" r="3" fill="'+col+'"/>';
-  });
-  var svg=$('.bub-lines',bubWrap);if(svg) svg.innerHTML=lines;
-}
-bubWrap.addEventListener('click',function(e){var b=e.target.closest('.bub');if(b) openBooth(+b.dataset.open,{from:'map'})});
 
 var PGROUPS=[['옥상 천문대',[1]],['4층',[2,3,4,5]],['예지관 3층',[6,7,8]],['융합인재관 3층',[17,18,19]],['2층',[9,10,11,12,13,14,20,21,22]],['1층',[15,16,23]],['우암관 1층',[24]]];
 function photoBox(bo){
@@ -2563,14 +2538,14 @@ function renderFloorPanel(v){
     panel.innerHTML='<div class="pd"><div class="pd-top"><span class="pd-no" style="background:#4F8DB5">다리</span><span class="pd-loc">'+esc(locText(v))+'</span></div>'+
       '<h3 class="pd-name">예지관 ↔ 우암관 연결 다리</h3><p class="pd-desc">예지관 3층 서쪽 끝 유리문으로 나가면 초록 바닥 다리를 건너 우암관 1층으로 가요. 문 앞 바깥 계단으로 올라가면 예지관 4층이에요. 우암관 1층에는 이 부스가 있어요.</p>'+
       '<div class="pd-fl">'+rowHTML(BOOTH[24],'data-go')+'</div>'+
-      '<button class="pd-back">위성 지도로 돌아가기</button></div>';
+      '<button class="pd-back">'+backTo(sv.view)[1]+' 돌아가기</button></div>';
     panel.scrollTop=0;return;
   }
   var list=boothsOn(v);
   panel.innerHTML='<div class="pd"><div class="pd-top"><span class="pd-no" style="background:'+(v?BLD[v.b].c:'#888')+'">'+(v?esc(v.f==='R'?'옥상':v.f+'F'):'')+'</span><span class="pd-loc">'+(v?esc(locText(v)):'')+'</span></div>'+
     '<h3 class="pd-name">이 층의 부스</h3><p class="pd-desc">바닥 화살표나 아래 버튼으로 걸어가 보세요. 부스 앞에 가면 설명이 바로 떠요.</p>'+
     '<div class="pd-fl">'+(list.length?list.map(function(b){return rowHTML(b,'data-go')}).join(''):'<div class="pl-empty">이 층에는 부스가 없어요</div>')+'</div>'+
-    '<button class="pd-back">위성 지도로 돌아가기</button></div>';
+    '<button class="pd-back">'+backTo(sv.view)[1]+' 돌아가기</button></div>';
   panel.scrollTop=0;
 }
 
@@ -2705,10 +2680,8 @@ function showMapNow(){
 }
 function applyTimeMap(){
   $$('.pin[data-booth]',world).forEach(function(p){p.classList.toggle('toff',!runs(BOOTH[+p.dataset.booth]))});
-  $$('[data-rb]',world).forEach(function(r){r.classList.toggle('toff',!runs(BOOTH[+r.dataset.rb]))});
   $$('.badge',world).forEach(function(b){var e=$('.badge-in b',b);if(e) e.textContent=countOf(b.dataset.bld)+'곳'});
   if(!fcard.hidden&&fcard.dataset.bld) showFcard(fcard.dataset.bld);
-  renderBubbles();
   if(!state.sv&&mapReady) renderList();
 }
 $$('[data-view]').forEach(function(b){b.addEventListener('click',function(){if(state.view!==b.dataset.view) setView(b.dataset.view)})});
