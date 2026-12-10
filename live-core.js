@@ -1,4 +1,4 @@
-/* 공연 데이터를 주고받는 부분이에요. 사이트(live.js, perf.js)와 공연자 탭의 진행 화면(stage.js)이 같이 써요.
+/* 공연 데이터를 주고받는 부분이에요. 사이트(live.js, perf.js)와 공연 탭의 진행 화면(stage.js)이 같이 써요.
    Firestore 문서
      show/state   {part, idx, updatedAt, open}   누구나 읽어요. 지금 몇 부 몇 번째 팀인지, 끝나서 공개된 ??? 공연의 이름
                   idx -1 = 그 부가 아직 시작 전, idx = 팀 수 = 그 부가 끝남
@@ -56,6 +56,7 @@ function demoStore(){
   }
   return {
     get:function(path){return Promise.resolve(raw(path))},
+    read:function(path){return Promise.resolve(raw(path))},
     all:function(col){return Promise.resolve(all(col))},
     watch:function(path,cb){return sub(path,function(){cb(raw(path))})},
     watchAll:function(col,cb){return sub(col,function(){cb(all(col))})},
@@ -69,18 +70,27 @@ function demoStore(){
 
 /* ---------- 저장소 2: Firebase (Firestore + 학교 마이크로소프트 로그인) ---------- */
 function fbStore(){
-  var base=null,authP=null,authNow=null;  /* authNow: 다 불러온 로그인 도구 (사파리 팝업 차단을 피하려고 바로 써요) */
+  var appP=null,base=null,authP=null,authNow=null;  /* authNow: 다 불러온 로그인 도구 (사파리 팝업 차단을 피하려고 바로 써요) */
+  /* 로그인 화면이 떠 있을 때만 로그인 창 도구까지 미리 불러요. 이미 로그인한 기기는 필요 없어서 빨리 열려요 */
+  var fresh=document.documentElement.classList.contains('gated');
+  function app(){
+    if(!appP) appP=import(BASE+'firebase-app.js').then(function(m){
+      return m.getApps().length?m.getApp():m.initializeApp(CFG.firebase);
+    }).catch(function(e){appP=null;throw e});     /* 인터넷이 끊겨 못 불러왔으면 다음에 다시 시도해요 */
+    return appP;
+  }
+  /* 실시간으로 받는 도구. 공연 순서나 공연 탭처럼 꼭 필요할 때만 불러요 */
   function load(){
-    if(!base) base=Promise.all([import(BASE+'firebase-app.js'),import(BASE+'firebase-firestore.js')]).then(function(m){
-      /* 내 4타임(me.js)이 먼저 켰으면 그 앱을 같이 써요 (같은 로그인, 같은 연결) */
-      var app=m[0].getApps().length?m[0].getApp():m[0].initializeApp(CFG.firebase);
-      return {app:app,fs:m[1],db:m[1].getFirestore(app)};
-    }).catch(function(e){base=null;throw e});     /* 인터넷이 끊겨 못 불러왔으면 다음에 다시 시도해요 */
+    if(!base) base=Promise.all([app(),import(BASE+'firebase-firestore.js')]).then(function(m){
+      return {fs:m[1],db:m[1].getFirestore(m[0])};
+    }).catch(function(e){base=null;throw e});
     return base;
   }
   function auth(){
-    if(!authP) authP=load().then(function(x){
-      return import(BASE+'firebase-auth.js').then(function(a){authNow={x:x,a:a,auth:a.getAuth(x.app)};return authNow});
+    if(!authP) authP=Promise.all([app(),import(BASE+'firebase-auth.js')]).then(function(m){
+      var a=m[1];
+      authNow={a:a,auth:fresh?a.getAuth(m[0]):a.initializeAuth(m[0],{persistence:[a.indexedDBLocalPersistence,a.browserLocalPersistence,a.browserSessionPersistence]})};
+      return authNow;
     }).catch(function(e){authP=null;throw e});
     return authP;
   }
@@ -100,6 +110,17 @@ function fbStore(){
   function rows(s){return s.docs.map(function(d){return {id:d.id,d:out(d)}})}
   return {
     get:function(path){return load().then(function(x){return x.fs.getDoc(doc(x,path))}).then(out)},
+    /* 로그인한 사람이 문서 하나를 한 번만 읽을 때. 실시간 도구 없이 바로 받아요. 글자 값만 돌려줘요 */
+    read:function(path){
+      return auth().then(function(o){return o.auth.currentUser?o.auth.currentUser.getIdToken():''}).then(function(t){
+        return fetch('https://firestore.googleapis.com/v1/projects/'+CFG.firebase.projectId+'/databases/(default)/documents/'+path.split('/').map(encodeURIComponent).join('/'),
+          {headers:t?{Authorization:'Bearer '+t}:{},cache:'no-store'});
+      }).then(function(r){
+        if(r.status===404) return null;
+        if(!r.ok){var e=new Error('read '+r.status);e.code=r.status===403?'permission-denied':'unavailable';throw e}
+        return r.json().then(function(j){var f=j.fields||{},d={};Object.keys(f).forEach(function(k){if('stringValue' in f[k]) d[k]=f[k].stringValue});return d});
+      });
+    },
     all:function(col){return load().then(function(x){return x.fs.getDocs(x.fs.collection(x.db,col))}).then(rows)},
     watch:function(path,cb,onErr){return listen(function(x){return doc(x,path)},function(s){cb(out(s))},onErr)},
     watchAll:function(col,cb,onErr){return listen(function(x){return x.fs.collection(x.db,col)},function(s){cb(rows(s))},onErr)},
@@ -122,7 +143,7 @@ function fbStore(){
         var p=new o.a.OAuthProvider('microsoft.com');
         p.addScope('email');p.addScope('profile');
         p.setCustomParameters({tenant:SCHOOL,prompt:'select_account'});
-        return o.a.signInWithPopup(o.auth,p);
+        return o.a.signInWithPopup(o.auth,p,o.a.browserPopupRedirectResolver);
       }
       return authNow?go(authNow):auth().then(go);
     },
@@ -171,7 +192,7 @@ window.LIVE={
   watch:function(cb,onErr){return S.watch('show/state',function(d){cb(cleanState(d))},onErr)},
   watchList:function(cb,onErr){return S.watch('show/list',function(d){cb(cleanList(d))},onErr)},
   /* 로그인 */
-  onUser:S.onUser,ready:S.ready,signIn:S.signIn,signOut:S.signOut,
+  read:S.read,onUser:S.onUser,ready:S.ready,signIn:S.signIn,signOut:S.signOut,
   /* 내 권한: 'owner' | 'admin' | 'stage' | null. 허락을 받으면 바로 바뀌어요 */
   watchRole:function(user,cb){
     var e=emailOf(user);if(!isSchool(e)){cb(null);return function(){}}
