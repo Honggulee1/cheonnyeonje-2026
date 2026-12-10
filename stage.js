@@ -103,8 +103,8 @@ function staffHTML(){
 function act(pr,ok){pr.then(function(){toast(ok)},function(e){toast(why(e),true)})}
 
 /* ---------- 순서표 올리기 ---------- */
-var COLS=[['part',/^(몇 ?)?부$/,'부'],['team',/팀|공연 ?이름/,'팀'],['song',/곡|노래/,'곡'],['time',/시간|길이|^분$/,'시간'],['genre',/종류|장르/,'종류'],['hide',/비공개|숨/,'비공개'],['who',/공연자|교번|계정/,'공연자 교번']];
-var SAMPLE=[['부','팀','곡','시간','종류','비공개','공연자 교번'],['1','가나다 밴드','첫 번째 노래','4:30','밴드','','24001 24002'],['1','가나다 밴드','두 번째 노래','3:50','','',''],['1','라마바 댄스부','','6:00','댄스','O','24003']];
+var COLS=[['part',/^(몇 ?)?부$/,'부'],['team',/팀|공연 ?이름/,'팀'],['song',/곡|노래/,'곡'],['prep',/준비|세팅|셋팅/,'준비 시간'],['time',/시간|길이|^분$/,'시간'],['genre',/종류|장르/,'종류'],['hide',/비공개|숨/,'비공개'],['who',/공연자|교번|계정/,'공연자 교번']];
+var SAMPLE=[['부','팀','곡','시간','준비 시간','종류','비공개','공연자 교번'],['1','가나다 밴드','첫 번째 노래','4:30','3:00','밴드','','24001 24002'],['1','가나다 밴드','두 번째 노래','3:50','','','',''],['1','라마바 댄스부','','6:00','','댄스','O','24003']];
 function cells(text){
   var sep=text.split(/\r?\n/)[0].indexOf('\t')>=0?'\t':',',rows=[],row=[],f='',q=false;
   for(var i=0;i<text.length;i++){
@@ -133,7 +133,7 @@ function readPlan(text){
     var f={};rows[r].forEach(function(c,i){COLS.some(function(k){if(f[k[0]]==null&&k[1].test(c)){f[k[0]]=i;return true}return false})});
     if(f.part!=null&&f.team!=null){head=r;at=f;break}
   }
-  if(head<0) return {bad:['제목 줄을 찾지 못했어요. 첫 줄에 부, 팀, 곡, 시간, 종류, 비공개, 공연자 교번이 있어야 해요.']};
+  if(head<0) return {bad:['제목 줄을 찾지 못했어요. 첫 줄에 부, 팀, 곡, 시간, 준비 시간, 종류, 비공개, 공연자 교번이 있어야 해요. (준비 시간은 없어도 돼요)']};
   ['time','who'].forEach(function(k){if(at[k]==null) bad.push('"'+COLS.filter(function(c){return c[0]===k})[0][2]+'" 열이 없어요.')});
   var T={1:[],2:[]},part=0,cur=null;
   rows.slice(head+1).forEach(function(row,x){
@@ -142,10 +142,12 @@ function readPlan(text){
     var line=head+x+2,pp=g('part').replace(/[^\d]/g,''),tn=g('team');
     if(pp){if(pp!=='1'&&pp!=='2'){bad.push(line+'번째 줄: 부는 1이나 2여야 해요');return}if(+pp!==part) cur=null;part=+pp}
     if(!part){bad.push(line+'번째 줄: 몇 부인지 비어 있어요');return}
-    if(tn&&(!cur||cur.n!==tn)){cur={n:tn,g:'',h:false,s:[],e:[]};T[part].push(cur)}   /* 같은 팀이 이어지면 곡만 더해요 */
+    if(tn&&(!cur||cur.n!==tn)){cur={n:tn,g:'',h:false,s:[],e:[],q:-1};T[part].push(cur)}   /* 같은 팀이 이어지면 곡만 더해요 */
     if(!cur){bad.push(line+'번째 줄: 팀 이름이 비어 있어요');return}
     if(g('genre')) cur.g=g('genre');
     if(/^(o|ㅇ|y|yes|예|네|v|1|true|비공개|숨김|\?+)$/i.test(g('hide'))) cur.h=true;
+    /* 준비 시간: 이 팀이 무대에 오르기 전 세팅 시간. 팀의 첫 줄에만 쓰면 돼요. 비우면 아래 '팀 사이 준비 시간'을 써요 */
+    if(g('prep')&&cur.q<0){var q=secs(g('prep'));if(q||/^0+([:.]0+)?(분)?$/.test(g('prep').replace(/\s/g,''))) cur.q=q;else bad.push(line+'번째 줄: 준비 시간을 알 수 없어요 ('+g('prep')+')')}
     var t=secs(g('time'));
     if(g('song')||g('time')){cur.s.push({n:g('song'),t:t});if(!t&&g('time')) bad.push(line+'번째 줄: 시간을 알 수 없어요 ('+g('time')+')')}
     g('who').split(/[\s,;\/]+/).filter(Boolean).forEach(function(w){
@@ -153,19 +155,20 @@ function readPlan(text){
       if(!e) bad.push(line+'번째 줄: 교번 5자리가 아니에요 ('+w+')');else if(cur.e.indexOf(e)<0) cur.e.push(e);
     });
   });
-  var out={list:{1:[],2:[]},times:{1:[],2:[],gap:0},names:{},perf:{},teams:T,bad:bad,late:0};
+  var out={list:{1:[],2:[]},times:{1:[],2:[],q:{1:[],2:[]},gap:0},names:{},perf:{},teams:T,bad:bad,late:0};
   [1,2].forEach(function(p){T[p].forEach(function(t,i){
     var songs=t.s.map(function(x){return x.n}).filter(Boolean).join(', '),pub={title:t.n.slice(0,80),who:songs.slice(0,160),genre:t.g.slice(0,20)},sum=t.s.reduce(function(a,x){return a+x.t},0);
     if(!sum||t.s.some(function(x){return !x.t})){out.late++;sum=0}   /* 곡 하나라도 시간이 비면 그 팀은 아직 모르는 걸로 둬요 */
     if(t.h){out.list[p].push({h:1});out.names[p+'-'+i]=pub}else out.list[p].push(pub);
-    out.times[p].push(sum);
+    out.times[p].push(sum);out.times.q[p].push(t.q);
     t.e.forEach(function(e){(out.perf[e]=out.perf[e]||[]).push({p:p,i:i,n:pub.title,s:t.s})});
   })});
   if(!T[1].length&&!T[2].length) bad.push('팀이 하나도 없어요.');
   return out;
 }
 function ms(s){return Math.floor(s/60)+'분'+(s%60?' '+s%60+'초':'')}
-function total(p){var a=plan.times[p],g=gapSec();return a.reduce(function(x,y){return x+y},0)+Math.max(0,a.length-1)*g}
+function prepOf(p,i){var q=plan.times.q[p][i];return q>=0?q:gapSec()}
+function total(p){var a=plan.times[p],s=0;a.forEach(function(t,i){s+=t+(i?prepOf(p,i):0)});return s}
 function sumText(p){var n=plan.times[p].filter(function(t){return !t}).length;return n===plan.times[p].length?'예상 시간이 아직 없어요.':(n?'시간이 있는 팀만 합치면 약 ':'모두 합쳐 약 ')+ms(total(p))+' 걸려요.'}
 var gapVal=null;
 function gapSec(){return Math.round((gapVal==null?(times?times.gap/60:0):gapVal)*60)}
@@ -178,11 +181,12 @@ function listHTML(){
   if(planErr.length) h+='<ul class="sg-probs">'+planErr.slice(0,20).map(function(b){return '<li>'+esc(b)+'</li>'}).join('')+(planErr.length>20?'<li>그 밖에 '+(planErr.length-20)+'곳</li>':'')+'</ul>';
   if(plan){
     if(plan.late) h+='<p class="sg-late">예상 시간이 빈 팀이 '+plan.late+'팀이에요. 지금 올려도 돼요. 시간을 채워 다시 올릴 때까지 공연자에게는 몇 분 대신 몇 팀 남았는지 보여요.</p>';
-    h+='<label class="sg-gap">팀 사이 준비 시간 <input id="sg-gap" type="number" min="0" max="30" step="0.5" inputmode="decimal" value="'+gapSec()/60+'"> 분</label>';
+    h+='<label class="sg-gap">표에 준비 시간이 없는 팀의 준비 시간 <input id="sg-gap" type="number" min="0" max="30" step="0.5" inputmode="decimal" value="'+gapSec()/60+'"> 분</label>';
     [1,2].forEach(function(p){if(!plan.teams[p].length) return;
       h+='<h3>'+p+'부, '+plan.teams[p].length+'팀</h3><p class="sg-hint" id="sg-sum'+p+'">'+sumText(p)+'</p><ol class="sg-pv">'+plan.teams[p].map(function(t,i){
         var d=LIVE.two({title:t.n,who:t.s.filter(function(x){return x.n}).map(function(x){return x.n+(x.t?' '+ms(x.t):'')}).join(', ')});
         if(!d[1]&&t.s[0]&&t.s[0].t&&!t.s[0].n) d[1]=ms(t.s[0].t);
+        if(i&&t.q>=0) d[1]=(d[1]?d[1]+' · ':'')+'준비 '+ms(t.q);
         return '<li><span class="sg-n">'+(i+1)+'</span><span class="sg-t"><b>'+esc(d[0])+(t.h?' <em class="sg-q">???</em>':'')+'</b>'+(d[1]?'<span>'+esc(d[1])+'</span>':'')+'</span><span class="sg-pc">'+(t.e.length?t.e.length+'명':'<b>공연자 없음</b>')+'</span></li>';
       }).join('')+'</ol>';
     });

@@ -29,6 +29,8 @@ function now(){return window.SITE_NOW?window.SITE_NOW():Date.now()}
 function count(p){return S.list&&S.list[p]?S.list[p].length:S.times?S.times[p].length:0}
 function dur(p,i){return ((S.times&&S.times[p][i])||0)*1000}
 function gap(){return ((S.times&&S.times.gap)||0)*1000}
+/* i번째 팀이 무대에 오르기 전 준비 시간. 순서표에 안 적었으면 팀 사이 준비 시간 */
+function prep(p,i){var q=S.times&&S.times.q&&S.times.q[p],v=q&&q[i];return v!=null&&v>=0?v*1000:gap()}
 function running(p){return !!S.st&&S.st.part===p&&S.st.idx>=0&&S.st.idx<count(p)}
 /* 그 부가 시작하는 시각. 아직 시작 전이면 정해진 시각, 그 시각이 지났는데 시작 안 했으면 지금 */
 function startOf(p){return Math.max((window.SITE_START||{})[p]||0,now())}
@@ -40,8 +42,9 @@ function look(m){
   if(running(p)&&s.idx===i) return {k:'now'};
   var from=running(p)?s.idx:-1,at=running(p)?now()+leftNow():startOf(p),a=[],k,ok=from<0||!!dur(p,from);
   for(k=Math.max(from+1,0);k<i;k++) a.push(k);
-  if(from>=0) at+=gap();                          /* 지금 팀 다음 준비 시간 */
-  a.forEach(function(j){at+=dur(p,j)+gap();if(!dur(p,j)) ok=false});
+  /* 내 앞 팀들(준비 + 공연)과 내 준비 시간을 다 더해요. 부의 첫 팀은 준비 없이 바로 시작해요 */
+  a.forEach(function(j){at+=(j?prep(p,j):0)+dur(p,j);if(!dur(p,j)) ok=false});
+  if(i) at+=prep(p,i);
   /* ok: 내 앞의 팀들 예상 시간이 다 있어요. 하나라도 비어 있으면 시간 대신 남은 팀 수를 보여 줘요 */
   return {k:from>=0&&i===from+1?'next':'wait',at:at,ok:ok,ahead:i-Math.max(from,0),live:from>=0};
 }
@@ -171,7 +174,7 @@ function go(k){
 var stageP=null,stageOn=false;
 function loadStage(){
   if(window.STAGE) return Promise.resolve();
-  if(!stageP) stageP=Promise.all([['link','stage.css?v=1'],['script','stage.js?v=3']].map(function(f){return new Promise(function(ok,no){
+  if(!stageP) stageP=Promise.all([['link','stage.css?v=1'],['script','stage.js?v=4']].map(function(f){return new Promise(function(ok,no){
     var e=document.createElement(f[0]);
     if(f[0]==='link'){e.rel='stylesheet';e.href=f[1]}else e.src=f[1];
     e.onload=ok;e.onerror=no;document.head.appendChild(e);

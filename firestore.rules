@@ -74,7 +74,7 @@ service cloud.firestore {
     match /stage/times {
       allow get: if isStaff() || isPerformer();
       allow create, update: if isAdmin()
-        && request.resource.data.keys().hasOnly(['p1', 'p2', 'gap', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['p1', 'p2', 'gap', 'q1', 'q2', 'updatedAt'])
         && request.resource.data.p1 is list
         && request.resource.data.p2 is list
         && request.resource.data.updatedAt == request.time;

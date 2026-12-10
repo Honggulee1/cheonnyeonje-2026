@@ -3,7 +3,7 @@
      show/state   {part, idx, updatedAt, open}   누구나 읽어요. 지금 몇 부 몇 번째 팀인지, 끝나서 공개된 ??? 공연의 이름
                   idx -1 = 그 부가 아직 시작 전, idx = 팀 수 = 그 부가 끝남
      show/list    {p1:[팀], p2:[팀]}             누구나 읽어요. 공개해도 되는 순서. 비공개 공연은 {h:1}만 있어요
-     stage/times  {p1:[초], p2:[초], gap}        공연자와 진행 담당만 읽어요. 팀별 예상 시간
+     stage/times  {p1:[초], p2:[초], gap, q1?, q2?}  공연자와 진행 담당만 읽어요. 팀별 예상 시간, q 는 팀별 준비 시간(초, -1 은 gap)
      stage/names  {'1-3':{title,who,genre}}      진행 담당만 읽어요. ??? 공연의 진짜 이름
      perf/<학교 이메일> {t:[{p,i,n,s}]}           본인만 읽어요. 내가 서는 공연
      admins/<학교 이메일> {role,name}             role: 'owner' 모든 권한, 'stage' 진행 버튼만, 없으면 예전 관리자
@@ -37,7 +37,7 @@ function demoStore(){
   /* 가짜 공연: 처음 한 번만 넣어요 */
   if(!raw('show/list')){
     var kind=['밴드','댄스','노래','마술'],n={1:9,2:8},secret={'1-4':['비공개 공연 하나','가짜 이름이에요'],'2-5':['비공개 공연 둘','가짜 이름이에요']};
-    var list={},times={gap:60},names={};
+    var list={},times={gap:60,q1:[-1,-1,-1,180],q2:[]},names={};
     [1,2].forEach(function(p){
       var L=[],M=[];
       for(var i=0;i<n[p];i++){
@@ -174,8 +174,16 @@ function cleanList(d){
 }
 function cleanTimes(d){
   if(!d) return null;
-  var r={gap:Math.max(0,+d.gap||0)};[1,2].forEach(function(p){r[p]=(Array.isArray(d['p'+p])?d['p'+p]:[]).map(function(n){return Math.max(0,+n||0)})});
+  var r={gap:Math.max(0,+d.gap||0),q:null};[1,2].forEach(function(p){r[p]=(Array.isArray(d['p'+p])?d['p'+p]:[]).map(function(n){return Math.max(0,+n||0)})});
+  /* q1, q2: 팀마다 무대에 오르기 전 준비 시간(초). -1 이면 gap 을 써요 */
+  if(Array.isArray(d.q1)||Array.isArray(d.q2)){r.q={};[1,2].forEach(function(p){r.q[p]=(Array.isArray(d['q'+p])?d['q'+p]:[]).map(function(n){n=+n;return isFinite(n)&&n>=0?n:-1})})}
   return r;
+}
+/* 준비 시간을 하나라도 적었을 때만 q1, q2 를 넣어요. 안 적었으면 예전 규칙 그대로 올라가요 */
+function stageTimes(t){
+  var o={p1:t[1],p2:t[2],gap:t.gap||0,updatedAt:TS},q=t.q;
+  if(q&&[1,2].some(function(p){return (q[p]||[]).some(function(n){return n>=0})})){o.q1=q[1];o.q2=q[2]}
+  return o;
 }
 function emailOf(u){return String((u&&(u.email||(u.providerData&&u.providerData[0]&&u.providerData[0].email)))||'').toLowerCase()}
 function isSchool(e){return !!e&&e.slice(-SCHOOL.length-1)==='@'+SCHOOL}
@@ -242,7 +250,7 @@ window.LIVE={
       var packs=[];for(var i=0;i<ops.length;i+=8) packs.push(ops.slice(i,i+8));   /* 규칙이 한 번에 확인할 수 있는 수에 한도가 있어서 나눠요 */
       packs.push([
         ['show/list',{p1:plan.list[1],p2:plan.list[2],updatedAt:TS}],
-        ['stage/times',{p1:plan.times[1],p2:plan.times[2],gap:plan.times.gap||0,updatedAt:TS}],
+        ['stage/times',stageTimes(plan.times)],
         ['stage/names',plan.names]
       ]);
       var k=0;
