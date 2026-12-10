@@ -45,6 +45,7 @@ button{font:inherit;color:inherit}
 .bub{all:unset;box-sizing:border-box;position:absolute;left:0;top:0;width:132px;padding:4px 4px 7px;border-radius:14px;background:#fff;box-shadow:0 8px 22px rgba(20,26,58,.24);pointer-events:auto;cursor:pointer;display:flex;flex-direction:column;gap:4px;visibility:hidden;will-change:transform}
 .bub::after{content:'';position:absolute;left:var(--tx,50%);bottom:-5px;width:10px;height:10px;margin-left:-5px;background:#fff;transform:rotate(45deg);border-radius:2px}
 .bub.below::after{bottom:auto;top:-5px}
+.bub.side::after{display:none}
 .bub:hover{box-shadow:0 10px 26px rgba(20,26,58,.32),0 0 0 2px var(--c)}
 .bub:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 .bub.sel{box-shadow:0 10px 26px rgba(20,26,58,.32),0 0 0 3px var(--c)}
@@ -189,7 +190,7 @@ function buildWing(n,B,M,g,labs){const rooms=(D.yh||{})[n];if(!rooms)return;cons
   bx(B,'wall',a0,a1,0,WH,b0,b0+t);bx(B,'wall',a0,a1,0,WH,b1-t,b1);bx(B,'wall',a0,a0+t,0,WH,b0,b1);bx(B,'wall',a1-t,a1,0,WH,b0,b1);
   const lw=a1-a0-.5,ld=Math.min(b1-b0-.5,14);let lb=null,lb2=null;
   if(r.n&&ld>1){lb=label(r.n,lw,ld,!!r.b,full);lb.position.set((a0+a1)/2,.11,(b0+b1)/2);labs.add(lb);if(hm){lb2=label(r.n,lw,ld,false,false);lb2.position.copy(lb.position);lb2.visible=false;labs.add(lb2)}}
-  if(hm){HL.push({id:r.b,hm,lb,lb2});const bo=D.booths.find(q=>q.id===r.b);if(bo)PINS.push({bo,n,h:1,p:new THREE.Vector3((a0+a1)/2,1.6,(b0+b1)/2)})}});
+  if(hm){HL.push({id:r.b,hm,lb,lb2});const bo=D.booths.find(q=>q.id===r.b);if(bo)PINS.push({bo,n,h:1,p:new THREE.Vector3((a0+a1)/2,1.6,(b0+b1)/2),o:new THREE.Vector3(full?1:(a0+a1)/2<HX(.5)?-1:1,0,0)})}});
  const fh=H-.35;bx(B,'fac',x0,x1,0,fh,z1-.15,z1);bx(B,'fac',x0,x1,0,fh,z0,z0+.15);bx(B,'fac',x0,x0+.15,0,fh,z0,z1);bx(B,'fac',x1-.15,x1,0,fh,z0,z1);
  if(LINK[n]){bx(B,'fac',XE,x0,0,fh,PZ+.35,PZ+.5);bx(B,'fac',XE,x0,0,fh,-PZ-.5,-PZ-.35)}}
 function wingEdge(edge){const x0=HX(0),x1=HX(1),z0=HZ(0),z1=HZ(1),m=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(x1-x0,.35,z1-z0)),edge.material);m.position.set((x0+x1)/2,-.175,(z0+z1)/2).sub(edge.position);edge.add(m)}
@@ -208,7 +209,7 @@ function buildFloor(n){const B={},M=mats(),g=new THREE.Group(),fac=new THREE.Gro
   if(k!=='hall'){const t=.12;bx(B,'wall',x0,x1,0,WH,z0,z0+t);bx(B,'wall',x0,x1,0,WH,z1-t,z1);bx(B,'wall',x0,x0+t,0,WH,z0,z1);bx(B,'wall',x1-t,x1,0,WH,z0,z1);if(wk==='glass')bx(B,'glass',x0,x1,0,WH*1.4,r.r[3]<=.5?z1-.06:z0,r.r[3]<=.5?z1:z0+.06)}
   const name=r.k==='wc'?wcName(n,r):r.n,lw=x1-x0-.5,ld=(k==='hall'?z1-ZS:z1-z0)-.5;
   let lb=null,lb2=null;if(lw>1&&ld>1){lb=label(name,lw,ld,k==='booth',k==='end');lb.position.set((x0+x1)/2,.11,k==='hall'?(ZS+z1)/2:(z0+z1)/2);labs.add(lb);if(hm){lb2=label(name,lw,ld,false,false);lb2.position.copy(lb.position);lb2.visible=false;labs.add(lb2)}}if(hm)HL.push({id:r.b,hm,lb,lb2});
-  if(r.b){const bo=D.booths.find(q=>q.id===r.b);if(bo)PINS.push({bo,n,p:new THREE.Vector3((x0+x1)/2,1.6,(z0+z1)/2)})}});
+  if(r.b){const bo=D.booths.find(q=>q.id===r.b);if(bo)PINS.push({bo,n,p:new THREE.Vector3((x0+x1)/2,1.6,(z0+z1)/2),o:new THREE.Vector3(0,0,(z0+z1)/2<0?-1:1)})}});
  const sl=label('가운데 계단',S1-S0-.4,3.2,false,false);sl.position.set(SM,.13,ZBK+2);labs.add(sl);
  /* 건물로 합쳤을 때 보이는 바깥벽 */
  const fh=H-.35;bx(B,'fac',XW,XE,0,fh,ZEX-.15,ZEX);bx(B,'fac',XW,XE,0,fh,ZBK-.15,ZBK);bx(B,'fac',XW,XW+.15,0,fh,ZBK-.15,ZEX);bx(B,'fac',XE-.15,XE,0,fh,ZBK-.15,ZEX);
@@ -242,20 +243,23 @@ function setOpacity(n,o){const F=FLR[n];
  const sh=o>.5;if(F.sh!==sh){F.sh=sh;F.g.traverse(m=>{if(m.isMesh){if(m.userData.cs===undefined)m.userData.cs=m.castShadow;m.castShadow=sh&&m.userData.cs}})}
  for(const k in F.M){const m=F.M[k],base=k==='glass'?.6:1,v=base*o,tr=v<.999||k==='glass';if(m.transparent!==tr){m.transparent=tr;m.needsUpdate=true}m.opacity=v;m.depthWrite=o>.6||k!=='glass'&&o>.6}if(F.edge)F.edge.material.opacity=o>.5?o:Math.max(o,.1);F.labs.children.forEach(c=>c.material.opacity=o)}
 function fitDist(r){const hv=THREE.MathUtils.degToRad(cam.fov/2),hh=Math.atan(Math.tan(hv)*cam.aspect);return .8*(r||(cam.aspect<.62?49:70))/Math.sin(Math.min(hv,hh))}
-function camTo(target,dist,polar,dur){const az=Math.atan2(cam.position.x-ctl.target.x,cam.position.z-ctl.target.z);const pos=new THREE.Vector3(target.x+Math.sin(az)*Math.sin(polar)*dist,target.y+Math.cos(polar)*dist,target.z+Math.cos(az)*Math.sin(polar)*dist);
+/* 휴대폰처럼 좁고 긴 화면: 층을 고르면 건물을 세로로 세워요. 그러면 복도 왼쪽 방은 왼쪽에, 오른쪽 방은 오른쪽에 카드가 순서대로 붙어요.
+   넓은 화면은 보던 각도를 그대로 써요 */
+const azOf=(n,b)=>cam.aspect<.62?(n?(b==='yh'?-.22:-1.5):-1.05):Math.atan2(cam.position.x-ctl.target.x,cam.position.z-ctl.target.z);
+function camTo(target,dist,polar,dur,az=Math.atan2(cam.position.x-ctl.target.x,cam.position.z-ctl.target.z)){const pos=new THREE.Vector3(target.x+Math.sin(az)*Math.sin(polar)*dist,target.y+Math.cos(polar)*dist,target.z+Math.cos(az)*Math.sin(polar)*dist);
  if(REDUCED||!dur){ctl.target.copy(target);cam.position.copy(pos);return}st.tw={t:0,dur,p0:cam.position.clone(),p1:pos,t0:ctl.target.clone(),t1:target.clone()}}
 /* 카메라가 볼 곳: 한 건물만(b) 볼 때와, 두 건물이 다 나오는 1~3층 */
-function viewOf(n,b){const N=cam.aspect<.62;return b==='yh'?{x:HX(.5),z:HZ(.5),r:N?27:34}:b==='yj'||n>3?{x:0,z:0,r:N?31:47}:{x:CX,z:0,r:N?36:56}}
+function viewOf(n,b){const N=cam.aspect<.62;return b==='yh'?{x:HX(.5),z:HZ(.5),r:N?27:34}:b==='yj'||n>3?{x:0,z:0,r:N?31:47}:{x:N&&n?CX+5:CX,z:0,r:N?36:56}}
 function focus(n,now,b){st.focus=n;st.b=b||'';freshCards();for(let k=1;k<=5;k++){FLR[k].to=!n||k===n?1:k>n?.012:.05;FLR[k].labs.visible=n?k===n:false}
  document.querySelectorAll('.fl').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n?'true':'false'));
  if(st.gap<GAP-.5&&n){st.gapTo=GAP;setMode()}
- if(n){ctl.autoRotate=false;const pl=Math.PI*(cam.aspect<.62?.2:.24),V=viewOf(n,st.b),tg=new THREE.Vector3(V.x,(n-1)*GAP,V.z);camTo(tg,floorDist(n,tg,pl,fitDist(V.r)),pl,now?0:1.1)}else{const V=st.b?viewOf(0,st.b):{x:CX,z:0};camTo(new THREE.Vector3(V.x,(st.gapTo*4)/2,V.z),fitDist(st.b?(cam.aspect<.62?40:57):0),Math.PI*.36,now?0:1.1)}
+ if(n){ctl.autoRotate=false;const pl=Math.PI*(cam.aspect<.62?.2:.24),V=viewOf(n,st.b),tg=new THREE.Vector3(V.x,(n-1)*GAP,V.z);const az=azOf(n,st.b);camTo(tg,floorDist(n,tg,pl,fitDist(V.r),az),pl,now?0:1.1,az)}else{const V=st.b?viewOf(0,st.b):{x:CX,z:0};camTo(new THREE.Vector3(V.x,(st.gapTo*4)/2,V.z),fitDist(st.b?(cam.aspect<.62?40:57):0),Math.PI*.36,now?0:1.1,azOf(0,st.b))}
  if(n)$('#hint').classList.add('off')}
 /* 층을 고르면 그 층 부스 점이 모두 화면 안에 들어올 때까지 카메라를 조금씩 뒤로 빼요(좁은 휴대폰에서 끝 교실이 잘리지 않게) */
-function floorDist(n,tg,polar,d0){const pts=PINS.filter(P=>P.n===n&&(!st.b||P.bo.b===st.b)).map(P=>P.p.clone().add(new THREE.Vector3(0,(n-1)*GAP,0)));if(!pts.length)return d0;
- const tc=cam.clone(),az=Math.atan2(cam.position.x-ctl.target.x,cam.position.z-ctl.target.z),v=new THREE.Vector3();let d=d0;
+function floorDist(n,tg,polar,d0,az){const pts=PINS.filter(P=>P.n===n&&(!st.b||P.bo.b===st.b)).map(P=>P.p.clone().add(new THREE.Vector3(0,(n-1)*GAP,0)));if(!pts.length)return d0;
+ const tc=cam.clone(),v=new THREE.Vector3();let d=d0;
  for(let i=0;i<10;i++){tc.position.set(tg.x+Math.sin(az)*Math.sin(polar)*d,tg.y+Math.cos(polar)*d,tg.z+Math.cos(az)*Math.sin(polar)*d);tc.lookAt(tg);tc.updateMatrixWorld();
-  if(pts.every(p=>{v.copy(p).project(tc);return Math.abs(v.x)<.84&&v.y<.74&&v.y>-.78}))break;d*=1.1}return d}
+  if(pts.every(p=>{v.copy(p).project(tc);return Math.abs(v.x)<.84&&v.y<(cam.aspect<.62?.56:.74)&&v.y>-.78}))break;d*=1.1}return d}
 function setMode(){const asm=st.gapTo<GAP-.5;$('#mode span').textContent=asm?'층별로 펼치기':'건물로 합치기';$('#mode').setAttribute('aria-pressed',asm?'true':'false')}
 $('#mode').addEventListener('click',()=>{st.gapTo=st.gapTo>H+.5?H:GAP;setMode();if(st.gapTo===H){focus(0)}else camTo(new THREE.Vector3(CX,GAP*2,0),fitDist(),Math.PI*.36,1.1)});
 const FB=[[0,'전체','s'],[5,'옥상','s'],[4,'4F'],[3,'3F'],[2,'2F'],[1,'1F']];
@@ -282,41 +286,50 @@ function pins(){const exp=(st.gap-H)/(GAP-H);const FR=$('#floors').getBoundingCl
  TAGS.forEach(T=>{const vis=place(T.el,new THREE.Vector3(XW-1,yOf(T.n)-.1,ZBK),'translate(calc(-100% - 6px),-50%)',FR+10+T.el.offsetWidth)&&exp>.5&&!st.focus;T.el.classList.toggle('hid',!vis)});
  const sv=place(stag,new THREE.Vector3(SM,4*st.gap+3.6,(ZN+ZBK)/2),'translate(-50%,-140%)')&&exp>.5&&!st.focus;stag.classList.toggle('hid',!sv);
  layoutCards(items)}
-/* 사진 카드 자리 잡기: 점 바로 위가 먼저, 겹치면 옆·더 위·아래 순서로 비켜요. 지난번 자리를 먼저 시도해서 떨리지 않게 해요 */
-const OFFS=[0,-.15,.15,-.3,.3,-.62,.62,-1.15,1.15,-1.7,1.7];
-/* 끌어서 돌리는 동안은 지난 자리를 지켜 떨리지 않고, 층을 바꾸거나 화면 크기가 바뀌거나 카메라가 멈추면 처음부터 가장 좋은 자리를 다시 찾아요 */
-function freshCards(){PINS.forEach(P=>P.prev=null)}
+/* 사진 카드 자리 잡기: 카드는 자기 방에 붙어서, 방이 있는 쪽(복도의 북쪽이면 북쪽, 남쪽이면 남쪽) 바깥에 서요.
+   옆 카드와 겹치면 복도를 따라 실제 방 순서 그대로 벌려요. 그래서 카드만 봐도 어느 방인지, 어느 방 옆인지 알 수 있어요.
+   자리는 카메라 각도만으로 정해지고, 돌리는 동안 카드는 그 자리로 미끄러지듯 따라가요(st.snap 이면 바로). */
+function freshCards(){st.snap=true}
 /* 2층에서는 자습실을 지나 융합인재관으로 가는 길도 카드로 가리지 않아요 */
 const WAY=[...Array(9)].map((_,i)=>new THREE.Vector3(X(.82)+(HX(.45)-X(.82))*i/8,.1,0));
 function layoutCards(items){
  const N=innerWidth<620;pinsEl.classList.toggle('many',N&&items.length>7||innerHeight<480&&items.length>3);
- const W=innerWidth,Hh=innerHeight,c0=items[0]&&items[0].P.card,bw=c0?c0.offsetWidth||132:132,bh=c0?c0.offsetHeight||118:118,obst=[];let lines='';
- ['#back','#times','#floors','#mode','#legend','#ttl'].forEach(q=>{const e=$(q);if(e){const r=e.getBoundingClientRect();if(r.width)obst.push(r)}});
- const cd=$('#card');if(cd.classList.contains('on'))obst.push(cd.getBoundingClientRect());
- TAGS.forEach(T=>{if(!T.el.classList.contains('hid'))obst.push(T.el.getBoundingClientRect())});
- /* 다른 부스의 점도 가리지 않게 피해요 */
- items.forEach(it=>obst.push({left:it.ax-12,right:it.ax+12,top:it.ay-12,bottom:it.ay+12,own:it.P}));
- const way=st.focus===2?WAY.map(p=>{v3.copy(p);v3.y+=yOf(2);v3.project(cam);const x=(v3.x+1)/2*W,y=(1-v3.y)/2*Hh,r=N?7:15;return{left:x-r,right:x+r,top:y-r,bottom:y+r}}):[];
- items.sort((a,b)=>a.ax-b.ax);
- const fresh=items.some(it=>!it.P.prev);
- const blocks=(r,o)=>r.x<o.right+4&&r.x+bw+4>o.left&&r.y<o.bottom+4&&r.y+bh+4>o.top;
- const solve=ob=>{const placed=[];let miss=0;
-  const hit=(r,me)=>r.x<6||r.x+bw>W-6||r.y<6||r.y+bh>Hh-6||placed.some(q=>r.x<q.x+bw+6&&r.x+bw+6>q.x&&r.y<q.y+bh+6&&r.y+bh+6>q.y)||ob.some(o=>o.own!==me&&blocks(r,o));
-  const out=items.map(it=>{const P=it.P,cands=[];if(P.prev)cands.push(P.prev);
-   for(let k=0;k<3;k++)OFFS.forEach(o=>cands.push({k,o,below:false}));for(let k=0;k<2;k++)OFFS.forEach(o=>cands.push({k,o,below:true}));
-   let pos=null;for(const c of cands){const r=c.dx!==undefined?{x:it.ax+c.dx,y:it.ay+c.dy}:{x:Math.min(Math.max(it.ax-bw/2+c.o*bw,6),W-6-bw),y:c.below?it.ay+16+c.k*(bh+12):it.ay-16-bh-c.k*(bh*.62+8)};if(!hit(r,P)){pos=r;break}}
-   /* 근처에 자리가 없으면 화면에서 가장 가까운 빈 곳을 찾아요 */
-   if(!pos){let best=1e9;for(let y=6;y+bh<=Hh-6;y+=10)for(let x=6;x+bw<=W-6;x+=10){const dd=Math.hypot(x+bw/2-it.ax,(y+bh/2-it.ay)*1.3);if(dd<best&&!hit({x,y},P)){best=dd;pos={x,y}}}}
-   if(pos)placed.push(pos);else miss++;return pos});return{out,miss}};
- let S=solve(obst.concat(way));if(S.miss&&way.length){const S2=solve(obst);if(S2.miss<S.miss)S=S2}
- const pos=S.out;
- /* 처음 자리를 잡을 때, 두 카드가 자리를 바꿔 점에 더 가까워지면 바꿔요(점선이 엇갈리지 않아요) */
- if(fresh){const cost=(it,r)=>Math.hypot(r.x+bw/2-it.ax,r.y+bh/2-it.ay),covers=(r,it)=>blocks(r,{left:it.ax-12,right:it.ax+12,top:it.ay-12,bottom:it.ay+12});
-  for(let n=0,ch=true;ch&&n<12;n++){ch=false;for(let a=0;a<items.length;a++)for(let b=a+1;b<items.length;b++){const A=items[a],B=items[b],p=pos[a],q=pos[b];if(!p||!q||covers(q,B)||covers(p,A))continue;if(cost(A,q)+cost(B,p)<cost(A,p)+cost(B,q)-2){pos[a]=q;pos[b]=p;ch=true}}}}
- items.forEach((it,i)=>{const P=it.P,r=pos[i];if(!r){P.card.style.visibility='hidden';P.prev=null;return}
-  P.prev={dx:r.x-it.ax,dy:r.y-it.ay};const below=r.y+bh/2>it.ay,tx=Math.min(Math.max(it.ax,r.x+16),r.x+bw-16),ty=below?r.y-5:r.y+bh+5,ey=below?it.ay+9:it.ay-9;
-  P.card.style.visibility='visible';P.card.classList.toggle('below',below);P.card.style.transform=`translate(${r.x.toFixed(1)}px,${r.y.toFixed(1)}px)`;P.card.style.setProperty('--tx',(tx-r.x).toFixed(1)+'px');
-  if(Math.hypot(tx-it.ax,ty-ey)>4)lines+=`<path d="M${tx.toFixed(1)} ${ty.toFixed(1)} L${it.ax.toFixed(1)} ${ey.toFixed(1)}" stroke="${P.col}" stroke-width="1.6" stroke-dasharray="3 3" fill="none"/>`});
+ const W=innerWidth,Hh=innerHeight,c0=items[0]&&items[0].P.card,bw=c0?c0.offsetWidth||132:132,bh=c0?c0.offsetHeight||118:118,G=6,wall=[];let lines='';
+ ['#back','#times','#floors','#mode','#legend','#ttl'].forEach(q=>{const e=$(q);if(e){const r=e.getBoundingClientRect();if(r.width)wall.push({l:r.left,r:r.right,t:r.top,b:r.bottom,w:1})}});
+ const cd=$('#card');if(cd.classList.contains('on')){const r=cd.getBoundingClientRect();wall.push({l:r.left,r:r.right,t:r.top,b:r.bottom,w:1})}
+ const dot=(x,y,r,own)=>({l:x-r,r:x+r,t:y-r,b:y+r,own});
+ items.forEach(it=>wall.push(dot(it.ax,it.ay,11,it.P)));
+ if(st.focus===2)WAY.forEach(p=>{v3.copy(p);v3.y+=yOf(2);v3.project(cam);wall.push(dot((v3.x+1)/2*W,(1-v3.y)/2*Hh,N?6:13))});
+ /* 1. 원래 자리: 방 바깥쪽으로, 점을 막 벗어난 곳 */
+ items.forEach(it=>{const P=it.P;let ux=0,uy=-1;
+  if(P.o){v3.copy(P.p).addScaledVector(P.o,5);v3.y+=yOf(P.n);v3.project(cam);const dx=(v3.x+1)/2*W-it.ax,dy=(1-v3.y)/2*Hh-it.ay,L=Math.hypot(dx,dy);if(L>1){ux=dx/L;uy=dy/L}}
+  const d=Math.min((bw/2+15)/Math.max(Math.abs(ux),.01),(bh/2+15)/Math.max(Math.abs(uy),.01));
+  it.hx=it.cx=it.ax+ux*d;it.hy=it.cy=it.ay+uy*d});
+ /* 2. 겹치면 벌려요. 벌리는 방향은 늘 원래 자리의 앞뒤 순서를 따라서, 카드끼리 자리가 뒤바뀌지 않아요 */
+ const inB=it=>{it.cx=Math.min(Math.max(it.cx,bw/2+6),W-bw/2-6);it.cy=Math.min(Math.max(it.cy,bh/2+6),Hh-bh/2-6)};
+ const apart=()=>{let hit=0;
+  for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const A=items[i],B=items[j],dx=B.cx-A.cx,dy=B.cy-A.cy;if(Math.abs(dx)>=bw+G||Math.abs(dy)>=bh+G)continue;hit++;
+   const hx=B.hx-A.hx,hy=B.hy-A.hy,sx=hx<0?-1:1,sy=hy<0?-1:1,ox=bw+G-sx*dx,oy=bh+G-sy*dy;
+   /* 원래 자리에서 더 떨어져 있는 쪽으로 벌리면 조금만 움직여도 돼요 */
+   if(ox<=oy){A.cx-=sx*ox/2;B.cx+=sx*ox/2}else{A.cy-=sy*oy/2;B.cy+=sy*oy/2}}
+  items.forEach(it=>{wall.forEach(o=>{const g=o.w?6:3,l=it.cx-bw/2-g,r=it.cx+bw/2+g,t=it.cy-bh/2-g,b=it.cy+bh/2+g;if(l>=o.r||r<=o.l||t>=o.b||b<=o.t)return;hit++;
+    const c=[[o.l-r,0],[o.r-l,0],[0,o.t-b],[0,o.b-t]].filter(m=>{const x=it.cx+m[0],y=it.cy+m[1];return x>=bw/2+5&&x<=W-bw/2-5&&y>=bh/2+5&&y<=Hh-bh/2-5}).sort((p,q)=>Math.hypot(...p)-Math.hypot(...q))[0];
+    if(c){it.cx+=c[0];it.cy+=c[1]}});inB(it)});return hit};
+ items.forEach(inB);
+ for(let k=0;k<70;k++){const w=.16*(1-k/70);items.forEach(it=>{it.cx+=(it.hx-it.cx)*w;it.cy+=(it.hy-it.cy)*w});apart()}
+ for(let k=0;k<40&&apart();k++);
+ /* 3. 그래도 겹치는 카드는 가장 가까운 빈 곳으로 (아주 좁은 화면) */
+ const bad=(it,x,y)=>items.some(q=>q!==it&&!q.out&&Math.abs(q.cx-x)<bw+2&&Math.abs(q.cy-y)<bh+2)||wall.some(o=>x-bw/2-2<o.r&&x+bw/2+2>o.l&&y-bh/2-2<o.b&&y+bh/2+2>o.t);
+ items.forEach(it=>{if(!bad(it,it.cx,it.cy))return;let best=1e9,bx,by;for(let y=bh/2+6;y<=Hh-bh/2-6;y+=9)for(let x=bw/2+6;x<=W-bw/2-6;x+=9){const d=Math.hypot(x-it.hx,y-it.hy);if(d<best&&!bad(it,x,y)){best=d;bx=x;by=y}}if(best<1e9){it.cx=bx;it.cy=by}else it.out=true});
+ const now=performance.now(),k=st.snap||REDUCED?1:1-Math.exp(-Math.min(60,now-(st.ct||now))/90);st.ct=now;let moving=false;
+ items.forEach(it=>{const P=it.P;if(it.out){P.card.style.visibility='hidden';P.at=null;return}
+  const ox=it.cx-it.ax,oy=it.cy-it.ay;if(!P.at||k===1)P.at={x:ox,y:oy};else{P.at.x+=(ox-P.at.x)*k;P.at.y+=(oy-P.at.y)*k;if(Math.hypot(ox-P.at.x,oy-P.at.y)>.4)moving=true}
+  const x=it.ax+P.at.x-bw/2,y=it.ay+P.at.y-bh/2,qx=Math.min(Math.max(it.ax,x+14),x+bw-14),side=it.ay>y+4&&it.ay<y+bh-4,below=!side&&y+bh/2>it.ay;
+  /* 카드에서 점까지 잇는 막대: 위아래로 서 있으면 꼬리에서, 옆에 서 있으면 옆면에서 나와요 */
+  const tx=side?(it.ax<x+bw/2?x:x+bw):qx,ty=side?Math.min(Math.max(it.ay,y+14),y+bh-14):below?y:y+bh,L=Math.hypot(tx-it.ax,ty-it.ay)||1;
+  P.card.style.visibility='visible';P.card.classList.toggle('below',below);P.card.classList.toggle('side',side);P.card.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;P.card.style.setProperty('--tx',(qx-x).toFixed(1)+'px');
+  if(L>12)lines+=`<path d="M${tx.toFixed(1)} ${ty.toFixed(1)} L${(it.ax+(tx-it.ax)*9/L).toFixed(1)} ${(it.ay+(ty-it.ay)*9/L).toFixed(1)}" stroke="${P.col}" stroke-width="2.4" stroke-linecap="round" fill="none"/>`});
+ st.snap=false;if(moving)stir(200);
  plines.innerHTML=lines}
 
 /* ---------- 카드 ---------- */
@@ -345,6 +358,8 @@ function applyTT(){
 try{const P=window.parent!==window&&parent.SITE_BOOTHS;if(P)D.booths.forEach(b=>{const x=P.find(q=>q.id===b.id);if(x)b.t=x.t})}catch(e){}
 TT=SITE?SITE.get():(+q.get('t')||0);applyTT();
 $('#times').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||+b.dataset.t===TT)return;TT=+b.dataset.t;applyTT();if(SITE)try{SITE.set(TT)}catch(_){}});
+/* 모형을 열어 둔 채 다음 타임이 되면 사이트를 따라 바꿔요 */
+if(SITE)setInterval(()=>{try{const t=SITE.get();if(t!==TT){TT=t;applyTT();stir(1200,true)}}catch(_){}},5000);
 const F0=+q.get('f')||0;
 st.gap=REDUCED||F0?GAP:H;layout();
 const az0=cam.aspect<.62?-1.05:-.62;cam.position.set(Math.sin(az0)*100,70,Math.cos(az0)*100);const B0=/^(yj|yh)$/.test(q.get('b')||'')?q.get('b'):'';ctl.target.set(CX,8,0);cam.position.x+=CX;st.b=B0;{const V=B0?viewOf(0,B0):{x:CX,z:0};camTo(new THREE.Vector3(V.x,GAP*2,V.z),fitDist(B0?(cam.aspect<.62?40:57):0),Math.PI*.36,0)}const tgEnd=ctl.target.clone();
@@ -364,7 +379,7 @@ function frame(){requestAnimationFrame(frame);const raw=clock.getDelta(),dt=Math
  if(Math.abs(st.gap-st.gapTo)>.005){st.gap+=(st.gapTo-st.gap)*(1-Math.exp(-dt*(REDUCED?60:3.2)));layout();act=true}
  for(let n=1;n<=5;n++){const F=FLR[n];if(Math.abs(F.op-F.to)>.003){F.op+=(F.to-F.op)*(1-Math.exp(-dt*7));setOpacity(n,F.op);act=true}}
  if(act)stir(300,true);
- if(st.tw){const T=st.tw;T.t+=dt/T.dur;const k=ease(Math.min(1,T.t));cam.position.lerpVectors(T.p0,T.p1,k);ctl.target.lerpVectors(T.t0,T.t1,k);if(T.t>=1){st.tw=null;freshCards()}stir(500)}
+ if(st.tw){const T=st.tw;T.t+=dt/T.dur;const k=ease(Math.min(1,T.t));cam.position.lerpVectors(T.p0,T.p1,k);ctl.target.lerpVectors(T.t0,T.t1,k);if(T.t>=1)st.tw=nullstir(500)}
  if(ctl.update())stir(500);
  if(now>wake){drew=false;return}
  /* 느린 기기에서는 화질을 한 단계 낮춰 부드럽게 움직여요 */

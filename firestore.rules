@@ -1,9 +1,15 @@
 rules_version = '2';
 // 천년제 Firestore 보안 규칙이에요. Firebase 콘솔 → Firestore → 규칙 에 그대로 붙여 넣고 게시해요.
-// - 공연 진행: 누구나 지금 공연 순서(show/state)를 읽을 수 있고, 무대 담당만 바꿀 수 있어요.
+// - 공연: 누구나 순서(show/list)와 지금 차례(show/state)를 읽을 수 있어요. 공개하지 않은 공연은 이름 없이 {h: 1}만 있어요.
+//   예상 시간(stage/times)은 공연자와 진행 담당만, ??? 공연의 진짜 이름(stage/names)은 진행 담당만 읽어요.
+//   공연자 명단(perf/<학교 이메일>)은 본인 것만 읽어요.
 // - 내 4타임: 학생은 학교 계정으로 로그인해서 자기 배정(me4/<자기 학교 이메일>)만 읽을 수 있어요.
-//   다른 사람 배정은 읽을 수 없어요. 배정은 admins 에 등록된 계정만 올려요 (me-tools/upload.html).
-// - admins: 콘솔에서만 넣어요. 이 파일이나 저장소에는 이메일을 넣지 않아요.
+//   다른 사람 배정은 읽을 수 없어요. 배정은 관리자만 올려요 (me-tools/upload.html).
+// - admins/<학교 이메일> 의 role 이 권한이에요.
+//     'owner'  모든 권한. Firebase 콘솔에서만 넣을 수 있어요.
+//     'stage'  공연 순서 넘기기만. owner 가 admin.html 에서 주고 빼요.
+//     없음     순서 넘기기, 순서표와 4타임 배정 올리기 (콘솔에서 넣은 관리자)
+//   이 파일이나 저장소에는 이메일을 넣지 않아요.
 // - 마이크로소프트 로그인은 email_verified 를 주지 않아서, 대신 로그인 방법과 학교 도메인을 확인해요.
 //   그래서 학교에 등록하는 앱은 꼭 "이 조직 디렉터리의 계정만(단일 테넌트)"이어야 해요.
 service cloud.firestore {
@@ -17,15 +23,36 @@ service cloud.firestore {
         && request.auth.token.email is string
         && schoolEmail().matches('[^@]+@sshs[.]hs[.]kr');
     }
-    function isAdmin() {
+    function myRole() {
+      return get(/databases/$(database)/documents/admins/$(schoolEmail())).data.get('role', 'admin');
+    }
+    // 진행 담당: admins 에 있는 모든 계정
+    function isStaff() {
       return isSchool()
         && exists(/databases/$(database)/documents/admins/$(schoolEmail()));
     }
+    // 관리자: 순서만 넘기는 진행 담당은 빼요
+    function isAdmin() {
+      return isStaff() && myRole() != 'stage';
+    }
+    function isOwner() {
+      return isStaff() && myRole() == 'owner';
+    }
+    function isPerformer() {
+      return isSchool()
+        && exists(/databases/$(database)/documents/perf/$(schoolEmail()));
+    }
+    function isSchoolId(id) {
+      return id.matches('[0-9a-z._-]+@sshs[.]hs[.]kr');
+    }
 
+    // 지금 차례. open 은 끝나서 이름이 공개된 ??? 공연이에요
     match /show/state {
       allow read: if true;
-      allow write: if isAdmin()
-        && request.resource.data.keys().hasOnly(['part', 'idx', 'updatedAt'])
+      allow create, update: if isStaff()
+        && request.resource.data.keys().hasOnly(['part', 'idx', 'updatedAt', 'open'])
+        && request.resource.data.get('open', {}) is map
+        && request.resource.data.get('open', {}).size() <= 30
         && request.resource.data.part in [1, 2]
         && request.resource.data.idx is int
         && request.resource.data.idx >= -1
@@ -33,12 +60,69 @@ service cloud.firestore {
         && request.resource.data.updatedAt == request.time;
     }
 
-    // 무대 담당 페이지와 배정 올리기 페이지가 "내가 등록돼 있나"만 확인할 수 있어요
+    // 공개 순서표
+    match /show/list {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['p1', 'p2', 'updatedAt'])
+        && request.resource.data.p1 is list
+        && request.resource.data.p2 is list
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    // 팀별 예상 시간: 공연자와 진행 담당만
+    match /stage/times {
+      allow get: if isStaff() || isPerformer();
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['p1', 'p2', 'gap', 'updatedAt'])
+        && request.resource.data.p1 is list
+        && request.resource.data.p2 is list
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    // ??? 공연의 진짜 이름: 진행 담당만
+    match /stage/names {
+      allow get: if isStaff();
+      allow create, update: if isAdmin();
+    }
+
+    // 공연자 명단: 문서 이름이 학교 이메일, 내용은 {t: [내 공연]} 하나예요
+    match /perf/{email} {
+      allow get: if (isSchool() && schoolEmail() == email) || isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if isAdmin()
+        && isSchoolId(email)
+        && request.resource.data.keys().hasOnly(['t'])
+        && request.resource.data.t is list;
+      allow delete: if isAdmin();
+    }
+
+    // 권한: 본인 것은 확인할 수 있고, owner 만 진행 담당을 넣고 빼요. owner 자신은 여기서 못 바꿔요
     match /admins/{email} {
-      allow read: if request.auth != null
-        && request.auth.token.email is string
-        && schoolEmail() == email;
-      allow write: if false;
+      allow get: if (isSchool() && schoolEmail() == email) || isOwner();
+      allow list: if isOwner();
+      allow create, update: if isOwner()
+        && email != schoolEmail()
+        && isSchoolId(email)
+        && request.resource.data.keys().hasOnly(['role', 'name', 'at'])
+        && request.resource.data.role == 'stage'
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 40
+        && request.resource.data.at == request.time;
+      allow delete: if isOwner() && email != schoolEmail();
+    }
+
+    // 진행 권한 요청: 본인 이름으로만 보낼 수 있고 owner 만 모아 봐요
+    match /asks/{email} {
+      allow get: if (isSchool() && schoolEmail() == email) || isOwner();
+      allow list: if isOwner();
+      allow create, update: if isSchool()
+        && schoolEmail() == email
+        && request.resource.data.keys().hasOnly(['name', 'at'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 40
+        && request.resource.data.at == request.time;
+      allow delete: if (isSchool() && schoolEmail() == email) || isOwner();
     }
 
     // 내 4타임 배정: 문서 이름이 학교 이메일, 내용은 {act: 활동 코드} 하나예요
@@ -46,7 +130,7 @@ service cloud.firestore {
       allow get: if (isSchool() && schoolEmail() == email) || isAdmin();
       allow list: if isAdmin();
       allow create, update: if isAdmin()
-        && email.matches('[0-9a-z._-]+@sshs[.]hs[.]kr')
+        && isSchoolId(email)
         && request.resource.data.keys().hasOnly(['act'])
         && request.resource.data.act in ['war', 'run', 'sin', 'movie', 'arcade'];
       allow delete: if isAdmin();

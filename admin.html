@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>천년제 공연 진행 (무대 담당)</title>
+<title>천년제 공연 진행</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -15,7 +15,6 @@ body{margin:0;font-family:var(--ff);color:var(--ink);background:linear-gradient(
 button{font:inherit;color:inherit}
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top h1{margin:0;font-size:17px;font-weight:900}
-.top small{font-size:12px;font-weight:700;color:var(--ink3)}
 .top .acct{margin-left:auto;display:flex;align-items:center;gap:8px;min-width:0;font-size:12px;color:var(--ink3);font-weight:700}
 .top .acct span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .btn2{flex:none;height:34px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink2);font-size:13px;font-weight:800;cursor:pointer}
@@ -55,43 +54,88 @@ h3{margin:30px 0 0;font-size:16px;font-weight:900}
 .list .st{font-size:11.5px;font-weight:900;padding:2px 7px;border-radius:7px}
 .list .on button{background:linear-gradient(120deg,#EEE8FF,#FFE8F2);border-color:#FF9AC5}
 .list .on .st{background:#FF4F98;color:#fff}
-.list .done button{opacity:.5}
+.list .done button{background:#E4E3EA;border-color:#D6D4DF;color:#5E5C70}
+.list .done .n{background:none;color:#8C8A9C}
+.list .done .st{background:#CFCDD9;color:#55536A}
+.q{display:inline-block;padding:0 6px;border-radius:6px;background:#EFEBFF;color:#5B3FE0;font-size:11.5px;font-style:normal;font-weight:900;line-height:18px;vertical-align:1px}
+.qn{margin:12px 0 0;font-size:13px;font-weight:700;color:#5B3FE0;line-height:1.5}
+/* 탭 */
+.tabs{display:flex;gap:4px;max-width:560px;margin:0 auto;padding:12px 16px 0}
+.tabs button{flex:1;height:44px;border:0;border-radius:12px;background:none;font-size:15px;font-weight:800;color:var(--ink3);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.tabs i{display:inline-block;min-width:18px;margin-left:6px;padding:0 5px;border-radius:9px;background:#FF4F98;color:#fff;font-size:11.5px;font-style:normal;line-height:18px;vertical-align:1px}
+h3.first{margin-top:6px}
+/* 담당자 */
+.ppl,.pv{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.ppl li{display:flex;align-items:center;gap:8px;min-height:56px;padding:8px 10px 8px 16px;border:1px solid #ECE8F7;border-radius:14px;background:#fff}
+.ppl .t,.pv .t{flex:1;min-width:0}
+.ppl .t b,.pv .t b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ppl .t span,.pv .t span{display:block;font-size:12.5px;color:var(--ink2)}
+.ppl .st{padding:2px 9px;border-radius:8px;background:#EFEBFF;color:#5B3FE0;font-size:12px;font-weight:900}
+.btn2.ok{border-color:var(--ink);background:var(--ink);color:#fff}
+.ppl .btn2{height:40px}
+.add{display:flex;gap:8px;margin-top:10px}
+.add input,.gap input{height:46px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:800 16px var(--ff)}
+.add input{flex:1;min-width:0}
+.add .btn2{height:46px;font-size:14px}
+/* 순서표 */
+.tw{margin-top:12px;overflow-x:auto;border:1px solid #ECE8F7;border-radius:12px;background:#fff}
+.tw table{border-collapse:collapse;width:100%;font-size:12.5px;white-space:nowrap}
+.tw th,.tw td{padding:7px 10px;text-align:left;border-bottom:1px solid #F1EEFA}
+.tw th{background:#F6F3FF;font-weight:800}
+.tw tr:last-child td{border-bottom:0}
+.tips{margin:10px 0 0;padding-left:18px;font-size:13px;line-height:1.65;color:var(--ink2)}
+textarea{display:block;width:100%;margin-top:14px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:500 13.5px/1.5 var(--ff);resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,.file:focus-within{outline:3px solid rgba(124,92,255,.45);outline-offset:2px}
+.file{display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.probs{margin:14px 0 0;padding:12px 14px 12px 30px;border-radius:12px;background:#FFE5F0;color:#A01C55;font-size:13.5px;font-weight:700;line-height:1.6}
+.late{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#FFF3D9;color:#7A4A06;font-size:13.5px;font-weight:700;line-height:1.55}
+.gap{display:flex;align-items:center;gap:8px;margin-top:20px;font-size:14.5px;font-weight:800}
+.gap input{width:84px;text-align:center}
+.pv li{display:flex;align-items:center;gap:12px;min-height:50px;padding:7px 14px;border:1px solid #ECE8F7;border-radius:14px;background:#fff}
+.pv .n{width:22px;font-weight:900;color:#7C5CFF}
+.pv .pc{flex:none;font-size:12.5px;font-weight:800;color:var(--ink2)}
+.pv .pc b{color:#B0215F}
+.foot{margin-top:28px}
+.foot a{color:#5B3FE0;font-weight:800}
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:calc(100% - 32px);padding:12px 18px;border-radius:14px;background:var(--ink);color:#fff;font-size:14px;font-weight:800;box-shadow:0 12px 30px rgba(20,26,58,.3);z-index:10}
 .toast.err{background:#C2306E}
 </style>
 </head>
 <body>
 <header class="top">
-  <div><h1>공연 진행</h1><small>무대 담당용</small></div>
+  <h1>공연 진행</h1>
   <div class="acct" id="acct" hidden><span id="acctName"></span><button class="btn2" id="out" type="button">로그아웃</button></div>
 </header>
+<nav class="tabs" id="tabs" hidden aria-label="보기 전환"></nav>
 <main id="app"><div class="msg"><h2>불러오는 중이에요</h2></div></main>
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script src="setlist.js"></script>
 <script src="live-config.js"></script>
-<script src="live-core.js"></script>
+<script src="live-core.js?v=2"></script>
 <script>
 (function(){
 'use strict';
-var LIVE=window.LIVE,SL=window.SETLIST||{1:[],2:[]};
-var app=document.getElementById('app'),toastEl=document.getElementById('toast');
-var state=null,view=null,busy=false,watching=false,toastT=null;
+var LIVE=window.LIVE,app=document.getElementById('app'),tabsEl=document.getElementById('tabs'),toastEl=document.getElementById('toast');
+var user=null,role=null,page='run',state=null,list=null,names=null,times=null,staff=null,asks=null,asked=false;
+var view=null,busy=false,toastT=null,offs=[],roleOff=null,got={};
+var plan=null,planErr=[],planText='',sending='';
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function teams(p){return SL[p]||[]}
-function name(t){return t?(t.who||t.title||''):''}
 function toast(t,err){
   toastEl.textContent=t;toastEl.classList.toggle('err',!!err);toastEl.hidden=false;
   clearTimeout(toastT);toastT=setTimeout(function(){toastEl.hidden=true},err?5000:2200);
 }
 function msg(h,p,extra){app.innerHTML='<div class="msg"><h2>'+h+'</h2>'+(p?'<p>'+p+'</p>':'')+(extra||'')+'</div>'}
+function why(e){return e&&/permission/i.test(e.code||e.message||'')?'이 계정에는 권한이 없어요':'반영하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요'}
+if(!LIVE){msg('공연 진행 연결이 아직 설정되지 않았어요','live-config.js 에 Firebase 설정을 넣으면 켜져요.');return}
 
-if(!LIVE){
-  msg('공연 진행 연결이 아직 설정되지 않았어요','live-config.js 에 Firebase 설정을 넣으면 켜져요. 연결 없이 미리 보려면 주소 끝에 <b>?live=demo</b>를 붙여 주세요.');
-  return;
-}
-
+function teams(p){return list&&list[p]||[]}
+function team(p,i){var t=teams(p)[i];if(!t) return null;return t.h?(names&&names[p+'-'+i]||{title:'이름이 없는 공연'}):t}
+function secret(p,i){var t=teams(p)[i];return !!(t&&t.h)}
+function name(p,i){var t=team(p,i);return t?(t.title||t.who||''):''}
+function canEdit(){return role==='owner'||role==='admin'}
 /* 보고 있는 부의 지금 순서: -1 시작 전, 팀 수 이상이면 끝 */
 function curOf(p){
   if(!state) return -1;
@@ -99,109 +143,272 @@ function curOf(p){
   return state.part>p?teams(p).length:-1;
 }
 
+/* ---------- 위쪽 탭: 권한에 따라 달라요 ---------- */
+function drawTabs(){
+  var T=[['run','진행']];
+  if(role==='owner') T.push(['staff','담당자',asks&&asks.length]);
+  if(canEdit()) T.push(['list','순서표']);
+  if(!T.some(function(t){return t[0]===page})) page='run';
+  tabsEl.hidden=T.length<2;
+  tabsEl.innerHTML=T.map(function(t){return '<button type="button" data-page="'+t[0]+'" aria-pressed="'+(t[0]===page)+'">'+t[1]+(t[2]?'<i aria-label="새 요청 '+t[2]+'개">'+t[2]+'</i>':'')+'</button>'}).join('');
+}
 function render(){
-  if(view==null) view=state?state.part:1;
-  var p=view,L=teams(p),n=L.length,c=curOf(p),livePart=state&&state.idx>=0&&state.idx<teams(state.part).length?state.part:0;
-  var h=LIVE.demo?'<p class="demo">미리 보기예요. 같은 브라우저의 사이트 탭(?live=demo)에만 보여요.</p>':'';
-  h+='<div class="seg" role="group" aria-label="1부 2부 선택">'+[1,2].map(function(k){
-    return '<button type="button" data-part="'+k+'" aria-pressed="'+(k===p)+'">'+k+'부'+(livePart===k?'<span class="dot" aria-label="진행 중"></span>':'')+'</button>';
-  }).join('')+'</div>';
-
-  if(!n){
-    h+='<div class="msg"><h2>'+p+'부 명단이 아직 없어요</h2><p>setlist.js 에 공연 순서를 넣으면 여기에 나와요.</p></div>';
-    app.innerHTML=h;return;
-  }
-  if(c>=0&&c<n){
-    h+='<section class="now on"><p class="lbl">지금 공연 중</p><p class="no">'+p+'부 '+(c+1)+'번째</p><h2>'+esc(L[c].title||L[c].who)+'</h2>'+(L[c].title&&L[c].who?'<p class="who">'+esc(L[c].who)+'</p>':'')+'</section>';
-    h+='<p class="next">'+(c+1<n?'다음 차례: <b>'+(c+2)+'번 '+esc(name(L[c+1]))+'</b>':'마지막 팀이에요')+'</p>';
-  }else if(c<0){
-    h+='<section class="now"><p class="lbl off">시작 전</p><h2>'+p+'부가 아직 시작 전이에요</h2><p class="who">첫 팀: '+esc(name(L[0]))+'</p></section>';
-  }else{
-    h+='<section class="now"><p class="lbl off">끝</p><h2>'+p+'부 공연이 끝났어요</h2></section>';
-  }
-  var go=c<0?{t:p+'부 시작',s:'1번 '+name(L[0])+' 공연 시작'}:c<n-1?{t:'이 팀 끝났어요',s:'다음: '+(c+2)+'번 '+name(L[c+1])}:c===n-1?{t:'마지막 팀 끝났어요',s:p+'부를 끝내요'}:null;
-  h+='<button class="big" id="go" type="button"'+(go&&!busy?'':' disabled')+'>'+(go?esc(go.t)+'<small>'+esc(go.s)+'</small>':p+'부가 끝났어요')+'</button>';
-  h+='<div class="row"><button class="btn2" id="undo" type="button"'+(c<0||busy?' disabled':'')+'>되돌리기</button></div>';
-  h+='<h3>순서 고치기</h3><p class="hint">잘못 눌렀다면, 지금 실제로 공연 중인 팀을 눌러 주세요.</p><ol class="list">'+L.map(function(t,i){
-    var cls=i===c?'on':(i<c?'done':''),st=i===c?'<span class="st">지금</span>':'';
-    return '<li class="'+cls+'"><button type="button" data-i="'+i+'"><span class="n">'+(i+1)+'</span><span class="t"><b>'+esc(t.title||t.who)+'</b>'+(t.title&&t.who?'<span>'+esc(t.who)+'</span>':'')+'</span>'+st+'</button></li>';
-  }).join('')+'</ol>';
-  app.innerHTML=h;
+  if(!role) return;
+  drawTabs();
+  var keep=document.activeElement&&document.activeElement.id,h=page==='staff'?staffHTML():page==='list'?listHTML():runHTML();
+  if(LIVE.demo) h='<p class="demo">미리 보기예요. 이 브라우저 안에서만 바뀌어요.</p>'+h;
+  if(app.innerHTML!==h) app.innerHTML=h;
+  if(keep&&document.getElementById(keep)&&document.activeElement.id!==keep) document.getElementById(keep).focus();
 }
 
-function write(idx,okText){
+/* ---------- 진행 ---------- */
+function runHTML(){
+  if(!got.list||!got.state||!got.names) return '<div class="msg"><h2>불러오는 중이에요</h2></div>';
+  if(view==null) view=state?state.part:1;
+  var p=view,L=teams(p),n=L.length,c=curOf(p),livePart=state&&state.idx>=0&&state.idx<teams(state.part).length?state.part:0;
+  var h='<div class="seg" role="group" aria-label="1부 2부 선택">'+[1,2].map(function(k){
+    return '<button type="button" data-part="'+k+'" aria-pressed="'+(k===p)+'">'+k+'부'+(livePart===k?'<span class="dot" aria-label="진행 중"></span>':'')+'</button>';
+  }).join('')+'</div>';
+  if(!n) return h+'<div class="msg"><h2>'+p+'부 순서표가 아직 없어요</h2><p>'+(canEdit()?'순서표를 올리면 여기에 나와요.':'순서표가 올라오면 여기에 바로 나와요.')+'</p></div>'+(canEdit()?'<button class="big" type="button" data-page="list">순서표 올리기</button>':'');
+  function tag(i){return secret(p,i)?' <em class="q">???</em>':''}
+  if(c>=0&&c<n){
+    var t=team(p,c);
+    h+='<section class="now on"><p class="lbl">지금 공연 중</p><p class="no">'+p+'부 '+(c+1)+'번째</p><h2>'+esc(t.title||t.who)+'</h2>'+(t.title&&t.who?'<p class="who">'+esc(t.who)+'</p>':'')+
+      (secret(p,c)?'<p class="qn">다른 사람에게는 ???로 보여요. 끝났다고 누르면 이름이 공개돼요.</p>':'')+'</section>';
+    h+='<p class="next">'+(c+1<n?'다음 차례: <b>'+(c+2)+'번 '+esc(name(p,c+1))+'</b>'+tag(c+1):'마지막 팀이에요')+'</p>';
+  }else if(c<0) h+='<section class="now"><p class="lbl off">시작 전</p><h2>'+p+'부가 아직 시작 전이에요</h2><p class="who">첫 팀: '+esc(name(p,0))+tag(0)+'</p></section>';
+  else h+='<section class="now"><p class="lbl off">끝</p><h2>'+p+'부 공연이 끝났어요</h2></section>';
+  var go=c<0?{t:p+'부 시작',s:'1번 '+name(p,0)+' 공연 시작'}:c<n-1?{t:(c+1)+'번째 팀 끝났어요',s:'다음: '+(c+2)+'번 '+name(p,c+1)}:c===n-1?{t:'마지막 팀 끝났어요',s:p+'부를 끝내요'}:null;
+  h+='<button class="big" id="go" type="button"'+(go&&!busy?'':' disabled')+'>'+(go?esc(go.t)+'<small>'+esc(go.s)+'</small>':p+'부가 끝났어요')+'</button>';
+  h+='<div class="row"><button class="btn2" id="undo" type="button"'+(c<0||busy?' disabled':'')+'>되돌리기</button>'+
+    (canEdit()?'<button class="btn2" id="reset" type="button"'+(!state||state.part===1&&state.idx<0||busy?' disabled':'')+'>연습 끝, 처음으로</button>':'')+'</div>';
+  h+='<h3>순서 고치기</h3><p class="hint">잘못 눌렀다면, 지금 실제로 공연 중인 팀을 눌러 주세요.</p><ol class="list">'+L.map(function(_,i){
+    var t=team(p,i),cls=i===c?'on':(i<c?'done':''),st=i===c?'<span class="st">지금</span>':i<c?'<span class="st">끝</span>':'';
+    return '<li class="'+cls+'"><button type="button" data-i="'+i+'"><span class="n">'+(i+1)+'</span><span class="t"><b>'+esc(t.title||t.who)+tag(i)+'</b>'+(t.title&&t.who?'<span>'+esc(t.who)+'</span>':'')+'</span>'+st+'</button></li>';
+  }).join('')+'</ol>';
+  return h;
+}
+function write(part,idx,okText){
   if(busy) return;
-  var p=view;
   /* 다른 부가 진행 중이면 한 번 물어봐요 */
-  if(state&&state.part!==p&&state.idx>=0&&state.idx<teams(state.part).length&&!confirm(state.part+'부가 아직 진행 중이에요. '+p+'부로 넘어갈까요?')) return;
+  if(state&&state.part!==part&&state.idx>=0&&state.idx<teams(state.part).length&&!confirm(state.part+'부가 아직 진행 중이에요. '+part+'부로 넘어갈까요?')) return;
   busy=true;render();
   var t0=Date.now();
-  LIVE.write({part:p,idx:idx}).then(function(){
-    toast(okText||'모든 화면에 반영했어요');
-  },function(e){
-    var denied=e&&/permission/i.test(e.code||e.message||'');
-    toast(denied?'이 계정은 공연 진행을 바꿀 권한이 없어요':'반영하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요',true);
-  }).then(function(){
+  LIVE.write({part:part,idx:idx},list,names).then(function(){toast(okText||'모든 화면에 반영했어요')},function(e){toast(why(e),true)}).then(function(){
     /* 두 번 눌러 두 팀이 넘어가지 않게 잠깐 쉬어요 */
     setTimeout(function(){busy=false;render()},Math.max(0,1200-(Date.now()-t0)));
   });
 }
 
-app.addEventListener('click',function(e){
-  var b=e.target.closest('button');if(!b||b.disabled) return;
-  if(b.dataset.part){view=+b.dataset.part;render();return}
-  var c=curOf(view);
-  if(b.id==='go'){write(c+1,c+1>=teams(view).length?view+'부를 끝냈어요':null);return}
-  if(b.id==='undo'){write(Math.max(-1,c-1),'한 팀 되돌렸어요');return}
-  if(b.dataset.i!=null){
-    var i=+b.dataset.i,t=teams(view)[i];
-    if(i===c) return;
-    if(confirm((i+1)+'번 '+name(t)+' 팀을 지금 공연 중으로 바꿀까요?')) write(i,(i+1)+'번 팀으로 바꿨어요');
-  }
-});
+/* ---------- 담당자 ---------- */
+function idOf(e){return e.split('@')[0]}
+function staffHTML(){
+  if(!staff||!asks) return '<div class="msg"><h2>불러오는 중이에요</h2></div>';
+  var me=LIVE.emailOf(user),h='<h3 class="first">권한 요청</h3>';
+  h+=asks.length?'<ul class="ppl">'+asks.map(function(a){
+    return '<li><span class="t"><b>'+esc(a.d&&a.d.name||idOf(a.id))+'</b><span>'+esc(idOf(a.id))+'</span></span><button class="btn2" type="button" data-deny="'+esc(a.id)+'">거절</button><button class="btn2 ok" type="button" data-grant="'+esc(a.id)+'" data-name="'+esc(a.d&&a.d.name||'')+'">허락</button></li>';
+  }).join('')+'</ul>':'<p class="hint">새 요청이 없어요. 담당자에게 이 페이지 주소를 보내면, 로그인하고 요청을 누를 수 있어요.</p>';
+  h+='<div class="row"><button class="btn2" type="button" id="copy">이 페이지 주소 복사</button></div>';
+  h+='<h3>직접 넣기</h3><form class="add" id="addF"><input id="addId" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="교번 5자리" aria-label="담당자 교번 5자리"><button class="btn2 ok" type="submit">담당자로 넣기</button></form>';
+  h+='<h3>지금 담당자</h3><p class="hint">진행 담당은 공연 순서만 넘길 수 있어요. 다른 사람에게 권한을 주거나 순서표를 바꿀 수는 없어요.</p><ul class="ppl">'+staff.slice().sort(function(a,b){return (b.id===me)-(a.id===me)||(a.id<b.id?-1:1)}).map(function(a){
+    var r=a.d&&a.d.role;
+    return '<li><span class="t"><b>'+esc(a.d&&a.d.name||idOf(a.id))+'</b><span>'+esc(idOf(a.id))+', '+(r==='owner'?'모든 권한':r==='stage'?'진행 담당':'진행과 순서표')+'</span></span>'+(a.id===me?'<span class="st">나</span>':r==='owner'?'':'<button class="btn2" type="button" data-revoke="'+esc(a.id)+'">빼기</button>')+'</li>';
+  }).join('')+'</ul>';
+  return h;
+}
+function act(pr,ok){pr.then(function(){toast(ok)},function(e){toast(why(e),true)})}
 
-function startWatch(){
-  if(watching) return;watching=true;
-  LIVE.watch(function(s){state=s;render()},function(){toast('연결이 끊겼어요. 새로고침해 주세요',true)});
+/* ---------- 순서표 올리기 ---------- */
+var COLS=[['part',/^(몇 ?)?부$/,'부'],['team',/팀|공연 ?이름/,'팀'],['song',/곡|노래/,'곡'],['time',/시간|길이|^분$/,'시간'],['genre',/종류|장르/,'종류'],['hide',/비공개|숨/,'비공개'],['who',/공연자|교번|계정/,'공연자 교번']];
+var SAMPLE=[['부','팀','곡','시간','종류','비공개','공연자 교번'],['1','가나다 밴드','첫 번째 노래','4:30','밴드','','24001 24002'],['1','가나다 밴드','두 번째 노래','3:50','','',''],['1','라마바 댄스부','','6:00','댄스','O','24003']];
+function cells(text){
+  var sep=text.split(/\r?\n/)[0].indexOf('\t')>=0?'\t':',',rows=[],row=[],f='',q=false;
+  for(var i=0;i<text.length;i++){
+    var c=text.charAt(i);
+    if(q){if(c==='"'){if(text.charAt(i+1)==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"'&&!f) q=true;
+    else if(c===sep){row.push(f);f=''}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&text.charAt(i+1)==='\n') i++;row.push(f);rows.push(row);row=[];f=''}
+    else f+=c;
+  }
+  if(f!==''||row.length){row.push(f);rows.push(row)}
+  return rows.map(function(r){return r.map(function(x){return x.trim()})});
+}
+/* 4:30, 4분 30초, 4.5, 4, 0:04:30 → 초 */
+function secs(v){
+  v=String(v||'').replace(/\s/g,'');var m;
+  if((m=/^(\d+):(\d{1,2})$/.exec(v))) return +m[1]*60+ +m[2];
+  if((m=/^(\d+):(\d{1,2}):(\d{1,2})$/.exec(v))) return +m[1]&&!+m[3]?+m[1]*60+ +m[2]:+m[1]*3600+ +m[2]*60+ +m[3];
+  if((m=/^(?:(\d+(?:\.\d+)?)분)?(?:(\d+)초)?$/.exec(v))&&(m[1]||m[2])) return Math.round((+m[1]||0)*60)+(+m[2]||0);
+  if(/^\d+(\.\d+)?$/.test(v)) return Math.round(+v*60);
+  return 0;
+}
+function readPlan(text){
+  var rows=cells(text.replace(/^\uFEFF/,'')),head=-1,at={},bad=[];
+  for(var r=0;r<Math.min(rows.length,10);r++){
+    var f={};rows[r].forEach(function(c,i){COLS.some(function(k){if(f[k[0]]==null&&k[1].test(c)){f[k[0]]=i;return true}return false})});
+    if(f.part!=null&&f.team!=null){head=r;at=f;break}
+  }
+  if(head<0) return {bad:['제목 줄을 찾지 못했어요. 첫 줄에 부, 팀, 곡, 시간, 종류, 비공개, 공연자 교번이 있어야 해요.']};
+  ['time','who'].forEach(function(k){if(at[k]==null) bad.push('"'+COLS.filter(function(c){return c[0]===k})[0][2]+'" 열이 없어요.')});
+  var T={1:[],2:[]},part=0,cur=null;
+  rows.slice(head+1).forEach(function(row,x){
+    function g(k){return at[k]==null?'':row[at[k]]||''}
+    if(!row.some(function(c){return c})) return;
+    var line=head+x+2,pp=g('part').replace(/[^\d]/g,''),tn=g('team');
+    if(pp){if(pp!=='1'&&pp!=='2'){bad.push(line+'번째 줄: 부는 1이나 2여야 해요');return}if(+pp!==part) cur=null;part=+pp}
+    if(!part){bad.push(line+'번째 줄: 몇 부인지 비어 있어요');return}
+    if(tn&&(!cur||cur.n!==tn)){cur={n:tn,g:'',h:false,s:[],e:[]};T[part].push(cur)}   /* 같은 팀이 이어지면 곡만 더해요 */
+    if(!cur){bad.push(line+'번째 줄: 팀 이름이 비어 있어요');return}
+    if(g('genre')) cur.g=g('genre');
+    if(/^(o|ㅇ|y|yes|예|네|v|1|true|비공개|숨김|\?+)$/i.test(g('hide'))) cur.h=true;
+    var t=secs(g('time'));
+    if(g('song')||g('time')){cur.s.push({n:g('song'),t:t});if(!t&&g('time')) bad.push(line+'번째 줄: 시간을 알 수 없어요 ('+g('time')+')')}
+    g('who').split(/[\s,;\/]+/).filter(Boolean).forEach(function(w){
+      w=w.toLowerCase();var e=/^\d{5}$/.test(w)?w+'@'+LIVE.school:LIVE.isSchool(w)?w:'';
+      if(!e) bad.push(line+'번째 줄: 교번 5자리가 아니에요 ('+w+')');else if(cur.e.indexOf(e)<0) cur.e.push(e);
+    });
+  });
+  var out={list:{1:[],2:[]},times:{1:[],2:[],gap:0},names:{},perf:{},teams:T,bad:bad,late:0};
+  [1,2].forEach(function(p){T[p].forEach(function(t,i){
+    var songs=t.s.map(function(x){return x.n}).filter(Boolean).join(', '),pub={title:t.n.slice(0,80),who:songs.slice(0,160),genre:t.g.slice(0,20)},sum=t.s.reduce(function(a,x){return a+x.t},0);
+    if(!sum||t.s.some(function(x){return !x.t})){out.late++;sum=0}   /* 곡 하나라도 시간이 비면 그 팀은 아직 모르는 걸로 둬요 */
+    if(t.h){out.list[p].push({h:1});out.names[p+'-'+i]=pub}else out.list[p].push(pub);
+    out.times[p].push(sum);
+    t.e.forEach(function(e){(out.perf[e]=out.perf[e]||[]).push({p:p,i:i,n:pub.title,s:t.s})});
+  })});
+  if(!T[1].length&&!T[2].length) bad.push('팀이 하나도 없어요.');
+  return out;
+}
+function ms(s){return Math.floor(s/60)+'분'+(s%60?' '+s%60+'초':'')}
+function total(p){var a=plan.times[p],g=gapSec();return a.reduce(function(x,y){return x+y},0)+Math.max(0,a.length-1)*g}
+function sumText(p){var n=plan.times[p].filter(function(t){return !t}).length;return n===plan.times[p].length?'예상 시간이 아직 없어요.':(n?'시간이 있는 팀만 합치면 약 ':'모두 합쳐 약 ')+ms(total(p))+' 걸려요.'}
+var gapVal=null;
+function gapSec(){return Math.round((gapVal==null?(times?times.gap/60:0):gapVal)*60)}
+function listHTML(){
+  var has=teams(1).length+teams(2).length,h='<h3 class="first">순서표 올리기</h3><p class="hint">'+(has?'지금 1부 '+teams(1).length+'팀, 2부 '+teams(2).length+'팀이 올라가 있어요. 새로 올리면 통째로 바뀌어요.':'아직 올린 순서표가 없어요.')+' 엑셀에서 표를 제목 줄까지 복사해 붙여 넣거나, CSV 파일을 골라 주세요.</p>';
+  h+='<div class="tw"><table><thead><tr>'+SAMPLE[0].map(function(c){return '<th>'+c+'</th>'}).join('')+'</tr></thead><tbody>'+SAMPLE.slice(1).map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>';
+  h+='<ul class="tips"><li>위에서 아래로 공연하는 순서예요. 곡이 여러 개면 같은 팀을 여러 줄로 써요.</li><li>비공개에 O를 쓰면 끝날 때까지 ???로 보여요.</li><li>예상 시간과 공연자 교번은 공개되지 않아요. 예상 시간은 공연자에게만 보여요.</li></ul>';
+  h+='<textarea id="paste" rows="5" spellcheck="false" placeholder="여기에 붙여 넣어 주세요" aria-label="순서표 붙여 넣기">'+esc(planText)+'</textarea>';
+  h+='<div class="row"><label class="btn2 file">CSV 파일 고르기<input type="file" id="file" accept=".csv,.tsv,.txt,text/csv"></label><button class="btn2" type="button" id="blank">빈 표 받기</button></div>';
+  if(planErr.length) h+='<ul class="probs">'+planErr.slice(0,20).map(function(b){return '<li>'+esc(b)+'</li>'}).join('')+(planErr.length>20?'<li>그 밖에 '+(planErr.length-20)+'곳</li>':'')+'</ul>';
+  if(plan){
+    if(plan.late) h+='<p class="late">예상 시간이 빈 팀이 '+plan.late+'팀이에요. 지금 올려도 돼요. 시간을 채워 다시 올릴 때까지 공연자에게는 몇 분 대신 몇 팀 남았는지 보여요.</p>';
+    h+='<label class="gap">팀 사이 준비 시간 <input id="gap" type="number" min="0" max="30" step="0.5" inputmode="decimal" value="'+gapSec()/60+'"> 분</label>';
+    [1,2].forEach(function(p){if(!plan.teams[p].length) return;
+      h+='<h3>'+p+'부, '+plan.teams[p].length+'팀</h3><p class="hint" id="sum'+p+'">'+sumText(p)+'</p><ol class="pv">'+plan.teams[p].map(function(t,i){
+        return '<li><span class="n">'+(i+1)+'</span><span class="t"><b>'+esc(t.n)+(t.h?' <em class="q">???</em>':'')+'</b><span>'+esc(t.s.map(function(x){return (x.n||'곡')+(x.t?' '+ms(x.t):'')}).join(', '))+'</span></span><span class="pc">'+(t.e.length?t.e.length+'명':'<b>공연자 없음</b>')+'</span></li>';
+      }).join('')+'</ol>';
+    });
+    h+='<button class="big" id="send" type="button"'+(sending?' disabled':'')+'>'+(sending||'이 순서표 올리기<small>공연자 '+Object.keys(plan.perf).length+'명에게 내 공연 탭이 생겨요</small>')+'</button>';
+  }
+  h+='<p class="hint foot">4타임 배정표는 <a href="me-tools/upload.html">4타임 배정 올리기</a>에서 올려요.</p>';
+  return h;
+}
+function take(text){
+  planText=text;plan=null;planErr=[];
+  if(text.trim()){var r=readPlan(text);planErr=r.bad;if(!r.bad.length) plan=r}
+  render();
+  var go=document.getElementById(plan?'send':'paste');if(text.trim()&&go) go.scrollIntoView({block:plan?'end':'center'});
+}
+function decode(buf){
+  try{return new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){return new TextDecoder('euc-kr').decode(buf)}   /* 한국어 엑셀의 "CSV (쉼표로 분리)" */
+}
+function send(){
+  if(!plan||sending) return;
+  if(teams(1).length+teams(2).length&&!confirm('지금 올라가 있는 순서표를 이 순서표로 바꿀까요?')) return;
+  var pl=plan;pl.times.gap=gapSec();sending='올리는 중이에요';render();
+  LIVE.upload(pl,function(d,t){var b=document.getElementById('send');if(b) b.textContent='올리는 중이에요 ('+d+'/'+t+')'}).then(function(){
+    /* 이미 진행 중이었다면, 새 순서표에 맞춰 공개된 이름을 다시 정해요 */
+    if(state&&state.idx>=0&&(Object.keys(pl.names).length||Object.keys(state.open).length)) return LIVE.write({part:state.part,idx:Math.min(state.idx,pl.list[state.part].length)},pl.list,pl.names);
+  }).then(function(){
+    sending='';plan=null;planText='';page='run';view=null;render();toast('순서표를 올렸어요');
+  },function(e){sending='';render();toast(/permission/i.test(e&&(e.code||e.message)||'')?'이 계정에는 권한이 없어요':'올리지 못했어요. 같은 표로 다시 올려 주세요',true)});
 }
 
-/* ---------- 로그인 ---------- */
-var inApp=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent);
-var SCHOOL=(window.LIVE_CONFIG||{}).school||'sshs.hs.kr';
-function isSchool(email){return !!email&&email.toLowerCase().slice(-SCHOOL.length-1)==='@'+SCHOOL}
-document.getElementById('out').addEventListener('click',function(){LIVE.signOut()});
-LIVE.onUser(function(user){
-  var acct=document.getElementById('acct');
-  acct.hidden=!user||LIVE.demo;
-  document.getElementById('acctName').textContent=user&&user.email||'';
-  if(!user){
-    msg('무대 담당 로그인','무대 담당으로 등록된 학교 계정만 공연 진행을 바꿀 수 있어요.',
-      '<button class="big" id="in" type="button">학교 계정으로 로그인<small>마이크로소프트 365 ('+esc(SCHOOL)+')</small></button>'+
-      (inApp?'<p class="warn">카카오톡 같은 앱 안의 브라우저에서는 로그인이 잘 안 돼요. 오른쪽 위 메뉴에서 사파리나 크롬으로 열어 주세요.</p>':''));
-    document.getElementById('in').addEventListener('click',function(){
-      LIVE.signIn().catch(function(e){
-        var c=(e&&e.code)||'';
-        if(/popup-closed|cancelled-popup/.test(c)) return;
-        toast(/popup-blocked/.test(c)?'로그인 창이 막혔어요. 팝업을 허용하고 다시 눌러 주세요':
-              /operation-not-allowed|invalid-oauth|configuration-not-found/.test(c)?'학교 계정 로그인이 아직 켜지지 않았어요. 홍보부에 알려 주세요':
-              '로그인하지 못했어요. 다시 눌러 주세요',true);
-      });
-    });
-    return;
+/* ---------- 누르기 ---------- */
+document.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b||b.disabled) return;
+  var d=b.dataset;
+  if(d.page){page=d.page;render();window.scrollTo(0,0);return}
+  if(d.part){view=+d.part;render();return}
+  if(d.grant){act(LIVE.grant(d.grant,d.name),'진행 담당으로 넣었어요');return}
+  if(d.deny){act(LIVE.deny(d.deny),'요청을 지웠어요');return}
+  if(d.revoke){if(confirm(idOf(d.revoke)+' 계정의 권한을 뺄까요?')) act(LIVE.revoke(d.revoke),'권한을 뺐어요');return}
+  var c=role?curOf(view):0;
+  if(b.id==='go') write(view,c+1,c+1>=teams(view).length?view+'부를 끝냈어요':null);
+  else if(b.id==='undo') write(view,Math.max(-1,c-1),'한 팀 되돌렸어요');
+  else if(b.id==='reset'){if(confirm('1부 시작 전으로 되돌릴까요? 모든 화면이 처음으로 돌아가요.')){busy=false;state=null;view=1;write(1,-1,'처음으로 되돌렸어요')}}
+  else if(b.id==='send') send();
+  else if(b.id==='blank'){
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+SAMPLE[0].join(',')+'\r\n'],{type:'text/csv'}));a.download='공연 순서표.csv';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
   }
-  if(!LIVE.demo&&!isSchool(user.email)){
-    msg('학교 계정으로 로그인해 주세요',(user.email?esc(user.email)+' 은(는) ':'이 계정은 ')+'학교 계정('+esc(SCHOOL)+')이 아니에요. 오른쪽 위 로그아웃을 누르고 학교 계정으로 다시 로그인해 주세요.');
-    return;
-  }
-  msg('확인 중이에요');
-  LIVE.isAdmin(user).then(function(ok){
-    if(!ok){
-      msg('무대 담당으로 등록되지 않은 계정이에요',esc(user.email)+' 계정은 아직 등록되지 않았어요. 홍보부에 이 주소 그대로 등록을 부탁해 주세요.');
-      return;
-    }
-    render();startWatch();
+  else if(b.id==='copy') navigator.clipboard.writeText(location.href.split(/[?#]/)[0]).then(function(){toast('주소를 복사했어요')},function(){toast('복사하지 못했어요. 주소창의 주소를 보내 주세요',true)});
+  else if(b.id==='ask'){b.disabled=true;LIVE.ask(user).then(null,function(e){b.disabled=false;toast(why(e),true)})}
+  else if(b.id==='in') LIVE.signIn().catch(function(e){
+    var k=(e&&e.code)||'';
+    if(/popup-closed|cancelled-popup/.test(k)) return;
+    toast(/popup-blocked/.test(k)?'로그인 창이 막혔어요. 팝업을 허용하고 다시 눌러 주세요':/operation-not-allowed|invalid-oauth|configuration-not-found/.test(k)?'학교 계정 로그인이 아직 켜지지 않았어요. 홍보부에 알려 주세요':'로그인하지 못했어요. 다시 눌러 주세요',true);
   });
+  else if(d.i!=null){
+    var i=+d.i;if(i===c) return;
+    if(confirm((i+1)+'번 '+name(view,i)+' 팀을 지금 공연 중으로 바꿀까요?')) write(view,i,(i+1)+'번 팀으로 바꿨어요');
+  }
 });
+document.addEventListener('submit',function(e){
+  e.preventDefault();if(e.target.id!=='addF') return;
+  var v=document.getElementById('addId').value.trim();
+  if(!/^\d{5}$/.test(v)){toast('교번 5자리를 넣어 주세요',true);return}
+  if(v+'@'+LIVE.school===LIVE.emailOf(user)){toast('이미 모든 권한이 있어요');return}
+  document.getElementById('addId').value='';act(LIVE.grant(v+'@'+LIVE.school,''),v+' 계정을 진행 담당으로 넣었어요');
+});
+app.addEventListener('change',function(e){
+  if(e.target.id==='paste'&&e.target.value!==planText) take(e.target.value);
+  if(e.target.id==='file'&&e.target.files[0]) e.target.files[0].arrayBuffer().then(function(b){take(decode(b))});
+});
+app.addEventListener('input',function(e){
+  if(e.target.id==='paste'&&/paste|drop/i.test(e.inputType||'')) take(e.target.value);   /* 직접 고칠 때는 칸을 벗어나면 확인해요 */
+  if(e.target.id==='gap'){gapVal=Math.min(30,Math.max(0,+e.target.value||0));[1,2].forEach(function(p){var s=document.getElementById('sum'+p);if(s) s.textContent=sumText(p)})}
+});
+
+/* ---------- 로그인과 권한 ---------- */
+function unwatch(){offs.forEach(function(f){f()});offs=[];got={};state=list=names=times=staff=asks=null}
+function bad(e){toast(/permission/i.test(e&&e.code||'')?'이 계정에는 권한이 없어요':'연결이 끊겼어요. 새로 고쳐 주세요',true)}
+function onRole(r){
+  if(r===role&&offs.length) return;
+  unwatch();role=r;tabsEl.hidden=true;
+  if(!r){
+    /* 권한이 없으면 요청할 수 있어요. 허락을 받으면 이 화면이 바로 바뀌어요 */
+    asked=false;noRole();
+    offs.push(LIVE.watchAsk(user,function(v){asked=v;noRole()}));
+    return;
+  }
+  offs.push(LIVE.watch(function(s){state=s;got.state=1;render()},bad),LIVE.watchList(function(l){list=l;got.list=1;render()},bad),LIVE.watchNames(function(n){names=n;got.names=1;render()},bad));
+  if(canEdit()) offs.push(LIVE.watchTimes(function(t){times=t;if(page==='list'&&!plan) render()},bad));
+  if(role==='owner') offs.push(LIVE.watchStaff(function(a){staff=a;render()},bad),LIVE.watchAsks(function(a){asks=a;render()},bad));
+  render();
+}
+function noRole(){
+  msg(asked?'요청을 보냈어요':'아직 진행 권한이 없어요',asked?'허락을 받으면 이 화면이 바로 진행 화면으로 바뀌어요.':esc(LIVE.emailOf(user))+' 계정으로 들어왔어요. 공연 진행을 맡았다면 권한을 요청해 주세요.',
+    asked?'':'<button class="big" id="ask" type="button">권한 요청하기</button>');
+}
+var inApp=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent);
+document.getElementById('out').addEventListener('click',function(){LIVE.signOut()});
+LIVE.onUser(function(u){
+  user=u;role=null;unwatch();if(roleOff){roleOff();roleOff=null}
+  var e=LIVE.emailOf(u);
+  document.getElementById('acct').hidden=!u||LIVE.demo;document.getElementById('acctName').textContent=e;tabsEl.hidden=true;
+  if(!u&&LIVE.demo){LIVE.signIn();return}
+  if(!u){
+    msg('공연 진행 로그인','공연 진행을 맡은 사람만 쓰는 페이지예요.',
+      '<button class="big" id="in" type="button">학교 계정으로 로그인<small>마이크로소프트 365 ('+esc(LIVE.school)+')</small></button>'+
+      (inApp?'<p class="warn">카카오톡 같은 앱 안의 브라우저에서는 로그인이 잘 안 돼요. 오른쪽 위 메뉴에서 사파리나 크롬으로 열어 주세요.</p>':''));
+    return;
+  }
+  if(!LIVE.isSchool(e)){msg('학교 계정으로 로그인해 주세요',(e?esc(e)+' 은(는) ':'이 계정은 ')+'학교 계정이 아니에요. 오른쪽 위 로그아웃을 누르고 학교 계정으로 다시 로그인해 주세요.');return}
+  msg('확인 중이에요');
+  roleOff=LIVE.watchRole(u,onRole);
+},function(){msg('로그인 도구를 불러오지 못했어요','인터넷 연결을 확인하고 새로 고쳐 주세요.')});
 })();
 </script>
 </body>
