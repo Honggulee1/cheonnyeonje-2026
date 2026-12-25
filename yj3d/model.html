@@ -21,8 +21,6 @@ button{font:inherit;color:inherit}
 .fl:hover{background:#EEF1F8}
 .fl[aria-pressed=true]{background:#FF4F98;color:#fff}
 .fl.s{font-size:13px}
-#mode{right:16px;bottom:calc(22px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;padding:12px 18px 12px 14px;border:0;border-radius:999px;background:#fff;box-shadow:var(--sh);font-weight:700;font-size:15px;cursor:pointer}
-#mode svg{width:20px;height:20px}
 #legend{left:16px;bottom:calc(22px + env(safe-area-inset-bottom));display:flex;gap:14px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:var(--sh);font-size:13px;font-weight:600;color:var(--ink2)}
 #legend span{display:flex;align-items:center;gap:6px}
 #legend i{width:12px;height:12px;border-radius:4px}
@@ -64,6 +62,13 @@ button{font:inherit;color:inherit}
 .ftag.hid{opacity:0;pointer-events:none}
 .stag{position:absolute;left:0;top:0;padding:6px 11px;border-radius:999px;background:var(--y);color:var(--ink);font-weight:800;font-size:12.5px;box-shadow:0 4px 14px rgba(20,26,58,.2);white-space:nowrap;transition:opacity .3s}
 .stag.hid{opacity:0}
+/* 4타임: 부스 대신 활동 다섯 곳과 장소를 보여 줘요. 누르는 곳이 아니라 읽는 안내예요 */
+#four{right:16px;top:74px;width:290px;box-sizing:border-box;padding:14px 18px;border-radius:18px;background:rgba(255,255,255,.95);box-shadow:var(--sh)}
+#four[hidden],#times [hidden]{display:none}
+#four h2{margin:0 0 6px;font-size:15px;font-weight:800}
+#four p{display:flex;justify-content:space-between;gap:12px;margin:0;padding:5px 0;font-size:14px;line-height:1.35;word-break:keep-all}
+#four p b{font-weight:700}#four p span{color:var(--ink2);font-weight:600;text-align:right}
+#four .me b{color:#A85F00}
 #card{left:16px;bottom:calc(22px + env(safe-area-inset-bottom));width:340px;max-width:calc(100vw - 32px);background:#fff;border-radius:22px;box-shadow:0 18px 48px rgba(20,26,58,.24);overflow:hidden;opacity:0;transform:translateY(18px);pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.16,1,.3,1);z-index:6}
 #card.on{opacity:1;transform:none;pointer-events:auto}
 #card .ph{position:relative;aspect-ratio:16/8;background:#EEF1F8}
@@ -76,17 +81,17 @@ button{font:inherit;color:inherit}
 #card p{word-break:keep-all;overflow-wrap:anywhere;margin:10px 0 14px;font-size:14px;line-height:1.55;color:#343B5C}
 #card .go{box-sizing:border-box;margin:0 18px 18px;display:flex;justify-content:center;align-items:center;gap:8px;padding:13px 16px;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;text-decoration:none}
 #card .x{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.92);cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-#back:focus-visible,.fl:focus-visible,#mode:focus-visible,#card a:focus-visible,#card button:focus-visible,.ftag:focus-visible{outline:3px solid var(--yj);outline-offset:3px}
+#back:focus-visible,.fl:focus-visible,#card a:focus-visible,#card button:focus-visible,.ftag:focus-visible{outline:3px solid var(--yj);outline-offset:3px}
 #veil{position:fixed;inset:0;z-index:20;background:#EEF1F8;display:grid;place-items:center;color:var(--ink);transition:opacity .7s;font-weight:700}
 #veil.off{opacity:0;pointer-events:none}
 #veil div{display:flex;flex-direction:column;align-items:center;gap:14px}
 #veil i{width:40px;height:40px;border-radius:50%;border:3px solid rgba(20,26,58,.12);border-top-color:var(--yj);animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (max-width:640px){
-  #ttl{display:none}#times{left:auto;right:12px;transform:none}#times button{height:34px;padding:0 9px;font-size:13px}
+  #ttl{display:none}#times{left:auto;right:12px;transform:none}#times button{height:34px;padding:0 6px;font-size:13px}
+  #four{left:12px;right:12px;top:auto;width:auto;bottom:calc(16px + env(safe-area-inset-bottom));padding:10px 16px}#four p{padding:3px 0}
   #back{left:12px}#floors{left:12px}#ttl{right:12px;font-size:13px;padding:10px 14px}
   #legend{display:none}
-  #mode{right:12px;padding:11px 14px 11px 12px;font-size:14px}
   #card{left:12px;right:12px;width:auto;bottom:calc(84px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap}
   #card .ph{position:static;flex:0 0 96px;aspect-ratio:auto}
   #card img{position:static;width:96px;height:100%;min-height:112px}
@@ -115,11 +120,11 @@ button{font:inherit;color:inherit}
 <div id="pins" aria-label="부스 위치"></div>
 <a id="back" class="ui" href="../index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>부스 지도</a>
 <div id="ttl" class="ui">층별 부스 모형</div>
-<div id="times" class="ui" role="group" aria-label="운영 타임으로 보기"><button data-t="0" aria-pressed="true">전체</button><button data-t="1" aria-pressed="false">1타임</button><button data-t="2" aria-pressed="false">2타임</button><button data-t="3" aria-pressed="false">3타임</button></div>
+<div id="times" class="ui" role="group" aria-label="운영 타임으로 보기"><button data-t="0" aria-pressed="true">전체</button><button data-t="1" aria-pressed="false">1타임</button><button data-t="2" aria-pressed="false">2타임</button><button data-t="3" aria-pressed="false">3타임</button><button data-t="4" aria-pressed="false" hidden>4타임</button></div>
 <div id="floors" class="ui" role="group" aria-label="층 고르기"></div>
 <div id="hint" class="ui">끌어서 돌려 보고, 층을 누르면 그 층 부스가 보여요</div>
 <div id="legend" class="ui" aria-hidden="true"><span><i style="background:#3D5BD9"></i>예지관 부스</span><span><i style="background:#E0568A"></i>융합인재관 부스</span><span><i style="background:#FFD66B"></i>가운데 계단</span><span><i style="background:#CFE0F0"></i>화장실</span></div>
-<button id="mode" class="ui" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>건물로 합치기</span></button>
+<div id="four" class="ui" role="status" hidden></div>
 <div id="card" class="ui" role="dialog" aria-label="부스 설명">
   <div class="ph"><img alt=""><button class="x" aria-label="닫기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141A3A" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="bd"><div class="where"></div><h2></h2><div class="club"></div><div class="when"></div><p></p></div>
@@ -246,7 +251,7 @@ for(let n=1;n<=4;n++)buildFloor(n);buildRoof();
 /* 층을 잇는 계단 기둥 */
 const shaft=new THREE.Mesh(new THREE.BoxGeometry(S1-S0,1,ZN-ZBK),new THREE.MeshBasicMaterial({color:0xFFD66B,transparent:true,opacity:.22,depthWrite:false}));scene.add(shaft);
 
-/* ---------- 펼치기, 합치기, 고르기 ---------- */
+/* ---------- 펼치기, 고르기 ---------- */
 const st={gap:H,gapTo:GAP,focus:0,b:'',tw:null,user:false};
 const yOf=n=>(n-1)*st.gap;
 function layout(){for(let n=1;n<=5;n++)FLR[n].g.position.y=yOf(n);const top=4*st.gap;shaft.scale.y=Math.max(.01,top-.2);shaft.position.set(SM,top/2+.1,(ZN+ZBK)/2);const exp=(st.gap-H)/(GAP-H);shaft.material.opacity=.22*exp;shaft.visible=exp>.02;
@@ -265,7 +270,6 @@ function camTo(target,dist,polar,dur,az=Math.atan2(cam.position.x-ctl.target.x,c
 function viewOf(n,b){const N=cam.aspect<.62;return b==='yh'?{x:HX(.5),z:HZ(.5),r:N?27:34}:b==='yj'||n>3?{x:0,z:0,r:N?31:47}:{x:N&&n?CX+5:CX,z:0,r:N?36:56}}
 function focus(n,now,b){st.focus=n;st.b=b||'';freshCards();for(let k=1;k<=5;k++){FLR[k].to=!n||k===n?1:k>n?.012:.05;FLR[k].labs.visible=n?k===n:false}
  document.querySelectorAll('.fl').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n?'true':'false'));
- if(st.gap<GAP-.5&&n){st.gapTo=GAP;setMode()}
  if(n){ctl.autoRotate=false;const pl=Math.PI*(cam.aspect<.62?.2:.24),V=viewOf(n,st.b),tg=new THREE.Vector3(V.x,(n-1)*GAP,V.z);const az=azOf(n,st.b);camTo(tg,floorDist(n,tg,pl,fitDist(V.r),az),pl,now?0:1.1,az)}else{const V=st.b?viewOf(0,st.b):{x:CX,z:0};camTo(new THREE.Vector3(V.x,(st.gapTo*4)/2,V.z),fitDist(st.b?(cam.aspect<.62?40:57):0),Math.PI*.36,now?0:1.1,azOf(0,st.b))}
  if(n)$('#hint').classList.add('off')}
 /* 층을 고르면 그 층 부스 점이 모두 화면 안에 들어올 때까지 카메라를 조금씩 뒤로 빼요(좁은 휴대폰에서 끝 교실이 잘리지 않게) */
@@ -273,8 +277,6 @@ function floorDist(n,tg,polar,d0,az){const pts=PINS.filter(P=>P.n===n&&(!st.b||P
  const tc=cam.clone(),v=new THREE.Vector3();let d=d0;
  for(let i=0;i<10;i++){tc.position.set(tg.x+Math.sin(az)*Math.sin(polar)*d,tg.y+Math.cos(polar)*d,tg.z+Math.cos(az)*Math.sin(polar)*d);tc.lookAt(tg);tc.updateMatrixWorld();
   if(pts.every(p=>{v.copy(p).project(tc);return Math.abs(v.x)<.84&&v.y<(cam.aspect<.62?.56:.74)&&v.y>-.78}))break;d*=1.1}return d}
-function setMode(){const asm=st.gapTo<GAP-.5;$('#mode span').textContent=asm?'층별로 펼치기':'건물로 합치기';$('#mode').setAttribute('aria-pressed',asm?'true':'false')}
-$('#mode').addEventListener('click',()=>{st.gapTo=st.gapTo>H+.5?H:GAP;setMode();if(st.gapTo===H){focus(0)}else camTo(new THREE.Vector3(CX,GAP*2,0),fitDist(),Math.PI*.36,1.1)});
 const FB=[[0,'전체','s'],[5,'옥상','s'],[4,'4F'],[3,'3F'],[2,'2F'],[1,'1F']];
 $('#floors').innerHTML=FB.map(f=>`<button class="fl ${f[2]||''}" data-n="${f[0]}" aria-pressed="${f[0]===0}">${f[1]}</button>`).join('');
 $('#floors').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b){focus(+b.dataset.n);hideCard()}});
@@ -292,6 +294,9 @@ PINS.forEach(P=>{const where=P.n===5?'옥상 천문대':P.bo.room,pick=()=>{if(s
  c.setAttribute('aria-label',`${P.bo.name}, ${whereOf(P.bo)}`);c.addEventListener('click',pick);pinsEl.appendChild(c);P.card=c});
 const TAGS=[1,2,3,4,5].map(n=>{const b=document.createElement('button');b.className='ftag hid';b.textContent=n===5?'옥상':n+'층';b.addEventListener('click',()=>focus(n));pinsEl.appendChild(b);return{n,el:b}});
 const stag=document.createElement('div');stag.className='stag hid';stag.textContent='가운데 계단, 옥상까지 이어져요';pinsEl.appendChild(stag);
+/* 4타임 활동 가운데 이 모형 안에 있는 곳: 신서유기는 예지관 1층 대회의실 */
+const ftag4=document.createElement('div');ftag4.className='stag hid';pinsEl.appendChild(ftag4);
+const F4=(D.floors[1]||[]).find(r=>r.n==='대회의실'),F4P=F4&&new THREE.Vector3((X(F4.r[0])+X(F4.r[1]))/2,1.2,(Z(F4.r[2])+Z(F4.r[3]))/2);
 const v3=new THREE.Vector3();
 function place(el,p,off,minX){v3.copy(p).project(cam);const ok=v3.z<1&&Math.abs(v3.x)<1.2&&Math.abs(v3.y)<1.2;if(ok)el.style.transform=`translate(${Math.max(minX||0,(v3.x+1)/2*innerWidth).toFixed(1)}px,${((1-v3.y)/2*innerHeight).toFixed(1)}px) ${off}`;return ok}
 function pins(){const exp=(st.gap-H)/(GAP-H);const FR=$('#floors').getBoundingClientRect().right,items=[];
@@ -299,6 +304,7 @@ function pins(){const exp=(st.gap-H)/(GAP-H);const FR=$('#floors').getBoundingCl
   if(vis&&st.focus===P.n&&(!st.b||st.b===P.bo.b))items.push({P,ax:(v3.x+1)/2*innerWidth,ay:(1-v3.y)/2*innerHeight});else P.card.style.visibility='hidden'});
  TAGS.forEach(T=>{const vis=place(T.el,new THREE.Vector3(XW-1,yOf(T.n)-.1,ZBK),'translate(calc(-100% - 6px),-50%)',FR+10+T.el.offsetWidth)&&exp>.5&&!st.focus;T.el.classList.toggle('hid',!vis)});
  const sv=place(stag,new THREE.Vector3(SM,4*st.gap+3.6,(ZN+ZBK)/2),'translate(-50%,-140%)')&&exp>.5&&!st.focus;stag.classList.toggle('hid',!sv);
+ const v4=TT===4&&F4P&&place(ftag4,F4P,'translate(-50%,-130%)')&&exp>.5&&(st.focus===1||!st.focus);ftag4.classList.toggle('hid',!v4);
  layoutCards(items)}
 /* 사진 카드 자리 잡기: 카드는 자기 방에 붙어서, 방이 있는 쪽(복도의 북쪽이면 북쪽, 남쪽이면 남쪽) 바깥에 서요.
    옆 카드와 겹치면 복도를 따라 실제 방 순서 그대로 벌려요. 그래서 카드만 봐도 어느 방인지, 어느 방 옆인지 알 수 있어요.
@@ -311,7 +317,7 @@ function layoutCards(items){
  const W=innerWidth,Hh=innerHeight,G=6,wall=[],key=many+'/'+W;let lines='';
  /* 제목 길이에 따라 카드 높이가 달라서 카드마다 크기를 재요. 크기가 바뀔 수 있을 때만 다시 재요 */
  items.forEach(it=>{const P=it.P;if(st.snap||P.k!==key){P.k=key;P.w=P.card.offsetWidth||132;P.h=P.card.offsetHeight||118}it.w=P.w;it.h=P.h});
- ['#back','#times','#floors','#mode','#legend','#ttl'].forEach(q=>{const e=$(q);if(e){const r=e.getBoundingClientRect();if(r.width)wall.push({l:r.left,r:r.right,t:r.top,b:r.bottom,w:1})}});
+ ['#back','#times','#floors','#four','#legend','#ttl'].forEach(q=>{const e=$(q);if(e){const r=e.getBoundingClientRect();if(r.width)wall.push({l:r.left,r:r.right,t:r.top,b:r.bottom,w:1})}});
  const cd=$('#card');if(cd.classList.contains('on')){const r=cd.getBoundingClientRect();wall.push({l:r.left,r:r.right,t:r.top,b:r.bottom,w:1})}
  const dot=(x,y,r,own)=>({l:x-r,r:x+r,t:y-r,b:y+r,own});
  items.forEach(it=>wall.push(dot(it.ax,it.ay,11,it.P)));
@@ -366,14 +372,19 @@ const q=new URLSearchParams(location.search);
 /* ---------- 운영 타임: 사이트에서 열렸으면 사이트에서 고른 타임으로 시작하고, 여기서 바꾸면 사이트도 같이 바뀌어요 ---------- */
 let TT=0;const SITE=(()=>{try{return window.parent!==window&&parent.SITE_TT||null}catch(e){return null}})();
 const runs=bo=>!TT||!!(bo&&bo.t&&bo.t.indexOf(TT)>=0);
-function applyTT(){
+const ME=()=>{try{return window.parent!==window&&parent.ME4||null}catch(e){return null}};
+function fourInfo(){const M=ME(),el=$('#four');el.hidden=TT!==4||!M;if(el.hidden)return;const mine=M.mine();
+ el.innerHTML='<h2>4타임 활동 5곳</h2>'+M.order.map(k=>{const a=M.acts[k];return `<p${k===mine?' class="me"':''}><b>${k===mine?'★ ':''}${esc(a.short)}</b>${a.place?`<span>${esc(a.place)}</span>`:''}</p>`}).join('');
+ ftag4.textContent=(mine==='sin'?'★ ':'')+M.acts.sin.short}
+function applyTT(){fourInfo();
  HL.forEach(h=>{const on=runs(D.booths.find(q=>q.id===h.id));h.hm.visible=on;if(h.lb)h.lb.visible=on;if(h.lb2)h.lb2.visible=!on});
  PINS.forEach(P=>P.off=!runs(P.bo));
  document.querySelectorAll('#times [data-t]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.t===TT)));
  const c=$('#card');if(c.classList.contains('on')&&!runs(D.booths.find(q=>q.id===+c.dataset.id)))hideCard()}
 try{const P=window.parent!==window&&parent.SITE_BOOTHS;if(P)D.booths.forEach(b=>{const x=P.find(q=>q.id===b.id);if(x)b.t=x.t})}catch(e){}
+$('#times [data-t="4"]').hidden=!ME();
 TT=SITE?SITE.get():(+q.get('t')||0);applyTT();
-$('#times').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||+b.dataset.t===TT)return;TT=+b.dataset.t;applyTT();if(SITE)try{SITE.set(TT)}catch(_){}});
+$('#times').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||+b.dataset.t===TT)return;TT=+b.dataset.t;applyTT();if(TT===4)focus(1);if(SITE)try{SITE.set(TT)}catch(_){}});
 /* 모형을 열어 둔 채 다음 타임이 되면 사이트를 따라 바꿔요 */
 if(SITE)setInterval(()=>{try{const t=SITE.get();if(t!==TT){TT=t;applyTT();stir(1200,true)}}catch(_){}},5000);
 const F0=+q.get('f')||0;
@@ -394,7 +405,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{freshCard
 const clock=new THREE.Clock(),ease=t=>1-Math.pow(1-t,3);let drew=false;
 function frame(){requestAnimationFrame(frame);const raw=clock.getDelta(),dt=Math.min(raw,.05),now=performance.now();let act=false;
  if(Math.abs(st.gap-st.gapTo)>.005){st.gap+=(st.gapTo-st.gap)*(1-Math.exp(-dt*(REDUCED?60:3.2)));layout();act=true}
- for(let n=1;n<=5;n++){const F=FLR[n];if(Math.abs(F.op-F.to)>.003){F.op+=(F.to-F.op)*(1-Math.exp(-dt*7));setOpacity(n,F.op);act=true}}
+ for(let n=1;n<=5;n++){const F=FLR[n];if(F.op!==F.to){F.op+=(F.to-F.op)*(1-Math.exp(-dt*7));if(Math.abs(F.op-F.to)<.004)F.op=F.to;setOpacity(n,F.op);act=true}}
  if(act)stir(300,true);
  if(st.tw){const T=st.tw;T.t+=dt/T.dur;const k=ease(Math.min(1,T.t));cam.position.lerpVectors(T.p0,T.p1,k);ctl.target.lerpVectors(T.t0,T.t1,k);if(T.t>=1)st.tw=null;stir(500)}
  if(ctl.update())stir(500);
