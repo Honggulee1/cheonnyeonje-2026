@@ -51,8 +51,16 @@ var ACTS={
   movie: {name:'영화관',            short:'영화관',   place:'시청각실',    meet:null,
     who:'',
     line:'시청각실에 와서 팝콘과 콜라를 받고, 자리에 앉아 영화를 보면 돼요. 팝콘은 더 받을 수 있어요. 담당자가 퍼 드려요.'},
-  arcade:{name:'남궁준 부스',       short:'남궁준 부스', place:null,        meet:null,
-    who:'',line:''}
+  arcade:{name:'오락실',            short:'오락실',   place:'융합과학실 등', meet:null,   /* 배정표에는 '남궁준 부스'로 적힌 활동이에요 */
+    who:'50명',
+    line:'비디오 게임, 보드게임, 몸으로 하는 게임을 골라서 즐기는 곳이에요.',
+    how:[
+      ['여는 곳','융합과학실, 소회의실, 역사관 앞 예지관 공터예요. 상상토의실도 열 수 있어요.'],
+      ['날씨에 따라','아람관 위쪽 야외나 예지관과 의행관 사이 통로에서도 해요.'],
+      ['비디오 게임','마리오 카트 월드, 슈퍼 마리오 파티 잼버리, 스노우 브라더스, 피카츄 배구, e스포츠'],
+      ['머리 쓰는 게임','지뢰찾기, 틀린그림찾기(학교 사진), 사과 게임'],
+      ['보드게임','크로키놀, 클라스크와 여러 보드게임'],
+      ['몸으로 하는 게임','뽈링(대형 볼링), 두더지 게임, 농구 게임']]}
 };
 var ORDER=['war','run','sin','movie','arcade'];
 var TIME='14:15 ~ 15:30';
@@ -154,6 +162,7 @@ function waitHTML(){
     '<h2 class="me-h" id="meTitle">내 배정을 찾고 있어요</h2>'+
     '<div class="me-wait" aria-hidden="true"><i></i><i></i></div>');
 }
+/* 로그아웃은 배정을 못 찾았을 때만 보여요. 다른 학교 계정으로 들어온 사람이 계정을 바꿀 수 있게요 */
 function footHTML(){
   return '<div class="me-foot"><span class="me-who">'+esc(DEMO?'미리 보기 계정':(S.email||(cache&&cache.email)||''))+'</span>'+
     '<button type="button" class="me-edit" data-me="out">로그아웃</button></div>';
@@ -181,11 +190,11 @@ function resultHTML(r){
       (a.place||a.meet?'<dl class="me-dl">'+
         (a.place?'<div><dt>장소</dt><dd>'+esc(a.place)+'</dd></div>':'')+
         (a.meet?'<div><dt>모이는 시간</dt><dd>'+esc(a.meet)+'</dd></div>':'')+
-      '</dl>':'')+(a.line?'<p class="ac-lead">'+esc(a.line)+'</p>':'')+(a.how?infoHTML(a):'')+footHTML());
+      '</dl>':'')+(a.line?'<p class="ac-lead">'+esc(a.line)+'</p>':'')+(a.how?infoHTML(a):''));
   }
   if(r.pending) return shell(WHEN+
     '<h2 class="me-h" id="meTitle">배정표가 아직 안 올라왔어요</h2>'+
-    '<p class="me-p">올라오면 여기에 바로 나와요.</p>'+footHTML());
+    '<p class="me-p">올라오면 여기에 바로 나와요.</p>');
   if(r.missing) return shell(WHEN+
     '<h2 class="me-h" id="meTitle">배정 명단에 내 계정이 없어요</h2>'+
     '<p class="me-p">학생회에 물어봐 주세요. 다른 학교 계정으로 들어왔다면 로그아웃하고 다시 로그인해 주세요.</p>'+footHTML());

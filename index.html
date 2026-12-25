@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&text=%20%EC%B2%AD%EC%B6%98&display=swap">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="me.css?v=5">
+<link rel="stylesheet" href="me.css?v=6">
 <style>
 :root{--ff:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--ink:#141A3A;--ink2:#4F5779;--ink3:#838AAB;--line:#E5E8F2;--soft:#F3F5FB;--night:#070B22;--yj:#3D5BD9;--yh:#E0568A;--wa:#D98A12;--vio:#7C5CFF;--pink:#FF7EB6;--snow:#EDF1FB;--hh:102px}
 *{box-sizing:border-box}
@@ -343,10 +343,9 @@ body.mode-show .live i{background:#7C5CFF}
 
 @keyframes gapH{0%,14%{gap:.03em}58%{gap:.07em}100%{gap:.1em}}
 /* 스크롤 등장 (화면에 들어올 때 한 번) */
-.js [data-rv]{opacity:0;transform:translate3d(0,var(--y,26px),0) scale(var(--s,1));transition:opacity var(--dur,.75s) var(--ease-r) var(--d,0s),transform var(--dur,.75s) var(--ease-x) var(--d,0s),filter var(--dur,.75s) var(--ease-r) var(--d,0s)}
+.js [data-rv]{opacity:0;transform:translate3d(0,var(--y,26px),0);transition:opacity var(--dur,.75s) var(--ease-r) var(--d,0s),transform var(--dur,.75s) var(--ease-x) var(--d,0s),filter var(--dur,.75s) var(--ease-r) var(--d,0s)}
 .js .scard[data-rv]{--dur:.4s}
 .js [data-rv="blur"]{filter:blur(8px)}
-.js [data-rv="zoom"]{--y:0px;--s:1.08;--dur:1.6s}
 .js [data-rv].in{opacity:1;transform:none;filter:none}
 /* 지도 제목 카드 */
 #setsec{padding-top:40px}
@@ -972,7 +971,7 @@ body.mode-show .live i{background:#7C5CFF}
 <script defer src="live-core.js?v=9"></script>
 <script defer src="gate.js?v=2"></script>
 <script defer src="live.js?v=10"></script>
-<script defer src="perf.js?v=15"></script>
+<script defer src="perf.js?v=16"></script>
 <script>
 (function(){
 'use strict';
@@ -2413,7 +2412,7 @@ function lockScroll(on){document.documentElement.style.overflow=on?'hidden':''}
 /* 예지관 3D 창: yj3d/ 페이지를 화면 가득 띄우고, 닫으면 보던 부스를 지도에서 다시 짚어 줘요.
    휴대폰 뒤로 가기로도 닫혀요. */
 var rv3={el:null,id:0};
-var M3V=16;
+var M3V=17;
 function open3D(page,id){
   if(rv3.el) return;
   rv3.id=id||0;
@@ -2433,8 +2432,12 @@ function hide3D(){
   if(id) highlightPin(id);
   if(rv3.after){var b=rv3.after;rv3.after=0;setTimeout(function(){openBooth(b,{from:'map'})},60)}
 }
-function close3D(){if(history.state&&history.state.yj3d) history.back(); else hide3D()}
-window.addEventListener('popstate',function(){if(rv3.el) hide3D()});
+/* 창은 바로 닫고 뒤로 가기 기록은 따로 정리해요. 기록이 되돌아오기를 기다렸다가 닫으면, 휴대폰에 따라 투명한 창이 남아 아무것도 안 눌릴 수 있어요 */
+function close3D(){
+  var h=history.state&&history.state.yj3d;hide3D();
+  if(h){rv3.skip=1;setTimeout(function(){rv3.skip=0},500);history.back()}
+}
+window.addEventListener('popstate',function(){if(rv3.skip){rv3.skip=0;return}if(rv3.el) hide3D()});
 window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.data) return;if(e.data.yj3d==='booth'&&BOOTH[+e.data.id]){rv3.after=+e.data.id;close3D()}else if(e.data.yj3d==='close') close3D()});
 function openBooth(id,opt){
   opt=opt||{};
@@ -2476,7 +2479,7 @@ function exitStreet(silent){
   var v=sv.view,toM=!silent&&v&&(v.b==='yj'||v.b==='yh');state.sv=false;closeSheet();
   /* 예지관·융합인재관에서 나오면 걷던 층의 모형으로 돌아가요(모형이 로드뷰 위로 먼저 떠서 지도가 비치지 않아요) */
   if(toM){openFloor(v.f,v.b,v.focus||0)}
-  stage.classList.remove('cov');street.classList.remove('on');lockScroll(false);
+  stage.classList.remove('cov');street.classList.remove('on');if(!toM) lockScroll(false);
   setTimeout(function(){
     street.hidden=true;mapwrap.classList.remove('street-on');
     if(measure()){clampCam();apply()}
@@ -2581,7 +2584,7 @@ function applyTimeMap(){
   var mine=window.ME4&&ME4.mine();
   $$('.pin4',world).forEach(function(p){var k=p.dataset.four,a=window.ME4&&ME4.acts[k];p.hidden=state.t!==4||!a||!!mine&&k!==mine;   /* 배정된 사람에게는 내 활동만 보여요 */
     if(!a) return;
-    p.classList.toggle('mine',k===mine);$('.pin-room',p).textContent=(k===mine?'★ 내 4타임 · ':'')+a.short;p.setAttribute('aria-label','4타임 '+a.name+(a.place?', '+a.place:'')+(k===mine?' (내 활동)':''))});
+    p.classList.toggle('mine',k===mine);$('.pin-room',p).textContent=(k===mine?'★ ':'')+a.short;p.setAttribute('aria-label','4타임 '+a.name+(a.place?', '+a.place:'')+(k===mine?' (내 활동)':''))});
   $$('.badge',world).forEach(function(b){var e=$('.badge-in b',b);if(e) e.textContent=state.t===4?'':countOf(b.dataset.bld)+'곳'});
   if(!fcard.hidden&&fcard.dataset.bld) showFcard(fcard.dataset.bld);
   if(!state.sv&&mapReady) renderList();
@@ -2816,7 +2819,7 @@ function motionInit(){
   rv(document,'.gcard',110,0,'');
   rv(document,'.stats',0,0,'');
   if(window.innerWidth>=860) $$('.tl').forEach(function(t){rv(t,'.tli',60,0,'')});   /* 휴대폰은 한 화면에 다 있어서 바로 보여 줘요 */
-  rv(document,'.foot-img',0,0,'zoom');
+  rv(document,'.foot-img',0,0,'');
   $$('.foot-in').forEach(function(f){rv(f,'.foot-in>*',90,0,'blur')});
   $$('.hero .snow').forEach(function(c){snowfall(c,{area:9000,max:90})});
   $$('.foot .snow').forEach(function(c){snowfall(c,{area:7000,max:60})});
@@ -2838,10 +2841,13 @@ $$('#schedD .tli').forEach(function(li){if(SLOTS[+li.dataset.i].t==='4타임'){
   });
 }});
 /* 휴대폰: 공연 순서와 하루 일정이 첫 화면에 다 들어오게 줄 높이를 화면에 맞춰요 */
+/* 주소창이 접히고 펴져도 변하지 않는 화면 높이. 그래서 스크롤해도 줄 크기가 그대로예요 */
+var svh=document.createElement('div');svh.style.cssText='position:fixed;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none';document.body.appendChild(svh);
 function fitScreen(){
-  var l=$('#slist'),t=$('#schedD .tl'),vh=document.documentElement.clientHeight,n;
+  var l=$('#slist'),t=$('#schedD .tl'),vh=svh.offsetHeight||document.documentElement.clientHeight,n=l.children.length;
   function left(el){return vh-(el.getBoundingClientRect().top+window.scrollY)}
-  if(!$('#vShow').hidden&&l.offsetParent){n=l.children.length;l.style.setProperty('--lh',Math.min(left(l)-8,n*60)+'px')}
+  /* 진행 탭의 순서도 같은 --lh 를 써서 줄 크기가 공연 순서와 같아요 (거기서는 목록이 숨어 있어서 자리를 계산해요) */
+  if(!$('#vShow').hidden) document.documentElement.style.setProperty('--lh',Math.min((l.offsetParent?left(l):vh-$('.hdr').offsetHeight-108)-8,n*60)+'px');
   if(!$('#vDay').hidden){n=t.children.length;t.style.setProperty('--rh',Math.max(40,Math.min(72,Math.floor((left(t)-8)/n)))+'px')}
 }
 window.addEventListener('resize',fitScreen);
@@ -2861,6 +2867,6 @@ window.addEventListener('hashchange',function(){var h=(location.hash||'').replac
 tick();setInterval(tick,20000);
 })();
 </script>
-<script defer src="me.js?v=9"></script>
+<script defer src="me.js?v=10"></script>
 </body>
 </html>
