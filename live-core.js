@@ -4,7 +4,7 @@
                   idx -1 = 그 부가 아직 시작 전, idx = 팀 수 = 그 부가 끝남
      show/list    {p1:[팀], p2:[팀]}             누구나 읽어요. 공개해도 되는 순서. 비공개 공연은 {h:1}만 있어요
      stage/times  {p1:[초], p2:[초], gap, q1?, q2?}  공연자와 진행 담당만 읽어요. 팀별 예상 시간, q 는 팀별 준비 시간(초, -1 은 gap)
-     stage/names  {'1-3':{title,who}}      진행 담당만 읽어요. ??? 공연의 진짜 이름
+     stage/names  {'1-3':{title,who}, script:{'부:곡 이름':'대본'}}  진행 담당만 읽어요. ??? 공연의 진짜 이름과 진행자 대본
      perf/<학교 이메일> {t:[{p,i,n,s}]}           본인만 읽어요. 내가 서는 공연
      admins/<학교 이메일> {role,name}             role: 'owner' 모든 권한, 'stage' 진행 버튼만, 없으면 예전 관리자
      asks/<학교 이메일> {name,at}                 진행 권한을 달라는 요청
@@ -59,6 +59,7 @@ function demoStore(){
     watch:function(path,cb){return sub(path,function(){cb(raw(path))})},
     watchAll:function(col,cb){return sub(col,function(){cb(all(col))})},
     commit:function(ops){return new Promise(function(r){setTimeout(function(){ops.forEach(function(o){set(o[0],o[1])});r()},120)})},
+    merge:function(path,d){return new Promise(function(r){setTimeout(function(){var o=raw(path)||{};Object.keys(d).forEach(function(k){o[k]=Object.assign({},o[k],d[k])});set(path,o);r()},120)})},
     onUser:function(cb){users.push(cb);setTimeout(function(){cb(user())},0)},
     ready:function(){return Promise.resolve()},
     signIn:function(){return new Promise(function(r){setTimeout(function(){setUser(true);r()},300)})},
@@ -129,6 +130,8 @@ function fbStore(){
       });
       return b.commit();
     })},
+    /* 문서의 다른 칸은 그대로 두고 준 칸만 고쳐요 */
+    merge:function(path,d){return load().then(function(x){return x.fs.setDoc(doc(x,path),d,{merge:true})})},
     onUser:function(cb,onErr){auth().then(function(o){o.a.onAuthStateChanged(o.auth,cb)},function(e){if(onErr) onErr(e);else cb(null)})},
     ready:function(){return auth().then(function(){})},
     /* 학교 마이크로소프트 365 계정으로 로그인해요.
@@ -210,6 +213,11 @@ window.LIVE={
   watchNames:function(cb,onErr){return S.watch('stage/names',function(d){
     var r={};if(d) Object.keys(d).forEach(function(k){if(/^[12]-\d{1,2}$/.test(k)) r[k]=cleanTeam(d[k])});cb(r);
   },onErr)},
+  /* 진행자 대본: stage/names 의 script 칸이에요. 진행 담당만 읽을 수 있어요. {'부:곡 이름':'대본'} */
+  watchScript:function(cb,onErr){return S.watch('stage/names',function(d){
+    var r={},s=d&&d.script;if(s&&typeof s==='object') Object.keys(s).forEach(function(k){if(s[k]) r[k]=str(s[k],5000)});cb(r);
+  },onErr)},
+  saveScript:function(key,text){var o={};o[key]=str(text,5000);return S.merge('stage/names',{script:o})},
   /* 순서를 넘겨요. 끝난 ??? 공연은 진짜 이름을 같이 공개하고, 되돌리면 다시 가려요 */
   write:function(s,list,names){
     var st=cleanState(s);if(!st) return Promise.reject(new Error('bad'));

@@ -80,10 +80,13 @@ service cloud.firestore {
         && request.resource.data.updatedAt == request.time;
     }
 
-    // ??? 공연의 진짜 이름: 진행 담당만
+    // ??? 공연의 진짜 이름과 진행자 대본(script): 진행 담당만 읽어요. 진행 담당은 대본만 고칠 수 있어요
     match /stage/names {
       allow get: if isStaff();
       allow create, update: if isAdmin();
+      allow update: if isStaff()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['script'])
+        && request.resource.data.script is map;
     }
 
     // 공연자 명단: 문서 이름이 학교 이메일, 내용은 {t: [내 공연]} 하나예요
