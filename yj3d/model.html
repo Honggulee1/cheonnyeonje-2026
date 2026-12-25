@@ -194,7 +194,7 @@ function buildWing(n,B,M,g,labs){const rooms=(D.yh||{})[n];if(!rooms)return;cons
   bx(B,'wall',a0,a1,0,WH,b0,b0+t);bx(B,'wall',a0,a1,0,WH,b1-t,b1);bx(B,'wall',a0,a0+t,0,WH,b0,b1);bx(B,'wall',a1-t,a1,0,WH,b0,b1);
   const lw=a1-a0-.5,ld=Math.min(b1-b0-.5,14);let lb=null,lb2=null;
   if(r.n&&ld>1){lb=label(r.n,lw,ld,!!r.b,full);lb.position.set((a0+a1)/2,.11,(b0+b1)/2);labs.add(lb);if(hm){lb2=label(r.n,lw,ld,false,false);lb2.position.copy(lb.position);lb2.visible=false;labs.add(lb2)}}
-  if(hm){HL.push({id:r.b,hm,lb,lb2});const bo=D.booths.find(q=>q.id===r.b);if(bo)PINS.push({bo,n,h:1,p:new THREE.Vector3((a0+a1)/2,1.6,(b0+b1)/2),o:new THREE.Vector3(full?1:(a0+a1)/2<HX(.5)?-1:1,0,0)})}});
+  if(hm){HL.push({id:r.b,hm,lb,lb2});const bo=D.booths.find(q=>q.id===r.b);if(bo)PINS.push({bo,n,h:1,e:[(a1-a0)/2,(b1-b0)/2],p:new THREE.Vector3((a0+a1)/2,1.6,(b0+b1)/2),o:new THREE.Vector3(full?1:(a0+a1)/2<HX(.5)?-1:1,0,0)})}});
  const fh=H-.35;bx(B,'fac',x0,x1,0,fh,z1-.15,z1);bx(B,'fac',x0,x1,0,fh,z0,z0+.15);bx(B,'fac',x0,x0+.15,0,fh,z0,z1);bx(B,'fac',x1-.15,x1,0,fh,z0,z1);
  if(LINK[n]){bx(B,'fac',XE,x0,0,fh,PZ+.35,PZ+.5);bx(B,'fac',XE,x0,0,fh,-PZ-.5,-PZ-.35)}}
 function wingEdge(edge){const x0=HX(0),x1=HX(1),z0=HZ(0),z1=HZ(1),m=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(x1-x0,.35,z1-z0)),edge.material);m.position.set((x0+x1)/2,-.175,(z0+z1)/2).sub(edge.position);edge.add(m)}
@@ -213,7 +213,7 @@ function buildFloor(n){const B={},M=mats(),g=new THREE.Group(),fac=new THREE.Gro
   if(k!=='hall'){const t=.12;bx(B,'wall',x0,x1,0,WH,z0,z0+t);bx(B,'wall',x0,x1,0,WH,z1-t,z1);bx(B,'wall',x0,x0+t,0,WH,z0,z1);bx(B,'wall',x1-t,x1,0,WH,z0,z1);if(wk==='glass')bx(B,'glass',x0,x1,0,WH*1.4,r.r[3]<=.5?z1-.06:z0,r.r[3]<=.5?z1:z0+.06)}
   const name=r.k==='wc'?wcName(n,r):r.n,lw=x1-x0-.5,ld=(k==='hall'?z1-ZS:z1-z0)-.5;
   let lb=null,lb2=null;if(lw>1&&ld>1){lb=label(name,lw,ld,k==='booth',k==='end');lb.position.set((x0+x1)/2,.11,k==='hall'?(ZS+z1)/2:(z0+z1)/2);labs.add(lb);if(hm){lb2=label(name,lw,ld,false,false);lb2.position.copy(lb.position);lb2.visible=false;labs.add(lb2)}}if(hm)HL.push({id:r.b,hm,lb,lb2});
-  if(r.b){const bo=D.booths.find(q=>q.id===r.b);if(bo)PINS.push({bo,n,p:new THREE.Vector3((x0+x1)/2,1.6,(z0+z1)/2),o:new THREE.Vector3(0,0,(z0+z1)/2<0?-1:1)})}});
+  if(r.b){const bo=D.booths.find(q=>q.id===r.b);if(bo)PINS.push({bo,n,e:[(x1-x0)/2,(z1-z0)/2],p:new THREE.Vector3((x0+x1)/2,1.6,(z0+z1)/2),o:new THREE.Vector3(0,0,(z0+z1)/2<0?-1:1)})}});
  const sl=label('가운데 계단',S1-S0-.4,3.2,false,false);sl.position.set(SM,.13,ZBK+2);labs.add(sl);
  /* 건물로 합쳤을 때 보이는 바깥벽 */
  const fh=H-.35;bx(B,'fac',XW,XE,0,fh,ZEX-.15,ZEX);bx(B,'fac',XW,XE,0,fh,ZBK-.15,ZBK);bx(B,'fac',XW,XW+.15,0,fh,ZBK-.15,ZEX);bx(B,'fac',XE-.15,XE,0,fh,ZBK-.15,ZEX);
@@ -291,8 +291,8 @@ const v3=new THREE.Vector3();
 function place(el,p,off,minX){v3.copy(p).project(cam);const ok=v3.z<1&&Math.abs(v3.x)<1.2&&Math.abs(v3.y)<1.2;if(ok)el.style.transform=`translate(${Math.max(minX||0,(v3.x+1)/2*innerWidth).toFixed(1)}px,${((1-v3.y)/2*innerHeight).toFixed(1)}px) ${off}`;return ok}
 function pins(){const exp=(st.gap-H)/(GAP-H);const FR=$('#floors').getBoundingClientRect().right;
  if(st.snap)nailCards();let lines='';
- PINS.forEach(P=>{const p=P.p.clone();p.y+=yOf(P.n);const up=!P.off&&FLR[P.n].op>.5&&(exp>.5||P.n===5),vis=place(P.el,p,'translate(-9px,-50%)')&&up;P.el.classList.toggle('hid',!vis);
-  lines+=drawCard(P,up,(v3.x+1)/2*innerWidth,(1-v3.y)/2*innerHeight)});
+ PINS.forEach(P=>{const p=P.p.clone();p.y+=yOf(P.n);const up=!P.off&&FLR[P.n].op>.5&&(exp>.5||P.n===5),vis=place(P.el,p,'translate(-9px,-50%)')&&up;P.el.classList.toggle('hid',!vis||!!st.focus);   /* 층을 고르면 점이 방 이름을 가려서 선만 남겨요 */
+  lines+=drawCard(P,up)});
  plines.innerHTML=lines;
  TAGS.forEach(T=>{const vis=place(T.el,new THREE.Vector3(XW-1,yOf(T.n)-.1,ZBK),'translate(calc(-100% - 6px),-50%)',FR+10+T.el.offsetWidth)&&exp>.5&&!st.focus;T.el.classList.toggle('hid',!vis)});
  const v4=TT===4&&F4P&&sinOn()&&place(ftag4,F4P,'translate(-50%,-130%)')&&exp>.5&&st.focus===1;ftag4.classList.toggle('hid',!v4)}
@@ -312,7 +312,7 @@ function nailCards(){st.snap=false;PINS.forEach(P=>P.wp=null);if(!st.focus||!st.
  items.forEach(it=>{it.w=it.P.card.offsetWidth||132;it.h=it.P.card.offsetHeight||118});
  ['#back','#times','#floors','#legend','#ttl'].forEach(q=>{const e=$(q);if(e){const r=e.getBoundingClientRect();if(r.width)wall.push({l:r.left,r:r.right,t:r.top,b:r.bottom,w:1})}});
  const dot=(x,y,r,own)=>({l:x-r,r:x+r,t:y-r,b:y+r,own});
- items.forEach(it=>wall.push(dot(it.ax,it.ay,11,it.P)));
+ items.forEach(it=>wall.push(dot(it.ax,it.ay,N?17:26,it.P)));
  if(st.focus===2)WAY.forEach(p=>{v3.copy(p);v3.y+=yFin(2);v3.project(LC);wall.push(dot((v3.x+1)/2*W,(1-v3.y)/2*Hh,N?6:13))});
  /* 1. 원래 자리: 방 바깥쪽으로, 점을 막 벗어난 곳 */
  items.forEach(it=>{const P=it.P;let ux=0,uy=-1;
@@ -338,11 +338,13 @@ function nailCards(){st.snap=false;PINS.forEach(P=>P.wp=null);if(!st.focus||!st.
  /* 4. 정한 자리를 그 층 높이의 모형 속 한 점으로 바꿔서 박아요 */
  items.forEach(it=>{if(it.out)return;const P=it.P,y=P.p.y+yFin(P.n),o=LC.position,d=new THREE.Vector3(it.cx/W*2-1,1-it.cy/Hh*2,.5).unproject(LC).sub(o);if(d.y>-.001)return;
   P.wp=d.multiplyScalar((y-o.y)/d.y).add(o);P.d0=-v3.copy(P.wp).applyMatrix4(LC.matrixWorldInverse).z;P.wp.y=P.p.y})}
-/* 박아 둔 자리에 그리기: 가까이 가면 커지고 멀어지면 작아져요. 돌려주는 값은 점까지 잇는 막대예요 */
-function drawCard(P,up,ax,ay){const c=P.card.style;if(!up||!P.wp||st.focus!==P.n){c.visibility='hidden';return''}
+/* 박아 둔 자리에 그리기: 가까이 가면 커지고 멀어지면 작아져요. 돌려주는 값은 방까지 잇는 선이에요. 방 이름을 지나지 않게 방 가장자리에서 끝나요 */
+function drawCard(P,up){const c=P.card.style;if(!up||!P.wp||st.focus!==P.n){c.visibility='hidden';return''}
  v3.copy(P.wp);v3.y+=yOf(P.n);v3.applyMatrix4(cam.matrixWorldInverse);const d=-v3.z;if(d<2){c.visibility='hidden';return''}
  v3.applyMatrix4(cam.projectionMatrix);const x=(v3.x+1)/2*innerWidth,y=(1-v3.y)/2*innerHeight;
  c.visibility='visible';c.zIndex=Math.max(1,Math.round(5000-d*10));c.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%) scale(${(P.d0/d).toFixed(4)})`;
+ const dx=P.wp.x-P.p.x,dz=P.wp.z-P.p.z,t=P.e?.96*Math.min(Math.abs(P.e[0]/(dx||1e-6)),Math.abs(P.e[1]/(dz||1e-6))):0;if(t>=1)return'';
+ v3.set(P.p.x+dx*t,P.e?.3:P.p.y,P.p.z+dz*t);v3.y+=yOf(P.n);v3.project(cam);const ax=(v3.x+1)/2*innerWidth,ay=(1-v3.y)/2*innerHeight;
  return `<path d="M${x.toFixed(1)} ${y.toFixed(1)} L${ax.toFixed(1)} ${ay.toFixed(1)}" stroke="${P.col}" stroke-width="2.4" stroke-linecap="round" fill="none"/>`}
 
 /* ---------- 카드 ---------- */
