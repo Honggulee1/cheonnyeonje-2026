@@ -167,7 +167,7 @@ function infoHTML(a){
 /* 활동 목록 한 줄: 이름, 장소, 소개는 늘 보이고, 누르면 진행 방법이 펼쳐져요. 펼친 것은 다시 그려도 그대로예요 */
 var opened={};
 function rowHTML(k,mine){
-  var a=ACTS[k],top='<b>'+(mine?'★ ':'')+esc(a.name)+'</b>'+(a.place||mine?'<span class="ac-p">'+esc([a.place,mine?'내 활동':''].filter(Boolean).join(', '))+'</span>':'')+(a.line?'<span class="ac-l">'+esc(a.line)+'</span>':'');
+  var a=ACTS[k],top='<b class="ac-t">'+esc(a.name)+'</b>'+(a.place?'<span class="ac-p">'+esc(a.place)+'</span>':'')+(a.line?'<span class="ac-l">'+esc(a.line)+'</span>':'');
   if(!a.how) return '<div class="f4-row'+(mine?' mine':'')+'">'+top+'</div>';
   return '<details class="f4-row ac-d'+(mine?' mine':'')+'" data-ac="'+k+'"'+(opened[k]?' open':'')+'><summary>'+top+'<span class="ac-more"></span></summary>'+infoHTML(a)+'</details>';
 }
