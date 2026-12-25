@@ -54,22 +54,28 @@
 .me-who{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* 4타임 활동 설명: 내 4타임 카드와 활동 목록에서 같이 써요 */
-.ac-lead{margin:18px 0 0;font-size:15px;line-height:1.6;font-weight:600;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
-.ac{margin-top:14px;font-size:14px;line-height:1.6;color:var(--ink2);word-break:keep-all;overflow-wrap:anywhere}
-.ac-w{margin:0 0 12px}
-.ac-w b{margin-right:8px;color:var(--ink)}
-.ac-h{margin:0;display:grid;gap:12px}
-.ac-h dt{font-weight:800;color:var(--ink)}
-.ac-h dd{margin:1px 0 0}
-.ac-k{margin-top:16px;padding:12px 14px;border-radius:12px;background:#FFF4DE;color:#5E3A05}
+.ac-lead{margin:20px 0 0;font-size:17px;line-height:1.65;font-weight:600;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.ac{margin-top:18px;font-size:15.5px;line-height:1.65;color:#343B5C;word-break:keep-all;overflow-wrap:anywhere}
+.ac-w{margin:0 0 4px}
+.ac-w b{margin-right:10px;font-size:inherit;color:#6A48E0}
+.ac-h{margin:0}
+.ac-h div{padding:14px 0;border-top:1px solid #ECE8F7}
+.ac-w+.ac-h div:first-child{margin-top:12px}
+.ac-h dt{font-size:16.5px;font-weight:800;color:#6A48E0}
+.ac-h dd{margin:4px 0 0}
+.ac-k{margin-top:6px;padding:16px 18px;border-radius:14px;background:#F3F0FF;color:var(--ink)}
+.ac-k>b{font-size:16.5px;color:#6A48E0}
 .ac-k ul{margin:4px 0 0;padding-left:18px}
-.ac-k li{margin-top:4px}
-.f4-row .ac-l{margin-top:4px;font-size:13.5px;line-height:1.55;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.ac-k li{margin-top:6px}
+/* 활동 이름: 사이트의 큰 글씨와 같은 보라색 */
+.f4-row .ac-t{width:fit-content;font-size:28px;font-weight:900;line-height:1.25;letter-spacing:-.03em;word-break:keep-all;background:linear-gradient(100deg,#7C5CFF,#FF6FAE);-webkit-background-clip:text;background-clip:text;color:transparent}
+.f4-row .ac-p{font-size:15px;font-weight:700;color:var(--ink2)}
+.f4-row .ac-l{margin-top:10px;font-size:16px;line-height:1.65;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
 .ac-d{display:block}
 .ac-d summary{display:flex;flex-direction:column;gap:2px;list-style:none;cursor:pointer}
 .ac-d summary::-webkit-details-marker{display:none}
 .ac-d summary:focus-visible{outline:3px solid rgba(124,92,255,.45);outline-offset:4px;border-radius:8px}
-.f4-row .ac-more{display:flex;align-items:center;gap:6px;min-height:36px;margin-bottom:-8px;font-size:13.5px;font-weight:800;color:#8A5306}
+.f4-row .ac-more{display:flex;align-items:center;gap:6px;min-height:44px;margin:4px 0 -8px;font-size:15px;font-weight:800;color:#6A48E0}
 .ac-more::before{content:"진행 방법 보기"}
 .ac-d[open] .ac-more::before{content:"접기"}
 .ac-more::after{content:"";width:7px;height:7px;margin-top:-4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
