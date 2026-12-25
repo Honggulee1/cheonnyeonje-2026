@@ -64,7 +64,7 @@ function leftText(m,r){
   if(r.k==='now') return !dur(p,i)||(d=leftNow())<60000?'지금 무대':'약 '+long(d)+' 남음';
   if(!r.live) return r.ok&&dur(p,i)?clock(r.at)+'쯤':p+'부';
   if(r.ok) return (d=r.at-now())<60000?'곧 시작해요':'약 '+long(d)+' 뒤';
-  return r.k==='next'?'바로 다음':r.ahead+'팀 뒤';          /* 예상 시간이 아직 비어 있어요 */
+  return r.k==='next'?'바로 다음':r.ahead+'팀 뒤';          /* 예상 시간을 못 받았어요 */
 }
 
 /* ---------- 탭 글자 ---------- */
@@ -73,11 +73,11 @@ function nextMine(){
   for(var i=0;i<L.length;i++){var r=look(L[i]);if(r.k!=='done') return {m:L[i],r:r}}
   return null;
 }
-/* 탭 옆에 붙이는 짧은 말: 내 차례가 가까울 때만 */
+/* 탭 옆에 붙이는 짧은 말: 내 차례가 가까울 때만. 한 시간 넘게 남았으면 글자가 길어지지 않게 시각으로 보여요 */
 function tabText(){
   var x=S.times&&S.mine?nextMine():null;
   if(!x) return '';
-  return x.r.k==='now'?'지금 무대':!x.r.ok?(x.r.k==='next'?'다음 차례':x.r.live?x.r.ahead+'팀 뒤':''):soon(x.r.at)?(x.r.at-now()<60000?'곧 차례':long(x.r.at-now())+' 뒤'):'';
+  return x.r.k==='now'?'지금 무대':!x.r.ok?(x.r.k==='next'?'다음 차례':x.r.live?x.r.ahead+'팀 뒤':''):soon(x.r.at)?(x.r.at-now()<60000?'곧 차례':x.r.at-now()<3600e3?long(x.r.at-now())+' 뒤':clock(x.r.at).replace(/^\S+ /,'')+'쯤'):'';
 }
 function drawTab(){
   var x=S.times&&S.mine?nextMine():null,t=tabText();
@@ -100,10 +100,10 @@ function bigHTML(m,r){
   if(r.k==='now'){small='지금';big='무대 위예요';sub=(dur(m.p,m.i)?'예상 시간은 '+long(dur(m.p,m.i))+'이에요. ':'')+'멋지게 하고 와요!'}
   else if(!r.ok&&r.live){
     small='내 차례까지';big=r.k==='next'?'바로 다음':r.ahead+'팀 남았어요';
-    sub=r.k==='next'?'무대 옆에서 준비해 주세요.':'예상 시간이 올라오면 몇 분 남았는지도 알려 드려요.';
+    sub=r.k==='next'?'무대 옆에서 준비해 주세요.':'';
   }else if(!r.ok){
     var t0=(window.SITE_START||{})[m.p]||0;small=m.p+'부 시작';big=now()>=t0?'곧 시작해요':clock(t0);
-    sub='앞에 '+r.ahead+'팀이 있어요. 예상 시간이 올라오면 내 차례가 몇 시쯤인지 알려 드려요.';
+    sub=r.ahead?'앞에 '+r.ahead+'팀이 있어요.':'첫 번째 순서예요.';
   }
   else if(!soon(r.at)){
     small=day(r.at)===day(now())?'오늘':'12월 29일';big=clock(r.at)+'쯤';
@@ -115,7 +115,7 @@ function bigHTML(m,r){
       (r.live?'앞에 '+r.ahead+'팀 남았어요. ':(r.ahead?'앞에 '+r.ahead+'팀이 있어요. ':'첫 번째 순서예요. '))+clock(r.at)+'쯤 시작해요.';
   }
   return '<div class="pf-card pf-'+r.k+'"><p class="pf-no">'+m.p+'부 '+(m.i+1)+'번째</p><h2 class="pf-team">'+esc(nameOf(m.p,m.i))+'</h2>'+(lines(m)[1]?'<p class="pf-by">'+esc(lines(m)[1])+'</p>':'')+
-    '<p class="pf-big"><small>'+small+'</small><b>'+esc(big)+'</b></p><p class="pf-sub">'+esc(sub)+'</p></div>';
+    '<p class="pf-big"><small>'+small+'</small><b>'+esc(big)+'</b></p>'+(sub?'<p class="pf-sub">'+esc(sub)+'</p>':'')+'</div>';
 }
 function mineHTML(){
   var x=nextMine();
@@ -180,7 +180,7 @@ function go(k){
 var stageP=null,stageOn=false;
 function loadStage(){
   if(window.STAGE) return Promise.resolve();
-  if(!stageP) stageP=Promise.all([['link','stage.css?v=2'],['script','stage.js?v=6']].map(function(f){return new Promise(function(ok,no){
+  if(!stageP) stageP=Promise.all([['link','stage.css?v=3'],['script','stage.js?v=6']].map(function(f){return new Promise(function(ok,no){
     var e=document.createElement(f[0]);
     if(f[0]==='link'){e.rel='stylesheet';e.href=f[1]}else e.src=f[1];
     e.onload=ok;e.onerror=no;document.head.appendChild(e);

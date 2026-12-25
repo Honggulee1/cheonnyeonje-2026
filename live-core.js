@@ -4,7 +4,7 @@
                   idx -1 = 그 부가 아직 시작 전, idx = 팀 수 = 그 부가 끝남
      show/list    {p1:[팀], p2:[팀]}             누구나 읽어요. 공개해도 되는 순서. 비공개 공연은 {h:1}만 있어요
      stage/times  {p1:[초], p2:[초], gap, q1?, q2?}  공연자와 진행 담당만 읽어요. 팀별 예상 시간, q 는 팀별 준비 시간(초, -1 은 gap)
-     stage/names  {'1-3':{title,who,genre}}      진행 담당만 읽어요. ??? 공연의 진짜 이름
+     stage/names  {'1-3':{title,who}}      진행 담당만 읽어요. ??? 공연의 진짜 이름
      perf/<학교 이메일> {t:[{p,i,n,s}]}           본인만 읽어요. 내가 서는 공연
      admins/<학교 이메일> {role,name}             role: 'owner' 모든 권한, 'stage' 진행 버튼만, 없으면 예전 관리자
      asks/<학교 이메일> {name,at}                 진행 권한을 달라는 요청
@@ -36,14 +36,14 @@ function demoStore(){
   addEventListener('storage',function(e){if(e.key&&e.key.indexOf(P)===0) emit(e.key.slice(P.length))});
   /* 가짜 공연: 처음 한 번만 넣어요 */
   if(!raw('show/list')){
-    var kind=['밴드','댄스','노래','마술'],n={1:9,2:8},secret={'1-4':['비공개 공연 하나','가짜 이름이에요'],'2-5':['비공개 공연 둘','가짜 이름이에요']};
+    var n={1:9,2:8},secret={'1-4':['비공개 공연 하나','가짜 이름이에요'],'2-5':['비공개 공연 둘','가짜 이름이에요']};
     var list={},times={gap:60,q1:[-1,-1,-1,180],q2:[]},names={};
     [1,2].forEach(function(p){
       var L=[],M=[];
       for(var i=0;i<n[p];i++){
         var s=secret[p+'-'+i];
-        if(s){L.push({h:1});names[p+'-'+i]={title:s[0],who:s[1],genre:kind[i%4]}}
-        else L.push({title:'미리 보기 팀 '+((p-1)*n[1]+i+1),who:i%3?'노래 하나':'노래 하나, 노래 둘',genre:kind[i%4]});
+        if(s){L.push({h:1});names[p+'-'+i]={title:s[0],who:s[1]}}
+        else L.push({title:'미리 보기 팀 '+((p-1)*n[1]+i+1),who:i%3?'노래 하나':'노래 하나, 노래 둘'});
         M.push(i%3?240:480);
       }
       list['p'+p]=L;times['p'+p]=M;
@@ -55,9 +55,7 @@ function demoStore(){
     set('asks/24003@'+SCHOOL,{name:'가짜 요청',at:TS});
   }
   return {
-    get:function(path){return Promise.resolve(raw(path))},
     read:function(path){return Promise.resolve(raw(path))},
-    all:function(col){return Promise.resolve(all(col))},
     watch:function(path,cb){return sub(path,function(){cb(raw(path))})},
     watchAll:function(col,cb){return sub(col,function(){cb(all(col))})},
     commit:function(ops){return new Promise(function(r){setTimeout(function(){ops.forEach(function(o){set(o[0],o[1])});r()},120)})},
@@ -109,7 +107,6 @@ function fbStore(){
   }
   function rows(s){return s.docs.map(function(d){return {id:d.id,d:out(d)}})}
   return {
-    get:function(path){return load().then(function(x){return x.fs.getDoc(doc(x,path))}).then(out)},
     /* 로그인한 사람이 문서 하나를 한 번만 읽을 때. 실시간 도구 없이 바로 받아요. 글자 값만 돌려줘요 */
     read:function(path){
       return auth().then(function(o){return o.auth.currentUser?o.auth.currentUser.getIdToken():''}).then(function(t){
@@ -121,7 +118,6 @@ function fbStore(){
         return r.json().then(function(j){var f=j.fields||{},d={};Object.keys(f).forEach(function(k){if('stringValue' in f[k]) d[k]=f[k].stringValue});return d});
       });
     },
-    all:function(col){return load().then(function(x){return x.fs.getDocs(x.fs.collection(x.db,col))}).then(rows)},
     watch:function(path,cb,onErr){return listen(function(x){return doc(x,path)},function(s){cb(out(s))},onErr)},
     watchAll:function(col,cb,onErr){return listen(function(x){return x.fs.collection(x.db,col)},function(s){cb(rows(s))},onErr)},
     commit:function(ops){return load().then(function(x){
@@ -168,7 +164,7 @@ function cleanState(s){
 }
 function cleanTeam(t){
   if(t&&t.h) return {h:1};
-  return {title:str(t&&t.title),who:str(t&&t.who,160),genre:str(t&&t.genre,20)};
+  return {title:str(t&&t.title),who:str(t&&t.who,160)};
 }
 function cleanList(d){
   if(!d) return null;
@@ -181,12 +177,6 @@ function cleanTimes(d){
   /* q1, q2: 팀마다 무대에 오르기 전 준비 시간(초). -1 이면 gap 을 써요 */
   if(Array.isArray(d.q1)||Array.isArray(d.q2)){r.q={};[1,2].forEach(function(p){r.q[p]=(Array.isArray(d['q'+p])?d['q'+p]:[]).map(function(n){n=+n;return isFinite(n)&&n>=0?n:-1})})}
   return r;
-}
-/* 준비 시간을 하나라도 적었을 때만 q1, q2 를 넣어요. 안 적었으면 예전 규칙 그대로 올라가요 */
-function stageTimes(t){
-  var o={p1:t[1],p2:t[2],gap:t.gap||0,updatedAt:TS},q=t.q;
-  if(q&&[1,2].some(function(p){return (q[p]||[]).some(function(n){return n>=0})})){o.q1=q[1];o.q2=q[2]}
-  return o;
 }
 function emailOf(u){return String((u&&(u.email||(u.providerData&&u.providerData[0]&&u.providerData[0].email)))||'').toLowerCase()}
 function isSchool(e){return !!e&&e.slice(-SCHOOL.length-1)==='@'+SCHOOL}
@@ -238,27 +228,6 @@ window.LIVE={
   watchStaff:function(cb,onErr){return S.watchAll('admins',cb,onErr)},
   grant:function(email,name){return S.commit([['admins/'+email,{role:'stage',name:str(name,40),at:TS}],['asks/'+email,null]])},
   deny:function(email){return S.commit([['asks/'+email,null]])},
-  revoke:function(email){return S.commit([['admins/'+email,null]])},
-  /* 순서표 올리기. plan = {list:{1,2}, times:{1,2,gap}, names:{}, perf:{이메일:[{p,i,n,s:[{n,t}]}]}} */
-  upload:function(plan,step){
-    return S.all('perf').then(function(old){
-      var have={},ops=[];
-      function tidy(t){return (Array.isArray(t)?t:[]).map(function(x){return {p:x.p,i:x.i,n:x.n,s:(x.s||[]).map(function(y){return {n:y.n,t:y.t}})}})}
-      old.forEach(function(o){have[o.id]=JSON.stringify(tidy(o.d&&o.d.t))});
-      Object.keys(plan.perf).forEach(function(e){
-        var t=tidy(plan.perf[e]);
-        if(have[e]!==JSON.stringify(t)) ops.push(['perf/'+e,{t:t}]);   /* 바뀐 사람만 써요 */
-      });
-      old.forEach(function(o){if(!(o.id in plan.perf)) ops.push(['perf/'+o.id,null])});
-      var packs=[];for(var i=0;i<ops.length;i+=8) packs.push(ops.slice(i,i+8));   /* 규칙이 한 번에 확인할 수 있는 수에 한도가 있어서 나눠요 */
-      packs.push([
-        ['show/list',{p1:plan.list[1],p2:plan.list[2],updatedAt:TS}],
-        ['stage/times',stageTimes(plan.times)],
-        ['stage/names',plan.names]
-      ]);
-      var k=0;
-      return packs.reduce(function(pr,pk){return pr.then(function(){return S.commit(pk)}).then(function(){k++;if(step) step(k,packs.length)})},Promise.resolve());
-    });
-  }
+  revoke:function(email){return S.commit([['admins/'+email,null]])}
 };
 })();

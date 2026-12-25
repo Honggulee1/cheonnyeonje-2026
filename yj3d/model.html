@@ -349,7 +349,7 @@ function layoutCards(items){
  plines.innerHTML=lines}
 
 /* ---------- 카드 ---------- */
-function showCard(bo){PINS.forEach(P=>P.card.classList.toggle('sel',P.bo.id===bo.id));const c=$('#card');c.dataset.id=bo.id;c.querySelector('.go').dataset.booth=bo.id;c.querySelector('img').src='../'+bo.photo;c.querySelector('.where').textContent=whereOf(bo);c.querySelector('.where').style.color=bo.b==='yh'?'#C2306E':'';c.querySelector('h2').textContent=tie(bo.name);c.querySelector('.club').textContent=bo.club;c.querySelector('.when').textContent=bo.t&&bo.t.length?(bo.t.length===3?'1타임, 2타임, 3타임 모두':bo.t.map(n=>n+'타임').join(', '))+' 운영':'운영 타임 곧 공개';c.querySelector('p').textContent=bo.desc||'부스 설명이 곧 올라와요.';c.classList.add('on')}
+function showCard(bo){PINS.forEach(P=>P.card.classList.toggle('sel',P.bo.id===bo.id));const c=$('#card');c.dataset.id=bo.id;c.querySelector('.go').dataset.booth=bo.id;c.querySelector('img').src='../'+bo.photo;c.querySelector('.where').textContent=whereOf(bo);c.querySelector('.where').style.color=bo.b==='yh'?'#C2306E':'';c.querySelector('h2').textContent=tie(bo.name);c.querySelector('.club').textContent=bo.club;c.querySelector('.when').textContent=bo.t&&bo.t.length?(bo.t.length===3?'1타임, 2타임, 3타임 모두':bo.t.map(n=>n+'타임').join(', '))+' 운영':'';c.querySelector('p').textContent=bo.desc||'';c.classList.add('on')}
 function hideCard(){$('#card').classList.remove('on');PINS.forEach(P=>P.card.classList.remove('sel'))}
 $('#card .x').addEventListener('click',hideCard);
 
