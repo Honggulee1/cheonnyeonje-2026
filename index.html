@@ -134,6 +134,13 @@ body.mode-show .live i{background:#7C5CFF}
 .fp{width:46px;height:42px;border:0;border-radius:11px;background:none;font-family:var(--ff);font-weight:700;font-size:15px;color:var(--ink2);cursor:pointer}
 .fp.ko{font-family:var(--ff);font-size:12.5px}
 .fp:hover{background:rgba(20,26,58,.06)}
+/* 휴대폰: 위쪽에 가로 한 줄로 둬서 건물 이름표나 확대 버튼과 겹치지 않게 해요 */
+@media(max-width:959px){
+  .fpick{top:10px;left:10px;right:10px;max-width:420px;margin:0 auto;transform:none;flex-direction:row;align-items:center;gap:2px;padding:4px}
+  .fpick::before{content:"층별 보기";flex:none;padding:0 8px;font-size:13px;font-weight:800;color:var(--ink)}
+  .fpick .fp{flex:1 1 0;width:auto;min-width:0;height:38px}
+  .mtoast{top:68px}
+}
 .fpick.pulse{animation:fpp 1s ease-in-out 3}
 @keyframes fpp{50%{box-shadow:0 0 0 6px rgba(124,92,255,.35),0 8px 28px rgba(20,26,58,.14)}}
 .zctl{right:10px;bottom:12px;display:flex;flex-direction:column;border-radius:14px;overflow:hidden}
@@ -596,44 +603,16 @@ body.mode-show .live i{background:#7C5CFF}
   .sched .tl-note{margin-top:8px;font-size:11.5px;line-height:1.45}
 }
 @media(prefers-reduced-motion:reduce){.sched .tli.now::after{animation:none}}
-/* ---------- 노선도와 지도 전환 ---------- */
+/* ---------- 지도 위 타임 고르기 ---------- */
 :root{--mbh:52px}
 .mapwrap{height:calc(100vh - var(--hh) - 50px - var(--mbh));height:calc(100svh - var(--hh) - 50px - var(--mbh))}
 @media(min-width:960px){.mapwrap{height:calc(100vh - var(--hh) - 40px - var(--mbh))}}
 .mbar{height:var(--mbh);background:#fff;border-bottom:1px solid var(--line)}
-.mbar-in{max-width:1280px;height:100%;margin:0 auto;padding:0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.vsw{display:flex;flex:none;padding:3px;border-radius:12px;background:var(--soft)}
-.vsw button{border:0;background:none;height:36px;padding:0 12px;border-radius:9px;font-size:14px;font-weight:800;color:var(--ink2);cursor:pointer}
-.vsw button[aria-selected="true"]{background:#FF4F98;color:#fff}
-.tsel{display:flex;flex:none;gap:1px}
-.tsel button{border:0;background:none;height:34px;padding:0 7px;border-radius:17px;font-size:13px;font-weight:700;color:var(--ink3);cursor:pointer;white-space:nowrap}
+.mbar-in{max-width:1280px;height:100%;margin:0 auto;padding:0 10px;display:flex;align-items:center;justify-content:center}
+.tsel{display:flex;flex:1 1 0;max-width:560px;gap:4px}
+.tsel button{flex:1 1 0;min-width:0;border:0;background:var(--soft);height:38px;padding:0 4px;border-radius:12px;font-size:14px;font-weight:800;color:var(--ink2);cursor:pointer;white-space:nowrap}
 .tsel button[aria-pressed="true"]{background:#FF4F98;color:#fff}
-@media(min-width:420px){.tsel button{padding:0 11px}}
-@media(max-width:400px){.tsel button{padding:0 5px;font-size:12.5px}}
-.vsw button:focus-visible,.tsel button:focus-visible,.mt-go:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
-.metro{position:relative;display:flex;flex-direction:column;background:#fff}
-.mt-box{position:relative;flex:1;display:flex;align-items:center}
-.mt-scroll{width:100%;overflow:hidden;padding:16px 0 8px}
-.mt-scroll svg{display:block;margin:0 auto}
-.mst{cursor:pointer}
-.mst .hit{fill:transparent}
-#mtSvg text{font-family:var(--ff);font-weight:700;fill:var(--ink);letter-spacing:.02em;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
-#mtTags text{stroke:none}
-.mst.off{opacity:.18}
-.mst.on .dot{fill:var(--pink)}
-.mst:focus{outline:none}.mst:focus-visible .dot{stroke:var(--pink)!important;stroke-width:6px}
-.mt-foot{max-width:1280px;width:100%;margin:0 auto;padding:4px 16px 14px}
-.mt-hint{margin:0;font-size:13px;font-weight:700;color:var(--ink2)}
-.mt-lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:12px;font-weight:700;color:var(--ink3)}
-.mt-lg span{display:flex;align-items:center;gap:6px}
-.mt-lg i{display:inline-block;width:20px;height:6px;border-radius:3px}
-.mt-sheet{position:fixed;left:10px;right:10px;bottom:12px;margin:0 auto;max-width:440px;z-index:60;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 18px 50px rgba(20,26,58,.35);animation:mtIn .32s cubic-bezier(.16,1,.3,1)}
-@media(min-width:960px){.mt-sheet{left:auto;right:24px;bottom:24px;width:400px}.mt-sheet.at-left{right:auto;left:24px}}
-@keyframes mtIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-.mt-sheet .pc{border-radius:0}
-.mt-act{padding:10px}
-.mt-go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-size:15px;font-weight:800;cursor:pointer}
-@media(prefers-reduced-motion:reduce){.mt-sheet{animation:none}}
+.tsel button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 /* 고른 타임에 열지 않는 부스는 지도에서 빼요 */
 .pin.toff{display:none}
 /* ---------- 예지관 3층 로드뷰: 보내 준 사진 기준 (상아색 벽, 검은 걸레받이와 액자 레일, 테라조 바닥, 점박이 천장) ---------- */
@@ -923,26 +902,11 @@ body.mode-show .live i{background:#7C5CFF}
 <main id="vBooth">
   <section class="mapsec" id="mapsec" aria-label="부스 지도">
     <div class="mbar"><div class="mbar-in">
-      <div class="vsw" role="tablist" aria-label="보는 방법">
-        <button role="tab" data-view="metro" aria-selected="true">노선도</button><button role="tab" data-view="map" aria-selected="false">지도</button>
-      </div>
       <div class="tsel" role="group" aria-label="운영 타임으로 보기">
         <button data-tt="0" aria-pressed="true">전체</button><button data-tt="1" aria-pressed="false">1타임</button><button data-tt="2" aria-pressed="false">2타임</button><button data-tt="3" aria-pressed="false">3타임</button><button data-tt="4" aria-pressed="false" class="tt4" id="tt4">4타임</button>
       </div>
     </div></div>
-    <div class="metro" id="metro">
-      <div class="mt-box" id="mtBox"><div class="mt-scroll" id="mtScroll"><svg id="mtSvg" viewBox="0 0 985 540" role="group" aria-label="부스 노선도"></svg></div></div>
-      <div class="mt-foot">
-        <p class="mt-hint" id="mtHint" role="status"></p>
-        <div class="mt-lg" aria-hidden="true">
-          <span><i style="background:var(--yj)"></i>예지관</span><span><i style="background:var(--yh)"></i>융합인재관</span><span><i style="background:var(--wa)"></i>우암관으로 가는 다리</span>
-          <span><svg width="16" height="16" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6" fill="#fff" stroke="#141A3A" stroke-width="2.5"/></svg>계단</span>
-          <span><svg width="16" height="16" viewBox="0 0 18 18"><rect x="3" y="3" width="12" height="12" rx="3" fill="#fff" stroke="#141A3A" stroke-width="2"/></svg>공연장</span>
-        </div>
-      </div>
-      <div class="mt-sheet" id="mtSheet" role="dialog" aria-label="부스 설명" hidden></div>
-    </div>
-    <div class="mapwrap" id="mapwrap" hidden>
+    <div class="mapwrap" id="mapwrap">
       <div class="mapcol">
         <div class="stage" id="stage">
           <div class="world" id="world"></div>
@@ -1070,7 +1034,7 @@ var SCAT={booth:'부스',event:'행사',meal:'쉬는 시간',show:'공연'};
 /* 미리 보기: 주소 끝에 ?now=0930 처럼 붙이면 12월 29일 그 시각으로 보여요 */
 var NOWOFF=(function(){var m=/[?&]now=(\d{2}):?(\d{2})/.exec(location.search);return m?T(+m[1],+m[2])-Date.now():0})();
 function nowMs(){return Date.now()+NOWOFF}
-/* 천년제 날 노선도가 먼저 보여 줄 타임: 10:30 전에는 1타임, 12:00 전에는 2타임, 점심부터 14:15 전까지는 3타임 */
+/* 천년제 날 지도가 먼저 보여 줄 타임: 10:30 전에는 1타임, 12:00 전에는 2타임, 점심부터 14:15 전까지는 3타임 */
 /* 지금 먼저 보여 줄 화면: 하루 일정의 각 활동이 시작하기 20분 전부터 그 활동 화면이 기본이에요.
    부스 준비·1타임 → 부스 지도 1타임, 2타임 → 2타임, 점심·3타임 → 3타임, 4타임 → 하루 일정(4타임 줄),
    1부 공연 → 공연 순서 1부, 저녁·2부 공연 → 공연 순서 2부. 천년제 전에는 부스 지도 전체, 끝난 뒤에는 공연 순서예요.
@@ -1392,7 +1356,7 @@ var BOUNDS=(function(){
 })();
 var W=0,H=0,fitZ=.3,LODN=1.05,MAXZ=2.6;
 var cam={x:(BOUNDS.x0+BOUNDS.x1)/2,y:(BOUNDS.y0+BOUNDS.y1)/2,z:.3};
-var state={sv:false,mode:'booth',view:'metro',t:0,back:null};
+var state={sv:false,mode:'booth',t:0};
 function runs(bo){return !state.t||!!(bo.t&&bo.t.indexOf(state.t)>=0)}   /* 4타임(state.t 4)에는 여는 부스가 없어요 */
 var mapReady=false,introDone=false,hinted=false,saved=null;
 
@@ -1441,7 +1405,7 @@ function buildWorld(){
   cmap=$('#cmap');cimg=$('#cimg');cmap.style.width=IMG.w+'px';cmap.style.height=IMG.h+'px';
   MARKS=L.map(function(m,i){var q=mapPt(planPt(m[1],m[2],m[3]),roofZ(m[1])+(m[4]||0));return {el:world.lastChild.children[i],x:q.x,y:q.y}});
 }
-/* 그림 받기: 지도를 처음 열 때 가벼운 그림부터, 확대하면 선명한 그림으로 바꿔요. 노선도만 보는 사람은 받지 않아요 */
+/* 그림 받기: 지도를 처음 열 때 가벼운 그림부터, 확대하면 선명한 그림으로 바꿔요. */
 var imgOn=0;
 function wantImg(){
   if(!imgOn){imgOn=1;cimg.src='img/campus-1600.webp?v='+IMG.v}
@@ -2476,7 +2440,7 @@ function stairHint(t){svHint.textContent=t;svHint.classList.remove('off');clearT
 function hideHint(){svHint.classList.add('off')}
 
 function lockScroll(on){document.documentElement.style.overflow=on?'hidden':''}
-/* 예지관 3D 창: yj3d/ 페이지를 화면 가득 띄우고, 닫으면 보던 부스를 지도나 노선도에서 다시 짚어 줘요.
+/* 예지관 3D 창: yj3d/ 페이지를 화면 가득 띄우고, 닫으면 보던 부스를 지도에서 다시 짚어 줘요.
    휴대폰 뒤로 가기로도 닫혀요. */
 var rv3={el:null,id:0};
 var M3V=13;
@@ -2496,8 +2460,7 @@ function hide3D(){
   clearTimeout(rv3.t);document.body.classList.remove('in3d');
   rv3.el=null;w.classList.remove('on');lockScroll(false);
   setTimeout(function(){w.remove()},REDUCED?0:320);
-  if(state.back==='metro'){state.back=null;var hm=home();cam.x=hm.x;cam.y=hm.y;cam.z=hm.z;apply();setView('metro');if(id) mtFlash(id)}
-  else if(id) highlightPin(id);
+  if(id) highlightPin(id);
   if(rv3.after){var b=rv3.after;rv3.after=0;setTimeout(function(){openBooth(b,{from:'map'})},60)}
 }
 function close3D(){if(history.state&&history.state.yj3d) history.back(); else hide3D()}
@@ -2506,7 +2469,7 @@ window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.
 function openBooth(id,opt){
   opt=opt||{};
   var bo=BOOTH[id];if(!bo) return;
-  if(state.view!=='map'&&!state.sv){state.back='metro';showMapNow()}
+  if(!state.sv) readyMap();
   hideFcard();miniTitle();
   if(state.sv){focusBooth(id);return}
   var pos=mapPt(boothPos(bo),roofZ(BLD[bo.b]));
@@ -2537,10 +2500,10 @@ function viewPlanePt(v){
   return g.axis==='x'?planPt(BLD[v.b],v.a/g.L,g.cross):planPt(BLD[v.b],g.cross,v.a/g.L);
 }
 /* 로드뷰에서 나가면 가는 곳 */
-function backTo(v){return state.back==='metro'?['노선도','노선도로']:v&&(v.b==='yj'||v.b==='yh')?['층별 모형','층별 모형으로']:['부스 지도','부스 지도로']}
+function backTo(v){return v&&(v.b==='yj'||v.b==='yh')?['층별 모형','층별 모형으로']:['부스 지도','부스 지도로']}
 function exitStreet(silent){
   if(!state.sv) return;
-  var v=sv.view,toM=!silent&&v&&state.back!=='metro'&&(v.b==='yj'||v.b==='yh');state.sv=false;closeSheet();
+  var v=sv.view,toM=!silent&&v&&(v.b==='yj'||v.b==='yh');state.sv=false;closeSheet();
   /* 예지관·융합인재관에서 나오면 걷던 층의 모형으로 돌아가요(모형이 로드뷰 위로 먼저 떠서 지도가 비치지 않아요) */
   if(toM){openFloor(v.f,v.b,v.focus||0)}
   stage.classList.remove('cov');street.classList.remove('on');lockScroll(false);
@@ -2548,10 +2511,6 @@ function exitStreet(silent){
     street.hidden=true;mapwrap.classList.remove('street-on');
     if(measure()){clampCam();apply()}
     renderList();
-    if(state.back==='metro'){
-      state.back=null;var hm=home();cam.x=hm.x;cam.y=hm.y;cam.z=hm.z;apply();
-      setView('metro');if(v&&v.focus) mtFlash(v.focus);return;
-    }
     if(silent||!v) return;
     if(toM){var hh=home();cam.x=hh.x;cam.y=hh.y;cam.z=hh.z;apply();return}
     var p=mapPt(viewPlanePt(v),roofZ(BLD[v.b]));
@@ -2639,122 +2598,6 @@ function boothTap(id){
 }
 $('#svSheet').addEventListener('click',function(e){if(e.target.closest('[data-sx]')) closeSheet()});
 
-/* =====================================================================
-   7-1. 노선도: 같은 높이의 줄이 같은 층 복도, 역이 부스, 계단과 통로가 갈아타는 곳
-   ===================================================================== */
-var MT={sel:0,K:1,ftT:0,L:null};
-var MT_C={yj:'#3D5BD9',yh:'#E0568A',wa:'#D98A12'};
-/* 노선도 두 벌: 넓은 화면용과 휴대폰용. 둘 다 옆으로 밀지 않고 한 화면에 들어와요.
-   역 자리는 같은 줄 안에서 복도를 걸을 때 만나는 순서예요. */
-var MT_WIDE={
-  W:985,H:540,fs:13,hit:20,ly:16,tag:[14,46],
-  Y:{R:56,4:150,3:262,2:374,1:486},
-  lines:[[MT_C.yj,'M530 56 H430'],[MT_C.yj,'M210 150 H650'],[MT_C.yj,'M210 262 H650'],
-    [MT_C.yj,'M210 374 H680'],[MT_C.yh,'M680 374 H930'],[MT_C.yj,'M210 486 H680'],[MT_C.yh,'M680 486 H930'],
-    [MT_C.yh,'M720 262 H930'],[MT_C.wa,'M210 262 H182 L140 304 V318'],[MT_C.wa,'M210 374 H182 L140 332 V318']],
-  stairs:[[530,['R',4,3,2,1]],[720,[3,2,1]]],
-  pass:[680,[2,1],30],
-  st:{1:[440,56,'l'],3:[260,150],2:[335,150],4:[410,150],5:[620,150],6:[260,262],7:[335,262],8:[410,262],
-    9:[235,374],12:[285,374],10:[335,374],13:[385,374],11:[435,374],14:[605,374],16:[290,486],15:[410,486],
-    21:[775,374],22:[830,374],20:[885,374],19:[775,262],18:[830,262],17:[885,262],23:[820,486],24:[140,318,'l']},
-  deco:'<text x="118" y="292" text-anchor="end">다리</text>'+
-    '<text x="736" y="320">융합인재관 계단</text>'+
-    '<rect x="632" y="252" width="20" height="20" rx="5" fill="#fff" stroke="#141A3A" stroke-width="2.5"/><text x="642" y="296" text-anchor="middle">체육관 (공연)</text>'
-};
-var MT_NARROW={
-  W:548,H:432,fs:12,hit:15,ly:15,tag:[2,34],
-  Y:{R:34,4:124,3:214,2:304,1:394},
-  lines:[[MT_C.yj,'M318 34 H270'],[MT_C.yj,'M100 124 H380'],[MT_C.yj,'M100 214 H380'],
-    [MT_C.yj,'M100 304 H384'],[MT_C.yh,'M384 304 H540'],[MT_C.yj,'M100 394 H384'],[MT_C.yh,'M384 394 H540'],
-    [MT_C.yh,'M410 214 H540'],[MT_C.wa,'M100 214 H88 L54 248 V259'],[MT_C.wa,'M100 304 H88 L54 270 V259']],
-  stairs:[[318,['R',4,3,2,1]],[410,[3,2,1]]],
-  pass:[384,[2,1],26],
-  st:{1:[278,34,'l'],3:[141,124],2:[204,124],4:[267,124],5:[358,124],6:[141,214],7:[204,214],8:[267,214],
-    9:[120,304],12:[162,304],10:[204,304],13:[246,304],11:[288,304],14:[354,304],16:[166,394],15:[267,394],
-    21:[442,304],22:[484,304],20:[526,304],19:[442,214],18:[484,214],17:[526,214],23:[484,394],24:[54,259,'r']},
-  deco:''+
-    '<rect x="345" y="205" width="18" height="18" rx="5" fill="#fff" stroke="#141A3A" stroke-width="2.5"/><text x="354" y="196" text-anchor="middle">체육관</text>'
-};
-/* 노선도에서만 쓰는 짧은 이름. 카드에는 원래 이름이 그대로 나와요 */
-function mtName(bo){
-  if(bo.f==='R') return '천문대';
-  if(bo.room==='우암공통강의실') return '우공강4';
-  return bo.room.replace(/^(\d)학년\s*공강실$/,'$1공강').replace('지구과학','지').replace('물리','물').replace('생물','생').replace('외국어','외').replace('실험실','실').replace('강의실','강');
-}
-var MT_TAG=[['옥상','R'],['4층',4],['3층',3],['2층',2],['1층',1]];
-function mtDraw(){
-  var L=MT.L||MT_WIDE,g='',Y=L.Y;
-  L.lines.forEach(function(l){g+='<path d="'+l[1]+'" fill="none" stroke="'+l[0]+'" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>'});
-  /* 예지관·융합인재관 사이 통로, 가운데 계단 이름, 로비 입구 표시는 필요 없다고 해서 뺐어요 (12월 10일) */
-  /* 계단 기둥: 가운데 계단은 옥상 천문대까지 이어져요 */
-  L.stairs.forEach(function(sx){
-    var x=sx[0],ys=sx[1].map(function(f){return Y[f]}),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys);
-    g+='<rect x="'+(x-9)+'" y="'+(y0-9)+'" width="18" height="'+(y1-y0+18)+'" rx="9" fill="#fff" stroke="#141A3A" stroke-width="3"/>';
-    ys.forEach(function(y){g+='<circle cx="'+x+'" cy="'+y+'" r="10" fill="#fff" stroke="#141A3A" stroke-width="3"/>'});
-  });
-  g+=L.deco;
-  Object.keys(L.st).forEach(function(k){
-    var id=+k,p=L.st[k],x=p[0],y=p[1],bo=BOOTH[id],c=MT_C[bo.b]||MT_C.yj,name=esc(mtName(bo)),lab;
-    if(p[2]==='l') lab='<text x="'+(x-14)+'" y="'+(y+5)+'" text-anchor="end">'+name+'</text>';
-    else if(p[2]==='r') lab='<text x="'+(x+12)+'" y="'+(y+5)+'">'+name+'</text>';
-    else lab='<text x="'+x+'" y="'+(y-L.ly)+'" text-anchor="middle">'+name+'</text>';
-    g+='<g class="mst'+(runs(bo)?'':' off')+(MT.sel===id?' on':'')+'" data-id="'+id+'" tabindex="0" role="button" aria-label="'+esc(floorLabel(bo)+', '+bo.name)+'">'+
-      '<circle class="hit" cx="'+x+'" cy="'+y+'" r="'+L.hit+'"/><circle class="dot" cx="'+x+'" cy="'+y+'" r="7.5" fill="#fff" stroke="'+c+'" stroke-width="4"/>'+lab+'</g>';
-  });
-  g+='<g id="mtTags">';
-  MT_TAG.forEach(function(t){var y=Y[t[1]],T=L.tag;g+='<rect x="'+T[0]+'" y="'+(y-13)+'" width="'+T[1]+'" height="26" rx="13" fill="#F1F3F9" stroke="#fff" stroke-width="3"/><text x="'+(T[0]+T[1]/2)+'" y="'+(y+5)+'" text-anchor="middle">'+t[0]+'</text>'});
-  g+='</g>';
-  var svg=$('#mtSvg');svg.setAttribute('viewBox','0 0 '+L.W+' '+L.H);svg.style.fontSize=L.fs+'px';svg.innerHTML=g;
-  $('#mtHint').textContent=state.t===4?'4타임(14:15 – 15:30)에는 부스를 열지 않아요. 아래 목록에서 4타임 활동 장소를 보세요.':state.t?(!ttUser?(nowMs()<[0,T(9,0),T(10,30),T(13,0)][state.t]?'곧 ':'지금은 ')+state.t+'타임이에요. ':'')+state.t+'타임에 여는 부스 '+BOOTHS.filter(runs).length+'곳만 진하게 보여요. 역을 누르면 설명이 떠요.':'같은 높이의 줄이 같은 층 복도예요. 역을 누르면 부스 설명이 떠요.';
-}
-/* 화면 너비에 맞춰 한 벌을 골라 꽉 채워요. 옆으로 미는 일은 없어요 */
-function mtSize(){
-  var sc=$('#mtScroll'),w=sc.clientWidth-8;if(w<=0) return;
-  var L=w>=MT_WIDE.W*.9?MT_WIDE:MT_NARROW,k=w/L.W;
-  if(L===MT_WIDE){
-    var avail=window.innerHeight-$('.hdr').offsetHeight-(isDesk()?40:50)-52-100;
-    k=Math.min(k,1.15,Math.max(avail/L.H,.9));
-  }else k=Math.min(k,1.3);
-  if(MT.L!==L){MT.L=L;mtDraw()}
-  MT.K=k;var s=$('#mtSvg');s.setAttribute('width',Math.round(L.W*k));s.setAttribute('height',Math.round(L.H*k));
-}
-function pcHTML(bo){
-  var B=BLD[bo.b];
-  return '<figure class="pc" style="--c:'+B.c+'">'+photoBox(bo)+
-    '<div class="pc-top"><span class="pc-chip"><i style="background:'+B.c+'"></i>'+esc(floorLabel(bo))+'</span><span class="pc-chip">'+esc(timeLong(bo)||'운영 타임 곧 공개')+'</span></div>'+
-    '<figcaption class="pc-bot"><span class="pc-club">'+esc(bo.club)+'</span><h3 class="pc-name">'+esc(bo.name)+'</h3>'+
-    '<p class="pc-desc'+(bo.desc?'':' tbd')+'">'+esc(bo.desc||'부스 소개가 곧 올라와요.')+'</p></figcaption></figure>';
-}
-/* 고른 역이 화면과 카드에 가리지 않게 옮겨요 */
-function mtReveal(smooth){
-  var d=$('.mst.on .dot',$('#mtSvg'));if(!d) return;
-  var sc=$('#mtScroll'),r=d.getBoundingClientRect(),mr=sc.getBoundingClientRect(),bh=smooth&&!REDUCED?'smooth':'auto';
-  if(r.left<mr.left+70||r.right>mr.right-20) sc.scrollBy({left:r.left-(mr.left+mr.width/2),behavior:bh});
-  var sh=$('#mtSheet'),room=window.innerHeight-(sh.hidden?0:sh.offsetHeight)-40,top=$('.hdr').offsetHeight+20;
-  if(r.bottom>room) window.scrollBy({top:r.bottom-room,behavior:bh});
-  else if(r.top<top) window.scrollBy({top:r.top-top,behavior:bh});
-}
-function mtOpen(id){
-  var bo=BOOTH[id];if(!bo) return;
-  MT.sel=id;mtDraw();
-  var sh=$('#mtSheet');
-  sh.innerHTML='<button class="sv-x" data-mx="1" aria-label="설명 닫기"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>'+pcHTML(bo)+
-    '<div class="mt-act"><button class="mt-go" data-mgo="'+id+'"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10.5S5 5 10 5s8 5.5 8 5.5-3 5.5-8 5.5-8-5.5-8-5.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="10" cy="10.5" r="2.6" fill="currentColor"/></svg>로드뷰로 가 보기</button></div>';
-  var d=$('.mst.on .dot',$('#mtSvg'));
-  sh.classList.toggle('at-left',!!d&&d.getBoundingClientRect().left>window.innerWidth*.5);
-  sh.hidden=false;
-  requestAnimationFrame(function(){mtReveal(true)});
-}
-function mtClose(){
-  var sh=$('#mtSheet');if(sh.hidden&&!MT.sel) return;
-  MT.sel=0;sh.hidden=true;sh.innerHTML='';mtDraw();
-}
-/* 로드뷰에서 노선도로 돌아오면 보던 부스 역을 잠깐 분홍색으로 보여줘요 */
-function mtFlash(id){
-  MT.sel=id;mtDraw();
-  requestAnimationFrame(function(){mtReveal(false)});
-  clearTimeout(MT.ftT);MT.ftT=setTimeout(function(){if($('#mtSheet').hidden){MT.sel=0;mtDraw()}},2600);
-}
 /* 층별 모형이 바로 열리게 필요한 파일을 한가할 때 미리 받아요(데이터 절약 모드에서는 안 받아요) */
 var warmed=false;
 function warm3D(){
@@ -2765,16 +2608,9 @@ function warm3D(){
       var l=document.createElement('link');l.rel='prefetch';l.as='script';l.crossOrigin='anonymous';l.href=u;document.head.appendChild(l)});
   },1200);
 }
-function setView(v,sync){
-  state.view=v;
-  $$('[data-view]').forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.view===v))});
-  $('#metro').hidden=v!=='metro';mapwrap.hidden=v!=='map';
-  if(v==='map'){mtClose();if(!sync) initMap();warm3D()}
-  else{hideFcard();requestAnimationFrame(mtSize)}
-}
-function showMapNow(){
-  setView('map',true);
-  if(!mapReady&&measure()){mapReady=true;var hm=home();cam.x=hm.x;cam.y=hm.y;cam.z=hm.z;apply();renderList();applyTimeMap()}
+/* 부스 목록처럼 지도 밖에서 부스를 열 때, 지도가 아직 준비되지 않았으면 바로 준비해요 */
+function readyMap(){
+  if(!mapReady&&measure()){mapReady=true;var hm=home();cam.x=hm.x;cam.y=hm.y;cam.z=hm.z;apply();renderList();applyTimeMap();warm3D()}
 }
 function applyTimeMap(){
   $$('.pin[data-booth]',world).forEach(function(p){p.classList.toggle('toff',!runs(BOOTH[+p.dataset.booth]))});
@@ -2820,35 +2656,24 @@ function renderNow(){
 function fourWin(now){return phase(now).k==='four'}
 document.addEventListener('click',function(e){
   if(e.target.closest('[data-me4]')){if(window.ME4) ME4.open();return}
-  if(e.target.closest('[data-four-go]')){ttUser=true;setMode('booth');setView('map');setTT(4)}
+  if(e.target.closest('[data-four-go]')){ttUser=true;setMode('booth');setTT(4)}
 });
 document.addEventListener('cny:me4',function(){renderNow();applyTimeMap();var b=$('#tt4');if(b) b.classList.toggle('mine',!!myFour())});
-$$('[data-view]').forEach(function(b){b.addEventListener('click',function(){if(state.view!==b.dataset.view) setView(b.dataset.view)})});
 /* 타임 고르기: 직접 누르기 전까지는 지금 시각의 타임을 따라가요 */
 var ttUser=false,ttSlot=0;
 function setTT(t){
   if(state.t===t) return false;
   state.t=t;
   $$('[data-tt]').forEach(function(x){x.setAttribute('aria-pressed',String(+x.dataset.tt===t))});
-  mtDraw();applyTimeMap();
+  applyTimeMap();
   return true;
 }
 window.SITE_TT={get:function(){return state.t===4?0:(state.t||0)},set:function(t){ttUser=true;setTT(t)}}; /* yj3d/model.html 이 타임을 맞춰요 */
 $$('[data-tt]').forEach(function(b){b.addEventListener('click',function(){
   ttUser=true;
   if(!setTT(+b.dataset.tt)) return;
-  if(state.view==='map'&&mapReady) toast(state.t===4?'4타임 활동 장소를 보여요':state.t?state.t+'타임에 여는 부스만 보여요':'모든 부스를 보여요');
+  if(mapReady) toast(state.t===4?'4타임 활동 장소를 보여요':state.t?state.t+'타임에 여는 부스만 보여요':'모든 부스를 보여요');
 })});
-$('#mtSvg').addEventListener('click',function(e){var s=e.target.closest('.mst');if(s) mtOpen(+s.dataset.id); else mtClose()});
-$('#mtSvg').addEventListener('keydown',function(e){var s=e.target.closest('.mst');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();mtOpen(+s.dataset.id)}});
-$('#mtSheet').addEventListener('click',function(e){
-  if(e.target.closest('[data-mx]')){mtClose();return}
-  var g=e.target.closest('[data-mgo]');if(g){var id=+g.dataset.mgo;mtClose();openBooth(id,{from:'metro'})}
-});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!state.sv&&!$('#mtSheet').hidden) mtClose()});
-/* 휴대폰에서 스크롤하면 주소창 때문에 높이만 바뀌어요. 그때는 크기를 그대로 둬요 */
-var mtW=window.innerWidth;
-window.addEventListener('resize',function(){if(window.innerWidth===mtW) return;mtW=window.innerWidth;if(state.mode==='booth'&&state.view==='metro') mtSize()});
 
 /* =====================================================================
    8. 아래 섹션들
@@ -2908,7 +2733,6 @@ $$('#vShow .seg button').forEach(function(b){b.addEventListener('click',function
 function setMode(m,first){
   state.mode=m;
   if(m!=='booth'&&state.sv) exitStreet(true);
-  if(m!=='booth') mtClose();
   document.body.classList.toggle('mode-show',m==='show');
   document.body.classList.toggle('mode-booth',m==='booth');
   $('#vBooth').hidden=m!=='booth';$('#vShow').hidden=m!=='show';$('#vDay').hidden=m!=='day';
@@ -2924,13 +2748,12 @@ function setMode(m,first){
 window.SITE_MODE=setMode;
 function initMap(){
   requestAnimationFrame(function(){
-    if(state.view!=='map'){mtSize();return}
     if(!measure()) return;
     if(!mapReady){
       mapReady=true;
       var hm=home();cam.x=hm.x;cam.y=hm.y;cam.z=hm.z*.72;apply();
       setTimeout(function(){fly(home(),1100)},120);
-      renderList();applyTimeMap();
+      renderList();applyTimeMap();warm3D();
     }else{clampCam();apply()}
   });
 }
@@ -3045,7 +2868,6 @@ function motionInit(){
 /* ---- 시작 ---- */
 buildWorld();
 buildSections();
-mtDraw();
 $('#schedD').innerHTML=schedHTML();
 /* 하루 일정 탭: 4타임 줄 안에 내 4타임 카드를 펼쳐요 */
 $$('#schedD .tli').forEach(function(li){if(SLOTS[+li.dataset.i].t==='4타임'){li.classList.add('f4open');li.appendChild($('#dayFour'))}});
