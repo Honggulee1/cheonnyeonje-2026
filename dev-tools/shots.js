@@ -9,7 +9,7 @@ const {chromium}=require('playwright');
     await p.goto('http://localhost:8765/'+url);await p.waitForTimeout(1500);if(fn)await fn(p);await p.screenshot({path:out});await p.close()}
     await shot('?live=demo&now=1605#show',{width:1366,height:900},'s_desk.png');
   await shot('?live=demo&now=1605#show',{width:390,height:664},'s_phone.png');
-  await shot('#booth',{width:390,height:844},'m_phone.png',async p=>{await p.click('[data-view=map]');await p.waitForTimeout(3500)});
-  await shot('#booth',{width:1366,height:820},'m_desk.png',async p=>{await p.click('[data-view=map]');await p.waitForTimeout(3500)});
+  await shot('#booth',{width:390,height:844},'m_phone.png',async p=>{await p.waitForTimeout(3500)});
+  await shot('#booth',{width:1366,height:820},'m_desk.png',async p=>{await p.waitForTimeout(3500)});
   console.log(errs.join('\n')||'no errors');await b.close();
 })();

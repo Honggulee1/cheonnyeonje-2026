@@ -1,12 +1,5 @@
 /* 내 4타임 (me.js) */
 
-/* 위쪽 탭 줄의 버튼 */
-.me-btn{flex:none;align-self:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:84px;height:36px;margin:0 6px 0 4px;padding:0 14px;border:1.5px solid #D9CEFF;border-radius:12px;background:#fff;color:var(--ink);font:800 13.5px/1.1 var(--ff);cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(124,92,255,.12)}
-.me-btn:hover{border-color:#7C5CFF}
-.me-btn:focus-visible{outline:3px solid rgba(124,92,255,.45);outline-offset:2px}
-.me-btn small{font-size:10px;font-weight:700;color:var(--ink3)}
-.me-btn b{font-size:13.5px;font-weight:900;background:linear-gradient(100deg,#7C5CFF,#FF6FAE);-webkit-background-clip:text;background-clip:text;color:transparent}
-.me-btn.has{gap:1px}
 
 /* 창: 휴대폰은 아래에서 올라오는 시트, 컴퓨터는 가운데 카드 */
 .me-dlg{box-sizing:border-box;width:100%;max-width:440px;margin:auto auto 0;padding:26px 22px calc(22px + env(safe-area-inset-bottom));border:0;border-radius:24px 24px 0 0;background:#fff;color:var(--ink);font-family:var(--ff);box-shadow:0 -10px 40px rgba(20,26,58,.18);animation:meUp .28s cubic-bezier(.2,.8,.2,1)}
@@ -54,7 +47,6 @@
 .me-dl div{display:grid;grid-template-columns:92px 1fr;align-items:baseline;gap:10px;padding:14px 16px;border-radius:14px;background:#F7F5FF}
 .me-dl dt{font-size:13px;font-weight:700;color:var(--ink3)}
 .me-dl dd{margin:0;font-size:18px;font-weight:800;color:var(--ink)}
-.me-dl dd.tbd{font-size:14px;font-weight:700;color:var(--ink3)}
 
 .me-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;margin-top:20px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3);font-weight:700}
 .me-edit{height:36px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink2);font:800 13px var(--ff);cursor:pointer}

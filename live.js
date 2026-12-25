@@ -1,5 +1,5 @@
 /* 공연 순서 화면 (누구나 봐요)
-   - 순서표는 Firestore 의 show/list 에서 받아요. 공연 탭의 순서 수정에서 올리고, 공개하지 않는 공연은 ??? 로 와요.
+   - 순서표는 Firestore 의 show/list 에서 받아요. 공개하지 않는 공연은 ??? 로 와요.
    - 진행 담당이 "이 팀 끝났어요"를 누르면 모든 화면에 지금 팀과 다음 팀이 표시되고, 끝난 팀은 회색이 돼요.
      ??? 였던 공연은 끝나는 순간 진짜 이름이 나와요.
    - 누가 봐도 똑같은 화면이에요. 예상 시간은 여기서 받지 않아요. 공연자만 보는 내 차례는 공연자 탭(perf.js)에 있어요.
@@ -8,8 +8,8 @@
 (function(){
 'use strict';
 var LIVE=window.LIVE,SL=window.SETLIST;
-var slist=document.getElementById('slist'),notice=document.getElementById('setNotice'),vShow=document.getElementById('vShow');
-if(!LIVE||!SL||!slist||!notice||!vShow) return;
+var slist=document.getElementById('slist'),vShow=document.getElementById('vShow');
+if(!LIVE||!SL||!slist||!vShow) return;
 
 var LKEY=LIVE.demo?'cny26.list.demo':'cny26.list';   /* 지난번 순서표: 인터넷이 느려도 바로 보여 줘요 */
 var state=null,stops=null,userPicked=false,shown='';
@@ -45,7 +45,7 @@ function setList(l){
 /* ---------- 목록 위 띠: 지금 공연 중인 팀 ---------- */
 var strip=document.createElement('button');
 strip.type='button';strip.className='lv-strip';strip.hidden=true;
-notice.parentNode.insertBefore(strip,notice.nextSibling);
+slist.parentNode.insertBefore(strip,slist);
 function renderStrip(){
   var s=state;
   if(!s||!teams(s.part).length){strip.hidden=true;return}
@@ -71,19 +71,19 @@ strip.addEventListener('click',function(){
 /* ---------- 카드: 지금 / 다음 / 끝남 / ??? ---------- */
 function decorate(){
   var p=selPart(),L=teams(p),cards=slist.querySelectorAll('.scard'),s=state;
-  if(!L.length) return;                           /* 순서표가 없을 때의 빈 카드 */
+  if(!L.length) return;                           /* 아직 불러오는 중이에요 */
   for(var i=0;i<cards.length;i++){
     var c=cards[i],t=face(p,i),d=LIVE.two(t),now=!!s&&s.part===p&&i===s.idx,next=!!s&&s.part===p&&i===s.idx+1&&!early(s),done=LIVE.isDone(s,p,i,L.length);
     c.classList.toggle('lv-now',now);c.classList.toggle('lv-next',next);c.classList.toggle('lv-done',done);
     c.classList.toggle('lv-secret',!!t.secret);
     var tag=now?'<span class="lv-tag now">지금</span>':next?'<span class="lv-tag next">다음</span>':'';
-    var tt=c.querySelector('.s-title'),w=c.querySelector('.s-who'),g=c.querySelector('.s-genre'),
+    var tt=c.querySelector('.s-title'),w=c.querySelector('.s-who'),g=c.querySelector('.s-end'),
         h=tag+'<span class="s-tx">'+esc(d[0])+'</span>';
     if(tt&&tt.innerHTML!==h) tt.innerHTML=h;
     if(w&&w.textContent!==d[1]) w.textContent=d[1];
-    var gt=done?'끝':t.genre||'';                  /* 끝난 팀은 색만이 아니라 글자로도 알려요 */
-    if(gt&&!g){g=document.createElement('span');g.className='s-genre';c.appendChild(g)}
-    if(g){if(gt){if(g.textContent!==gt) g.textContent=gt}else g.remove()}
+    /* 끝난 팀은 색만이 아니라 글자로도 알려요 */
+    if(done&&!g){g=document.createElement('span');g.className='s-end';g.textContent='끝';c.appendChild(g)}
+    if(!done&&g) g.remove();
     c.setAttribute('aria-label',(i+1)+'번 '+d[0]+(d[1]?', '+d[1]:'')+(now?', 지금 공연 중':next?', 다음 차례':done?', 끝남':''));
   }
 }

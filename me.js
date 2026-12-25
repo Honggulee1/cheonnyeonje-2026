@@ -52,7 +52,7 @@ var ACTS={
     who:'',
     line:'시청각실에 와서 팝콘과 콜라를 받고, 자리에 앉아 영화를 보면 돼요. 팝콘은 더 받을 수 있어요. 담당자가 퍼 드려요.'},
   arcade:{name:'남궁준 부스',       short:'남궁준 부스', place:null,        meet:null,
-    who:'',line:'설명을 준비하고 있어요. 정해지면 여기에 나와요.'}
+    who:'',line:''}
 };
 var ORDER=['war','run','sin','movie','arcade'];
 var TIME='14:15 ~ 15:30';
@@ -60,9 +60,6 @@ var LIVE=window.LIVE,DEMO=!!(LIVE&&LIVE.demo),SCHOOL=LIVE?LIVE.school:'';   /* �
 var KEY='cny26.me';           /* 이 기기에 남기는 것: 로그인한 이메일과 내 활동 (버튼에 바로 보여 주려고) */
 var DEMO_M=/[?&]me=demo-(pending|missing|error)(?:&|$)/.exec(location.search);
 
-var btn=document.getElementById('meBtn');
-if(!btn) return;
-try{localStorage.removeItem('cny26.sid')}catch(e){}   /* 예전 학번 방식이 남긴 값 */
 
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function readCache(){try{var o=JSON.parse(localStorage.getItem(KEY)||'null');return o&&o.email?o:null}catch(e){return null}}
@@ -105,7 +102,7 @@ function start(){
     if(!u){
       S.email='';S.res=null;
       if(cache){cache=null;writeCache(null)}
-      setBtn(null);if(dlg.open) close();paintInline();return;
+      setMine(null);if(dlg.open) close();paintInline();return;
     }
     S.email=email;
     if(cache&&cache.email===email&&cache.act) S.res={act:cache.act};   /* 기억해 둔 걸 먼저 보여 주고 */
@@ -128,20 +125,16 @@ function refresh(){
     S.res=r;
     if(r.act){cache={email:email,act:r.act};if(!DEMO) writeCache(cache)}
     else if(!r.error){cache={email:email};if(!DEMO) writeCache(cache)}
-    setBtn(r.act||null);render();
+    setMine(r.act||null);render();
   });
 }
 
-/* ---------- 위쪽 버튼 ----------
-   예전에는 위쪽 "내 4타임" 버튼이 따로 있었어요. 지금은 버튼을 숨기고, 사이트의 "지금·다음" 카드와 지도의 4타임 칩이
-   window.ME4 로 내 활동을 읽어서 보여 줘요. 활동이 바뀌면 'cny:me4' 이벤트를 보내요. */
+/* 내 활동이 바뀌면 'cny:me4' 이벤트를 보내요. 하루 일정과 지도의 4타임이 window.ME4 로 읽어 가요 */
 var mineAct=null;
-function setBtn(act){
-  var a=act&&ACTS[act];
-  if(mineAct!==(act||null)){mineAct=act||null;try{document.dispatchEvent(new CustomEvent('cny:me4'))}catch(e){}}
-  btn.classList.toggle('has',!!a);
-  btn.innerHTML=a?'<small>내 4타임</small><b>'+esc(a.short)+'</b>':'내 4타임';
-  btn.setAttribute('aria-label',a?'내 4타임: '+a.name:'내 4타임 보기');
+function setMine(act){
+  act=act&&ACTS[act]?act:null;
+  if(mineAct===act) return;
+  mineAct=act;document.dispatchEvent(new CustomEvent('cny:me4'));
 }
 
 /* ---------- 창 ---------- */
@@ -174,7 +167,7 @@ function infoHTML(a){
 /* 활동 목록 한 줄: 이름, 장소, 소개는 늘 보이고, 누르면 진행 방법이 펼쳐져요. 펼친 것은 다시 그려도 그대로예요 */
 var opened={};
 function rowHTML(k,mine){
-  var a=ACTS[k],top='<b>'+(mine?'★ ':'')+esc(a.name)+'</b><span class="ac-p">'+esc(a.place||'장소는 정해지면 알려 드려요')+(mine?', 내 활동':'')+'</span><span class="ac-l">'+esc(a.line)+'</span>';
+  var a=ACTS[k],top='<b>'+(mine?'★ ':'')+esc(a.name)+'</b>'+(a.place||mine?'<span class="ac-p">'+esc([a.place,mine?'내 활동':''].filter(Boolean).join(', '))+'</span>':'')+(a.line?'<span class="ac-l">'+esc(a.line)+'</span>':'');
   if(!a.how) return '<div class="f4-row'+(mine?' mine':'')+'">'+top+'</div>';
   return '<details class="f4-row ac-d'+(mine?' mine':'')+'" data-ac="'+k+'"'+(opened[k]?' open':'')+'><summary>'+top+'<span class="ac-more"></span></summary>'+infoHTML(a)+'</details>';
 }
@@ -185,10 +178,10 @@ function resultHTML(r){
     var a=ACTS[r.act];
     return shell(WHEN+
       '<h2 class="me-act" id="meTitle">'+esc(a.name)+'</h2>'+
-      '<dl class="me-dl">'+
-        '<div><dt>장소</dt><dd'+(a.place?'':' class="tbd"')+'>'+esc(a.place||'정해지면 알려 드려요')+'</dd></div>'+
-        '<div><dt>모이는 시간</dt><dd'+(a.meet?'':' class="tbd"')+'>'+esc(a.meet||'정해지면 알려 드려요')+'</dd></div>'+
-      '</dl>'+(a.line?'<p class="ac-lead">'+esc(a.line)+'</p>':'')+(a.how?infoHTML(a):'')+footHTML());
+      (a.place||a.meet?'<dl class="me-dl">'+
+        (a.place?'<div><dt>장소</dt><dd>'+esc(a.place)+'</dd></div>':'')+
+        (a.meet?'<div><dt>모이는 시간</dt><dd>'+esc(a.meet)+'</dd></div>':'')+
+      '</dl>':'')+(a.line?'<p class="ac-lead">'+esc(a.line)+'</p>':'')+(a.how?infoHTML(a):'')+footHTML());
   }
   if(r.pending) return shell(WHEN+
     '<h2 class="me-h" id="meTitle">배정표가 아직 안 올라왔어요</h2>'+
@@ -203,7 +196,6 @@ function resultHTML(r){
 }
 
 function current(){
-  if(!B) return shell(WHEN+'<h2 class="me-h" id="meTitle">내 4타임을 준비하고 있어요</h2><p class="me-p">곧 열려요.</p>');
   if(!S.known){
     if(cache&&cache.act) return resultHTML({act:cache.act});   /* 자동 로그인: 기억해 둔 배정을 바로 보여 줘요 */
     return waitHTML();
@@ -232,7 +224,7 @@ function render(){
 function signOut(){
   cache=null;writeCache(null);
   S.email='';S.res=null;
-  setBtn(null);close();paintInline();
+  setMine(null);close();paintInline();
   B.signOut().catch(function(){});
 }
 
@@ -251,7 +243,6 @@ function close(){
 
 dlg.addEventListener('close',function(){
   if(location.hash==='#me') history.replaceState(null,'',location.pathname+location.search);
-  if(!btn.hidden) btn.focus();
 });
 dlg.addEventListener('click',function(e){
   if(e.target===dlg){close();return}            /* 바깥 어두운 곳을 누르면 닫혀요 */
@@ -262,7 +253,6 @@ dlg.addEventListener('click',function(e){
   else if(k==='retry'){S.res=null;render();if(watching) refresh();else start()}
 });
 
-btn.addEventListener('click',open);
 var inl=document.getElementById('me4In');
 if(inl) inl.addEventListener('click',function(e){
   var t=e.target.closest('[data-me]');if(!t) return;
@@ -279,7 +269,7 @@ window.ME4={acts:ACTS,order:ORDER,row:rowHTML,time:TIME,demo:DEMO,
   paint:paintInline,
   open:open};
 /* 처음: 사이트에 들어올 때 로그인한 계정으로 바로 확인해서 내 활동을 알려 줘요 */
-if(cache&&cache.act) setBtn(cache.act);
+if(cache&&cache.act) setMine(cache.act);
 start();
 paintInline();
 byHash();

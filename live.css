@@ -22,7 +22,7 @@
 .scard.lv-done .s-no{background:none;color:#8C8A9C}
 .scard.lv-done .s-title{color:#5E5C70}
 .scard.lv-done .s-who{color:#6B697D}
-.scard.lv-done .s-genre{background:#CFCDD9;color:#55536A}
+.scard.lv-done .s-end{background:#CFCDD9;color:#55536A}
 .scard,.scard .s-title,.scard .s-no{transition:background-color .5s,border-color .5s,color .5s}
 .lv-tag{display:inline-block;margin-right:6px;padding:1px 6px;border-radius:7px;font-size:10.5px;font-weight:900;line-height:16px;vertical-align:1px}
 .lv-tag.now{background:#FF4F98;color:#fff}
