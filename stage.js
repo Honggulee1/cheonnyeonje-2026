@@ -6,6 +6,7 @@
 var LIVE=window.LIVE,app=null,hook=null,toastEl=document.createElement('div');
 toastEl.className='sg-toast';toastEl.setAttribute('role','status');toastEl.hidden=true;document.body.appendChild(toastEl);
 var user=null,role=null,page='',state=null,list=null,names=null,times=null,staff=null,asks=null;
+var script=null,at=null,atKey='',local=readLocal();   /* 대본, 지금 펼친 대본 자리, 이 휴대폰에만 있는 대본 */
 var view=null,busy=false,toastT=null,offs=[],got={};
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -43,6 +44,56 @@ function render(){
   if(keep&&document.getElementById(keep)&&document.activeElement.id!==keep) document.getElementById(keep).focus();
 }
 
+/* ---------- 진행자 대본 ----------
+   팀마다 그 팀을 부르기 전에 읽을 말이 하나씩, 부마다 끝인사가 하나 있어요.
+   자리는 순서 번호가 아니라 곡 이름으로 기억해서, 순서가 바뀌어도 대본이 그 팀을 따라가요.
+   저장 권한이 없는 계정이 쓴 대본은 그 휴대폰에만 남겨요. */
+function readLocal(){try{return JSON.parse(localStorage.getItem('cny26.script')||'{}')||{}}catch(e){return {}}}
+function setLocal(k,v){
+  if(v) local[k]=v;else delete local[k];
+  try{localStorage.setItem('cny26.script',JSON.stringify(local));return true}catch(e){return false}
+}
+function slotKey(p,i){return p+':'+(i<teams(p).length?name(p,i):'끝인사')}
+function slotName(p,i){return i<teams(p).length?(i+1)+'번 '+name(p,i)+' 부르기 전':p+'부 끝인사'}
+function textOf(k){return local[k]||script&&script[k]||''}
+function scriptHTML(p,c){
+  var n=teams(p).length,k=p+'/'+c;
+  if(atKey!==k){atKey=k;at=Math.min(Math.max(c,0),n)}      /* 순서가 넘어가면 그 팀 대본으로 가요 */
+  var key=slotKey(p,at),t=textOf(key);
+  return '<section class="sg-sc"><div class="sg-sch"><h3>대본</h3><button class="sg-btn2" id="sg-sprev" type="button"'+(at<1?' disabled':'')+'>이전</button><button class="sg-btn2" id="sg-snext" type="button"'+(at>=n?' disabled':'')+'>다음</button></div>'+
+    '<p class="sg-scn">'+esc(slotName(p,at))+'</p>'+
+    (t?'<div class="sg-sct">'+esc(t)+'</div>':'<p class="sg-hint">아직 대본이 없어요.</p>')+
+    (local[key]?'<p class="sg-scl">이 휴대폰에만 저장돼 있어요.</p>':'')+
+    '<button class="sg-btn2 sg-sce" id="sg-sedit" type="button">'+(t?'대본 고치기':'대본 쓰기')+'</button></section>';
+}
+/* 쓰는 창은 화면 밖에 따로 둬요. 쓰는 동안 순서가 넘어가 화면이 다시 그려져도 글이 지워지지 않아요 */
+var dlg=document.createElement('dialog'),edit=null;
+dlg.className='sg sg-dlg';dlg.setAttribute('aria-labelledby','sg-dt');document.body.appendChild(dlg);
+function openEdit(p,i){
+  edit={key:slotKey(p,i),was:textOf(slotKey(p,i))};
+  dlg.innerHTML='<form><h2 id="sg-dt">'+esc(slotName(p,i))+'</h2><textarea id="sg-ta" maxlength="5000" aria-labelledby="sg-dt" placeholder="무대에서 읽을 말을 써 주세요"></textarea><div class="sg-row"><button class="sg-btn2" type="button" id="sg-dx">취소</button><button class="sg-btn2 sg-ok" type="submit" id="sg-ds">저장</button></div></form>';
+  dlg.querySelector('textarea').value=edit.was;
+  if(dlg.showModal) dlg.showModal();else dlg.setAttribute('open','');
+  dlg.querySelector('textarea').focus();
+}
+function closeEdit(ask){
+  if(ask&&edit&&dlg.querySelector('textarea').value.trim()!==edit.was&&!confirm('저장하지 않고 닫을까요?')) return;
+  edit=null;if(dlg.close) dlg.close();else dlg.removeAttribute('open');
+}
+dlg.addEventListener('cancel',function(e){e.preventDefault();closeEdit(true)});
+dlg.addEventListener('click',function(e){if(e.target.id==='sg-dx') closeEdit(true)});
+dlg.addEventListener('submit',function(e){
+  e.preventDefault();if(!edit) return;
+  var k=edit.key,v=dlg.querySelector('textarea').value.trim(),b=dlg.querySelector('#sg-ds');b.disabled=true;
+  LIVE.saveScript(k,v).then(function(){
+    setLocal(k,'');if(script) script[k]=v;closeEdit();toast('대본을 저장했어요');render();
+  },function(err){
+    b.disabled=false;
+    if(!/permission/i.test(err&&(err.code||err.message)||'')||!setLocal(k,v)){toast('저장하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요',true);return}
+    closeEdit();toast('이 휴대폰에만 저장했어요');render();
+  });
+});
+
 /* ---------- 진행 ---------- */
 function runHTML(){
   if(!got.list||!got.state||!got.names) return '<div class="sg-msg"><h2>불러오는 중이에요</h2></div>';
@@ -60,6 +111,7 @@ function runHTML(){
     h+='<p class="sg-next">'+(c+1<n?'다음 차례: <b>'+(c+2)+'번 '+esc(name(p,c+1))+'</b>'+tag(c+1):'마지막 팀이에요')+'</p>';
   }else if(c<0) h+='<section class="sg-now"><p class="sg-lbl sg-off">시작 전</p><h2>'+p+'부가 아직 시작 전이에요</h2><p class="sg-who">첫 팀: '+esc(name(p,0))+tag(0)+'</p></section>';
   else h+='<section class="sg-now"><p class="sg-lbl sg-off">끝</p><h2>'+p+'부 공연이 끝났어요</h2></section>';
+  h+=scriptHTML(p,c);
   var go=c<0?{t:p+'부 시작',s:'1번 '+name(p,0)+' 공연 시작'}:c<n-1?{t:(c+1)+'번째 팀 끝났어요',s:'다음: '+(c+2)+'번 '+name(p,c+1)}:c===n-1?{t:'마지막 팀 끝났어요',s:p+'부를 끝내요'}:null;
   h+='<button class="sg-big" id="sg-go" type="button"'+(go&&!busy?'':' disabled')+'>'+(go?esc(go.t)+'<small>'+esc(go.s)+'</small>':p+'부가 끝났어요')+'</button>';
   h+='<div class="sg-row"><button class="sg-btn2" id="sg-undo" type="button"'+(c<0||busy?' disabled':'')+'>되돌리기</button>'+
@@ -113,6 +165,8 @@ function onClick(e){
   if(d.revoke){if(confirm(idOf(d.revoke)+' 계정의 권한을 뺄까요?')) act(LIVE.revoke(d.revoke),'권한을 뺐어요');return}
   var c=role?curOf(view):0;
   if(b.id==='sg-go') write(view,c+1,c+1>=teams(view).length?view+'부를 끝냈어요':null);
+  else if(b.id==='sg-sprev'||b.id==='sg-snext'){at+=b.id==='sg-snext'?1:-1;render()}
+  else if(b.id==='sg-sedit') openEdit(view,at);
   else if(b.id==='sg-undo') write(view,Math.max(-1,c-1),'한 팀 되돌렸어요');
   else if(b.id==='sg-reset'){if(confirm('1부 시작 전으로 되돌릴까요? 모든 화면이 처음으로 돌아가요.')){busy=false;state=null;view=1;write(1,-1,'처음으로 되돌렸어요')}}
   else if(b.id==='sg-copy') navigator.clipboard.writeText(location.href.split(/[?#]/)[0]+'#perf').then(function(){toast('주소를 복사했어요')},function(){toast('복사하지 못했어요. 주소창의 주소를 보내 주세요',true)});
@@ -129,7 +183,7 @@ function onSubmit(e){
   document.getElementById('sg-addId').value='';act(LIVE.grant(v+'@'+LIVE.school,''),v+' 계정을 진행 담당으로 넣었어요');
 }
 /* ---------- 켜고 끄기 ---------- */
-function stop(){offs.forEach(function(f){f()});offs=[];got={};user=role=null;state=list=names=times=staff=asks=null;page='';if(app) app.innerHTML=''}
+function stop(){offs.forEach(function(f){f()});offs=[];got={};user=role=null;state=list=names=times=staff=asks=script=null;page='';atKey='';if(edit) closeEdit();if(app) app.innerHTML=''}
 function bad(e){toast(/permission/i.test(e&&e.code||'')?'이 계정에는 권한이 없어요':'연결이 끊겼어요. 새로 고쳐 주세요',true)}
 function start(o){
   stop();
@@ -138,7 +192,7 @@ function start(o){
     app.addEventListener('click',onClick);app.addEventListener('submit',onSubmit);
   }
   hook=o;user=o.user;role=o.role;page=o.page||'';
-  offs.push(LIVE.watch(function(s){state=s;got.state=1;render()},bad),LIVE.watchList(function(l){list=l;got.list=1;render()},bad),LIVE.watchNames(function(n){names=n;got.names=1;render()},bad));
+  offs.push(LIVE.watch(function(s){state=s;got.state=1;render()},bad),LIVE.watchList(function(l){list=l;got.list=1;render()},bad),LIVE.watchNames(function(n){names=n;got.names=1;render()},bad),LIVE.watchScript(function(s){script=s;render()},bad));
   if(role==='owner') offs.push(LIVE.watchStaff(function(a){staff=a;render()},bad),LIVE.watchAsks(function(a){asks=a;render()},bad));
   render();
 }
