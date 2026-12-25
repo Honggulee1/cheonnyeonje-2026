@@ -185,8 +185,7 @@ body.mode-show .live i{background:#7C5CFF}
 .ceil{background-color:#F3F2ED;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Crect x='113' y='68' width='74' height='64' fill='%23FFFDF1' stroke='%23D9D4C4' stroke-width='3'/%3E%3C/svg%3E"),repeating-linear-gradient(90deg,rgba(190,185,172,.5) 0 1px,transparent 1px 50px),repeating-linear-gradient(0deg,rgba(190,185,172,.5) 0 1px,transparent 1px 50px);background-size:300px 200px,auto,auto;background-repeat:repeat-y,repeat,repeat}
 .endw .ewin{position:absolute;left:58px;right:58px;top:26px;height:150px;border:8px solid #E6E0CC;background:radial-gradient(ellipse 30% 26% at 18% 100%,#6E9A6B 0 98%,transparent 100%),radial-gradient(ellipse 34% 30% at 62% 104%,#5F8C5E 0 98%,transparent 100%),radial-gradient(ellipse 26% 22% at 92% 100%,#789F70 0 98%,transparent 100%),linear-gradient(#B9D4EE,#E4EEF6);box-shadow:inset 0 0 0 4px #D6CFB8}
 .poi{display:flex;align-items:center;gap:9px;width:max-content;max-width:230px;padding:9px 14px 9px 9px;box-sizing:border-box;border-radius:14px;background:#fff;border:2.5px solid var(--c);box-shadow:0 12px 26px rgba(10,12,40,.32)}
-.poi-stem{position:absolute;left:50%;bottom:-16px;width:2.5px;height:14px;margin-left:-1px;background:var(--c)}
-.poi-stem::after{content:'';position:absolute;left:-3.5px;bottom:-5px;width:9px;height:9px;border-radius:50%;background:var(--c)}
+.sv-lines{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
 .bn-no{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;background:var(--c);box-shadow:0 0 0 2px var(--c)}
 .bn-no img{display:block;width:100%;height:100%;object-fit:cover}
 .bn-t{font-weight:900;font-size:16px;line-height:1.3;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
@@ -213,7 +212,7 @@ body.mode-show .live i{background:#7C5CFF}
 .poi:not(.on){padding:6px 10px 6px 6px;border-width:2px;max-width:150px;opacity:.95}
 .poi:not(.on) .bn-no{width:28px;height:28px}
 .poi:not(.on) .bn-t{font-size:12px}
-.poi.r .poi-stem{left:auto;right:28px}.poi.l .poi-stem{left:28px}
+
 .sv-floors{left:12px;top:64px;display:flex;flex-direction:column;gap:2px;padding:4px;border-radius:13px}
 .svf{width:42px;height:34px;border:0;border-radius:9px;background:none;font:700 13px var(--ff);color:var(--ink2);cursor:pointer}
 .svf.ko{font-family:var(--ff);font-size:11.5px}
@@ -887,7 +886,7 @@ body.mode-show .live i{background:#7C5CFF}
         </div>
 
         <div class="street" id="street" hidden>
-          <div class="sv-scene" id="svScene"><div class="sv-world" id="svWorld"></div><div class="sv-tags" id="svTags"></div></div>
+          <div class="sv-scene" id="svScene"><div class="sv-world" id="svWorld"></div><svg class="sv-lines" id="svLines" aria-hidden="true"></svg><div class="sv-tags" id="svTags"></div></div>
           <div class="sv-roof" id="svRoof" hidden></div>
           <div class="sv-vig"></div>
           <button class="ui glass sv-back" id="svBack"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4 6 9l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>위성 지도</button>
@@ -1561,7 +1560,7 @@ world.addEventListener('click',function(e){
    6. 로드뷰 — 복도를 STEP 간격의 '지점'으로 나눠서 화살표로 한 지점씩 걸어가요.
       실제 학교 사진이 생기면 이 지점마다 사진을 붙여서 바꿀 수 있어요.
    ===================================================================== */
-var svCompass=null,street=$('#street'),svScene=$('#svScene'),svWorld=$('#svWorld'),svTags=$('#svTags'),svRoof=$('#svRoof'),svMini=$('#svMini'),svLoc=$('#svLoc'),svHint=$('#svHint'),svFloors=$('#svFloors');
+var svCompass=null,street=$('#street'),svScene=$('#svScene'),svWorld=$('#svWorld'),svTags=$('#svTags'),svLines=$('#svLines'),svRoof=$('#svRoof'),svMini=$('#svMini'),svLoc=$('#svLoc'),svHint=$('#svHint'),svFloors=$('#svFloors');
 var mapwrap=$('#mapwrap'),panel=$('#panel');svCompass=$('#svCompass');
 var U=20,CW=300,CH=270,MAXD=120,STEP=22,NEAR=-.05,EDGE=8,YAWMAX=25,FOG='62,62,70',FOG_DEF=FOG;
 function normYaw(y){y=((y+180)%360+360)%360-180;return y}
@@ -2015,13 +2014,13 @@ function tagList(v){
 function tagSide(v,m,T){
   var C=corridorAt(v),Sc=C.Sc,isBr=v.b==='br';
   function dpx(s){return (s-Sc)*U}
-  function put(cls,at,html,X,Y,d,an,mn,mx,c){T.push({pr:/ on/.test(cls)?0:cls==='lnk'?1:2,cls:cls,at:at,html:html,X:X*m,Y:Y,Z:-d*m,an:an,mn:mn,mx:mx,c:c})}
+  function put(cls,at,html,X,Y,d,an,mn,mx,c,dr){T.push({dr:dr&&{X:dr[0]*m,Z:-dr[1]*m},pr:/ on/.test(cls)?0:cls==='lnk'?1:2,cls:cls,at:at,html:html,X:X*m,Y:Y,Z:-d*m,an:an,mn:mn,mx:mx,c:c})}
   [[C.right,true],[C.left,false]].forEach(function(pr){
     pr[0].forEach(function(o){
       if(o.wall||!o.r.b) return;
-      var ds=doorS(o);if(dpx((o.s0+o.s1)/2)<Math.max(150,sv.P*.8)) return;
-      var sb=BOOTH[o.r.b],on=sb.id===v.focus;
-      put('poi'+(on?' on':'')+(pr[1]?' r':' l'),'data-poi="'+sb.id+'"','<span class="bn-no">'+thumb(sb)+'</span><span class="bn-t">'+esc(sb.name)+'</span><i class="poi-stem"></i>',pr[1]?CW/2-14:-CW/2+14,-CH/2+(on?34:96),dpx(ds)-26,pr[1]?1:0,on?.62:.42,on?1.15:1,BLD[sb.b].c);
+      
+      var ds=doorS(o),sb=BOOTH[o.r.b],on=sb.id===v.focus;if(dpx(on?ds:(o.s0+o.s1)/2)<Math.max(150,sv.P*.8)) return;
+      put('poi'+(on?' on':'')+(pr[1]?' r':' l'),'data-poi="'+sb.id+'"','<span class="bn-no">'+thumb(sb)+'</span><span class="bn-t">'+esc(sb.name)+'</span>',pr[1]?CW/2-14:-CW/2+14,-CH/2+(on?34:96),dpx(ds)-26,pr[1]?1:0,on?.62:.42,on?1.15:1,BLD[sb.b].c,[pr[1]?CW/2:-CW/2,dpx(ds)]);
     });
   });
   function link(to,ic,txt,X,Y,d,an){put('lnk','data-link="'+to+'"','<span class="lnk-a">'+ic+'</span><span class="lnk-t">'+esc(txt)+'</span>',X,Y,d,an,.8,1,'')}
@@ -2058,7 +2057,7 @@ function buildTags(){
 }
 /* 이름 상자 자리: 3D와 같은 계산으로 화면 자리를 구해요. 앞 부스 상자를 먼저 놓고, 겹치는 상자는 그 아래로 비켜나요. 그래도 많이 겹치면 숨겨요 */
 function placeTags(){
-  var T=sv.tags||[];if(!T.length) return;
+  var T=sv.tags||[],L='';if(!T.length){svLines.innerHTML='';return}
   var th=sv.yaw*Math.PI/180,c=Math.cos(th),n=Math.sin(th),g=(sv.glide||0)-(sv.tagOff||0),W2=sv.W/2,H2=sv.H/2,seen=[];
   T.forEach(function(t){var zz=t.Z+g;t.d=t.X*n-zz*c;t.x=t.X*c+zz*n});
   T.slice().sort(function(a,b){return a.pr-b.pr||a.d-b.d}).forEach(function(t,i){
@@ -2076,7 +2075,16 @@ function placeTags(){
     }
     if(ok){seen.push(r);t.el.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) scale('+k.toFixed(3)+') translateX('+(-100*t.an)+'%)';t.el.style.zIndex=99-i}
     if(ok!==!!t.on){t.on=ok?1:0;t.el.classList.toggle('on2',ok)}
+    if(ok&&t.dr) L+=doorLine(t,r,clamp(k,.5,1));
   });
+  svLines.innerHTML=L;
+}
+/* 이름 상자에서 그 부스 문 한가운데까지 잇는 선. 상자가 어디로 비켜나도 끝점은 늘 문에 있어요 */
+function doorLine(t,r,k){
+  var th=sv.yaw*Math.PI/180,c=Math.cos(th),n=Math.sin(th),z=t.dr.Z+(sv.glide||0)-(sv.tagOff||0),d=t.dr.X*n-z*c;if(d<60) return '';
+  var s=sv.P/d,x=sv.W/2+(t.dr.X*c+z*n)*s,y=sv.H/2+20*s,a=clamp(x,r[0]+14,r[0]+r[2]-14),b=clamp(y,r[1]+4,r[1]+r[3]-4);
+  if(Math.abs(x-a)+Math.abs(y-b)<8) return '';
+  return '<path d="M'+a.toFixed(1)+' '+b.toFixed(1)+'L'+x.toFixed(1)+' '+y.toFixed(1)+'" stroke="'+t.c+'" stroke-width="'+2.5*k+'"/><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+5*k+'" fill="'+t.c+'" stroke="#fff" stroke-width="1.5"/>';
 }
 function roofSVG(bo){
   var stars='',rnd=rng(7),i;
