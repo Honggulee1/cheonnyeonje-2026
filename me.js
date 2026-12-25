@@ -9,13 +9,50 @@
 (function(){
 'use strict';
 
-/* 활동 정보: 장소나 모이는 시간이 정해지면 여기만 고치면 돼요. 모르는 값은 null 로 둬요. */
+/* 활동 정보: 바뀌면 여기만 고치면 돼요. 모르는 값은 null 로 둬요.
+   who 인원, line 한 줄 소개, how 진행 방법 [제목, 설명], keep 꼭 지킬 것. 참가자가 알아야 할 것만 적어요(진행자용 내용은 적지 않아요). */
 var ACTS={
-  war:   {name:'대학전쟁',          short:'대학전쟁', place:'강당',        meet:null},
-  run:   {name:'런닝맨',            short:'런닝맨',   place:'우암관 2~4층', meet:null},
-  sin:   {name:'신서유기 게임 모음', short:'신서유기', place:'대회의실',    meet:null},
-  movie: {name:'영화관',            short:'영화관',   place:'시청각실',    meet:null},
-  arcade:{name:'남궁준 부스',       short:'남궁준 부스', place:null,        meet:null}
+  war:   {name:'대학전쟁',          short:'대학전쟁', place:'강당',        meet:null,
+    who:'90명. 같은 학년끼리 15명씩, 모두 6팀',
+    line:'팀이 함께 머리로 겨루는 두뇌 게임이에요. 60분 동안 세 라운드를 하고, 끝났을 때 코인이 가장 많은 팀이 이겨요. 중간에 탈락하는 팀은 없어요.',
+    how:[
+      ['1라운드 골든벨','퍼즐 7문제를 풀고 여섯 팀이 화이트보드를 동시에 들어요. 답은 숫자나 단어 하나예요. 틀려도 감점은 없어요. 1등은 위조, 2등은 힌트 아이템을 받아요.'],
+      ['2라운드 암호 해독','알파벳 네 글자를 넣으면 다른 네 글자로 바꿔 주는 기계가 있어요. 7분 동안 글자를 넣어 보며 숨은 규칙을 알아내요. 1등은 일망타진, 2등은 면제권 아이템을 받아요.'],
+      ['3라운드 코드 헌트','모든 팀이 100코인으로 시작해서, 팀마다 숨긴 숫자 5개를 서로 맞혀요. “3팀 2번은 7”처럼 말해요. 맞히면 20코인을 빼앗고, 틀리면 우리 팀 숫자를 하나 공개해요. 차례는 팀마다 세 번 와요.'],
+      ['위조 아이템','숫자를 공개해야 할 때 가짜 숫자를 보여 줘요. 다른 팀이 위조인 것과 원래 숫자를 모두 맞히면 30코인을 빼앗겨요.'],
+      ['힌트 아이템','“3팀 2번은 7 이상인가?” 같은 질문의 답을 우리 팀만 들어요.'],
+      ['일망타진 아이템','숨은 숫자가 2개 이상 남은 팀을 골라, 그 숫자를 모두 맞히면 코인의 절반을 가져와요.'],
+      ['면제권 아이템','틀려도 우리 팀 숫자를 공개하지 않아요.']],
+    keep:['시작할 때 휴대폰을 걷어요. 노트북, 스마트워치, 계산기도 쓸 수 없어요.','1, 2라운드에서는 다른 팀과 답을 주고받을 수 없어요.','코드 헌트에서는 협상도 거짓말도 할 수 있어요. 카드를 실제로 보여 주는 것만 안 돼요.']},
+  run:   {name:'런닝맨',            short:'런닝맨',   place:'우암관 2~4층', meet:'14:15, 모이는 곳은 따로 알려 드려요',
+    who:'50명. A팀과 B팀 25명씩',
+    line:'우암관에 숨은 열쇠를 찾고 상대 팀의 이름표를 뜯는 팀 대결이에요. 끝났을 때 총점이 높은 팀이 이겨요.',
+    how:[
+      ['시간','14:15에 출석을 확인하고 이름표를 붙여요. 14:20부터 규칙을 듣고, 14:30부터 15:30까지 경기해요.'],
+      ['출발','A팀은 수강 1, B팀은 수강 7에서 출발해요. 우리가 출발한 교실이 상대 팀의 감옥이에요.'],
+      ['열쇠 찾기','지정된 강의실 16곳에 여섯 가지 색 열쇠가 8개씩 있어요. 같은 팀끼리는 주고받을 수 있어요.'],
+      ['이름표 뜯기','상대의 이름표를 뜯으면 그 사람의 열쇠를 모두 받아요. 내 이름표가 뜯기면 열쇠를 모두 주고 감옥으로 가요. A팀은 수강 7, B팀은 수강 1이에요.'],
+      ['구출','팀원이 갇힌 감옥에 들어가 교탁의 종을 치면 안에 있던 우리 팀이 모두 풀려나요.'],
+      ['감옥의 검은 열쇠','갇힌 사람만 찾을 수 있어요. 찾아서 바로 담당자에게 내면 하나에 1점이에요.'],
+      ['감옥지기','팀마다 한 명을 뽑아요. 상대 이름표를 뜯을 수 있고 내 이름표는 뜯기지 않아요. 대신 열쇠를 찾거나 가질 수 없어요.'],
+      ['점수','색마다 모은 개수를 제곱해서 더하고, 검은 열쇠 점수를 더해요. 한 색을 4개 모으면 16점이라 같은 색을 많이 모을수록 좋아요. 끝날 때 들고 있는 열쇠만 세고, 숨겨 둔 열쇠는 세지 않아요.']],
+    keep:['운동화와 활동하기 편한 옷이 좋아요.','계단에서는 걸어요. 계단과 감옥 안에서는 이름표를 뜯을 수 없어요.','옷이나 몸을 잡거나 밀지 않아요. 문이나 감옥 앞을 막지 않아요.','다치거나 판정이 다르면 바로 멈추고 스태프를 불러요.']},
+  sin:   {name:'신서유기 게임 모음', short:'신서유기', place:'대회의실',    meet:null,
+    who:'32명. 16명씩 두 조',
+    line:'훈민정음 윷놀이와 미니 게임 네 가지를 해요. 25분이 지나면 두 조가 자리를 바꿔서 모두가 다 해 봐요.',
+    how:[
+      ['훈민정음 윷놀이','8명씩 2팀으로 겨루고, 한 명씩 돌아가며 윷을 던져요. 영어를 쓰면 판 위의 말이 전부 처음으로 돌아가요. 이미 완주한 말은 그대로예요.'],
+      ['미니 게임','4명씩 4팀으로 겨루고, 네 게임의 점수를 더해 순위를 정해요.'],
+      ['아이엠 그라운드 5분','팀에서 한 명씩 나와 4명이 겨뤄요. 박자에 맞춰 이름과 숫자를 부르면, 불린 사람은 그 숫자만큼 자기 이름을 말해요.'],
+      ['네 글자 게임 5분','앞 두 글자를 듣고 뒤 두 글자를 바로 외쳐요. 한 명씩 돌아가며 해요.'],
+      ['시대별 노래 맞추기 7분','노래를 듣고 손을 먼저 든 사람이 답해요.'],
+      ['고깔 게임 5분','고깔의 작은 구멍으로만 보면서 바닥의 종이를 찾아요. 한 명씩 나와 모두 네 판을 해요.']],
+    keep:['윷놀이 중에는 한국어만 써요.','시범은 한 번만 보여 줘요. 방법을 미리 읽고 오면 좋아요.']},
+  movie: {name:'영화관',            short:'영화관',   place:'시청각실',    meet:null,
+    who:'',
+    line:'시청각실에 와서 팝콘과 콜라를 받고, 자리에 앉아 영화를 보면 돼요. 팝콘은 더 받을 수 있어요. 담당자가 퍼 드려요.'},
+  arcade:{name:'남궁준 부스',       short:'남궁준 부스', place:null,        meet:null,
+    who:'',line:'설명을 준비하고 있어요. 정해지면 여기에 나와요.'}
 };
 var ORDER=['war','run','sin','movie','arcade'];
 var TIME='14:15 ~ 15:30';
@@ -128,6 +165,21 @@ function footHTML(){
   return '<div class="me-foot"><span class="me-who">'+esc(DEMO?'미리 보기 계정':(S.email||(cache&&cache.email)||''))+'</span>'+
     '<button type="button" class="me-edit" data-me="out">로그아웃</button></div>';
 }
+/* 활동 설명: 내 4타임 카드와 활동 목록(index.html)이 같이 써요 */
+function infoHTML(a){
+  return '<div class="ac">'+(a.who?'<p class="ac-w"><b>인원</b>'+esc(a.who)+'</p>':'')+
+    (a.how?'<dl class="ac-h">'+a.how.map(function(x){return '<div><dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd></div>'}).join('')+'</dl>':'')+
+    (a.keep?'<div class="ac-k"><b>꼭 지켜요</b><ul>'+a.keep.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>':'')+'</div>';
+}
+/* 활동 목록 한 줄: 이름, 장소, 소개는 늘 보이고, 누르면 진행 방법이 펼쳐져요. 펼친 것은 다시 그려도 그대로예요 */
+var opened={};
+function rowHTML(k,mine){
+  var a=ACTS[k],top='<b>'+(mine?'★ ':'')+esc(a.name)+'</b><span class="ac-p">'+esc(a.place||'장소는 정해지면 알려 드려요')+(mine?', 내 활동':'')+'</span><span class="ac-l">'+esc(a.line)+'</span>';
+  if(!a.how) return '<div class="f4-row'+(mine?' mine':'')+'">'+top+'</div>';
+  return '<details class="f4-row ac-d'+(mine?' mine':'')+'" data-ac="'+k+'"'+(opened[k]?' open':'')+'><summary>'+top+'<span class="ac-more"></span></summary>'+infoHTML(a)+'</details>';
+}
+document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.dataset&&d.dataset.ac) opened[d.dataset.ac]=d.open},true);
+
 function resultHTML(r){
   if(r.act){
     var a=ACTS[r.act];
@@ -136,7 +188,7 @@ function resultHTML(r){
       '<dl class="me-dl">'+
         '<div><dt>장소</dt><dd'+(a.place?'':' class="tbd"')+'>'+esc(a.place||'정해지면 알려 드려요')+'</dd></div>'+
         '<div><dt>모이는 시간</dt><dd'+(a.meet?'':' class="tbd"')+'>'+esc(a.meet||'정해지면 알려 드려요')+'</dd></div>'+
-      '</dl>'+footHTML());
+      '</dl>'+(a.line?'<p class="ac-lead">'+esc(a.line)+'</p>':'')+(a.how?infoHTML(a):'')+footHTML());
   }
   if(r.pending) return shell(WHEN+
     '<h2 class="me-h" id="meTitle">배정표가 아직 안 올라왔어요</h2>'+
@@ -222,7 +274,7 @@ function byHash(){if(location.hash==='#me') open()}
 window.addEventListener('hashchange',byHash);
 document.addEventListener('cny:in',byHash);          /* 로그인을 마쳤을 때 (gate.js) */
 
-window.ME4={acts:ACTS,order:ORDER,time:TIME,demo:DEMO,
+window.ME4={acts:ACTS,order:ORDER,row:rowHTML,time:TIME,demo:DEMO,
   mine:function(){return mineAct},           /* 내 활동 키 ('run' 같은 것) 또는 null */
   paint:paintInline,
   open:open};

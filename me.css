@@ -60,3 +60,26 @@
 .me-edit{height:36px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink2);font:800 13px var(--ff);cursor:pointer}
 .me-edit:hover{border-color:#7C5CFF;color:var(--ink)}
 .me-who{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 4타임 활동 설명: 내 4타임 카드와 활동 목록에서 같이 써요 */
+.ac-lead{margin:18px 0 0;font-size:15px;line-height:1.6;font-weight:600;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.ac{margin-top:14px;font-size:14px;line-height:1.6;color:var(--ink2);word-break:keep-all;overflow-wrap:anywhere}
+.ac-w{margin:0 0 12px}
+.ac-w b{margin-right:8px;color:var(--ink)}
+.ac-h{margin:0;display:grid;gap:12px}
+.ac-h dt{font-weight:800;color:var(--ink)}
+.ac-h dd{margin:1px 0 0}
+.ac-k{margin-top:16px;padding:12px 14px;border-radius:12px;background:#FFF4DE;color:#5E3A05}
+.ac-k ul{margin:4px 0 0;padding-left:18px}
+.ac-k li{margin-top:4px}
+.f4-row .ac-l{margin-top:4px;font-size:13.5px;line-height:1.55;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.ac-d{display:block}
+.ac-d summary{display:flex;flex-direction:column;gap:2px;list-style:none;cursor:pointer}
+.ac-d summary::-webkit-details-marker{display:none}
+.ac-d summary:focus-visible{outline:3px solid rgba(124,92,255,.45);outline-offset:4px;border-radius:8px}
+.f4-row .ac-more{display:flex;align-items:center;gap:6px;min-height:36px;margin-bottom:-8px;font-size:13.5px;font-weight:800;color:#8A5306}
+.ac-more::before{content:"진행 방법 보기"}
+.ac-d[open] .ac-more::before{content:"접기"}
+.ac-more::after{content:"";width:7px;height:7px;margin-top:-4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+.ac-d[open] .ac-more::after{margin-top:4px;transform:rotate(225deg)}
+@media(prefers-reduced-motion:reduce){.ac-more::after{transition:none}}
