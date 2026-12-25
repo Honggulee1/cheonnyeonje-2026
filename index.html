@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&text=%20%EC%B2%AD%EC%B6%98&display=swap">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="me.css?v=4">
+<link rel="stylesheet" href="me.css?v=5">
 <style>
 :root{--ff:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--ink:#141A3A;--ink2:#4F5779;--ink3:#838AAB;--line:#E5E8F2;--soft:#F3F5FB;--night:#070B22;--yj:#3D5BD9;--yh:#E0568A;--wa:#D98A12;--vio:#7C5CFF;--pink:#FF7EB6;--snow:#EDF1FB;--hh:102px}
 *{box-sizing:border-box}
@@ -41,16 +41,20 @@ a{color:inherit}
 .live span{overflow:hidden;text-overflow:ellipsis}
 .sched.day .tl{grid-template-columns:1fr!important;grid-template-rows:none!important;grid-auto-flow:row!important}
 .sched.day{padding-top:28px}
-.sched .tli.f4open{grid-template-columns:150px 1fr}
-.day-four{grid-column:1/-1;margin:14px 0 4px}
+/* 4타임 줄: 접혀 있으면 다른 줄과 같은 한 줄, 누르면 아래로 내 활동이 펼쳐져요 */
+.sched .tli.f4{grid-template-columns:150px minmax(0,1fr) auto;cursor:pointer}
+.f4-tg{grid-column:3;grid-row:1/span 2;display:flex;align-items:center;gap:7px;height:36px;padding:0 12px;border:0;border-radius:11px;background:#F1DCFA;color:#8E35AE;font:800 13px var(--ff);cursor:pointer}
+.f4-tg::after{content:"";width:6px;height:6px;margin-top:-3px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.f4-tg[aria-expanded="true"]::after{margin-top:3px;transform:rotate(225deg)}
+.f4-tg:focus-visible{outline:3px solid rgba(124,92,255,.45);outline-offset:2px}
+.day-four{grid-column:1/-1;margin:14px 0 4px;cursor:default}
 .sched.day .tli.cs::before{top:0}.sched.day .tli.ce::before{bottom:0}.sched.day .tli:first-child::before{top:50%}.sched.day .tli:last-child::before{bottom:50%}
-.sched .tli.f4open::after{top:36px}
+.sched .tli.f4open::after{top:calc(var(--rh,72px)/2)}
 .four-me{position:relative;max-width:560px;padding:22px 20px;border-radius:20px;background:#fff;border:1px solid #ECE8F7;box-shadow:0 6px 24px rgba(76,52,170,.08)}
 .four-me .me-when{display:none}
-.four-go{display:block;width:100%;max-width:560px;min-height:48px;margin:12px 0 0;border:0;border-radius:14px;background:#F2A623;color:#2B1A00;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
-.four-all{max-width:560px;margin-top:22px;display:grid;gap:12px}
+.four-all{max-width:560px;margin-top:16px;display:grid;gap:6px}
 .f4-h{margin:0 0 4px;font-size:18px;font-weight:800}
-.four-all .f4-row{margin:0;padding:20px;border-radius:18px;background:#fff;border:1px solid #ECE8F7}
+.four-all .f4-row{margin:0;padding:10px 16px;border-radius:14px;background:#fff;border:1px solid #ECE8F7}
 .tsel .tt4[aria-pressed="true"]{background:#FF4F98;color:#fff}
 .tsel .tt4.mine::before{content:'★';margin-right:2px;color:#D98A12}.tsel .tt4.mine[aria-pressed="true"]::before{color:#fff}
 .pin4 .pin-room{background:#D98A12}
@@ -128,14 +132,10 @@ body.mode-show .live i{background:#7C5CFF}
 }
 .fpick.pulse{animation:fpp 1s ease-in-out 3}
 @keyframes fpp{50%{box-shadow:0 0 0 6px rgba(124,92,255,.35),0 8px 28px rgba(20,26,58,.14)}}
-.zctl{right:10px;bottom:12px;display:flex;flex-direction:column;border-radius:14px;overflow:hidden}
-.zb{width:46px;height:44px;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
-.zb+.zb{border-top:1px solid var(--line)}
-.zb:hover{background:rgba(20,26,58,.05)}
 .legend{left:12px;bottom:12px;display:flex;gap:11px;align-items:center;padding:9px 13px;border-radius:13px;font-size:12px;font-weight:700}
 .legend span{display:flex;align-items:center;gap:6px}
 .legend i{width:10px;height:10px;border-radius:50%}
-.fcard{left:12px;right:68px;bottom:60px;padding:14px 14px 10px;border-radius:18px;max-width:430px;max-height:calc(100% - 140px);overflow:auto}
+.fcard{left:12px;right:12px;bottom:60px;padding:14px 14px 10px;border-radius:18px;max-width:430px;max-height:calc(100% - 140px);overflow:auto}
 .fc-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .fc-h i{width:10px;height:10px;border-radius:50%}
 .fc-h b{font-size:16px;font-weight:900}
@@ -353,7 +353,7 @@ body.mode-show .live i{background:#7C5CFF}
 @media(min-width:960px){#setsec{padding-top:64px}}
 .js .mtitle{animation:blurRise .9s var(--ease-x) .45s both;--rise:12px;--blur:8px}
 @media (prefers-reduced-motion:reduce){.js [data-rv]{opacity:1!important;transform:none!important;filter:none!important}}
-/* ---------- 공연 순서: 줄과 글자 크기는 늘 똑같아요. 화면 높이나 스크롤, 팀 수에 따라 바꾸지 않아요 ---------- */
+/* ---------- 공연 순서: 휴대폰에서는 한 부의 모든 팀이 첫 화면에 다 보여요 ---------- */
 #setsec{padding:12px 0 36px}
 @media(min-width:960px){#setsec{padding:56px 0 80px}}
 .set-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;text-align:left}
@@ -376,6 +376,21 @@ body.mode-show .live i{background:#7C5CFF}
 .s-who{font-size:12px;line-height:1.25;word-break:keep-all;overflow-wrap:anywhere}
 .s-end{padding:3px 8px;font-size:11px;border-radius:var(--ax-r-inner)}
 .scard .sk{height:10px}
+@media(max-width:859px){
+  #setsec{padding:8px 0}
+  .set-h{align-items:center}
+  .set-h .sh{margin:0;font-size:20px}
+  .set-h .seg button{height:32px}
+  /* 모든 팀이 보이니 지금 팀을 따로 알려 주는 띠는 필요 없어요 */
+  #setsec .lv-strip{display:none}
+  .slist{gap:3px;margin-top:8px;min-height:var(--lh,0)}
+  .scard{grid-template-columns:22px minmax(0,1fr) auto;gap:0 8px;min-height:0;padding:1px 10px;border-radius:9px}
+  .s-no{font-size:15px}
+  .s-main{flex-direction:row;align-items:center;justify-content:space-between;gap:8px}
+  .s-title{flex:1 1 auto;font-size:14px;line-height:1.15}
+  .s-who{flex:0 1 auto;max-width:42%;font-size:11.5px;line-height:1.15;text-align:right}
+  .s-end{padding:1px 6px;font-size:10.5px}
+}
 /* =====================================================================
    Astryx 디자인 시스템 (meta/astryx) 토큰과 컴포넌트 규칙을 옮겨 적용.
    반경·그림자·간격·모션 시간은 Astryx neutral 테마 값 그대로, 색은 천년제 테마.
@@ -396,7 +411,7 @@ body.mode-show .live i{background:#7C5CFF}
 /* Card / Popover */
 .glass{background:rgba(255,255,255,.92);border:1px solid var(--ax-border);box-shadow:var(--ax-shadow-med)}
 .mtitle,.fcard{border-radius:var(--ax-r-container)}
-.fpick,.zctl,.legend,.sv-mini,.sv-floors{border-radius:var(--ax-r-container)}
+.fpick,.legend,.sv-mini,.sv-floors{border-radius:var(--ax-r-container)}
 .pin-name,.badge-in{border-radius:var(--ax-r-element);box-shadow:var(--ax-shadow-med)}
 /* SegmentedControl: 회색 트랙 + 흰색 선택 */
 .seg{padding:3px;border-radius:var(--ax-r-element);background:var(--ax-muted);border:1px solid var(--ax-border)}
@@ -404,10 +419,9 @@ body.mode-show .live i{background:#7C5CFF}
 .seg button:hover{background:var(--ax-hover)}
 .seg button[aria-pressed="true"]{background:#FF4F98;color:#fff;box-shadow:var(--ax-shadow-low)}
 /* Button (ghost / primary) */
-.fp,.svf,.zb,.fc-row,.pl-r{border-radius:var(--ax-r-element)}
-.fp:hover,.svf:hover,.zb:hover,.pl-r:hover,.fc-row:hover{background:var(--ax-hover)}
+.fp,.svf,.fc-row,.pl-r{border-radius:var(--ax-r-element)}
+.fp:hover,.svf:hover,.pl-r:hover,.fc-row:hover{background:var(--ax-hover)}
 .svf[aria-pressed="true"]{background:#FF4F98;color:#fff;box-shadow:var(--ax-shadow-low)}
-.zb{border-radius:0}
 .svc{border-radius:var(--ax-r-container)}
 .sv-back{border-radius:var(--ax-r-full)}
 .pd-back{border-radius:var(--ax-r-element)}
@@ -552,11 +566,15 @@ body.mode-show .live i{background:#7C5CFF}
 @keyframes tlPulse{50%{box-shadow:0 0 0 9px rgba(255,79,152,0)}}
 .sched .now-tag{background:var(--ink);color:#fff}
 @media(max-width:599px){
-  .sec.sched{padding:18px 0 20px}
+  .sec.sched{padding:12px 0 8px}
   .sched .sh{margin-top:0;font-size:22px}
-  .sched .sp{margin-top:4px;font-size:13px;line-height:1.5}
-  .sched .tl{margin-top:10px}
-  .sched .tli{grid-template-columns:78px minmax(0,1fr);gap:0 10px;padding:9px 4px 9px 28px}
+  .sched .tl{margin-top:6px}
+  /* 휴대폰: 아홉 줄이 첫 화면에 다 들어와요. --rh 는 fitScreen 이 화면 높이에 맞춰 정해요 */
+  .sched .sp{display:none}
+  .sched .tl{grid-auto-rows:minmax(var(--rh,52px),auto)}
+  .sched .tli{grid-template-columns:78px minmax(0,1fr);gap:0 10px;padding:3px 4px 3px 28px;align-content:center}
+  .sched .tli.f4{grid-template-columns:78px minmax(0,1fr) auto}
+  .sched .tli.f4open{align-content:start;padding-top:7px}
   .sched .tli::before{left:9px}
   .sched .tli::after{left:3px}
   .sched .tli.now{border-radius:12px}
@@ -880,11 +898,6 @@ body.mode-show .live i{background:#7C5CFF}
             <button class="fp" data-f="2">2F</button>
             <button class="fp" data-f="1">1F</button>
           </div>
-          <div class="ui glass zctl">
-            <button class="zb" id="zin" aria-label="확대"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v12M3 9h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-            <button class="zb" id="zout" aria-label="축소"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-            <button class="zb" id="zreset" aria-label="처음 위치로"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="10" r="2" fill="currentColor"/><path d="M10 1v3M10 16v3M1 10h3M16 10h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-          </div>
           <div class="ui glass legend" aria-hidden="true"><span><i style="background:var(--yj)"></i>예지관</span><span><i style="background:var(--yh)"></i>융합인재관</span><span><i style="background:var(--wa)"></i>우암관</span></div>
           <div class="osm-attr">지도 데이터 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자</div>
           <div class="ui glass fcard" id="fcard" hidden></div>
@@ -950,7 +963,6 @@ body.mode-show .live i{background:#7C5CFF}
   <!-- 시작할 때 일정의 4타임 줄 안으로 옮겨요. #me4In 은 me.js 가 그려요 -->
   <div class="day-four" id="dayFour">
     <div class="four-me" id="me4In"></div>
-    <button type="button" class="four-go" data-four-go>지도에서 4타임 장소 보기</button>
     <div class="four-all" id="fourAll"></div>
   </div>
 </main>
@@ -986,7 +998,7 @@ var SLOTS=[
   {s:T(10,30),e:T(12,0), time:'10:30 – 12:00', t:'2타임', c:'booth', sub:'오전 부스 운영', live:'지금 2타임 부스 운영 중'},
   {s:T(12,0), e:T(13,0), time:'12:00 – 13:00', t:'점심시간', c:'meal', sub:'', live:'점심시간, 13:00에 3타임'},
   {s:T(13,0), e:T(14,15),time:'13:00 – 14:15', t:'3타임', c:'booth', sub:'오후 부스 운영', live:'지금 3타임 부스 운영 중'},
-  {s:T(14,15),e:T(15,30),time:'14:15 – 15:30', t:'4타임', c:'event', sub:'대학전쟁, 런닝맨, 신서유기, 영화관, 남궁준 부스 중 배정된 활동', live:'지금 4타임 행사 중'},
+  {s:T(14,15),e:T(15,30),time:'14:15 – 15:30', t:'4타임', c:'event', sub:'다섯 활동 중 배정된 한 곳', live:'지금 4타임 행사 중'},
   {s:T(16,0), e:T(17,30),time:'16:00 – 17:30', t:'1부 공연', c:'show', sub:'예지관 체육관', live:'지금 체육관에서 1부 공연 중'},
   {s:T(17,30),e:T(19,0), time:'17:30 – 19:00', t:'저녁시간', c:'meal', sub:'', live:'저녁시간, 19:00에 2부 공연'},
   {s:T(19,0), e:T(21,0), time:'19:00 – 21:00', t:'2부 공연', c:'show', sub:'예지관 체육관', live:'지금 체육관에서 2부 공연 중'}
@@ -1465,9 +1477,6 @@ function openFloor(f,b,id){
   open3D('model.html'+(q.length?'?'+q.join('&'):''),0);
 }
 $('#fpick').addEventListener('click',function(e){var b=e.target.closest('.fp');if(b) openFloor(b.dataset.f)});
-$('#zin').addEventListener('click',function(){miniTitle();fly({x:cam.x,y:cam.y,z:cam.z*1.6},380)});
-$('#zout').addEventListener('click',function(){fly({x:cam.x,y:cam.y,z:cam.z/1.6},380)});
-$('#zreset').addEventListener('click',function(){hideFcard();fly(home(),700)});
 
 function highlightPin(id){
   $$('.pin[data-booth="'+id+'"]').forEach(function(p){p.classList.remove('hl');void p.offsetWidth;p.classList.add('hl');setTimeout(function(){p.classList.remove('hl')},3800)});
@@ -2594,10 +2603,10 @@ var fourH='';
 function renderNow(){
   var m=myFour();
   $$('.tli').forEach(function(li){var s=SLOTS[+li.dataset.i];if(s.t!=='4타임') return;var sb=li.querySelector('.tl-s');if(!sb) return;
-    var t=m?'나는 '+m.a.name+(m.a.place?' · '+m.a.place:''):s.sub;if(sb.textContent!==t) sb.textContent=t});
+    var t=m?'나는 '+m.a.short+(m.a.place?', '+m.a.place:''):s.sub;if(sb.textContent!==t) sb.textContent=t});
   var box=$('#fourAll'),M=window.ME4;if(!box) return;
   /* 배정된 사람은 위의 내 4타임 카드만 봐요. 배정이 없을 때만 다섯 곳을 모두 보여 줘요 */
-  box.hidden=!!m;$('[data-four-go]').hidden=!!m&&!FOUR_SPOTS.some(function(f){return f[0]===m.k});
+  box.hidden=!!m;
   if(m) return;
   var h='<h3 class="f4-h">4타임 활동 다섯 곳</h3>';
   if(!M) h+='<p class="f4-sub">불러오는 중이에요</p>';
@@ -2608,7 +2617,6 @@ function renderNow(){
 function fourWin(now){return phase(now).k==='four'}
 document.addEventListener('click',function(e){
   if(e.target.closest('[data-me4]')){if(window.ME4) ME4.open();return}
-  if(e.target.closest('[data-four-go]')){ttUser=true;setMode('booth');setTT(4)}
 });
 document.addEventListener('cny:me4',function(){renderNow();applyTimeMap();var b=$('#tt4');if(b) b.classList.toggle('mine',!!myFour())});
 /* 타임 고르기: 직접 누르기 전까지는 지금 시각의 타임을 따라가요 */
@@ -2688,7 +2696,6 @@ function setMode(m,first){
   $('#vBooth').hidden=m!=='booth';$('#vShow').hidden=m!=='show';$('#vDay').hidden=m!=='day';
   document.body.classList.toggle('mode-day',m==='day');
   if(m==='day'&&window.ME4&&ME4.paint) ME4.paint();
-  if(m==='day'&&fourWin(nowMs())) setTimeout(function(){var d=$('#dayFour'),nv=document.querySelector('.nav');if(d) window.scrollTo(0,d.parentNode.getBoundingClientRect().top+window.scrollY-(nv?Math.max(0,nv.getBoundingClientRect().bottom):0)-8)},60);   /* 4타임 무렵에는 4타임 줄부터 보여 줘요 */
   $$('.tab').forEach(function(t){t.setAttribute('aria-selected',String(t.dataset.mode===m))});
   if(!first) window.scrollTo(0,0);
   if(m==='booth') initMap();
@@ -2808,7 +2815,7 @@ function motionInit(){
   rv(document,'.sec .wrap>.eyebrow,.sec .wrap>.sh,.sec .wrap>.sp',90,3,'blur');
   rv(document,'.gcard',110,0,'');
   rv(document,'.stats',0,0,'');
-  $$('.tl').forEach(function(t){rv(t,'.tli',60,0,'')});
+  if(window.innerWidth>=860) $$('.tl').forEach(function(t){rv(t,'.tli',60,0,'')});   /* 휴대폰은 한 화면에 다 있어서 바로 보여 줘요 */
   rv(document,'.foot-img',0,0,'zoom');
   $$('.foot-in').forEach(function(f){rv(f,'.foot-in>*',90,0,'blur')});
   $$('.hero .snow').forEach(function(c){snowfall(c,{area:9000,max:90})});
@@ -2819,8 +2826,26 @@ function motionInit(){
 buildWorld();
 buildSections();
 $('#schedD').innerHTML=schedHTML();
-/* 하루 일정 탭: 4타임 줄 안에 내 4타임 카드를 펼쳐요 */
-$$('#schedD .tli').forEach(function(li){if(SLOTS[+li.dataset.i].t==='4타임'){li.classList.add('f4open');li.appendChild($('#dayFour'))}});
+/* 하루 일정 탭: 4타임 줄은 접혀 있고, 누르면 내 4타임 카드가 펼쳐져요 */
+$$('#schedD .tli').forEach(function(li){if(SLOTS[+li.dataset.i].t==='4타임'){
+  li.classList.add('f4');
+  var d=$('#dayFour'),b=document.createElement('button');d.hidden=true;
+  b.type='button';b.className='f4-tg';b.textContent='펼치기';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','dayFour');
+  li.appendChild(b);li.appendChild(d);
+  li.addEventListener('click',function(e){
+    if(d.contains(e.target)) return;
+    var on=d.hidden;d.hidden=!on;li.classList.toggle('f4open',on);b.textContent=on?'접기':'펼치기';b.setAttribute('aria-expanded',String(on));
+  });
+}});
+/* 휴대폰: 공연 순서와 하루 일정이 첫 화면에 다 들어오게 줄 높이를 화면에 맞춰요 */
+function fitScreen(){
+  var l=$('#slist'),t=$('#schedD .tl'),vh=document.documentElement.clientHeight,n;
+  function left(el){return vh-(el.getBoundingClientRect().top+window.scrollY)}
+  if(!$('#vShow').hidden&&l.offsetParent){n=l.children.length;l.style.setProperty('--lh',Math.min(left(l)-8,n*60)+'px')}
+  if(!$('#vDay').hidden){n=t.children.length;t.style.setProperty('--rh',Math.max(40,Math.min(72,Math.floor((left(t)-8)/n)))+'px')}
+}
+window.addEventListener('resize',fitScreen);
+if(window.ResizeObserver) ['#vShow','#vDay','.hdr'].forEach(function(q){new ResizeObserver(fitScreen).observe($(q))});
 $('#footB').innerHTML=footHTML('show');$('#footS').innerHTML=footHTML('booth');
 renderSetlist();
 motionInit();
@@ -2836,6 +2861,6 @@ window.addEventListener('hashchange',function(){var h=(location.hash||'').replac
 tick();setInterval(tick,20000);
 })();
 </script>
-<script defer src="me.js?v=8"></script>
+<script defer src="me.js?v=9"></script>
 </body>
 </html>

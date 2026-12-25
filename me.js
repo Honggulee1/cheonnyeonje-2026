@@ -164,12 +164,12 @@ function infoHTML(a){
     (a.how?'<dl class="ac-h">'+a.how.map(function(x){return '<div><dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd></div>'}).join('')+'</dl>':'')+
     (a.keep?'<div class="ac-k"><b>꼭 지켜요</b><ul>'+a.keep.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>':'')+'</div>';
 }
-/* 활동 목록 한 줄: 이름, 장소, 소개는 늘 보이고, 누르면 진행 방법이 펼쳐져요. 펼친 것은 다시 그려도 그대로예요 */
+/* 활동 목록 한 줄: 접혀 있으면 이름과 장소만, 누르면 소개와 진행 방법이 펼쳐져요. 펼친 것은 다시 그려도 그대로예요 */
 var opened={};
 function rowHTML(k,mine){
-  var a=ACTS[k],top='<b class="ac-t">'+esc(a.name)+'</b>'+(a.place?'<span class="ac-p">'+esc(a.place)+'</span>':'')+(a.line?'<span class="ac-l">'+esc(a.line)+'</span>':'');
-  if(!a.how) return '<div class="f4-row'+(mine?' mine':'')+'">'+top+'</div>';
-  return '<details class="f4-row ac-d'+(mine?' mine':'')+'" data-ac="'+k+'"'+(opened[k]?' open':'')+'><summary>'+top+'<span class="ac-more"></span></summary>'+infoHTML(a)+'</details>';
+  var a=ACTS[k],top='<b class="ac-t">'+esc(a.name)+'</b>'+(a.place?'<span class="ac-p">'+esc(a.place)+'</span>':'');
+  if(!a.line&&!a.how) return '<div class="f4-row ac-one'+(mine?' mine':'')+'">'+top+'</div>';
+  return '<details class="f4-row ac-d'+(mine?' mine':'')+'" data-ac="'+k+'"'+(opened[k]?' open':'')+'><summary class="ac-one">'+top+'</summary>'+(a.line?'<p class="ac-lead">'+esc(a.line)+'</p>':'')+(a.how?infoHTML(a):'')+'</details>';
 }
 document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.dataset&&d.dataset.ac) opened[d.dataset.ac]=d.open},true);
 

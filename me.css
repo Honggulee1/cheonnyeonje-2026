@@ -68,16 +68,12 @@
 .ac-k ul{margin:4px 0 0;padding-left:18px}
 .ac-k li{margin-top:6px}
 /* 활동 이름: 사이트의 큰 글씨와 같은 보라색 */
-.f4-row .ac-t{width:fit-content;font-size:28px;font-weight:900;line-height:1.25;letter-spacing:-.03em;word-break:keep-all;background:linear-gradient(100deg,#7C5CFF,#FF6FAE);-webkit-background-clip:text;background-clip:text;color:transparent}
-.f4-row .ac-p{font-size:15px;font-weight:700;color:var(--ink2)}
-.f4-row .ac-l{margin-top:10px;font-size:16px;line-height:1.65;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.f4-row .ac-t{width:fit-content;font-size:21px;font-weight:900;line-height:1.25;letter-spacing:-.03em;word-break:keep-all;background:linear-gradient(100deg,#7C5CFF,#FF6FAE);-webkit-background-clip:text;background-clip:text;color:transparent}
+.f4-row .ac-p{margin-left:auto;text-align:right;font-size:14px;font-weight:700;color:var(--ink2)}
 .ac-d{display:block}
-.ac-d summary{display:flex;flex-direction:column;gap:2px;list-style:none;cursor:pointer}
+.f4-row.ac-one,.ac-one{display:flex;flex-direction:row;align-items:center;gap:10px;min-height:32px}
+.ac-d summary{list-style:none;cursor:pointer}
 .ac-d summary::-webkit-details-marker{display:none}
 .ac-d summary:focus-visible{outline:3px solid rgba(124,92,255,.45);outline-offset:4px;border-radius:8px}
-.f4-row .ac-more{display:flex;align-items:center;gap:6px;min-height:44px;margin:4px 0 -8px;font-size:15px;font-weight:800;color:#6A48E0}
-.ac-more::before{content:"진행 방법 보기"}
-.ac-d[open] .ac-more::before{content:"접기"}
-.ac-more::after{content:"";width:7px;height:7px;margin-top:-4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
-.ac-d[open] .ac-more::after{margin-top:4px;transform:rotate(225deg)}
-@media(prefers-reduced-motion:reduce){.ac-more::after{transition:none}}
+.ac-d summary::after{content:"";flex:none;width:7px;height:7px;margin:-4px 3px 0 0;border:solid #6A48E0;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ac-d[open] summary::after{margin-top:4px;transform:rotate(225deg)}
