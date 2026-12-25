@@ -6,7 +6,7 @@
 var LIVE=window.LIVE,app=null,hook=null,toastEl=document.createElement('div');
 toastEl.className='sg-toast';toastEl.setAttribute('role','status');toastEl.hidden=true;document.body.appendChild(toastEl);
 var user=null,role=null,page='',state=null,list=null,names=null,times=null,staff=null,asks=null;
-var script=null,at=null,atKey='',local=readLocal();   /* 대본, 지금 펼친 대본 자리, 이 휴대폰에만 있는 대본 */
+var script=null,local=readLocal();   /* 대본, 이 휴대폰에만 있는 대본 */
 var view=null,busy=false,toastT=null,offs=[],got={};
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -18,8 +18,9 @@ function why(e){return e&&/permission/i.test(e.code||e.message||'')?'이 계정�
 
 function teams(p){return list&&list[p]||[]}
 function team(p,i){var t=teams(p)[i];if(!t) return null;return t.h?(names&&names[p+'-'+i]||{title:'이름이 없는 공연'}):t}
-function secret(p,i){var t=teams(p)[i];return !!(t&&t.h)}
 function name(p,i){return LIVE.two(team(p,i))[0]}
+/* 곡 이름 (팀 이름) */
+function full(p,i){var d=LIVE.two(team(p,i));return d[0]+(d[1]?' ('+d[1]+')':'')}
 function canEdit(){return role==='owner'||role==='admin'}
 /* 보고 있는 부의 지금 순서: -1 시작 전, 팀 수 이상이면 끝 */
 function curOf(p){
@@ -54,44 +55,51 @@ function setLocal(k,v){
   try{localStorage.setItem('cny26.script',JSON.stringify(local));return true}catch(e){return false}
 }
 function slotKey(p,i){return p+':'+(i<teams(p).length?name(p,i):'끝인사')}
-function slotName(p,i){return i<teams(p).length?(i+1)+'번 '+name(p,i)+' 부르기 전':p+'부 끝인사'}
+function slotName(p,i){return i<teams(p).length?(i+1)+'. '+full(p,i):p+'부 끝인사'}
 function textOf(k){return local[k]||script&&script[k]||''}
+/* 지금 팀을 부를 때 읽을 대본만 보여요. 순서가 넘어가면 대본도 저절로 넘어가요 */
 function scriptHTML(p,c){
-  var n=teams(p).length,k=p+'/'+c;
-  if(atKey!==k){atKey=k;at=Math.min(Math.max(c,0),n)}      /* 순서가 넘어가면 그 팀 대본으로 가요 */
-  var key=slotKey(p,at),t=textOf(key);
-  return '<section class="sg-sc"><div class="sg-sch"><h3>대본</h3><button class="sg-btn2" id="sg-sprev" type="button"'+(at<1?' disabled':'')+'>이전</button><button class="sg-btn2" id="sg-snext" type="button"'+(at>=n?' disabled':'')+'>다음</button></div>'+
-    '<p class="sg-scn">'+esc(slotName(p,at))+'</p>'+
+  var i=Math.max(c,0),key=slotKey(p,i),t=textOf(key);
+  return '<section class="sg-sc"><div class="sg-sch"><h3>'+(i<teams(p).length?'대본':p+'부 끝인사')+'</h3><button class="sg-btn2" id="sg-sedit" type="button">'+(t?'대본 고치기':'대본 쓰기')+'</button></div>'+
     (t?'<div class="sg-sct">'+esc(t)+'</div>':'<p class="sg-hint">아직 대본이 없어요.</p>')+
-    (local[key]?'<p class="sg-scl">이 휴대폰에만 저장돼 있어요.</p>':'')+
-    '<button class="sg-btn2 sg-sce" id="sg-sedit" type="button">'+(t?'대본 고치기':'대본 쓰기')+'</button></section>';
+    (local[key]?'<p class="sg-scl">이 휴대폰에만 저장돼 있어요.</p>':'')+'</section>';
 }
 /* 쓰는 창은 화면 밖에 따로 둬요. 쓰는 동안 순서가 넘어가 화면이 다시 그려져도 글이 지워지지 않아요 */
 var dlg=document.createElement('dialog'),edit=null;
 dlg.className='sg sg-dlg';dlg.setAttribute('aria-labelledby','sg-dt');document.body.appendChild(dlg);
+/* 창 안에서 팀을 골라 여러 팀 대본을 이어서 쓸 수 있어요. 저장을 누르면 고친 것을 모두 저장해요 */
 function openEdit(p,i){
-  edit={key:slotKey(p,i),was:textOf(slotKey(p,i))};
-  dlg.innerHTML='<form><h2 id="sg-dt">'+esc(slotName(p,i))+'</h2><textarea id="sg-ta" maxlength="5000" aria-labelledby="sg-dt" placeholder="무대에서 읽을 말을 써 주세요"></textarea><div class="sg-row"><button class="sg-btn2" type="button" id="sg-dx">취소</button><button class="sg-btn2 sg-ok" type="submit" id="sg-ds">저장</button></div></form>';
-  dlg.querySelector('textarea').value=edit.was;
+  edit={key:slotKey(p,i),d:{}};
+  dlg.innerHTML='<form><h2 id="sg-dt">'+p+'부 대본</h2><select id="sg-ds1" aria-label="대본을 쓸 팀">'+teams(p).concat(0).map(function(_,j){return '<option value="'+j+'"'+(j===i?' selected':'')+'>'+esc(slotName(p,j))+'</option>'}).join('')+'</select><textarea id="sg-ta" maxlength="5000" aria-labelledby="sg-dt" placeholder="이 팀을 부르기 전에 읽을 말을 써 주세요"></textarea><div class="sg-row"><button class="sg-btn2" type="button" id="sg-dx">취소</button><button class="sg-btn2 sg-ok" type="submit" id="sg-ds">저장</button></div></form>';
+  var ta=dlg.querySelector('textarea');ta.value=textOf(edit.key);
+  dlg.querySelector('select').onchange=function(){
+    keep();edit.key=slotKey(p,+this.value);ta.value=edit.key in edit.d?edit.d[edit.key]:textOf(edit.key);ta.scrollTop=0;
+  };
   if(dlg.showModal) dlg.showModal();else dlg.setAttribute('open','');
-  dlg.querySelector('textarea').focus();
+  ta.focus();
+}
+/* 지금 칸에 쓴 것을 담아 두고, 고친 대본의 자리를 모두 돌려줘요 */
+function keep(){
+  edit.d[edit.key]=dlg.querySelector('textarea').value.trim();
+  return Object.keys(edit.d).filter(function(k){return edit.d[k]!==textOf(k)});
 }
 function closeEdit(ask){
-  if(ask&&edit&&dlg.querySelector('textarea').value.trim()!==edit.was&&!confirm('저장하지 않고 닫을까요?')) return;
+  if(ask&&edit&&keep().length&&!confirm('저장하지 않고 닫을까요?')) return;
   edit=null;if(dlg.close) dlg.close();else dlg.removeAttribute('open');
 }
 dlg.addEventListener('cancel',function(e){e.preventDefault();closeEdit(true)});
 dlg.addEventListener('click',function(e){if(e.target.id==='sg-dx') closeEdit(true)});
 dlg.addEventListener('submit',function(e){
   e.preventDefault();if(!edit) return;
-  var k=edit.key,v=dlg.querySelector('textarea').value.trim(),b=dlg.querySelector('#sg-ds');b.disabled=true;
-  LIVE.saveScript(k,v).then(function(){
-    setLocal(k,'');if(script) script[k]=v;closeEdit();toast('대본을 저장했어요');render();
-  },function(err){
-    b.disabled=false;
-    if(!/permission/i.test(err&&(err.code||err.message)||'')||!setLocal(k,v)){toast('저장하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요',true);return}
-    closeEdit();toast('이 휴대폰에만 저장했어요');render();
-  });
+  var ks=keep(),d=edit.d,b=dlg.querySelector('#sg-ds'),here=false;b.disabled=true;
+  ks.reduce(function(pr,k){return pr.then(function(){
+    return LIVE.saveScript(k,d[k]).then(function(){setLocal(k,'');if(script) script[k]=d[k]},function(err){
+      if(!/permission/i.test(err&&(err.code||err.message)||'')||!setLocal(k,d[k])) throw err;
+      here=true;
+    });
+  })},Promise.resolve()).then(function(){
+    closeEdit();toast(here?'이 휴대폰에만 저장했어요':'대본을 저장했어요');render();
+  },function(){b.disabled=false;toast('저장하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요',true)});
 });
 
 /* ---------- 진행 ---------- */
@@ -103,22 +111,16 @@ function runHTML(){
     return '<button type="button" data-part="'+k+'" aria-pressed="'+(k===p)+'">'+k+'부'+(livePart===k?'<span class="sg-dot" aria-label="진행 중"></span>':'')+'</button>';
   }).join('')+'</div>';
   if(!n) return h+'<div class="sg-msg"><h2>'+p+'부 순서표가 아직 없어요</h2><p>'+'순서표가 올라오면 여기에 바로 나와요.'+'</p></div>';
-  function tag(i){return secret(p,i)?' <em class="sg-q">???</em>':''}
-  if(c>=0&&c<n){
-    var t=team(p,c);
-    h+='<section class="sg-now sg-on"><p class="sg-lbl">지금 공연 중</p><p class="sg-no">'+p+'부 '+(c+1)+'번째</p><h2>'+esc(LIVE.two(t)[0])+'</h2>'+(LIVE.two(t)[1]?'<p class="sg-who">'+esc(LIVE.two(t)[1])+'</p>':'')+
-      (secret(p,c)?'<p class="sg-qn">다른 사람에게는 ???로 보여요. 끝났다고 누르면 이름이 공개돼요.</p>':'')+'</section>';
-    h+='<p class="sg-next">'+(c+1<n?'다음 차례: <b>'+(c+2)+'번 '+esc(name(p,c+1))+'</b>'+tag(c+1):'마지막 팀이에요')+'</p>';
-  }else if(c<0) h+='<section class="sg-now"><p class="sg-lbl sg-off">시작 전</p><h2>'+p+'부가 아직 시작 전이에요</h2><p class="sg-who">첫 팀: '+esc(name(p,0))+tag(0)+'</p></section>';
-  else h+='<section class="sg-now"><p class="sg-lbl sg-off">끝</p><h2>'+p+'부 공연이 끝났어요</h2></section>';
+  h+='<section class="sg-now'+(c>=0&&c<n?' sg-on':'')+'"><h2>'+(c<0?p+'부 시작 전':c<n?esc(full(p,c)):p+'부 공연이 끝났어요')+'</h2></section>';
   h+=scriptHTML(p,c);
-  var go=c<0?{t:p+'부 시작',s:'1번 '+name(p,0)+' 공연 시작'}:c<n-1?{t:(c+1)+'번째 팀 끝났어요',s:'다음: '+(c+2)+'번 '+name(p,c+1)}:c===n-1?{t:'마지막 팀 끝났어요',s:p+'부를 끝내요'}:null;
+  var go=c<0?{t:p+'부 시작',s:'첫 팀: '+full(p,0)}:c<n-1?{t:full(p,c)+' 끝났어요',s:'다음: '+full(p,c+1)}:c===n-1?{t:full(p,c)+' 끝났어요',s:'마지막 팀이에요. '+p+'부를 끝내요'}:null;
   h+='<button class="sg-big" id="sg-go" type="button"'+(go&&!busy?'':' disabled')+'>'+(go?esc(go.t)+'<small>'+esc(go.s)+'</small>':p+'부가 끝났어요')+'</button>';
   h+='<div class="sg-row"><button class="sg-btn2" id="sg-undo" type="button"'+(c<0||busy?' disabled':'')+'>되돌리기</button>'+
     (canEdit()?'<button class="sg-btn2" id="sg-reset" type="button"'+(!state||state.part===1&&state.idx<0||busy?' disabled':'')+'>연습 끝, 처음으로</button>':'')+'</div>';
-  h+='<h3>순서 고치기</h3><p class="sg-hint">잘못 눌렀다면, 지금 실제로 공연 중인 팀을 눌러 주세요.</p><ol class="sg-list">'+L.map(function(_,i){
-    var t=team(p,i),cls=i===c?'sg-on':(i<c?'sg-done':''),st=i===c?'<span class="sg-st">지금</span>':i<c?'<span class="sg-st">끝</span>':'';
-    return '<li class="'+cls+'"><button type="button" data-i="'+i+'"><span class="sg-n">'+(i+1)+'</span><span class="sg-t"><b>'+esc(LIVE.two(t)[0])+tag(i)+'</b>'+(LIVE.two(t)[1]?'<span>'+esc(LIVE.two(t)[1])+'</span>':'')+'</span>'+st+'</button></li>';
+  h+='<h3>순서 고치기</h3><p class="sg-hint">잘못 눌렀다면, 지금 실제로 공연 중인 팀을 눌러 주세요.</p><ol class="slist sg-slist">'+L.map(function(_,i){
+    /* 공연 순서와 같은 카드예요. 여기서는 ??? 공연도 진짜 이름으로 보여요 */
+    var d=LIVE.two(team(p,i)),now=i===c,next=i===c+1,done=i<c;
+    return '<li><button type="button" class="scard'+(now?' lv-now':next?' lv-next':done?' lv-done':'')+'" data-i="'+i+'"><span class="s-no">'+(i<9?'0':'')+(i+1)+'</span><span class="s-main"><span class="s-title">'+(now?'<span class="lv-tag now">지금</span>':next?'<span class="lv-tag next">다음</span>':'')+'<span class="s-tx">'+esc(d[0])+'</span></span><span class="s-who">'+esc(d[1])+'</span></span>'+(done?'<span class="s-end">끝</span>':'')+'</button></li>';
   }).join('')+'</ol>';
   return h;
 }
@@ -165,14 +167,13 @@ function onClick(e){
   if(d.revoke){if(confirm(idOf(d.revoke)+' 계정의 권한을 뺄까요?')) act(LIVE.revoke(d.revoke),'권한을 뺐어요');return}
   var c=role?curOf(view):0;
   if(b.id==='sg-go') write(view,c+1,c+1>=teams(view).length?view+'부를 끝냈어요':null);
-  else if(b.id==='sg-sprev'||b.id==='sg-snext'){at+=b.id==='sg-snext'?1:-1;render()}
-  else if(b.id==='sg-sedit') openEdit(view,at);
+  else if(b.id==='sg-sedit') openEdit(view,Math.max(c,0));
   else if(b.id==='sg-undo') write(view,Math.max(-1,c-1),'한 팀 되돌렸어요');
   else if(b.id==='sg-reset'){if(confirm('1부 시작 전으로 되돌릴까요? 모든 화면이 처음으로 돌아가요.')){busy=false;state=null;view=1;write(1,-1,'처음으로 되돌렸어요')}}
   else if(b.id==='sg-copy') navigator.clipboard.writeText(location.href.split(/[?#]/)[0]+'#perf').then(function(){toast('주소를 복사했어요')},function(){toast('복사하지 못했어요. 주소창의 주소를 보내 주세요',true)});
   else if(d.i!=null){
     var i=+d.i;if(i===c) return;
-    if(confirm((i+1)+'번 '+name(view,i)+' 팀을 지금 공연 중으로 바꿀까요?')) write(view,i,(i+1)+'번 팀으로 바꿨어요');
+    if(confirm(full(view,i)+' 팀을 지금 공연 중으로 바꿀까요?')) write(view,i,full(view,i)+' 팀으로 바꿨어요');
   }
 }
 function onSubmit(e){
@@ -183,7 +184,7 @@ function onSubmit(e){
   document.getElementById('sg-addId').value='';act(LIVE.grant(v+'@'+LIVE.school,''),v+' 계정을 진행 담당으로 넣었어요');
 }
 /* ---------- 켜고 끄기 ---------- */
-function stop(){offs.forEach(function(f){f()});offs=[];got={};user=role=null;state=list=names=times=staff=asks=script=null;page='';atKey='';if(edit) closeEdit();if(app) app.innerHTML=''}
+function stop(){offs.forEach(function(f){f()});offs=[];got={};user=role=null;state=list=names=times=staff=asks=script=null;page='';if(edit) closeEdit();if(app) app.innerHTML=''}
 function bad(e){toast(/permission/i.test(e&&e.code||'')?'이 계정에는 권한이 없어요':'연결이 끊겼어요. 새로 고쳐 주세요',true)}
 function start(o){
   stop();
