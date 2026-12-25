@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&text=%20%EC%B2%AD%EC%B6%98&display=swap">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="me.css">
+<link rel="stylesheet" href="me.css?v=2">
 <style>
 :root{--ff:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--ink:#141A3A;--ink2:#4F5779;--ink3:#838AAB;--line:#E5E8F2;--soft:#F3F5FB;--night:#070B22;--yj:#3D5BD9;--yh:#E0568A;--wa:#D98A12;--vio:#7C5CFF;--pink:#FF7EB6;--snow:#EDF1FB;--hh:102px}
 *{box-sizing:border-box}
@@ -362,6 +362,7 @@ body.mode-show .live i{background:#7C5CFF}
 @keyframes gapH{0%,14%{gap:.03em}58%{gap:.07em}100%{gap:.1em}}
 /* 스크롤 등장 (화면에 들어올 때 한 번) */
 .js [data-rv]{opacity:0;transform:translate3d(0,var(--y,26px),0) scale(var(--s,1));transition:opacity var(--dur,.75s) var(--ease-r) var(--d,0s),transform var(--dur,.75s) var(--ease-x) var(--d,0s),filter var(--dur,.75s) var(--ease-r) var(--d,0s)}
+.js .scard[data-rv]{--dur:.4s}
 .js [data-rv="blur"]{filter:blur(8px)}
 .js [data-rv="zoom"]{--y:0px;--s:1.08;--dur:1.6s}
 .js [data-rv].in{opacity:1;transform:none;filter:none}
@@ -387,7 +388,7 @@ body.mode-show .live i{background:#7C5CFF}
 .s-main{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px}
 /* 긴 제목은 자르지 않고 다음 줄로 넘겨요 */
 .s-title{font-size:14.5px;line-height:1.25;word-break:keep-all;overflow-wrap:anywhere}
-/* 재생 버튼·지금 표시와 곡 제목을 한 줄 가운데에 나란히 */
+/* 지금·다음 표시와 곡 제목을 한 줄 가운데에 나란히 */
 .s-title:has(.s-tx){display:flex;align-items:center;min-width:0}
 .s-tx{min-width:0}
 .s-title .lv-tag{flex:none}
@@ -395,27 +396,6 @@ body.mode-show .live i{background:#7C5CFF}
 .s-genre{padding:3px 8px;font-size:11px;border-radius:var(--ax-r-inner)}
 .scard .sk{height:10px}
 .set-foot{margin:12px 0 0;font-size:12px;color:var(--ink3)}
-.s-play{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;margin:0 6px 0 0;padding:0;border:0;border-radius:50%;background:var(--ink,#1B1540);color:#fff;vertical-align:middle;cursor:pointer;position:relative}
-.s-play::before{content:"";margin-left:2px;border-left:7px solid currentColor;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
-.s-play::after{content:"";position:absolute;inset:-8px}
-.lv-done .s-play{background:#9A95B2}
-.mv-back{position:fixed;inset:0;z-index:80;background:rgba(14,10,40,.45)}
-.mv-sheet{position:fixed;left:50%;bottom:0;z-index:81;width:min(560px,100%);transform:translateX(-50%);max-height:88svh;overflow:auto;padding:14px 16px calc(16px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;background:#fff;color:var(--ink,#1B1540);box-shadow:0 -8px 30px rgba(20,12,60,.25)}
-.mv-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.mv-top p{flex:1;min-width:0;margin:0;display:flex;flex-direction:column}
-.mv-top b{font-size:16px;font-weight:800;word-break:keep-all;overflow-wrap:anywhere}
-.mv-top span{font-size:12px;color:var(--ink2,#6A6585)}
-.mv-x{width:36px;height:36px;border:0;border-radius:50%;background:#F1EEFA;cursor:pointer;position:relative}
-.mv-x::before,.mv-x::after{content:"";position:absolute;left:11px;top:17px;width:14px;height:2px;border-radius:1px;background:currentColor;transform:rotate(45deg)}
-.mv-x::after{transform:rotate(-45deg)}
-.mv-frame{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
-.mv-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.mv-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
-.mv-list button,.mv-list a{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 12px;border:1px solid #ECE8F7;border-radius:12px;background:#fff;color:inherit;font:inherit;font-size:14px;font-weight:700;text-align:left;text-decoration:none;cursor:pointer}
-.mv-list i{flex:none;width:0;height:0;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
-.mv-list small{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--ink2,#6A6585)}
-.mv-list [aria-pressed=true]{border-color:#FF4F98;background:#FFEEF5}
-.mv-yt{display:block;margin-top:10px;text-align:center;font-size:13px;font-weight:700;color:#6A4CE0}
 /* =====================================================================
    Astryx 디자인 시스템 (meta/astryx) 토큰과 컴포넌트 규칙을 옮겨 적용.
    반경·그림자·간격·모션 시간은 Astryx neutral 테마 값 그대로, 색은 천년제 테마.
@@ -902,7 +882,7 @@ body.mode-show .live i{background:#7C5CFF}
 .foot-btn:hover{border-color:#C7B9F4}
 </style>
 <link rel="stylesheet" href="live.css?v=6">
-<link rel="stylesheet" href="perf.css?v=9">
+<link rel="stylesheet" href="perf.css?v=10">
 <link rel="stylesheet" href="gate.css?v=1">
 </head>
 <body class="mode-booth">
@@ -1052,9 +1032,9 @@ body.mode-show .live i{background:#7C5CFF}
 
 <!-- 공연 탭: 순서와 진행 표시(live.js), 공연자의 내 차례와 진행 담당 화면(perf.js, stage.js) -->
 <script defer src="live-config.js"></script>
-<script defer src="live-core.js?v=6"></script>
+<script defer src="live-core.js?v=7"></script>
 <script defer src="gate.js?v=2"></script>
-<script defer src="live.js?v=8"></script>
+<script defer src="live.js?v=9"></script>
 <script defer src="perf.js?v=13"></script>
 <script>
 (function(){
@@ -2813,8 +2793,7 @@ function myFour(){var k=window.ME4&&ME4.mine();return k&&ME4.acts[k]?{k:k,a:ME4.
 function fourListHTML(){
   var M=window.ME4,mine=M&&M.mine(),h='<div class="pl"><div class="pl-h"><h3>4타임 활동 5곳</h3><p class="f4-sub">14:15 – 15:30 · 배정된 활동 한 곳에 가요</p></div><div class="pl-b">';
   if(!M) return h+'<p class="f4-sub">불러오는 중이에요</p></div></div>';
-  M.order.forEach(function(k){var a=M.acts[k];
-    h+='<div class="f4-row'+(k===mine?' mine':'')+'"><b>'+(k===mine?'★ ':'')+esc(a.name)+'</b><span>'+esc(a.place||'장소는 정해지면 알려 드려요')+(k===mine?' · 내 활동':'')+'</span></div>'});
+  M.order.forEach(function(k){h+=M.row(k,k===mine)});
   h+='</div><div class="f4-foot"><button type="button" class="f4-me" data-me4>'+(mine?'내 4타임 자세히':'내 4타임 확인하기')+'</button></div></div>';
   return h;
 }
@@ -2826,6 +2805,7 @@ function slotInfo(s){
 }
 /* 예전 "지금·다음" 배너는 지도를 가려서 없앴어요(#nowc 는 늘 숨김). 4타임은 "하루 일정" 탭의 4타임 줄에 펼쳐지고, 4타임 20분 전부터 그 탭이 처음 화면이 돼요.
    여기서는 하루 일정의 4타임 줄과 4타임 탭의 활동 목록만 내 활동에 맞춰요 */
+var fourH='';
 function renderNow(){
   var el=$('#nowc'),m=myFour();if(el) el.hidden=true;
   $$('.tli').forEach(function(li){var s=SLOTS[+li.dataset.i];if(s.t!=='4타임') return;var sb=li.querySelector('.tl-s');if(!sb) return;
@@ -2833,9 +2813,8 @@ function renderNow(){
   var box=$('#fourAll'),M=window.ME4;if(!box) return;
   var h='<h3 class="f4-h">4타임 활동 다섯 곳</h3>';
   if(!M) h+='<p class="f4-sub">불러오는 중이에요</p>';
-  else M.order.forEach(function(k){var a=M.acts[k],me=m&&m.k===k;
-    h+='<div class="f4-row'+(me?' mine':'')+'"><b>'+(me?'★ ':'')+esc(a.name)+'</b><span>'+esc(a.place||'장소는 정해지면 알려 드려요')+(me?' · 내 활동':'')+'</span></div>'});
-  if(box.innerHTML!==h) box.innerHTML=h;
+  else M.order.forEach(function(k){h+=M.row(k,!!m&&m.k===k)});
+  if(fourH!==h) box.innerHTML=fourH=h;   /* 바뀐 게 있을 때만 다시 그려서, 펼쳐 둔 설명이 닫히지 않게 해요 */
 }
 /* 4타임 20분 전부터 끝날 때까지: 처음 들어오면 하루 일정 탭(4타임 줄)이 먼저 열려요 */
 function fourWin(now){return phase(now).k==='four'}
@@ -2918,7 +2897,8 @@ function renderSetlist(){
   }
   $('#slist').innerHTML=h;
   $('#slist').style.setProperty('--rows',Math.ceil($('#slist').children.length/2));
-  rv($('#slist'),'.scard',60,0,'');
+  /* 휴대폰에서는 첫 화면의 줄만 차례로 나타나요. 아래쪽 줄까지 기다리게 하면 내렸을 때 빈 칸으로 보여요 */
+  rv($('#slist'),window.innerWidth<860?'.scard:nth-child(-n+'+Math.max(4,Math.floor((window.innerHeight-268)/66))+')':'.scard',60,0,'');
 }
 $$('#vShow .seg button').forEach(function(b){b.addEventListener('click',function(){part=+b.dataset.part;$$('.seg button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});renderSetlist()})});
 
@@ -3031,9 +3011,12 @@ function countUp(box){
   });
 }
 var rvIO=('IntersectionObserver' in window&&!REDUCED)?new IntersectionObserver(function(es){
+  var k=0;
   es.forEach(function(e){
     if(!e.isIntersecting) return;
-    var el=e.target;rvIO.unobserve(el);el.classList.add('in');
+    var el=e.target;rvIO.unobserve(el);
+    if(el.classList.contains('scard')) el.style.setProperty('--d',(k++*.06)+'s');   /* 공연 순서: 화면에 함께 들어온 줄끼리만 차례로 나타나요 */
+    el.classList.add('in');
     if(el.classList.contains('stats')) countUp(el);
     var ms=(parseFloat(el.style.getPropertyValue('--d'))||0)*1000+1800;
     setTimeout(function(){el.removeAttribute('data-rv');el.classList.remove('in');el.style.removeProperty('--d')},ms);
@@ -3081,6 +3064,6 @@ window.addEventListener('hashchange',function(){var h=(location.hash||'').replac
 tick();setInterval(tick,20000);
 })();
 </script>
-<script defer src="me.js?v=5"></script>
+<script defer src="me.js?v=6"></script>
 </body>
 </html>

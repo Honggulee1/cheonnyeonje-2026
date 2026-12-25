@@ -11,6 +11,9 @@
 .pf-tabs button:focus-visible{outline:3px solid rgba(124,92,255,.45);outline-offset:2px}
 .pf-tabs i{display:inline-block;min-width:18px;margin-left:5px;padding:0 5px;border-radius:9px;background:#FF4F98;color:#fff;font-size:11.5px;font-style:normal;line-height:18px;vertical-align:1px}
 /* 버튼이 다섯 개(진행 권한)면 글자를 조금 줄여요 */
+/* "40분 뒤" 같은 글자가 붙은 탭은 조금 더 넓게 (버튼 밖으로 나오지 않게) */
+.pf-tabs:not(.pf-many) button:has(.pf-txt){flex-grow:1.55}
+@media(max-width:400px){.pf-tabs:not(.pf-many):has(.pf-txt) button{padding:0 2px;font-size:14px;letter-spacing:-.02em}}
 .pf-tabs.pf-many{gap:3px;padding-left:10px;padding-right:10px}
 .pf-tabs.pf-many button{font-size:13px;letter-spacing:-.02em}
 .pf-tabs.pf-many i{margin-left:3px;min-width:16px;padding:0 4px;font-size:10.5px;line-height:16px}
