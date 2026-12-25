@@ -2404,7 +2404,7 @@ function lockScroll(on){document.documentElement.style.overflow=on?'hidden':''}
 /* 예지관 3D 창: yj3d/ 페이지를 화면 가득 띄우고, 닫으면 보던 부스를 지도에서 다시 짚어 줘요.
    휴대폰 뒤로 가기로도 닫혀요. */
 var rv3={el:null,id:0};
-var M3V=14;
+var M3V=15;
 function open3D(page,id){
   if(rv3.el) return;
   rv3.id=id||0;
@@ -2616,7 +2616,7 @@ function setTT(t){
   applyTimeMap();
   return true;
 }
-window.SITE_TT={get:function(){return state.t===4?0:(state.t||0)},set:function(t){ttUser=true;setTT(t)}}; /* yj3d/model.html 이 타임을 맞춰요 */
+window.SITE_TT={get:function(){return state.t||0},set:function(t){ttUser=true;setTT(t)}}; /* yj3d/model.html 이 타임을 맞춰요 */
 $$('[data-tt]').forEach(function(b){b.addEventListener('click',function(){
   ttUser=true;
   if(!setTT(+b.dataset.tt)) return;
