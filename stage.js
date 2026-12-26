@@ -48,7 +48,8 @@ function render(){
 /* ---------- 진행자 대본 ----------
    팀마다 그 팀을 부르기 전에 읽을 말이 하나씩, 부마다 끝인사가 하나 있어요.
    자리는 순서 번호가 아니라 곡 이름으로 기억해서, 순서가 바뀌어도 대본이 그 팀을 따라가요.
-   저장 권한이 없는 계정이 쓴 대본은 그 휴대폰에만 남겨요. */
+   저장하면 진행 담당 모두의 화면에 바로 나와요. 저장 권한이 없는 계정이 쓴 대본은 그 휴대폰에만 남겨 두고,
+   권한이 생긴 뒤 진행 화면을 열면 저절로 모두에게 올려요. */
 function readLocal(){try{return JSON.parse(localStorage.getItem('cny26.script')||'{}')||{}}catch(e){return {}}}
 function setLocal(k,v){
   if(v) local[k]=v;else delete local[k];
@@ -56,32 +57,45 @@ function setLocal(k,v){
 }
 function slotKey(p,i){return p+':'+(i<teams(p).length?name(p,i):'끝인사')}
 function slotName(p,i){return i<teams(p).length?(i+1)+'. '+full(p,i):p+'부 끝인사'}
-function textOf(k){return local[k]||script&&script[k]||''}
+function textOf(k){return script&&script[k]||local[k]||''}
+/* 이 휴대폰에만 있던 대본을 모두에게 올려요. 다른 진행자가 이미 쓴 팀은 덮어쓰지 않고 남겨 둬요 */
+function shareLocal(){
+  Object.keys(local).reduce(function(pr,k){return pr.then(function(){
+    var t=local[k];if(!t||!script) return;
+    if(script[k]){if(script[k]===t) setLocal(k,'');return}
+    return LIVE.saveScript(k,t).then(function(){if(local[k]===t) setLocal(k,'');if(script) script[k]=t});
+  })},Promise.resolve()).then(render,function(){});
+}
 /* 지금 팀을 부를 때 읽을 대본만 보여요. 순서가 넘어가면 대본도 저절로 넘어가요 */
 function scriptHTML(p,c){
   var i=Math.max(c,0),key=slotKey(p,i),t=textOf(key);
   return '<section class="sg-sc"><div class="sg-sch"><h3>'+(i<teams(p).length?'대본':p+'부 끝인사')+'</h3><button class="sg-btn2" id="sg-sedit" type="button">'+(t?'대본 고치기':'대본 쓰기')+'</button></div>'+
     (t?'<div class="sg-sct">'+esc(t)+'</div>':'<p class="sg-hint">아직 대본이 없어요.</p>')+
-    (local[key]?'<p class="sg-scl">이 휴대폰에만 저장돼 있어요.</p>':'')+'</section>';
+    (!local[key]?'':script&&script[key]?'<p class="sg-scl">이 휴대폰에 따로 써 둔 대본이 있어요.</p><button class="sg-btn2" id="sg-smine" type="button">내가 쓴 대본 보기</button>':'<p class="sg-scl">이 휴대폰에만 저장돼 있어요.</p>')+'</section>';
 }
 /* 쓰는 창은 화면 밖에 따로 둬요. 쓰는 동안 순서가 넘어가 화면이 다시 그려져도 글이 지워지지 않아요 */
 var dlg=document.createElement('dialog'),edit=null;
 dlg.className='sg sg-dlg';dlg.setAttribute('aria-labelledby','sg-dt');document.body.appendChild(dlg);
 /* 창 안에서 팀을 골라 여러 팀 대본을 이어서 쓸 수 있어요. 저장을 누르면 고친 것을 모두 저장해요 */
-function openEdit(p,i){
-  edit={key:slotKey(p,i),d:{}};
+function openEdit(p,i,mine){
+  edit={key:slotKey(p,i),d:{},b:{}};   /* d: 쓴 글, b: 창에 불러온 원래 글 */
   dlg.innerHTML='<form><h2 id="sg-dt">'+p+'부 대본</h2><select id="sg-ds1" aria-label="대본을 쓸 팀">'+teams(p).concat(0).map(function(_,j){return '<option value="'+j+'"'+(j===i?' selected':'')+'>'+esc(slotName(p,j))+'</option>'}).join('')+'</select><textarea id="sg-ta" maxlength="5000" aria-labelledby="sg-dt" placeholder="이 팀을 부르기 전에 읽을 말을 써 주세요"></textarea><div class="sg-row"><button class="sg-btn2" type="button" id="sg-dx">취소</button><button class="sg-btn2 sg-ok" type="submit" id="sg-ds">저장</button></div></form>';
-  var ta=dlg.querySelector('textarea');ta.value=textOf(edit.key);
+  var ta=dlg.querySelector('textarea');load();if(mine) ta.value=mine;
   dlg.querySelector('select').onchange=function(){
-    keep();edit.key=slotKey(p,+this.value);ta.value=edit.key in edit.d?edit.d[edit.key]:textOf(edit.key);ta.scrollTop=0;
+    keep();edit.key=slotKey(p,+this.value);load();ta.scrollTop=0;
   };
   if(dlg.showModal) dlg.showModal();else dlg.setAttribute('open','');
   ta.focus();
 }
-/* 지금 칸에 쓴 것을 담아 두고, 고친 대본의 자리를 모두 돌려줘요 */
+function load(){
+  var k=edit.key;if(!(k in edit.d)) edit.b[k]=textOf(k);
+  dlg.querySelector('textarea').value=k in edit.d?edit.d[k]:edit.b[k];
+}
+/* 지금 칸에 쓴 것을 담아 두고, 고친 대본의 자리를 모두 돌려줘요. 안 고친 칸은 담지 않아서 다른 진행자의 새 글을 덮지 않아요 */
 function keep(){
-  edit.d[edit.key]=dlg.querySelector('textarea').value.trim();
-  return Object.keys(edit.d).filter(function(k){return edit.d[k]!==textOf(k)});
+  var k=edit.key,t=dlg.querySelector('textarea').value.trim();
+  if(t===edit.b[k].trim()) delete edit.d[k];else edit.d[k]=t;
+  return Object.keys(edit.d);
 }
 function closeEdit(ask){
   if(ask&&edit&&keep().length&&!confirm('저장하지 않고 닫을까요?')) return;
@@ -91,7 +105,10 @@ dlg.addEventListener('cancel',function(e){e.preventDefault();closeEdit(true)});
 dlg.addEventListener('click',function(e){if(e.target.id==='sg-dx') closeEdit(true)});
 dlg.addEventListener('submit',function(e){
   e.preventDefault();if(!edit) return;
-  var ks=keep(),d=edit.d,b=dlg.querySelector('#sg-ds'),here=false;b.disabled=true;
+  var ks=keep(),d=edit.d,b=dlg.querySelector('#sg-ds'),here=false;
+  var hit=ks.filter(function(k){return textOf(k)!==edit.b[k]&&textOf(k)!==d[k]});
+  if(hit.length&&!confirm('쓰는 동안 다른 진행자가 '+hit.map(function(k){return k.slice(2)}).join(', ')+' 대본을 고쳤어요. 내가 쓴 대본으로 바꿀까요?')) return;
+  b.disabled=true;
   ks.reduce(function(pr,k){return pr.then(function(){
     return LIVE.saveScript(k,d[k]).then(function(){setLocal(k,'');if(script) script[k]=d[k]},function(err){
       if(!/permission/i.test(err&&(err.code||err.message)||'')||!setLocal(k,d[k])) throw err;
@@ -168,6 +185,7 @@ function onClick(e){
   var c=role?curOf(view):0;
   if(b.id==='sg-go') write(view,c+1,c+1>=teams(view).length?view+'부를 끝냈어요':null);
   else if(b.id==='sg-sedit') openEdit(view,Math.max(c,0));
+  else if(b.id==='sg-smine') openEdit(view,Math.max(c,0),local[slotKey(view,Math.max(c,0))]);
   else if(b.id==='sg-undo') write(view,Math.max(-1,c-1),'한 팀 되돌렸어요');
   else if(b.id==='sg-reset'){if(confirm('1부 시작 전으로 되돌릴까요? 모든 화면이 처음으로 돌아가요.')){busy=false;state=null;view=1;write(1,-1,'처음으로 되돌렸어요')}}
   else if(b.id==='sg-copy') navigator.clipboard.writeText(location.href.split(/[?#]/)[0]+'#perf').then(function(){toast('주소를 복사했어요')},function(){toast('복사하지 못했어요. 주소창의 주소를 보내 주세요',true)});
@@ -193,7 +211,7 @@ function start(o){
     app.addEventListener('click',onClick);app.addEventListener('submit',onSubmit);
   }
   hook=o;user=o.user;role=o.role;page=o.page||'';
-  offs.push(LIVE.watch(function(s){state=s;got.state=1;render()},bad),LIVE.watchList(function(l){list=l;got.list=1;render()},bad),LIVE.watchNames(function(n){names=n;got.names=1;render()},bad),LIVE.watchScript(function(s){script=s;render()},bad));
+  offs.push(LIVE.watch(function(s){state=s;got.state=1;render()},bad),LIVE.watchList(function(l){list=l;got.list=1;render()},bad),LIVE.watchNames(function(n){names=n;got.names=1;render()},bad),LIVE.watchScript(function(s){var first=!script;script=s;render();if(first) shareLocal()},bad));
   if(role==='owner') offs.push(LIVE.watchStaff(function(a){staff=a;render()},bad),LIVE.watchAsks(function(a){asks=a;render()},bad));
   render();
 }
