@@ -31,7 +31,6 @@
 .sg .sg-sch h3{flex:1;margin:0;font-size:15px}
 .sg .sg-sc .sg-btn2{height:44px}
 .sg .sg-sct{margin-top:8px;font-size:25px;line-height:1.6;font-weight:600;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
-.sg .sg-scl{margin:12px 0 0;font-size:13px;font-weight:700;color:var(--ink2)}.sg .sg-scl+.sg-btn2{margin-top:8px}
 .sg .sg-big{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2}
 .sg-dlg{box-sizing:border-box;width:calc(100% - 24px);max-width:560px;margin:12px auto auto;padding:20px;border:0;border-radius:20px;background:#fff;color:var(--ink);font-family:var(--ff)}
 .sg-dlg::backdrop{background:rgba(20,26,58,.45)}
