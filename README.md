@@ -2,7 +2,7 @@
 
 제38회 천년제(2026년 12월 29일)의 부스 지도, 로드뷰, 공연 순서 사이트예요.
 
-사이트 주소: https://cheonnyeonje.web.app (예전 주소 https://honggulee1.github.io/cheonnyeonje-2026/ 도 그대로 열려요)
+사이트 주소: https://cheonnyeonje.web.app (예전 주소 https://honggulee1.github.io/cheonnyeonje-2026/ 도 그대로 열려요). 새 주소에서 아직 로그인하지 않은 기기는 https://cheonnyeonje-2026.firebaseapp.com 으로 넘어가서 팝업 없이 로그인해요. 배포 명령 하나로 두 곳에 같이 올라가요
 
 main에 올리면 예전 주소만 바뀌어요. 새 주소는 Cloud Shell(https://shell.cloud.google.com/?project=cheonnyeonje-2026&show=terminal )에서 `cd ~/cny && git pull && firebase deploy --only hosting`을 실행해야 바뀌어요. 폴더가 없으면 먼저 `git clone --depth 1 https://github.com/Honggulee1/cheonnyeonje-2026 ~/cny`를 해요. 그림(`img/`)은 무료 전송량을 아끼려고 새 주소에서도 예전 주소의 파일을 불러와요. 그래서 GitHub Pages를 끄면 안 돼요
 

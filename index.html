@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>
 /* 로그인한 적이 없는 기기에는 처음부터 로그인 화면을 보여 줘요 (gate.js) */
-(function(c,q){c.add('js');var ok='';try{ok=/[?&](live|me)=demo/.test(q)?sessionStorage.getItem('cny26.demo.user'):localStorage.getItem('cny26.in')||localStorage.getItem('cny26.me')||localStorage.getItem('cny26.mine')}catch(e){}if(!ok) c.add('gated')})(document.documentElement.classList,location.search);
+(function(c,q){c.add('js');var ok='';try{ok=/[?&](live|me)=demo/.test(q)?sessionStorage.getItem('cny26.demo.user'):localStorage.getItem('cny26.in')||localStorage.getItem('cny26.me')||localStorage.getItem('cny26.mine')}catch(e){}if(ok) return;c.add('gated');/* 로그인은 처리 주소와 같은 곳에서 해야 휴대폰에서 끊기지 않아요. 아직 로그인 안 한 기기만 넘겨요 */if(location.hostname==='cheonnyeonje.web.app'&&!/[?&](live|me)=demo/.test(q)) location.replace('https://cheonnyeonje-2026.firebaseapp.com'+location.pathname+q+location.hash)})(document.documentElement.classList,location.search);
 </script>
 <title>청춘 · 2026 서울과학고 천년제</title>
 <!-- 붓글씨는 "청춘" 두 글자와 빈칸만 받아요(빈칸이 있어야 줄 높이가 맞아요). 다른 글자에 쓰려면 text= 뒤에 더해요 -->
