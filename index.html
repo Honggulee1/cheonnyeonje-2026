@@ -1029,7 +1029,7 @@ function liveText(now){
 var BOOTHS=[
   {id:1, photo:'img/booth-01.webp', t:[1,2,3], desc:'생명체에 점령된 우주선에서 탈출하는 공포 방탈출이에요. 4~5명이 한 팀으로 20분 안에 옥상과 관측실을 돌며 단서를 풀어요.', name:'인터스텔라 방탈출', club:'블랙홀', b:'yj', f:'R', room:'천문대'},
   {id:2, photo:'img/booth-02.webp', t:[1,2], desc:'레드팀·블루팀으로 나뉘어 수학 문제를 맞히고 5×5 지도의 땅을 차지해요. 상대 팀 땅을 빼앗을 수도 있어요.', name:'수학 땅따먹기', club:'스패닝트리', b:'yj', f:4, room:'생물강의실2'},
-  {id:3, photo:'img/booth-03.webp', t:[1,2,3], desc:'생물을 주제로 직접 만든 게임부터 여러 보드게임까지 골라 즐기는 보드게임 카페예요. 간식과 음료를 먹으며 랭킹에도 도전해요.', name:'바스의 보겜카', club:'Biosphere', b:'yj', f:3, room:'물리실험실1, 2'},
+  {id:3, photo:'img/booth-03.webp', t:[1,2,3], desc:'생물을 주제로 직접 만든 게임부터 여러 보드게임까지 골라 즐기는 보드게임 카페예요. 간식과 음료를 먹으며 랭킹에도 도전해요.', name:'빠스 or fail', club:'Biosphere', b:'yj', f:3, room:'물리실험실1, 2'},
   {id:4, photo:'img/booth-04.webp', t:[1,2], desc:'놀이공원 미니게임 부스예요. 다트로 풍선 터뜨리기와 롤러 볼러에 도전해 간식과 인형을 받아요.', name:'한 판만 하고 가요', club:'Quantas', b:'yj', f:4, room:'생물강의실1'},
   {id:5, photo:'img/booth-05.webp', t:[1,2,3], desc:'수학 퍼즐을 풀어 방에서 탈출해요. 쉬움·중간·어려움 방이 있고 1~4명이 한 조예요(어려움 방은 2명 이상).', name:'우리가 설곽에서 탈출을 할 수 있을리가 없잖아, 무리무리! (※무리가 아니었다?!)', club:'아이스가이', b:'yj', f:4, room:'세미나실'},
   {id:6, photo:'img/booth-06.webp', t:[1,2,3], desc:'점집처럼 꾸민 교실에서 연애·학업·진로 중 고른 주제로 5분 타로 상담을 받아요. ‘오늘의 한 장’도 뽑을 수 있어요.', name:'타로앤티', club:'유.여.', b:'yj', f:3, room:'물리실험실3'},
@@ -2407,7 +2407,7 @@ function lockScroll(on){document.documentElement.style.overflow=on?'hidden':''}
 /* 예지관 3D 창: yj3d/ 페이지를 화면 가득 띄우고, 닫으면 보던 부스를 지도에서 다시 짚어 줘요.
    휴대폰 뒤로 가기로도 닫혀요. */
 var rv3={el:null,id:0};
-var M3V=22;
+var M3V=23;
 function open3D(page,id){
   if(rv3.el) return;
   rv3.id=id||0;
