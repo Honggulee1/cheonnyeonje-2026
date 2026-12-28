@@ -15,6 +15,7 @@
 | `live-config.js` | 공연 진행 연결 설정 (Firebase) |
 | `index.html` | 사이트 전체 (HTML·CSS·JS 한 파일) |
 | `img/booth-01.webp` … `img/booth-24.webp` | 부스 체험 장면 그림 (960×720) |
+| `img/four-<활동 키>.webp` | 4타임 활동 그림 5장 (960×720). 키는 `me.js`의 `ACTS`와 같아요 |
 | `img/s/` | 같은 그림을 줄인 것 (480×360). 카드처럼 작은 자리에 써요 |
 | `img/campus-1600.webp`, `img/campus-3200.webp` | 부스 지도의 "지도"에 까는 학교 입체 그림. 확대하면 큰 그림으로 바뀌어요 |
 | `map-tools/` | 학교 입체 그림을 그리는 도구. 사이트에서는 쓰지 않아요 |
