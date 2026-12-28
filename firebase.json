@@ -1,0 +1,16 @@
+{
+  "hosting": {
+    "site": "cheonnyeonje",
+    "public": ".",
+    "ignore": ["firebase.json", "firestore.rules", "README.md", "docs/**", "dev-tools/**", "map-tools/**", "me-tools/**", "img/**", "campus.webp", "**/.*", "**/node_modules/**"],
+    "redirects": [
+      { "source": "/img/:f*", "destination": "https://honggulee1.github.io/cheonnyeonje-2026/img/:f", "type": 302 },
+      { "source": "/campus.webp", "destination": "https://honggulee1.github.io/cheonnyeonje-2026/campus.webp", "type": 302 },
+      { "source": "/me-tools/:f*", "destination": "https://honggulee1.github.io/cheonnyeonje-2026/me-tools/:f", "type": 302 }
+    ],
+    "headers": [
+      { "source": "**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=600" }] },
+      { "source": "/img/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] }
+    ]
+  }
+}
