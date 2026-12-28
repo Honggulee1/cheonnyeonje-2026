@@ -2,7 +2,9 @@
 
 제38회 천년제(2026년 12월 29일)의 부스 지도, 로드뷰, 공연 순서 사이트예요.
 
-사이트 주소: https://honggulee1.github.io/cheonnyeonje-2026/
+사이트 주소: https://cheonnyeonje.web.app (예전 주소 https://honggulee1.github.io/cheonnyeonje-2026/ 도 그대로 열려요)
+
+main에 올리면 예전 주소만 바뀌어요. 새 주소는 Cloud Shell(https://shell.cloud.google.com/?project=cheonnyeonje-2026&show=terminal )에서 `cd ~/cny && git pull && firebase deploy --only hosting`을 실행해야 바뀌어요. 폴더가 없으면 먼저 `git clone --depth 1 https://github.com/Honggulee1/cheonnyeonje-2026 ~/cny`를 해요. 그림(`img/`)은 무료 전송량을 아끼려고 새 주소에서도 예전 주소의 파일을 불러와요. 그래서 GitHub Pages를 끄면 안 돼요
 
 | 파일 | 내용 |
 | --- | --- |
@@ -116,7 +118,7 @@ python -c "from PIL import Image;im=Image.open('campus.png').convert('RGB');im.s
 3. Firebase 콘솔 → Authentication → 로그인 방법 → Microsoft를 켜고 (내 4타임 로그인도 같이 켜져요), 2번 앱의 애플리케이션(클라이언트) ID와 클라이언트 비밀 값을 넣어요. 비밀 값은 저장소나 채팅에 올리지 않아요. 설정 탭의 승인된 도메인에 `honggulee1.github.io`를 넣어요.
 4. Firestore → 규칙에 `firestore.rules` 내용을 그대로 붙여 넣고 게시해요.
 5. 모든 권한을 가질 사람 등록: Firestore → 데이터에서 `admins` 컬렉션에 학교 이메일(`교번@sshs.hs.kr`)을 문서 ID로 하는 문서를 만들고, 필드 `role`(문자열)에 `owner`를 넣어요. `owner`는 콘솔에서만 넣을 수 있어요. 이메일은 콘솔에만 넣고 저장소에는 넣지 않아요. 나머지 담당자는 공연 탭의 담당자에서 넣어요.
-6. https://honggulee1.github.io/cheonnyeonje-2026/#perf 에서 학교 계정으로 로그인해요. 카카오톡 안 브라우저에서는 로그인이 잘 안 되니 사파리나 크롬으로 열어요.
+6. https://cheonnyeonje.web.app/#perf 에서 학교 계정으로 로그인해요. 카카오톡 안 브라우저에서는 로그인이 잘 안 되니 사파리나 크롬으로 열어요.
 
 미리 보기: 같은 브라우저에서 `?live=demo&now=1605#perf`와 `?live=demo&now=1605#show`를 탭 두 개로 열면 서버 없이 가짜 팀으로 주고받는 걸 볼 수 있어요. `now`는 12월 29일 그 시각으로 보는 거예요.
 

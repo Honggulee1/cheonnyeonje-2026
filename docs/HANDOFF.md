@@ -9,7 +9,7 @@
 | `claude/show-tab-map-refresh` | 첫 작업: 공연 순서·공연자 탭, 미리 그린 학교 입체 지도, 층별 모형 빛, 로드뷰 렉 줄이기 | main에 아직 안 합쳐짐 |
 | `claude/project-thread-05af4y` | 위 브랜치 + 이번 작업(실제 학교에 맞춘 그림, 다리, 우암관, 공연 순서 방향, 문서) | main에 아직 안 합쳐짐. **이 브랜치 하나만 합치면 전부 들어가요** |
 
-사이트(https://honggulee1.github.io/cheonnyeonje-2026/)는 main을 보여 줘서, 합치기 전에는 바뀐 게 안 보여요.
+사이트(https://honggulee1.github.io/cheonnyeonje-2026/ , 2026-12-29부터는 https://cheonnyeonje.web.app 도 있어요)는 main을 보여 줘서, 합치기 전에는 바뀐 게 안 보여요.
 
 ## 바꾼 것
 
