@@ -982,8 +982,8 @@ var SLOTS=[
   {s:T(9,0),  e:T(10,30),time:'09:00 – 10:30', t:'1타임', c:'booth', sub:'오전 부스 운영', live:'지금 1타임 부스 운영 중'},
   {s:T(10,30),e:T(12,0), time:'10:30 – 12:00', t:'2타임', c:'booth', sub:'오전 부스 운영', live:'지금 2타임 부스 운영 중'},
   {s:T(12,0), e:T(13,0), time:'12:00 – 13:00', t:'점심시간', c:'meal', sub:'', live:'점심시간, 13:00에 3타임'},
-  {s:T(13,0), e:T(14,15),time:'13:00 – 14:15', t:'3타임', c:'booth', sub:'오후 부스 운영', live:'지금 3타임 부스 운영 중'},
-  {s:T(14,15),e:T(15,30),time:'14:15 – 15:30', t:'4타임', c:'event', sub:'다섯 활동 중 배정된 한 곳', live:'지금 4타임 행사 중'},
+  {s:T(13,0), e:T(14,0), time:'13:00 – 14:00', t:'3타임', c:'booth', sub:'오후 부스 운영', live:'지금 3타임 부스 운영 중'},
+  {s:T(14,0), e:T(15,30),time:'14:00 – 15:30', t:'4타임', c:'event', sub:'다섯 활동 중 배정된 한 곳', live:'지금 4타임 행사 중'},
   {s:T(16,0), e:T(17,30),time:'16:00 – 17:30', t:'1부 공연', c:'show', sub:'예지관 체육관', live:'지금 체육관에서 1부 공연 중'},
   {s:T(17,30),e:T(19,0), time:'17:30 – 19:00', t:'저녁시간', c:'meal', sub:'', live:'저녁시간, 19:00에 2부 공연'},
   {s:T(19,0), e:T(21,0), time:'19:00 – 21:00', t:'2부 공연', c:'show', sub:'예지관 체육관', live:'지금 체육관에서 2부 공연 중'}
@@ -992,7 +992,7 @@ var SCAT={booth:'부스',event:'행사',meal:'쉬는 시간',show:'공연'};
 /* 미리 보기: 주소 끝에 ?now=0930 처럼 붙이면 12월 29일 그 시각으로 보여요 */
 var NOWOFF=(function(){var m=/[?&]now=(\d{2}):?(\d{2})/.exec(location.search);return m?T(+m[1],+m[2])-Date.now():0})();
 function nowMs(){return Date.now()+NOWOFF}
-/* 천년제 날 지도가 먼저 보여 줄 타임: 10:30 전에는 1타임, 12:00 전에는 2타임, 점심부터 14:15 전까지는 3타임 */
+/* 천년제 날 지도가 먼저 보여 줄 타임: 10:30 전에는 1타임, 12:00 전에는 2타임, 점심부터 14:00 전까지는 3타임 */
 /* 지금 먼저 보여 줄 화면: 하루 일정의 각 활동이 시작하기 20분 전부터 그 활동 화면이 기본이에요.
    부스 준비·1타임 → 부스 지도 1타임, 2타임 → 2타임, 점심·3타임 → 3타임, 4타임 → 하루 일정(4타임 줄),
    1부 공연 → 공연 순서 1부, 저녁·2부 공연 → 공연 순서 2부. 천년제 전에는 부스 지도 전체, 끝난 뒤에는 공연 순서예요.
@@ -1034,7 +1034,7 @@ var BOOTHS=[
   {id:5, photo:'img/booth-05.webp', t:[1,2,3], desc:'수학 퍼즐을 풀어 방에서 탈출해요. 쉬움·중간·어려움 방이 있고 1~4명이 한 조예요(어려움 방은 2명 이상).', name:'우리가 설곽에서 탈출을 할 수 있을리가 없잖아, 무리무리! (※무리가 아니었다?!)', club:'아이스가이', b:'yj', f:4, room:'세미나실'},
   {id:6, photo:'img/booth-06.webp', t:[1,2,3], desc:'점집처럼 꾸민 교실에서 연애·학업·진로 중 고른 주제로 5분 타로 상담을 받아요. ‘오늘의 한 장’도 뽑을 수 있어요.', name:'타로앤티', club:'유.여.', b:'yj', f:3, room:'물리실험실3'},
   {id:7, photo:'img/booth-07.webp', t:[1,2], desc:'블랙잭·포커와 직접 만든 룰렛·슬롯머신·경마 게임으로 토큰을 모아 간식과 소품으로 바꿔요.', name:'천년 카지노', club:'COM&C', b:'yj', f:3, room:'물리강의실2'},
-  {id:8, photo:'img/booth-08.webp', t:[1,2,3], desc:'2명이 한 팀으로 AI 캐릭터와 음성 소개팅, 그림 맞히기, 로봇 축구를 하며 호감도를 쌓아요. 예약제예요.', name:'AI 연애 시뮬레이터 <설렘.exe>', club:'LTE-ANN', b:'yj', f:3, room:'물리강의실1'},
+  {id:8, photo:'img/booth-08.webp', t:[1,2], desc:'2명이 한 팀으로 AI 캐릭터와 음성 소개팅, 그림 맞히기, 로봇 축구를 하며 호감도를 쌓아요. 예약제예요.', name:'AI 연애 시뮬레이터 <설렘.exe>', club:'LTE-ANN', b:'yj', f:3, room:'물리강의실1'},
   {id:9, photo:'img/booth-09.webp', t:[1,2], desc:'메이드 카페 콘셉트의 수학 카페예요. 간식과 음료를 즐기며 수학 퀴즈·퍼즐에 도전하고 상품을 받아요.', name:'MㅔOㅣ드 카페', club:'MO', b:'yj', f:2, room:'지구과학실험실1'},
   {id:10, photo:'img/booth-10.webp', t:[1,2], desc:'얼음과 소금으로 아이스크림을 직접 만들며 어는점 내림을 체험해요. 녹인 왁스로 왁뿌볼도 만들어요.',name:'네틱스라빈스31', club:'NeTix', b:'yj', f:2, room:'지구과학실험실2'},
   {id:11, photo:'img/booth-11.webp', t:[1,2,3], desc:'얼굴 특징을 살린 캐리커처를 그려 드려요. 기다리는 동안 미니게임으로 상품에도 도전할 수 있어요.',name:'캐리커쳐 그려드립니다', club:'그림자들', b:'yj', f:2, room:'3학년 공강실'},
@@ -2407,7 +2407,7 @@ function lockScroll(on){document.documentElement.style.overflow=on?'hidden':''}
 /* 예지관 3D 창: yj3d/ 페이지를 화면 가득 띄우고, 닫으면 보던 부스를 지도에서 다시 짚어 줘요.
    휴대폰 뒤로 가기로도 닫혀요. */
 var rv3={el:null,id:0};
-var M3V=20;
+var M3V=21;
 function open3D(page,id){
   if(rv3.el) return;
   rv3.id=id||0;
@@ -2589,7 +2589,7 @@ function applyTimeMap(){
    - 내 활동은 me.js 가 로그인한 계정으로 읽어서 window.ME4 로 알려 줘요 (바뀌면 'cny:me4' 이벤트). */
 function myFour(){var k=window.ME4&&ME4.mine();return k&&ME4.acts[k]?{k:k,a:ME4.acts[k]}:null}
 function fourListHTML(){
-  var M=window.ME4,mine=M&&M.mine(),h='<div class="pl"><div class="pl-h"><h3>'+(mine?'내 4타임':'4타임 활동 5곳')+'</h3><p class="f4-sub">14:15 – 15:30'+(mine?'':' · 배정된 활동 한 곳에 가요')+'</p></div><div class="pl-b">';
+  var M=window.ME4,mine=M&&M.mine(),h='<div class="pl"><div class="pl-h"><h3>'+(mine?'내 4타임':'4타임 활동 5곳')+'</h3><p class="f4-sub">14:00 – 15:30'+(mine?'':' · 배정된 활동 한 곳에 가요')+'</p></div><div class="pl-b">';
   if(!M) return h+'<p class="f4-sub">불러오는 중이에요</p></div></div>';
   (mine?[mine]:M.order).forEach(function(k){h+=M.row(k,k===mine)});
   h+='</div><div class="f4-foot"><button type="button" class="f4-me" data-me4>'+(mine?'내 4타임 자세히':'내 4타임 확인하기')+'</button></div></div>';
@@ -2857,6 +2857,6 @@ window.addEventListener('hashchange',function(){var h=(location.hash||'').replac
 tick();setInterval(tick,20000);
 })();
 </script>
-<script defer src="me.js?v=12"></script>
+<script defer src="me.js?v=13"></script>
 </body>
 </html>
