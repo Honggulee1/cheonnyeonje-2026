@@ -55,6 +55,7 @@
 .me-edit:hover{border-color:#7C5CFF;color:var(--ink)}
 .me-who{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
+.ac-img{display:block;width:100%;height:auto;aspect-ratio:4/3;margin:16px 0 0;border-radius:16px;background:#F3F0FF}
 /* 4타임 활동 설명: 내 4타임 카드와 활동 목록에서 같이 써요 */
 .ac-lead{margin:20px 0 0;font-size:17px;line-height:1.65;font-weight:600;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
 .ac{margin-top:18px;font-size:15.5px;line-height:1.65;color:#343B5C;word-break:keep-all;overflow-wrap:anywhere}

@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&text=%20%EC%B2%AD%EC%B6%98&display=swap">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="me.css?v=6">
+<link rel="stylesheet" href="me.css?v=7">
 <style>
 :root{--ff:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--ink:#141A3A;--ink2:#4F5779;--ink3:#838AAB;--line:#E5E8F2;--soft:#F3F5FB;--night:#070B22;--yj:#3D5BD9;--yh:#E0568A;--wa:#D98A12;--vio:#7C5CFF;--pink:#FF7EB6;--snow:#EDF1FB;--hh:102px}
 *{box-sizing:border-box}
@@ -1029,7 +1029,7 @@ function liveText(now){
 var BOOTHS=[
   {id:1, photo:'img/booth-01.webp', t:[1,2,3], desc:'생명체에 점령된 우주선에서 탈출하는 공포 방탈출이에요. 4~5명이 한 팀으로 20분 안에 옥상과 관측실을 돌며 단서를 풀어요.', name:'인터스텔라 방탈출', club:'블랙홀', b:'yj', f:'R', room:'천문대'},
   {id:2, photo:'img/booth-02.webp', t:[1,2], desc:'레드팀·블루팀으로 나뉘어 수학 문제를 맞히고 5×5 지도의 땅을 차지해요. 상대 팀 땅을 빼앗을 수도 있어요.', name:'수학 땅따먹기', club:'스패닝트리', b:'yj', f:4, room:'생물강의실2'},
-  {id:3, photo:'img/booth-03.webp', name:'빠스(PASS) 혹은 Fail', club:'Biosphere', b:'yj', f:4, room:'생물실험실2'},
+  {id:3, photo:'img/booth-03.webp', desc:'친구들과 보드게임을 하는 부스예요.', name:'빠스(PASS) 혹은 Fail', club:'Biosphere', b:'yj', f:3, room:'물리실험실1, 2'},
   {id:4, photo:'img/booth-04.webp', t:[1,2], desc:'놀이공원 미니게임 부스예요. 다트로 풍선 터뜨리기와 롤러 볼러에 도전해 간식과 인형을 받아요.', name:'한 판만 하고 가요', club:'Quantas', b:'yj', f:4, room:'생물강의실1'},
   {id:5, photo:'img/booth-05.webp', t:[1,2,3], desc:'수학 퍼즐을 풀어 방에서 탈출해요. 쉬움·중간·어려움 방이 있고 1~4명이 한 조예요(어려움 방은 2명 이상).', name:'우리가 설곽에서 탈출을 할 수 있을리가 없잖아, 무리무리! (※무리가 아니었다?!)', club:'아이스가이', b:'yj', f:4, room:'세미나실'},
   {id:6, photo:'img/booth-06.webp', t:[1,2,3], desc:'점집처럼 꾸민 교실에서 연애·학업·진로 중 고른 주제로 5분 타로 상담을 받아요. ‘오늘의 한 장’도 뽑을 수 있어요.', name:'타로앤티', club:'유.여.', b:'yj', f:3, room:'물리실험실3'},
@@ -1097,11 +1097,11 @@ var WS=[.04,.42],ES=[.58,.96],AS=[.04,.96];
 function P(side,p,s,n,b,k){return {r:[side[0],side[1],(p-1)/8+.006,(p-1+s)/8-.006],n:n,b:b||0,k:k||''}}
 var FLOORS={
   yj:{
-    4:[R(.021,.111,TR,'과제연구실'),R(.111,.192,TR,'생물실험실2',3),R(.192,.294,TR,'생물실험실3'),R(.294,.356,TR,'생물연구실2'),R(.356,.441,TR,'생물강의실2',2),R(.441,.522,TR,'화장실',0,'wc'),
+    4:[R(.021,.111,TR,'과제연구실'),R(.111,.192,TR,'생물실험실2'),R(.192,.294,TR,'생물실험실3'),R(.294,.356,TR,'생물연구실2'),R(.356,.441,TR,'생물강의실2',2),R(.441,.522,TR,'화장실',0,'wc'),
        R(.029,.197,BR,'생물실험실1'),R(.197,.294,BR,'준비실'),R(.294,.363,BR,'생물연구실1'),R(.363,.441,BR,'생물강의실1',4),R(.441,.522,BR,'SEM'),
        Q(.537,.607,.53,.87,'세미나실',5),Q(.615,.967,.07,.84,'동아리실',0,'end')],
-    3:[R(.034,.123,TR,'물리첨단기자재실'),R(.123,.203,TR,'물리실험실2'),R(.203,.303,TR,'물리실험실3',6),R(.303,.374,TR,'물리연구실2'),R(.374,.444,TR,'물리강의실2',7),R(.444,.524,TR,'여자화장실',0,'wc'),
-       R(.034,.206,BR,'물리실험실1'),R(.206,.303,BR,'준비실'),R(.303,.374,BR,'물리연구실1'),R(.374,.444,BR,'물리강의실1',8),R(.444,.524,BR,'생활안전부'),
+    3:[R(.034,.123,TR,'물리첨단기자재실'),R(.123,.203,TR,'물리실험실2',3),R(.203,.303,TR,'물리실험실3',6),R(.303,.374,TR,'물리연구실2'),R(.374,.444,TR,'물리강의실2',7),R(.444,.524,TR,'여자화장실',0,'wc'),
+       R(.034,.206,BR,'물리실험실1',3),R(.206,.303,BR,'준비실'),R(.303,.374,BR,'물리연구실1'),R(.374,.444,BR,'물리강의실1',8),R(.444,.524,BR,'생활안전부'),
        Q(.624,.664,.13,.42,'남자화장실',0,'wc'),Q(.666,.974,.07,.75,'체육관',0,'end')],
     2:[R(.032,.207,TR,'지구과학실험실1',9),R(.207,.273,TR,'준비실'),R(.273,.367,TR,'지구과학실험실2',10),R(.367,.470,TR,'3학년 공강실',11),R(.470,.526,TR,'화장실',0,'wc'),
        R(.038,.207,BR,'지구과학강의실1',12),R(.207,.273,BR,'지구과학연구실'),R(.273,.348,BR,'동아리실'),R(.348,.410,BR,'지구과학강의실2',13),R(.410,.451,BR,'3학년부'),R(.451,.489,BR,'3학년 상담실'),R(.489,.526,BR,'1학년부'),
@@ -2505,7 +2505,7 @@ document.addEventListener('keydown',function(e){
    ===================================================================== */
 function thumb(bo){return '<img src="'+esc(small(bo.photo))+'" alt="" loading="lazy" decoding="async">'}
 
-var PGROUPS=[['옥상 천문대',[1]],['4층',[2,3,4,5]],['예지관 3층',[6,7,8]],['융합인재관 3층',[17,18,19]],['2층',[9,10,11,12,13,14,20,21,22]],['1층',[15,16,23]],['우암관 1층',[24]]];
+var PGROUPS=[['옥상 천문대',[1]],['4층',[2,4,5]],['예지관 3층',[3,6,7,8]],['융합인재관 3층',[17,18,19]],['2층',[9,10,11,12,13,14,20,21,22]],['1층',[15,16,23]],['우암관 1층',[24]]];
 /* 목록 카드: 휴대폰은 줄인 그림, 화소가 촘촘한 큰 화면은 원래 그림을 골라 받아요 */
 function cardBox(bo){
   var t=small(bo.photo);
@@ -2856,6 +2856,6 @@ window.addEventListener('hashchange',function(){var h=(location.hash||'').replac
 tick();setInterval(tick,20000);
 })();
 </script>
-<script defer src="me.js?v=11"></script>
+<script defer src="me.js?v=12"></script>
 </body>
 </html>

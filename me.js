@@ -175,10 +175,12 @@ function infoHTML(a){
 }
 /* 활동 목록 한 줄: 접혀 있으면 이름과 장소만, 누르면 소개와 진행 방법이 펼쳐져요. 펼친 것은 다시 그려도 그대로예요 */
 var opened={};
+/* 활동 그림: img/four-<활동 키>.webp (4:3) */
+function picHTML(k){return '<img class="ac-img" src="img/four-'+k+'.webp" width="960" height="720" alt="'+esc(ACTS[k].name)+' 그림" loading="lazy" decoding="async">'}
 function rowHTML(k,mine){
   var a=ACTS[k],top='<b class="ac-t">'+esc(a.name)+'</b>'+(a.place?'<span class="ac-p">'+esc(a.place)+'</span>':'');
   if(!a.line&&!a.how) return '<div class="f4-row ac-one'+(mine?' mine':'')+'">'+top+'</div>';
-  return '<details class="f4-row ac-d'+(mine?' mine':'')+'" data-ac="'+k+'"'+(opened[k]?' open':'')+'><summary class="ac-one">'+top+'</summary>'+(a.line?'<p class="ac-lead">'+esc(a.line)+'</p>':'')+(a.how?infoHTML(a):'')+'</details>';
+  return '<details class="f4-row ac-d'+(mine?' mine':'')+'" data-ac="'+k+'"'+(opened[k]?' open':'')+'><summary class="ac-one">'+top+'</summary>'+picHTML(k)+(a.line?'<p class="ac-lead">'+esc(a.line)+'</p>':'')+(a.how?infoHTML(a):'')+'</details>';
 }
 document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.dataset&&d.dataset.ac) opened[d.dataset.ac]=d.open},true);
 
@@ -186,7 +188,7 @@ function resultHTML(r){
   if(r.act){
     var a=ACTS[r.act];
     return shell(WHEN+
-      '<h2 class="me-act" id="meTitle">'+esc(a.name)+'</h2>'+
+      '<h2 class="me-act" id="meTitle">'+esc(a.name)+'</h2>'+picHTML(r.act)+
       (a.place||a.meet?'<dl class="me-dl">'+
         (a.place?'<div><dt>장소</dt><dd>'+esc(a.place)+'</dd></div>':'')+
         (a.meet?'<div><dt>모이는 시간</dt><dd>'+esc(a.meet)+'</dd></div>':'')+

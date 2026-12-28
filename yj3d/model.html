@@ -120,7 +120,7 @@ button{font:inherit;color:inherit}
   <a class="go" href="../index.html">이 부스 로드뷰 보기</a>
 </div>
 <div id="veil"><div><i></i>모형을 만드는 중이에요</div></div>
-<script src="data.js?v=5"></script>
+<script src="data.js?v=6"></script>
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -213,7 +213,7 @@ function buildFloor(n){const B={},M=mats(),g=new THREE.Group(),fac=new THREE.Gro
   if(k!=='hall'){const t=.12;bx(B,'wall',x0,x1,0,WH,z0,z0+t);bx(B,'wall',x0,x1,0,WH,z1-t,z1);bx(B,'wall',x0,x0+t,0,WH,z0,z1);bx(B,'wall',x1-t,x1,0,WH,z0,z1);if(wk==='glass')bx(B,'glass',x0,x1,0,WH*1.4,r.r[3]<=.5?z1-.06:z0,r.r[3]<=.5?z1:z0+.06)}
   const name=r.k==='wc'?wcName(n,r):r.n,lw=x1-x0-.5,ld=(k==='hall'?z1-ZS:z1-z0)-.5;
   let lb=null,lb2=null;if(lw>1&&ld>1){lb=label(name,lw,ld,k==='booth',k==='end');lb.position.set((x0+x1)/2,.11,k==='hall'?(ZS+z1)/2:(z0+z1)/2);labs.add(lb);if(hm){lb2=label(name,lw,ld,false,false);lb2.position.copy(lb.position);lb2.visible=false;labs.add(lb2)}}if(hm)HL.push({id:r.b,hm,lb,lb2});
-  if(r.b){const bo=D.booths.find(q=>q.id===r.b);if(bo)PINS.push({bo,n,e:[(x1-x0)/2,(z1-z0)/2],p:new THREE.Vector3((x0+x1)/2,1.6,(z0+z1)/2),o:new THREE.Vector3(0,0,(z0+z1)/2<0?-1:1)})}});
+  if(r.b){const bo=D.booths.find(q=>q.id===r.b);if(bo&&!PINS.some(q=>q.bo===bo))PINS.push({bo,n,e:[(x1-x0)/2,(z1-z0)/2],p:new THREE.Vector3((x0+x1)/2,1.6,(z0+z1)/2),o:new THREE.Vector3(0,0,(z0+z1)/2<0?-1:1)})}});
  const sl=label('가운데 계단',S1-S0-.4,3.2,false,false);sl.position.set(SM,.13,ZBK+2);labs.add(sl);
  /* 건물로 합쳤을 때 보이는 바깥벽 */
  const fh=H-.35;bx(B,'fac',XW,XE,0,fh,ZEX-.15,ZEX);bx(B,'fac',XW,XE,0,fh,ZBK-.15,ZBK);bx(B,'fac',XW,XW+.15,0,fh,ZBK-.15,ZEX);bx(B,'fac',XE-.15,XE,0,fh,ZBK-.15,ZEX);
