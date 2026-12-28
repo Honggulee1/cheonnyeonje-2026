@@ -69,12 +69,16 @@ function demoStore(){
 
 /* ---------- 저장소 2: Firebase (Firestore + 학교 마이크로소프트 로그인) ---------- */
 function fbStore(){
+  /* 새 주소(web.app)는 로그인 처리 주소가 사이트와 같아서, 팝업 없이 같은 화면에서 로그인해요.
+     팝업은 휴대폰에서 처음 정보를 잃어버리는 일(missing initial state)이 있어요. GitHub 주소는 처리 주소가 달라서 팝업을 그대로 써요 */
+  var SAME=location.hostname==='cheonnyeonje.web.app'&&/[?&]login=same(&|$)/.test(location.search);
+  var FB=SAME?Object.assign({},CFG.firebase,{authDomain:location.hostname}):CFG.firebase;
   var appP=null,base=null,authP=null,authNow=null;  /* authNow: 다 불러온 로그인 도구 (사파리 팝업 차단을 피하려고 바로 써요) */
   /* 로그인 화면이 떠 있을 때만 로그인 창 도구까지 미리 불러요. 이미 로그인한 기기는 필요 없어서 빨리 열려요 */
   var fresh=document.documentElement.classList.contains('gated');
   function app(){
     if(!appP) appP=import(BASE+'firebase-app.js').then(function(m){
-      return m.getApps().length?m.getApp():m.initializeApp(CFG.firebase);
+      return m.getApps().length?m.getApp():m.initializeApp(FB);
     }).catch(function(e){appP=null;throw e});     /* 인터넷이 끊겨 못 불러왔으면 다음에 다시 시도해요 */
     return appP;
   }
@@ -142,10 +146,13 @@ function fbStore(){
         var p=new o.a.OAuthProvider('microsoft.com');
         p.addScope('email');p.addScope('profile');
         p.setCustomParameters({tenant:SCHOOL,prompt:'select_account'});
+        if(SAME) return o.a.signInWithRedirect(o.auth,p,o.a.browserPopupRedirectResolver);   /* 화면이 로그인 쪽으로 넘어가요 */
         return o.a.signInWithPopup(o.auth,p,o.a.browserPopupRedirectResolver);
       }
       return authNow?go(authNow):auth().then(go);
     },
+    /* 같은 화면 로그인에서 돌아왔을 때 잘못된 게 있으면 알려 줘요 */
+    back:function(){return SAME?auth().then(function(o){return o.a.getRedirectResult(o.auth,o.a.browserPopupRedirectResolver)}):Promise.resolve(null)},
     signOut:function(){return auth().then(function(o){return o.a.signOut(o.auth)})}
   };
 }
@@ -196,7 +203,7 @@ window.LIVE={
   watch:function(cb,onErr){return S.watch('show/state',function(d){cb(cleanState(d))},onErr)},
   watchList:function(cb,onErr){return S.watch('show/list',function(d){cb(cleanList(d))},onErr)},
   /* 로그인 */
-  read:S.read,onUser:S.onUser,ready:S.ready,signIn:S.signIn,signOut:S.signOut,
+  read:S.read,onUser:S.onUser,ready:S.ready,signIn:S.signIn,back:S.back||function(){return Promise.resolve(null)},signOut:S.signOut,
   /* 내 권한: 'owner' | 'admin' | 'stage' | null. 허락을 받으면 바로 바뀌어요 */
   watchRole:function(user,cb){
     var e=emailOf(user);if(!isSchool(e)){cb(null);return function(){}}

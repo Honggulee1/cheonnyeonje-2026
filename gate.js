@@ -34,13 +34,14 @@ function gate(on){
 function signIn(){
   if(busy) return;
   busy=true;say('');draw();
-  LIVE.signIn().then(function(){busy=false;draw();if(off) start()},function(e){
+  LIVE.signIn().then(function(){busy=false;draw();if(off) start()},fail);
+}
+function fail(e){
     var c=(e&&e.code)||'';busy=false;draw();
     /* 로그인 창이 처음 정보를 잃으면(missing initial state) 창에 영어 오류만 떠요. 다시 누르면 대개 돼요 */
     say(/popup-closed|cancelled|user-cancelled/.test(c)?'로그인이 끝나지 않았어요. 창에 영어 오류가 떴다면 버튼을 한 번 더 눌러 주세요.':/popup-blocked/.test(c)?'로그인 창이 막혔어요. 버튼을 한 번 더 눌러 주세요.':
       /network/.test(c)?'인터넷 연결을 확인해 주세요.':/not-supported|web-storage/.test(c)?'이 브라우저에서는 로그인이 안 돼요. 사파리나 크롬으로 열어 주세요.':'로그인하지 못했어요. 잠시 뒤 다시 해 주세요.');
     var b=box.querySelector('button');if(b) b.focus();
-  });
 }
 function start(){
   off=false;
@@ -61,4 +62,7 @@ function start(){
 box.addEventListener('click',function(e){if(e.target.closest('button')) signIn()});
 gate(root.classList.contains('gated'));
 start();
+if(startGated) LIVE.back().catch(fail);
+/* 로그인 화면으로 갔다가 뒤로 가기로 돌아오면 버튼을 다시 누를 수 있게 해요 */
+window.addEventListener('pageshow',function(e){if(e.persisted&&busy){busy=false;draw()}});
 })();
