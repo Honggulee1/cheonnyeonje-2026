@@ -120,7 +120,7 @@ button{font:inherit;color:inherit}
   <a class="go" href="../index.html">이 부스 로드뷰 보기</a>
 </div>
 <div id="veil"><div><i></i>모형을 만드는 중이에요</div></div>
-<script src="data.js?v=6"></script>
+<script src="data.js?v=7"></script>
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -366,7 +366,7 @@ const q=new URLSearchParams(location.search);
 let TT=0;const SITE=(()=>{try{return window.parent!==window&&parent.SITE_TT||null}catch(e){return null}})();
 /* 전체(모든 층)에서는 타임 버튼 없이 모든 부스를 보여요. 4타임은 이 건물에 활동이 있는 사람에게만 있어요 */
 const tNow=()=>!st.focus||TT===4&&!sinOn()?0:TT;
-const runs=bo=>{const t=tNow();return !t||!!(bo&&bo.t&&bo.t.indexOf(t)>=0)};
+const runs=bo=>{const t=tNow();return !t||!!bo&&(bo.t&&bo.t.length?bo.t.indexOf(t)>=0:t<4)}   /* 운영 타임을 모르는 부스는 1~3타임에 모두 보여요 */;
 const ME=()=>{try{return window.parent!==window&&parent.ME4||null}catch(e){return null}};
 function fourInfo(){const M=ME();$('#times').hidden=!st.focus;$('#times [data-t="4"]').hidden=!M||!sinOn();if(M)ftag4.textContent=(M.mine()?'★ ':'')+M.acts.sin.short}
 /* 배정된 사람에게는 내 활동만 보여요 */
