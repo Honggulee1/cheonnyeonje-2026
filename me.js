@@ -1,4 +1,4 @@
-/* 내 4타임: 사이트에 들어올 때 로그인한 계정(gate.js)으로 4타임(14:00~15:30)에 내가 갈 활동과 장소를 보여 줘요.
+/* 내 4타임: 로그인한 계정(gate.js)으로 4타임(14:00~15:30)에 내가 갈 활동과 장소를 보여 줘요.
    - 예전에는 학번을 넣었는데, 그러면 다른 사람 학번으로 그 사람 배정도 볼 수 있어서 로그인으로 바꿨어요.
    - 배정은 Firestore 의 me4/<학교 이메일> 문서에 있어요. 보안 규칙이 로그인한 본인 문서만 읽게 막아요.
      올리는 곳: me-tools/upload.html (명단 파일은 저장소에 올리지 않아요)
@@ -110,7 +110,7 @@ function start(){
     if(!u){
       S.email='';S.res=null;
       if(cache){cache=null;writeCache(null)}
-      setMine(null);if(dlg.open) close();paintInline();return;
+      setMine(null);render();return;
     }
     S.email=email;
     if(cache&&cache.email===email&&cache.act) S.res={act:cache.act};   /* 기억해 둔 걸 먼저 보여 주고 */
@@ -157,6 +157,12 @@ function shell(inner){
 }
 var WHEN='<p class="me-when">4타임 <b>'+TIME+'</b></p>';
 
+/* 로그인 안 한 사람에게: 배정 대신 로그인 버튼 */
+function loginHTML(){
+  return shell(WHEN+
+    '<h2 class="me-h" id="meTitle">내가 갈 활동을 보려면 로그인해 주세요</h2>'+
+    '<div class="me-actions"><button class="me-alt" type="button" data-me="login">학교 계정으로 로그인</button></div>');
+}
 function waitHTML(){
   return shell(WHEN+
     '<h2 class="me-h" id="meTitle">내 배정을 찾고 있어요</h2>'+
@@ -207,6 +213,7 @@ function resultHTML(r){
 }
 
 function current(){
+  if(document.documentElement.classList.contains('anon')) return loginHTML();
   if(!S.known){
     if(cache&&cache.act) return resultHTML({act:cache.act});   /* 자동 로그인: 기억해 둔 배정을 바로 보여 줘요 */
     return waitHTML();
@@ -261,14 +268,17 @@ dlg.addEventListener('click',function(e){
   var k=t.getAttribute('data-me');
   if(k==='close') close();
   else if(k==='out') signOut();
+  else if(k==='login') login();
   else if(k==='retry'){S.res=null;render();if(watching) refresh();else start()}
 });
+function login(){document.getElementById('loginB').click()}
 
 var inl=document.getElementById('me4In');
 if(inl) inl.addEventListener('click',function(e){
   var t=e.target.closest('[data-me]');if(!t) return;
   var k=t.getAttribute('data-me');
   if(k==='out') signOut();
+  else if(k==='login') login();
   else if(k==='retry'){S.res=null;render();if(watching) refresh();else start()}
 });
 function byHash(){if(location.hash==='#me') open()}

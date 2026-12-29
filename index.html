@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>
-/* 로그인한 적이 없는 기기에는 처음부터 로그인 화면을 보여 줘요 (gate.js) */
-(function(c,q){c.add('js');var ok='';try{ok=/[?&](live|me)=demo/.test(q)?sessionStorage.getItem('cny26.demo.user'):localStorage.getItem('cny26.in')||localStorage.getItem('cny26.me')||localStorage.getItem('cny26.mine')}catch(e){}if(ok) return;c.add('gated');/* 로그인은 처리 주소와 같은 곳에서 해야 휴대폰에서 끊기지 않아요. 아직 로그인 안 한 기기만 넘겨요 */if(location.hostname==='cheonnyeonje.web.app'&&!/[?&](live|me)=demo/.test(q)) location.replace('https://cheonnyeonje-2026.firebaseapp.com'+location.pathname+q+location.hash)})(document.documentElement.classList,location.search);
+/* 부스, 공연, 일정은 누구나 봐요. 로그인 화면은 로그인 버튼(?login=1)이나 개인 주소(#me, #perf)로 들어왔을 때만 보여 줘요 (gate.js) */
+(function(c,q){c.add('js');var ok='';try{ok=/[?&](live|me)=demo/.test(q)?sessionStorage.getItem('cny26.demo.user'):localStorage.getItem('cny26.in')||localStorage.getItem('cny26.me')||localStorage.getItem('cny26.mine')}catch(e){}if(ok) return;c.add('anon');if(/[?&]login=1/.test(q)||/^#(me|perf)$/.test(location.hash)) c.add('gated');/* 로그인은 처리 주소와 같은 곳에서 해야 휴대폰에서 끊기지 않아요. 아직 로그인 안 한 기기만 넘겨요 */if(location.hostname==='cheonnyeonje.web.app'&&!/[?&](live|me)=demo/.test(q)) location.replace('https://cheonnyeonje-2026.firebaseapp.com'+location.pathname+q+location.hash)})(document.documentElement.classList,location.search);
 </script>
 <title>청춘 · 2026 서울과학고 천년제</title>
 <!-- 붓글씨는 "청춘" 두 글자와 빈칸만 받아요(빈칸이 있어야 줄 높이가 맞아요). 다른 글자에 쓰려면 text= 뒤에 더해요 -->
@@ -836,19 +836,20 @@ body.mode-show .live i{background:#7C5CFF}
 </style>
 <link rel="stylesheet" href="live.css?v=7">
 <link rel="stylesheet" href="perf.css?v=11">
-<link rel="stylesheet" href="gate.css?v=1">
+<link rel="stylesheet" href="gate.css?v=2">
 </head>
 <body class="mode-booth">
 
-<!-- =============== 로그인 화면: 처음 들어올 때 한 번 (gate.js) =============== -->
+<!-- =============== 로그인 화면: 로그인 버튼을 눌렀을 때 (gate.js) =============== -->
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT">
   <div class="gate-in">
     <p class="gate-b" aria-hidden="true">청춘</p>
     <h1 class="gate-t" id="gateT">2026 서울과학고<br>제38회 천년제</h1>
-    <p class="gate-p">학교 계정으로 한 번만 로그인하면 돼요.<br>다음부터는 바로 들어가요.</p>
+    <p class="gate-p">로그인하면 내 4타임 활동과<br>내 공연 차례가 보여요.</p>
     <div class="me-actions gate-a"></div>
     <p class="me-err" role="alert"></p>
     <p class="me-note">@sshs.hs.kr 계정만 돼요.</p>
+    <button class="gate-x" type="button">로그인 없이 보기</button>
   </div>
 </div>
 
@@ -864,6 +865,7 @@ body.mode-show .live i{background:#7C5CFF}
         <button class="tab" role="tab" data-mode="show" id="showTab" aria-selected="false">공연</button>
         <button class="tab" role="tab" data-mode="day" id="dayTab" aria-selected="false">하루 일정</button>
       </div>
+      <button class="login-b" id="loginB" type="button">로그인</button>
       <span class="nav-note">12월 29일에는 각 활동 시작 20분 전부터 그 화면이 먼저 열려요</span>
     </div>
   </nav>
@@ -955,7 +957,7 @@ body.mode-show .live i{background:#7C5CFF}
 <!-- 공연 탭: 순서와 진행 표시(live.js), 공연자의 내 차례와 진행 담당 화면(perf.js, stage.js) -->
 <script defer src="live-config.js"></script>
 <script defer src="live-core.js?v=12"></script>
-<script defer src="gate.js?v=4"></script>
+<script defer src="gate.js?v=5"></script>
 <script defer src="live.js?v=10"></script>
 <script defer src="perf.js?v=18"></script>
 <script>
@@ -2857,6 +2859,6 @@ window.addEventListener('hashchange',function(){var h=(location.hash||'').replac
 tick();setInterval(tick,20000);
 })();
 </script>
-<script defer src="me.js?v=13"></script>
+<script defer src="me.js?v=14"></script>
 </body>
 </html>

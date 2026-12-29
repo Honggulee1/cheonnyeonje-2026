@@ -1,3 +1,8 @@
+/* 로그인 버튼: 로그인 안 한 기기에만 보여요 */
+.login-b{display:none}
+.anon .login-b{display:block;flex:none;align-self:center;order:1;margin-right:4px;height:34px;padding:0 14px;border:0;border-radius:17px;background:#F0ECFF;color:#5B3BE0;font:800 13px var(--ff);cursor:pointer}
+.login-b:focus-visible,.gate-x:focus-visible{outline:3px solid rgba(124,92,255,.45);outline-offset:2px}
+.gate-x{margin-top:18px;height:44px;padding:0 16px;border:0;background:none;color:var(--ink2);font:700 14px var(--ff);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 /* 로그인 화면 (gate.js). 뒤의 사이트를 통째로 가려요 */
 #gate{display:none}
 .gated #gate{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;overflow:auto;padding:24px 20px;background:linear-gradient(180deg,#FFFFFF 0%,#F6F3FF 55%,#FFEFF7 100%)}
