@@ -164,11 +164,13 @@ function two(t){
 
 /* ---------- 값 다듬기 ---------- */
 function str(v,n){return String(v==null?'':v).trim().slice(0,n||80)}
+/* true 면 ??? 공연은 끝나도 계속 ??? 예요. false 면 끝나는 순간 진짜 이름이 나와요 */
+var KEEP_SECRET=true;
 function cleanState(s){
   if(!s) return null;
   var p=+s.part,i=+s.idx,o={};
   if(!(p===1||p===2)||!(i>=-1&&i<=99)||i!==Math.floor(i)) return null;
-  if(s.open&&typeof s.open==='object') Object.keys(s.open).forEach(function(k){if(/^[12]-\d{1,2}$/.test(k)&&s.open[k]) o[k]=cleanTeam(s.open[k])});
+  if(!KEEP_SECRET&&s.open&&typeof s.open==='object') Object.keys(s.open).forEach(function(k){if(/^[12]-\d{1,2}$/.test(k)&&s.open[k]) o[k]=cleanTeam(s.open[k])});
   return {part:p,idx:i,at:+s.updatedAt||0,open:o};
 }
 function cleanTeam(t){
@@ -228,7 +230,7 @@ window.LIVE={
   write:function(s,list,names){
     var st=cleanState(s);if(!st) return Promise.reject(new Error('bad'));
     var d={part:st.part,idx:st.idx,updatedAt:TS},open={};
-    Object.keys(names||{}).forEach(function(k){
+    if(!KEEP_SECRET) Object.keys(names||{}).forEach(function(k){
       var a=k.split('-'),p=+a[0],i=+a[1];
       if(list&&list[p]&&list[p][i]&&list[p][i].h&&isDone(st,p,i,list[p].length)) open[k]=names[k];
     });
